@@ -1239,7 +1239,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v23";
+const VERSION="v24";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0,baseY=0;
 let pyOff=0,vy=0,runToggle=false;
@@ -2055,19 +2055,50 @@ const npc={x:10.5,z:8.6,ry:2.8,state:"idle",t:3,tx:10.5,tz:8.6,queue:[],
 const NPC_SPOTS=[{x:11,z:8.2},{x:13.5,z:11.5},{x:10,z:15.5},{x:20,z:8},
  {x:22.5,z:7.5},{x:4.5,z:10},{x:5,z:14},{x:21,z:16.8},{x:28,z:17.5},
  {x:8,z:23.5},{x:11,z:26},{x:20,z:23},{x:14.5,z:6}];
+function npcFree(x,z){
+ if(isWall(x,z))return false;
+ for(const c of colliders)
+  if(x>c[0]-.27&&x<c[2]+.27&&z>c[1]-.27&&z<c[3]+.27)return false;
+ return true;}
 function npcRoute(tx,tz){
- const from=catZone(npc.x,npc.z),to=catZone(tx,tz);
- if(from===to)return[];
- const prev={[from]:null},queue=[from];
- while(queue.length){const cur=queue.shift();
-  if(cur===to)break;
-  for(const d of CAT_DOORS){
-   const nxt=d[0]===cur?d[1]:(d[1]===cur?d[0]:null);
-   if(nxt&&!(nxt in prev)){prev[nxt]={from:cur,x:d[2],z:d[3]};queue.push(nxt);}}}
- if(!(to in prev))return[];
- const pts=[];let cur=to;
- while(prev[cur]){pts.unshift({x:prev[cur].x,z:prev[cur].z});cur=prev[cur].from;}
- return pts;}
+ // Ruta inteligente A*: rodea sillones y muebles, pasa por lugares chicos
+ const step=.45,W=72,H=66;
+ const node=(x,z)=>[Math.round(x/step),Math.round(z/step)];
+ const [sx,sz]=node(npc.x,npc.z),[gx,gz]=node(tx,tz);
+ const key=(x,z)=>x+","+z;
+ const open=[[sx,sz]],came={},gs={[key(sx,sz)]:0},seen=new Set([key(sx,sz)]);
+ const h=(x,z)=>Math.hypot(x-gx,z-gz);
+ let guard=0,found=false;
+ while(open.length&&guard++<6000){
+  open.sort((a,b)=>(gs[key(a[0],a[1])]+h(a[0],a[1]))-(gs[key(b[0],b[1])]+h(b[0],b[1])));
+  const [cx,cz]=open.shift();
+  if(cx===gx&&cz===gz){found=true;break;}
+  for(const[dx,dz]of[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){
+   const nx=cx+dx,nz=cz+dz;
+   if(nx<1||nz<1||nx>=W||nz>=H||seen.has(key(nx,nz)))continue;
+   const wx=nx*step,wz=nz*step;
+   const isGoal=nx===gx&&nz===gz;
+   if(!isGoal&&!npcFree(wx,wz))continue;
+   if(dx&&dz&&(!npcFree((cx+dx)*step,cz*step)||!npcFree(cx*step,(cz+dz)*step)))continue;
+   seen.add(key(nx,nz));came[key(nx,nz)]=[cx,cz];
+   gs[key(nx,nz)]=gs[key(cx,cz)]+Math.hypot(dx,dz);
+   open.push([nx,nz]);}}
+ if(!found)return[];
+ const pts=[];let cur=[gx,gz];
+ while(cur&&!(cur[0]===sx&&cur[1]===sz)){
+  pts.unshift({x:cur[0]*step,z:cur[1]*step});
+  cur=came[key(cur[0],cur[1])];}
+ // Suaviza: quita puntos en línea recta libre
+ const smooth=[];let ax=npc.x,az=npc.z;
+ for(let i=0;i<pts.length;i++){
+  const p=pts[i],next=pts[i+1];
+  if(next){
+   let clear=true;
+   for(let t=.1;t<1;t+=.1)
+    if(!npcFree(ax+(next.x-ax)*t,az+(next.z-az)*t)){clear=false;break;}
+   if(clear)continue;}
+  smooth.push(p);ax=p.x;az=p.z;}
+ return smooth.slice(0,-1);}
 const NPC_LINES={
  hola:["¡Ey, hermano! Ya llegué.","¡Qué onda, Jose! Aquí ando en la casa.",
   "¡Hermano! ¿Ya encontraste las estrellas?","Pásale, pásale, estás en tu casa.",
@@ -2382,7 +2413,7 @@ function npcWalk(dt,sp){
  const ox=npc.x,oz=npc.z;
  npc.x+=Math.sin(npc.ry)*sp*dt;
  npc.z+=Math.cos(npc.ry)*sp*dt;
- resolveCircle(npc,.34,false);
+ resolveCircle(npc,.26,false);
  separate(npc,cat,.55);
  for(const d of DOORS)
   if(!d.open&&Math.hypot(npc.x-d.x,npc.z-d.z)<1.0)d.open=true;
