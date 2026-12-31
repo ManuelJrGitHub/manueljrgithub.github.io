@@ -113,7 +113,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#171008;font-family:sy
 💻 Computadora: WASD, clic para capturar el mouse, Shift correr, Espacio saltar, E actuar, Esc pausa.<br>
 ⭐ Encuentra las 6 estrellas. 🚪 Abre puertas, sube al segundo piso, acaricia al gato y fríe alitas.</p>
 </div></div>
-<div class="overlay hidden" id="confirm"><div class="card menuCard">
+<div class="overlay hidden" id="confirm" style="z-index:30"><div class="card menuCard">
 <h1 id="confirmTitle">¿Seguro?</h1>
 <p class="menuSub" id="confirmText"></p>
 <button class="menuBtn" id="confirmYes">✅ &nbsp;SÍ</button>
@@ -1231,7 +1231,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v18.4";
+const VERSION="v18.5";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0,baseY=0;
 let pyOff=0,vy=0,runToggle=false;
