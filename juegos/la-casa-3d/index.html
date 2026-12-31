@@ -91,7 +91,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#171008;font-family:sy
 <div id="cross"><i></i></div>
 <div id="bubble"></div>
 <button id="voice">🔊 Voz</button>
-<button id="realVoice" style="position:fixed;z-index:6;left:12px;top:calc(env(safe-area-inset-top) + 142px);border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(20,12,5,.62);color:#fff;font-weight:600;font-size:10px;padding:4px 8px;opacity:.72">🎙️ Voz: cargando sola…</button>
+<button id="realVoice" style="position:fixed;z-index:6;left:12px;top:calc(env(safe-area-inset-top) + 142px);border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(20,12,5,.62);color:#fff;font-weight:600;font-size:10px;padding:4px 8px;opacity:.72">🎙️ Voz grabada ✓</button>
 <div id="joy"><span class="arr" style="left:50%;top:5px;transform:translateX(-50%)">▲</span>
 <span class="arr" style="left:50%;bottom:5px;transform:translateX(-50%)">▼</span>
 <span class="arr" style="left:7px;top:50%;transform:translateY(-50%)">◀</span>
@@ -2215,7 +2215,7 @@ async function loadKokoro(){
  if(KOKORO.ready||KOKORO.loading)return;
  KOKORO.loading=true;
  const btn=document.getElementById("realVoice");
- btn.textContent="🎙️ Voz: cargando sola…";
+ btn.textContent="🎙️ Voz grabada ✓";
  try{
   const mod=await import("https://cdn.jsdelivr.net/npm/kokoro-js@1.2.1/+esm");
   KOKORO.tts=await mod.KokoroTTS.from_pretrained(
