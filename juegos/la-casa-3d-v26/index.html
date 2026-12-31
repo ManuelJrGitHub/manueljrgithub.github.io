@@ -1167,8 +1167,8 @@ light+=lamp(N,V,vec3(11.0,2.6,8.0),vec3(1.0,0.62,0.30),1.1)
   +lamp(N,V,vec3(4.0,2.6,13.0),vec3(1.0,0.58,0.28),0.8)
   +lamp(N,V,vec3(14.0,2.6,14.0),vec3(1.0,0.66,0.36),0.7);
 vec3 toF=vW-camPos;float fd=length(toF);
-float cone=smoothstep(0.86,0.97,dot(toF/max(fd,0.001),camDir));
-float flash=cone*uFlash*2.6/(1.0+0.05*fd*fd);
+float cone=smoothstep(0.72,0.95,dot(toF/max(fd,0.001),camDir));
+float flash=cone*uFlash*3.4/(1.0+0.035*fd*fd);
 light=light*0.10+vec3(1.0,0.92,0.78)*flash+vec3(0.05,0.06,0.10);
 float ao=mix(0.72,1.0,smoothstep(0.0,0.55,vW.y));
 vec3 col=base.rgb*vC*light*ao+glow*vec3(1.0,0.82,0.25);
@@ -1300,7 +1300,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v95";
+const VERSION="v96";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0,baseY=0;
 let pyOff=0,vy=0,runToggle=false;
@@ -1352,8 +1352,8 @@ joy.addEventListener("pointerup",joyEnd);joy.addEventListener("pointercancel",jo
 function resize(){
  const w=innerWidth||document.documentElement.clientWidth||360;
  const h=innerHeight||document.documentElement.clientHeight||640;
- let dpr=Math.min(devicePixelRatio||1,1.25);
- while(w*h*dpr*dpr>1400000)dpr*=.85;
+ let dpr=Math.min(devicePixelRatio||1,1.0);
+ while(w*h*dpr*dpr>900000)dpr*=.85;
  const nw=Math.max(2,Math.floor(w*dpr)),nh=Math.max(2,Math.floor(h*dpr));
  if(cv.width!==nw||cv.height!==nh){cv.width=nw;cv.height=nh;}
  if(gl)gl.viewport(0,0,cv.width,cv.height);}
@@ -1436,7 +1436,7 @@ function separate(a,b,minD){
 function nearestDoor(){let best=null,bd=2.7;
  for(const d of DOORS){const dist=Math.hypot(px-d.x,pz-d.z);
    if(dist<bd){bd=dist;best=d;}}return best;}
-function toggleDoor(){const d=nearestDoor();if(!d||!playing)return;
+function toggleDoor(){const d=nearestDoor();if(!d||!playing)return;if(window._creak)window._creak();
  d.open=!d.open;}
 function standUp(){
  sitting=false;eyeTarget=0;handDo("reach");blip(560);
@@ -1484,6 +1484,7 @@ runBtn.addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation()
  runToggle=!runToggle;runBtn.classList.toggle("on",runToggle);});
 document.getElementById("jump").addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();doJump();});
 function update(dt){
+ window.playing=playing;window.px=px;window.pz=pz;window.npc=npc;window._moving=Math.abs(joy.x)+Math.abs(joy.y)>0.15;
  if(paused)return;
  window._noche=window._noche||1;
  if(playing&&npc.state!=="chase"&&npc.state!=="carry"&&(npc.anger||0)<2.5){npc.anger=2.6;}
@@ -3164,4 +3165,31 @@ document.getElementById("again").addEventListener("click",()=>{
 </script>
 <button id="btnFlash" style="position:fixed;right:16px;bottom:228px;z-index:30;width:56px;height:56px;border-radius:50%;background:rgba(40,34,20,.85);color:#fff;font-size:24px">🔦</button>
 <script>document.getElementById("btnFlash").onclick=()=>{window._flash=window._flash===false?true:false;};</script>
+<script>
+(function(){let ac=null,lastStep=0,lastNpc=0;
+function ctx(){if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();
+ const g=ac.createGain();g.gain.value=0.035;g.connect(ac.destination);
+ [55,55.7,110.3].forEach(f=>{const o=ac.createOscillator();o.type="sine";o.frequency.value=f;o.connect(g);o.start();});
+ const lfo=ac.createOscillator(),lg=ac.createGain();lfo.frequency.value=0.07;lg.gain.value=0.018;lfo.connect(lg);lg.connect(g.gain);lfo.start();}
+ if(ac.state==="suspended")ac.resume();return ac;}
+function thump(vol,freq){try{const a=ctx(),o=a.createOscillator(),g=a.createGain();
+ o.type="sine";o.frequency.setValueAtTime(freq,a.currentTime);
+ o.frequency.exponentialRampToValueAtTime(40,a.currentTime+0.12);
+ g.gain.setValueAtTime(vol,a.currentTime);g.gain.exponentialRampToValueAtTime(0.001,a.currentTime+0.14);
+ o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+0.15);}catch(e){}}
+window._creak=function(){try{const a=ctx(),o=a.createOscillator(),g=a.createGain();
+ o.type="sawtooth";o.frequency.setValueAtTime(180,a.currentTime);
+ o.frequency.linearRampToValueAtTime(90,a.currentTime+0.5);
+ const f=a.createBiquadFilter();f.type="bandpass";f.frequency.value=700;
+ g.gain.setValueAtTime(0.03,a.currentTime);g.gain.exponentialRampToValueAtTime(0.001,a.currentTime+0.55);
+ o.connect(f);f.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+0.6);}catch(e){}};
+setInterval(()=>{try{if(!window.playing)return;
+ const now=performance.now();
+ if(window._moving&&now-lastStep>380){lastStep=now;thump(0.05,90);}
+ const d=Math.hypot((window.px||0)-(window.npc?npc.x:99),(window.pz||0)-(window.npc?npc.z:99));
+ if(d<9&&now-lastNpc>520){lastNpc=now;thump(Math.max(0.008,0.07-d*0.007),70);}
+}catch(e){}},120);
+document.addEventListener("pointerdown",()=>ctx(),{once:false});
+})();
+</script>
 </body></html>
