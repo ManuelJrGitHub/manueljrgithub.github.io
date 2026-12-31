@@ -1309,7 +1309,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v97";
+const VERSION="v98";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0,baseY=0;
 let pyOff=0,vy=0,runToggle=false;
@@ -1500,8 +1500,8 @@ function update(dt){
  if(playing&&Math.hypot(px-npc.x,pz-npc.z)<0.9&&Math.abs(baseY-(npc.y||0))<1.2){
    if(!window._catchCd||performance.now()>window._catchCd){window._catchCd=performance.now()+6000;
      window._noche++;npc.anger=0;
-     if(window._noche>5){alert("¡Escapaste de la casa! 🏆");window._noche=1;}
-     else alert("Juan te atrapó. 🌙 Noche "+window._noche+" de 5");
+     if(window._noche>5){window._banner("¡Escapaste de la casa! 🏆");window._noche=1;}
+     else window._banner("Juan te atrapó 😱 🌙 Noche "+window._noche+" de 5");
      document.getElementById("noche").textContent="🌙 Noche "+window._noche+"/5";
      px=4;pz=16.5;baseY=0;npc.x=12.5;npc.z=7.5;npc.state="idle";npc.t=3;}}
  {const d=Math.hypot(px-npc.x,pz-npc.z);if(d<0.58&&Math.abs(baseY-(npc.y||0))<1.2&&d>0.001){npc.x=px-(px-npc.x)/d*0.58;npc.z=pz-(pz-npc.z)/d*0.58;if(stairY(npc.x,npc.z)===null)resolveCircle(npc,.30,false);}}
@@ -3088,7 +3088,7 @@ document.getElementById("confirmNo").addEventListener("click",()=>{
  document.getElementById("confirm").classList.add("hidden");
  confirmAction=null;blip(330);});
 function startGame(){
- npc.x=4.2;npc.z=13.2;npc.y=0;npc.floorY=0;npc.state="wave";npc.t=5;npc.queue=[];greetT=0;npc.queue=[{x:4.2,z:9},{x:7.5,z:8.5},{x:12.5,z:7.5}];npc.tx=4.2;npc.tz=9;npc.state="walk";cat.x=3.2;cat.z=14.2;cat.y=0;cat.state="idle";cat.t=6;npc.stillT=0;npc.upT=0;npc.farT=0;
+ npc.x=12.5;npc.z=7.5;npc.y=0;npc.floorY=0;npc.state="wave";npc.t=5;npc.queue=[];greetT=0;npc.queue=[{x:11,z:8.2},{x:14.5,z:12}];npc.tx=11;npc.tz=8.2;window._catchCd=performance.now()+15000;npc.state="walk";cat.x=3.2;cat.z=14.2;cat.y=0;cat.state="idle";cat.t=6;npc.stillT=0;npc.upT=0;npc.farT=0;
  try{if(document.documentElement.requestFullscreen)
   document.documentElement.requestFullscreen().catch(()=>{});}catch(_){}
  setTimeout(resize,300);setTimeout(resize,800);
@@ -3222,4 +3222,6 @@ document.getElementById("btnEscape").onclick=()=>{esc++;
  const b=document.getElementById("btnEscape");b.textContent="🪤 ¡PICA PARA SALIR! "+esc+"/8";
  if(esc>=8){window._trapped=false;b.style.display="none";traps=[];}};
 </script>
+<div id="banner" style="display:none;position:fixed;left:50%;top:22%;transform:translateX(-50%);z-index:50;background:rgba(20,5,5,.92);color:#ffd9cc;padding:18px 26px;border-radius:18px;font-weight:900;font-size:21px;text-align:center;box-shadow:0 0 30px rgba(255,40,20,.55)"></div>
+<script>window._banner=function(t){const b=document.getElementById("banner");b.textContent=t;b.style.display="block";setTimeout(()=>b.style.display="none",3500);};</script>
 </body></html>
