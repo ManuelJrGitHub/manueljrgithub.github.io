@@ -1278,7 +1278,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v80";
+const VERSION="v81";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0,baseY=0;
 let pyOff=0,vy=0,runToggle=false;
@@ -2438,13 +2438,14 @@ async function processSayQueue(){
   b.textContent="Juan Alejandro: "+text;b.style.opacity=1;
   const dur=npc.muted?1800:Math.max(2200,text.length*78);
   if(!npc.muted){
-   try{let vd={audio:preAudio};if(!vd.audio){const vr=await fetch("https://manueljrgithubgithubio.vercel.app/api/juan",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mensaje:text,soloVoz:true})});vd=await vr.json();}if(vd.audio){const bin=atob(vd.audio);const buf=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)buf[i]=bin.charCodeAt(i);const ctx=new AudioContext();ctx.resume();const ab=ctx.createBuffer(1,buf.length/2,24000);const ch=ab.getChannelData(0);const dv=new DataView(buf.buffer);for(let i=0;i<ch.length;i++)ch[i]=dv.getInt16(i*2,true)/32768;const src=ctx.createBufferSource();src.buffer=ab;src.connect(ctx.destination);src.start();await new Promise(r=>setTimeout(r,ab.duration*1000));}}catch(e){}
+   try{let vd={audio:preAudio};if(!vd.audio){const vr=await fetch("https://manueljrgithubgithubio.vercel.app/api/juan",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mensaje:text,soloVoz:true})});vd=await vr.json();}if(vd.audio){await window.playJuanVoice(vd.audio);}}catch(e){}
    }
   else await new Promise(r=>setTimeout(r,dur));
   b.style.opacity=0;
   SAYQ.lastAt=performance.now();
   await new Promise(r=>setTimeout(r,2500));}
  SAYQ.busy=false;}
+window._juanSrc=null;window.playJuanVoice=function(b64){return new Promise(res=>{try{if(window._juanSrc){try{window._juanSrc.stop()}catch(e){}}const bin=atob(b64);const buf=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)buf[i]=bin.charCodeAt(i);const ctx=window._juanCtx||(window._juanCtx=new AudioContext());ctx.resume();const ab=ctx.createBuffer(1,buf.length/2,24000);const ch=ab.getChannelData(0);const dv=new DataView(buf.buffer);for(let i=0;i<ch.length;i++)ch[i]=dv.getInt16(i*2,true)/32768;const src=ctx.createBufferSource();src.buffer=ab;src.connect(ctx.destination);window._juanSrc=src;src.onended=()=>res();src.start();setTimeout(res,ab.duration*1000+300);}catch(e){res()}})};
 let npcIAbusy=false;
 async function npcSay(text,priority){
  if(npcIAbusy&&!priority)return;
@@ -3138,7 +3139,7 @@ function burbuja(quien,txt){const d=document.createElement("div");d.style.margin
 async function enviar(){const m=inp.value.trim();if(!m)return;inp.value="";burbuja("Jose",m);burbuja("Juan","pensando...");
  try{const r=await fetch("https://manueljrgithubgithubio.vercel.app/api/juan",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mensaje:m})});
  const d=await r.json();hist.lastChild.innerHTML="<b>Juan:</b> "+d.texto;hist.scrollTop=hist.scrollHeight;
- if(d.audio){const bin=atob(d.audio);const buf=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)buf[i]=bin.charCodeAt(i);const ctx=new AudioContext();ctx.resume();const ab=ctx.createBuffer(1,buf.length/2,24000);const ch=ab.getChannelData(0);const dv=new DataView(buf.buffer);for(let i=0;i<ch.length;i++)ch[i]=dv.getInt16(i*2,true)/32768;const src=ctx.createBufferSource();src.buffer=ab;src.connect(ctx.destination);src.start();}
+ if(d.audio){window.playJuanVoice(d.audio);}
  }catch(e){hist.lastChild.innerHTML="<b>Juan:</b> no te oí, hermano, intenta otra vez.";}}
 document.getElementById("enviarJuan").onclick=enviar;
 inp.addEventListener("keydown",e=>{if(e.key==="Enter")enviar();e.stopPropagation();});
