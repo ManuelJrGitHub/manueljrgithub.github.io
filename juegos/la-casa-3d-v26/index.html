@@ -1256,7 +1256,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v37";
+const VERSION="v37.1";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0,baseY=0;
 let pyOff=0,vy=0,runToggle=false;
@@ -2815,11 +2815,11 @@ function shoutJuan(){
  const lab=document.getElementById("label");
  lab.textContent="📣 ¡JUAN!";lab.style.opacity=1;
  setTimeout(()=>{lab.style.opacity=0;},1600);
- if(npc.locked&&baseY>1.6)npcSay("No salgas hasta que se me pase.");
- else if(d<2.5)npcSay("Estás muy cerca, no grites.");
- else if(d<7)npcSay("¡Te oigo, hermano! ¿Qué pasó?");
- else if(d<14)npcSay("¿Qué? ¡No te oigo bien!");
- else npcSay("¡Aquí estoy, Jose!");
+ if(npc.locked&&baseY>1.6)npcSay("No salgas hasta que se me pase.",true);
+ else if(d<2.5)npcSay("Estás muy cerca, no grites.",true);
+ else if(d<7)npcSay("¡Te oigo, hermano! ¿Qué pasó?",true);
+ else if(d<14)npcSay("¿Qué? ¡No te oigo bien!",true);
+ else npcSay("¡Aquí estoy, Jose!",true);
  if(d>=2.5&&npc.state!=="chase"){npc.state="follow";npc.t=8;}}
 document.getElementById("shoutBtn").addEventListener("click",shoutJuan);
 addEventListener("keydown",e=>{
