@@ -1106,15 +1106,15 @@ vec3 V=normalize(camPos-vW);
 vec3 sunDir=normalize(vec3(0.78,0.34,0.45));
 float sun=max(dot(N,sunDir),0.0);
 float wrap=max((dot(N,sunDir)+0.45)/1.45,0.0);
-vec3 hemi=mix(vec3(0.36,0.30,0.24),vec3(0.58,0.66,0.80),N.y*0.5+0.5);
+vec3 hemi=mix(vec3(0.13,0.10,0.08),vec3(0.30,0.34,0.44),N.y*0.5+0.5);
 vec3 H=normalize(sunDir+V);
 float spec=pow(max(dot(N,H),0.0),64.0)*0.55*sun;
 float bounce=max(dot(N,vec3(-0.62,0.25,-0.42)),0.0)*0.16;
-vec3 light=hemi*0.72+vec3(1.05,0.88,0.66)*(sun*1.05+wrap*0.22)
+vec3 light=hemi*0.55+vec3(1.15,0.82,0.52)*(sun*1.35+wrap*0.10)
   +vec3(1.0,0.72,0.42)*bounce+vec3(1.0,0.8,0.55)*spec;
 vec3 col=base.rgb*vC*light+glow*vec3(1.0,0.82,0.25);
 float fog=smoothstep(22.0,55.0,vD);
-col=mix(col,vec3(0.72,0.85,0.94),fog*0.6);
+col=mix(col,vec3(0.45,0.38,0.34),fog*0.45);
 gl_FragColor=vec4(pow(col,vec3(0.92)),1.0);}`;
 function shader(type,src){const s=gl.createShader(type);
  gl.shaderSource(s,src);gl.compileShader(s);
@@ -1239,7 +1239,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v24";
+const VERSION="v25";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0,baseY=0;
 let pyOff=0,vy=0,runToggle=false;
@@ -2271,7 +2271,7 @@ function npcSay(text,priority){
  SAYQ.history.push(text);
  if(SAYQ.history.length>14)SAYQ.history.shift();
  if(priority)SAYQ.queue.length=0;
- if(SAYQ.queue.length<3)SAYQ.queue.push(text);
+ if(SAYQ.queue.length<1)SAYQ.queue.push(text);
  processSayQueue();}
 function npcContextLine(){
  const d=Math.hypot(px-npc.x,pz-npc.z);
@@ -2308,6 +2308,7 @@ function npcDecide(){
   const f=npc.queue.shift();npc.tx=f.x;npc.tz=f.z;
   npc.state="toXbox";npc.t=25;}
  else if(r<.93){const acts=[
+   {x:29.2,z:4.6,state:"wingsFridge",line:"Voy a hacer alitas, hermano."},
    {x:22.6,z:3.6,state:"cook",line:"Voy a revisar la freidora, hermano."},
    {x:29.2,z:4.6,state:"fridge",line:"A ver qué hay en el refri."},
    {x:12.3,z:4.3,state:"tv",line:"Un ratito de tele, ¿va?"},
@@ -2334,7 +2335,7 @@ function updateNPC(dt){
  npc.talkT=Math.max(0,npc.talkT-dt);
  npc.sayT-=dt;
  const dPlayer=Math.hypot(px-npc.x,pz-npc.z);
- if(npc.sayT<=0){npc.sayT=20+Math.random()*16;
+ if(npc.sayT<=0){npc.sayT=48+Math.random()*30;
   if(dPlayer<8)npcLine(dPlayer<3.2?"cerca":"casa");}
  if(npc.state==="follow"){
   npc.t-=dt;
@@ -2360,7 +2361,7 @@ function updateNPC(dt){
   return;}
  if(npc.state==="xbox"){
   npc.speed=0;npc.t-=dt;
-  if(Math.random()<dt*.14){
+  if(Math.random()<dt*.045){
    const lines={"GTA VI":["¡Mira ese carro, hermano!","Vice City se ve increíble."],
     "No Man's Sky":["Este planeta es nuevo, hermano.","Voy a aterrizar en esa luna."],
     "Master Duel":["¡Invoco a mi monstruo, hermano!","Esa carta es trampa, ya verás."]};
@@ -2379,6 +2380,27 @@ function updateNPC(dt){
     npc.pendingAct=null;npc.pendingLine=null;}}
   else npcWalk(dt,1.6);
   return;}
+ if(npc.state==="wingsFridge"){
+  npc.speed=0;npc.t-=dt;FURN.fridge=true;
+  if(npc.t<=0){FURN.fridge=false;
+   if(WINGS.state==="fridge")WINGS.state="raw";
+   npc.queue=npcRoute(22.6,3.6);npc.queue.push({x:22.6,z:3.6,act:"wingsFry",line:"A la freidora, sin aceite."});
+   const f=npc.queue.shift();npc.tx=f.x;npc.tz=f.z;
+   npc.pendingAct=f.act||null;npc.pendingLine=f.line||null;
+   npc.state="toAct";npc.t=25;}
+  return;}
+ if(npc.state==="wingsFry"){
+  npc.speed=0;npc.t-=dt;
+  if(WINGS.state==="raw"){WINGS.state="cooking";WINGS.t=7;}
+  if(WINGS.state==="cooked"){
+   npcSay("¡Alitas listas, hermano! A comer.");
+   WINGS.state="eaten";npc.state="eat";npc.t=5;}
+  else if(npc.t<=0)npc.t=2;
+  return;}
+ if(npc.state==="eat"){
+  npc.speed=0;npc.t-=dt;
+  if(npc.t<=0){WINGS.state="fridge";npcDecide();}
+  return;}
  if(["cook","fridge","tv","plants","stretch"].includes(npc.state)){
   npc.speed=0;npc.t-=dt;
   if(npc.state==="tv")npcFace(12.5,8.5,dt*2);
@@ -2388,8 +2410,7 @@ function updateNPC(dt){
   return;}
  if(npc.state==="bump"){
   npc.speed=0;npc.t-=dt;
-  if(npc.t<=0){npc.ry+= (Math.random()<.5?1:-1)*(.7+Math.random()*.6);
-   npc.state="walk";}
+  if(npc.t<=0)npc.state=npc.prevState||"walk";
   return;}
  if(npc.state==="walk"){
   const d=Math.hypot(npc.tx-npc.x,npc.tz-npc.z);
@@ -2419,11 +2440,15 @@ function npcWalk(dt,sp){
   if(!d.open&&Math.hypot(npc.x-d.x,npc.z-d.z)<1.0)d.open=true;
  const moved=Math.hypot(npc.x-ox,npc.z-oz);
  npc.stuck=(npc.stuck||0)+(moved<sp*dt*.25?dt:-dt*2);
- if(npc.stuck>.55&&npc.state!=="bump"){
-  npc.stuck=0;npc.state="bump";npc.t=1.1;
-  npcSay(["¡Ay! Choqué, hermano.","Perdón, mueble. No te vi.",
-   "Uy, casi me caigo.","Ese mueble se movió, te lo juro."]
-   [Math.floor(Math.random()*4)]);}
+ if(npc.stuck>.9&&npc.state!=="bump"){
+  npc.stuck=0;npc.prevState=npc.state;npc.state="bump";npc.t=.9;
+  if(Math.random()<.35)
+   npcSay(["¡Ay! Choqué, hermano.","Perdón, mueble. No te vi."]
+    [Math.floor(Math.random()*2)]);
+  const dest=npc.queue.length?npc.queue[npc.queue.length-1]:{x:npc.tx,z:npc.tz};
+  const route=npcRoute(dest.x,dest.z);
+  if(route.length){npc.queue=route.concat([dest]);
+   npc.tx=npc.queue[0].x;npc.tz=npc.queue[0].z;npc.queue.shift();}}
  if(npc.stuck>1.6){npc.stuck=0;npc.queue=[];npcDecide();}
  npc.phase+=dt*sp*4.6;}
 function drawNPC(t){
@@ -2483,7 +2508,9 @@ function drawNPC(t){
    el=[side*.46,shY+.3,.02];ha=[side*.3,shY+.66,.05];}
   else if(npc.state==="plants"&&side>0){
    el=[.4,shY-.32,.34];ha=[.24,shY-.5+Math.sin(t*4)*.05,.62];}
-  else if(npc.state==="cook"&&side>0){
+  else if(npc.state==="eat"&&side>0){
+   el=[.4,shY-.28,.3];ha=[.16,shY+.08+Math.sin(t*5)*.05,.34];}
+  else if((npc.state==="cook"||npc.state==="wingsFry")&&side>0){
    el=[.38,shY-.34,.3];ha=[.2,shY-.44+Math.sin(t*7)*.04,.55];}
   else if(pet&&side>0){
    el=[.36,1.05+bob,.3];
