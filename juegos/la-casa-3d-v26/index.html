@@ -925,14 +925,14 @@ function secondFloor(){
   quad([x0,UP_Y,z1],[x1,UP_Y,z1],[x1,UP_Y,z0],[x0,UP_Y,z0],[0,1,0],T.woodFloor);
   quad([x0,UP_Y-.14,z0],[x1,UP_Y-.14,z0],[x1,UP_Y-.14,z1],[x0,UP_Y-.14,z1],[0,-1,0],T.ceiling,.95);};
  slab(0,15.8,0,20);slab(17.8,32,0,20);
- slab(15.8,17.8,0,10.6);slab(15.8,17.8,16.2,20);
+ slab(15.8,17.8,0,9.6);slab(15.8,17.8,15.2,20);
  // Escalera pegada a la pared este del comedor: sube de sur a norte
  for(let i=0;i<14;i++){
-  const z=15.95-i*.385,y=.12+i*.229;
+  const z=14.95-i*.385,y=.12+i*.229;
   box(16.8,y,z,1.7,.24,.42,T.tileBrown);
   box(16.8,y+.14,z,1.74,.05,.44,T.marble);}
- for(let i=0;i<7;i++)cyl(16.05,.55+i*.46,15.8-i*.77,.035,1.05,T.white,8);
- railStatic([16.05,1.05,16.1],[16.05,4.15,10.9],.045,T.woodDark);
+ for(let i=0;i<7;i++)cyl(16.05,.55+i*.46,14.8-i*.77,.035,1.05,T.white,8);
+ railStatic([16.05,1.05,15.1],[16.05,4.15,9.9],.045,T.woodDark);
  label(16.8,13.5,"Escalera al segundo piso");
  // Paredes perimetrales del segundo piso con ventanas
  const wallSeg=(x,z,w,d)=>{
@@ -957,9 +957,9 @@ function secondFloor(){
  box(21,UP_Y+1.5,4,.24,3,6,T.plaster);upCollide(21,4,.2,3);
  box(21,UP_Y+1.5,15.5,.24,3,7,T.plaster);upCollide(21,15.5,.2,3.5);
  // Barandal del hueco de la escalera
- for(let z=11;z<16.2;z+=.65)cyl(15.72,UP_Y+.5,z,.035,1,T.white,8);
- railStatic([15.72,UP_Y+1.02,10.8],[15.72,UP_Y+1.02,16.2],.045,T.woodDark);
- upCollide(15.72,13.5,.18,2.8);
+ for(let z=10;z<15.2;z+=.65)cyl(15.72,UP_Y+.5,z,.035,1,T.white,8);
+ railStatic([15.72,UP_Y+1.02,9.8],[15.72,UP_Y+1.02,15.2],.045,T.woodDark);
+ upCollide(15.72,12.5,.18,2.8);
  /* --- Mi cuarto --- */
  // Cama con cobija y almohadas
  box(3.4,UP_Y+.32,3.2,2.2,.5,3.2,T.woodDark);
@@ -1241,7 +1241,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v29";
+const VERSION="v30";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0,baseY=0;
 let pyOff=0,vy=0,runToggle=false;
@@ -1295,8 +1295,8 @@ function resize(){const dpr=Math.min(devicePixelRatio||1,1.75);
  if(gl)gl.viewport(0,0,cv.width,cv.height);}
 addEventListener("resize",resize);
 function groundY(x,z){
- if(x>15.85&&x<17.75&&z>10.55&&z<16.25)
-  return Math.max(0,Math.min(UP_Y,(16.25-z)/5.7*UP_Y));
+ if(x>15.85&&x<17.75&&z>9.55&&z<15.25)
+  return Math.max(0,Math.min(UP_Y,(15.25-z)/5.7*UP_Y));
  if(baseY>1.6&&x>1&&x<31&&z>1&&z<19)return UP_Y;
  return 0;}
 function blocked(x,z){
@@ -2580,11 +2580,11 @@ function drawNPC(t){
   const F=L(foot[0],foot[1],foot[2]+.06);
   part("box",T.white,F[0],F[1],F[2],npc.ry,0,0,.13,.09,.27);}
  // Torso: sudadera óxido con bolsillo, camiseta gris y capucha
- let p=L(0,1.18+bob,0);
+ let p=L(0,1.18+bob-sitDrop,0);
  part("sphere",T.orange,p[0],p[1],p[2],npc.ry,0,0,.52,.62,.36);
- p=L(0,1.24+bob,.15);
+ p=L(0,1.24+bob-sitDrop,.15);
  part("box",T.gray,p[0],p[1],p[2],npc.ry,0,0,.3,.42,.1);
- p=L(0,.98+bob,.17);
+ p=L(0,.98+bob-sitDrop,.17);
  part("box",T.orange,p[0],p[1],p[2],npc.ry,0,0,.34,.2,.08);
  p=L(0,shY+.04,-.16);
  part("sphere",T.orange,p[0],p[1],p[2],npc.ry,0,0,.34,.3,.22);
