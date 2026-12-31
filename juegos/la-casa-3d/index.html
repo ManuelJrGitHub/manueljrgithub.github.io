@@ -1063,17 +1063,15 @@ vec3 lamp(vec3 N,vec3 V,vec3 pos,vec3 tint,float power){
 void main(){vec4 base=texture2D(tex,vUv);
 vec3 N=normalize(vN);
 vec3 V=normalize(camPos-vW);
-vec3 sunDir=normalize(vec3(0.55,0.9,0.35));
+vec3 sunDir=normalize(vec3(0.62,0.78,0.42));
 float sun=max(dot(N,sunDir),0.0);
-vec3 hemi=mix(vec3(0.42,0.34,0.26),vec3(0.62,0.68,0.78),N.y*0.5+0.5);
-vec3 light=hemi*0.85+vec3(1.0,0.92,0.78)*sun*0.85;
-vec3 warm=vec3(1.0,0.78,0.52);
-light+=lamp(N,V,vec3(4.0,2.45,6.0),warm,1.15);
-light+=lamp(N,V,vec3(12.5,2.45,5.0),warm,1.15);
-light+=lamp(N,V,vec3(12.5,2.45,14.0),warm,1.15);
-light+=lamp(N,V,vec3(24.0,2.45,5.0),warm,1.25);
-light+=lamp(N,V,vec3(21.5,2.45,14.0),warm,1.05);
-light+=lamp(N,V,vec3(28.0,2.45,13.0),vec3(0.85,0.92,1.0),0.95);
+float wrap=max((dot(N,sunDir)+0.45)/1.45,0.0);
+vec3 hemi=mix(vec3(0.36,0.30,0.24),vec3(0.58,0.66,0.80),N.y*0.5+0.5);
+vec3 H=normalize(sunDir+V);
+float spec=pow(max(dot(N,H),0.0),42.0)*0.28*sun;
+float bounce=max(dot(N,vec3(-0.62,0.25,-0.42)),0.0)*0.16;
+vec3 light=hemi*0.72+vec3(1.05,0.88,0.66)*(sun*1.05+wrap*0.22)
+  +vec3(1.0,0.85,0.62)*bounce+spec;
 vec3 col=base.rgb*vC*light+glow*vec3(1.0,0.82,0.25);
 float fog=smoothstep(22.0,55.0,vD);
 col=mix(col,vec3(0.72,0.85,0.94),fog*0.6);
@@ -1197,7 +1195,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v16";
+const VERSION="v17";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0,baseY=0;
 let pyOff=0,vy=0,runToggle=false;
@@ -1840,6 +1838,14 @@ function drawDynamic(t){
       0,0,0,.13,.13,.02);}}
   part("box",T.white,npc.x,1.0,npc.z+.52,0,-.4,0,.42,.13,.28);
   part("sphere",T.teal,11.15,.95,8.27,0,0,0,.05,.05,.03);}
+ // Sol entrando por ventanas: manchas cálidas y polvo flotando
+ for(const[wx,wz]of[[4,2.6],[12,2.6],[20,2.6],[27,2.6],[4,17.4],[21,17.4]]){
+  part("box",T.yellow,wx+.7,.035,wz+(wz<10?1.1:-1.1),.5,0,0,1.7,.012,2.3);}
+ for(let i=0;i<26;i++){
+  const dx=2+((i*73)%27)+Math.sin(t*.4+i)*.25;
+  const dz=2+((i*41)%15)+Math.cos(t*.3+i*1.7)*.25;
+  const dy=.5+((i*29)%22)/10+Math.sin(t*.6+i*2.3)*.12;
+  part("sphere",T.cream,dx,dy,dz,0,0,0,.022,.022,.022);}
  // Freidora: vapor y alitas
  if(WINGS.state==="cooking"||WINGS.state==="cooked"){
   const golden=WINGS.state==="cooked";
@@ -2010,18 +2016,50 @@ function npcRoute(tx,tz){
  return pts;}
 const NPC_LINES={
  hola:["¡Ey, hermano! Ya llegué.","¡Qué onda, Jose! Aquí ando en la casa.",
-  "¡Hermano! ¿Ya encontraste las estrellas?"],
+  "¡Hermano! ¿Ya encontraste las estrellas?","Pásale, pásale, estás en tu casa.",
+  "¿Cómo amaneciste, hermano? Yo ya ando activo.","¡Jose! Te estaba esperando para jugar."],
  casa:["Esta casa quedó chida, ¿verdad?","Me gusta cómo se ve la sala con el árbol.",
   "Huss huss huss, sin cesar.","¿Ya viste la granja? Las vacas andan tranquilas.",
-  "Si me acerco al gato, a veces se deja acariciar."],
+  "Si me acerco al gato, a veces se deja acariciar.",
+  "Con esta luz del sol la casa se ve de película.",
+  "El altar se ve bonito con las veladoras.","¿Ya subiste a mi cuarto? Tengo la compu prendida.",
+  "Esta casa tiene de todo, hermano. Hasta granja.",
+  "A veces me siento en el sillón nomás a pensar.",
+  "El comedor es mi lugar favorito para las alitas.",
+  "¿Escuchas? Hasta el gato ronronea de gusto.",
+  "Un día de estos pintamos la sala, ¿va?","La ventana de la cocina deja entrar un solazo.",
+  "Yo digo que esta casa ya es nivel videojuego profesional."],
  gato:["Ven, gatito, ven.","Ese gato tiene mente propia, como yo.",
-  "Miau. ¿Viste? Me hace caso a veces."],
+  "Miau. ¿Viste? Me hace caso a veces.","El gato duerme donde quiere, es el dueño.",
+  "Si lo acaricias, te sigue a todos lados.","Ese gato se sube a todo, no perdona mueble.",
+  "Míralo, se cree el rey de la casa.","El gato y yo somos compas."],
  cocina:["Huele a que alguien va a cocinar.","¿Prendemos la estufa o qué?",
-  "El refri tiene comida, ya revisé."],
+  "El refri tiene comida, ya revisé.","Hay alitas en el refri, hermano. Tú sabes qué hacer.",
+  "La freidora de aire es mi mejor amiga.","¿Un cafecito o qué, hermano?",
+  "En esta cocina se hacen los mejores antojos.","Si fríes alitas, me guardas unas, ¿eh?"],
  patio:["Afuera se está bien a gusto.","Los cerdos están felices en la granja.",
-  "Mira, ahí va un carro en la calle."],
+  "Mira, ahí va un carro en la calle.","El sol está pegando rico aquí afuera.",
+  "Las vacas nomás pastan y pastan, qué vida.","El patio es perfecto para un asado.",
+  "Respira, hermano. Aire puro de granja."],
  cerca:["¿Qué andas haciendo, hermano?","Si quieres te sigo un rato.",
-  "Aviéntame el vaso, a ver si lo cacho.","Huss huss huss."]};
+  "Aviéntame el vaso, a ver si lo cacho.","Huss huss huss.",
+  "¿Jugamos algo o nomás paseamos?","Cuéntame, ¿qué traes en mente?",
+  "Estás muy callado, hermano. ¿Todo bien?","¿Ya comiste? Hay alitas.",
+  "Si me sigues, te enseño mi cuarto.","¿Viste mi Xbox? Es serie S, eh.",
+  "A veces hablo solo, pero es que pienso en voz alta."],
+ xbox:["El Xbox es mío, hermano. Yo decido cuándo juego.",
+  "Hoy traigo ganas de GTA VI, la verdad.","Master Duel me pone tenso, pero me encanta.",
+  "En No Man's Sky ya tengo mi propio planeta.","No me distraigas, estoy en partida.",
+  "Un ratito de Xbox y luego a la granja.","Ese control es mi tesoro, cuídalo."],
+ arriba:["Mi cuarto es mi guarida, hermano.","La compu tiene tres monitores, como debe ser.",
+  "Desde el balcón se ve toda la granja.","La pecera me relaja un chorro.",
+  "Esa guitarra algún día la voy a tocar bien.","El ventilador de mi cuarto es vida."],
+ chiste:["¿Por qué el gato no usa computadora? Porque le da miedo el ratón.",
+  "Huss huss huss, sin cesar, como debe ser.","Yo no ronco, sueño que soy tractor.",
+  "La vaca me miró feo. Creo que le debo dinero.","Si la vida te da limones, haz alitas. No sé cómo, pero hazlas."],
+ animo:["Échale ganas, hermano. Tú puedes.","Hoy es buen día para lograr cosas.",
+  "Paso a paso, sin prisa pero sin pausa.","Eres mi hermano y estoy orgulloso de ti.",
+  "Si algo sale mal, lo arreglamos. Así nomás."]};
 function pickMaleVoice(){
  const voices=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.startsWith("es"));
  if(!voices.length)return null;
@@ -2118,7 +2156,10 @@ function npcSay(text){
  else deviceSpeak(text);}
 function npcLine(kind){
  const arr=NPC_LINES[kind]||NPC_LINES.casa;
- npcSay(arr[Math.floor(Math.random()*arr.length)]);}
+ let line=arr[Math.floor(Math.random()*arr.length)];
+ if(line===npcLine._last&&arr.length>1)
+  line=arr[(arr.indexOf(line)+1)%arr.length];
+ npcLine._last=line;npcSay(line);}
 function npcDecide(){
  const r=Math.random(),dPlayer=Math.hypot(px-npc.x,pz-npc.z);
  if(!npc.greeted){npc.greeted=true;npc.state="wave";npc.t=2.6;npcLine("hola");return;}
@@ -2140,7 +2181,10 @@ function npcDecide(){
  else{npc.state="idle";npc.t=2.5+Math.random()*3;
   if(Math.random()<.6){
    const zone=catZone(npc.x,npc.z);
-   npcLine(zone==="cocina"?"cocina":(zone==="patio"||zone==="granja")?"patio":"casa");}}}
+   const kinds=zone==="cocina"?["cocina","casa","chiste"]:
+     (zone==="patio"||zone==="granja")?["patio","casa","animo"]:
+     ["casa","chiste","animo","xbox","arriba"];
+   npcLine(kinds[Math.floor(Math.random()*kinds.length)]);}}}
 function updateNPC(dt){
  npc.blink=Math.max(0,npc.blink-dt);
  if(Math.random()<dt*.3)npc.blink=.13;
