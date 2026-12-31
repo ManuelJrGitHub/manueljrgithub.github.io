@@ -1127,10 +1127,10 @@ varying vec2 vUv;varying vec3 vN;varying vec3 vC;varying float vD;varying vec3 v
 void main(){vec3 pp=p;
 if(uWalk>0.01){
  float leg=smoothstep(0.95,0.15,p.y);
- pp.z+=sin(uPhase+sign(p.x)*1.5708)*0.34*leg*uWalk;
+ pp.z+=sin(uPhase+sign(p.x)*1.5708)*0.48*leg*uWalk;
  pp.y+=max(sin(uPhase+sign(p.x)*1.5708),0.0)*0.10*leg*uWalk;
  float arm=smoothstep(0.24,0.42,abs(p.x))*smoothstep(1.62,1.25,p.y)*smoothstep(0.55,0.95,p.y);
- pp.z-=sin(uPhase+sign(p.x)*1.5708)*0.30*arm*uWalk;
+ pp.z-=sin(uPhase+sign(p.x)*1.5708)*0.42*arm*uWalk;
 }
 vec4 wp=model*vec4(pp,1.0);vec4 clip=mvp*vec4(pp,1.0);
 gl_Position=clip;vUv=uv;vN=mat3(model)*n;vC=c;vD=clip.w;vW=wp.xyz;}`;
@@ -1293,7 +1293,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v88";
+const VERSION="v89";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0,baseY=0;
 let pyOff=0,vy=0,runToggle=false;
@@ -2517,7 +2517,7 @@ window.ordenJuan=function(m){const t=m.toLowerCase();let acc=null;
  else{const map={arriba:.05,bailar:.67,xbox:.8,alitas:.915,gato:.95,descansar:.99};if(acc==="arriba")npc.forceUp=true;npcDecideLocal(map[acc]);}
  npc.lastAccion=acc;return true;};
 function npcDecide(){if(!npc.greeted||npc.anger>0){npcDecideLocal(Math.random());return;}
- fetch("https://manueljrgithubgithubio.vercel.app/api/juan",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({accion:true,mensaje:"Estás en "+catZone(npc.x,npc.z)+", Jose está a "+Math.round(Math.hypot(px-npc.x,pz-npc.z))+" metros, el gato está cerca: "+(Math.hypot(cat.x-npc.x,cat.z-npc.z)<4?"sí":"no")+", enojo "+npc.anger+", última acción: "+(npc.lastAccion||"ninguna")+", no repitas Xbox si ya lo hiciste"})}).then(r=>r.json()).then(d=>{const map={arriba:.05,caminar:.25,seguir:.46,saludar:.57,bailar:.67,xbox:.8,alitas:.915,gato:.95,descansar:.99};npc.lastAccion=d.accion;if(d.accion==="arriba")npc.forceUp=true;npcDecideLocal(map[d.accion]!==undefined?map[d.accion]:Math.random());if(d.texto){SAYQ.queue.length=0;SAYQ.queue.push({t:d.texto,a:d.audio||null});processSayQueue();}}).catch(()=>npcDecideLocal(Math.random()));}
+ fetch("https://manueljrgithubgithubio.vercel.app/api/juan",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({accion:true,mensaje:"Estás en "+catZone(npc.x,npc.z)+", Jose está en "+catZone(px,pz)+" a "+Math.round(Math.hypot(px-npc.x,pz-npc.z))+" metros, el gato está cerca: "+(Math.hypot(cat.x-npc.x,cat.z-npc.z)<4?"sí":"no")+", enojo "+npc.anger+", última acción: "+(npc.lastAccion||"ninguna")+", alitas: "+WINGS.state+", tele: "+(FURN.tv?"prendida":"apagada")+", gato contento: "+(cat.happy>1?"sí":"no")+". Reacciona a lo que hace Jose, no repitas Xbox"})}).then(r=>r.json()).then(d=>{const map={arriba:.05,caminar:.25,seguir:.46,saludar:.57,bailar:.67,xbox:.8,alitas:.915,gato:.95,descansar:.99};npc.lastAccion=d.accion;if(d.accion==="arriba")npc.forceUp=true;npcDecideLocal(map[d.accion]!==undefined?map[d.accion]:Math.random());if(d.texto){SAYQ.queue.length=0;SAYQ.queue.push({t:d.texto,a:d.audio||null});processSayQueue();}}).catch(()=>npcDecideLocal(Math.random()));}
 function npcDecideLocal(rIn){
  const r=rIn,dPlayer=Math.hypot(px-npc.x,pz-npc.z);
  if(!npc.greeted){npc.greeted=true;npc.state="wave";npc.t=2.6;npcLine("hola");return;}
@@ -2526,7 +2526,7 @@ function npcDecideLocal(rIn){
   if(up&&(npc.y||0)>=1.6){npc.queue=[{x:5.5,z:7,fy:UP_Y}];const f=npc.queue.shift();npc.tx=f.x;npc.tz=f.z;npc.floorY=f.fy;npc.state="walk";return;}
   const dest=up?[{x:5.5,z:7},{x:16.8,z:7},{x:25,z:10}][Math.floor(Math.random()*3)]
                :NPC_SPOTS[Math.floor(Math.random()*NPC_SPOTS.length)];
-  npc.queue=up?[...npcRoute(16.8,16.4),...stairWaypoints(true).map(p=>({x:p.x,z:p.z,fy:p.y})),{x:dest.x,z:dest.z,fy:UP_Y}]
+  npc.queue=up?[...npcRoute(14.5,15.5),...npcRoute(16.8,16.4),...stairWaypoints(true).map(p=>({x:p.x,z:p.z,fy:p.y})),{x:dest.x,z:dest.z,fy:UP_Y}]
               :[...stairWaypoints(false).map(p=>({x:p.x,z:p.z,fy:p.y})),...npcRoute(dest.x,dest.z),{x:dest.x,z:dest.z,fy:0}];
   const f=npc.queue.shift();npc.tx=f.x;npc.tz=f.z;if(f.fy!==undefined)npc.floorY=f.fy;
   npc.state="walk";
@@ -2767,7 +2767,7 @@ function npcWalk(dt,sp){
  const ox=npc.x,oz=npc.z;
  npc.x+=Math.sin(npc.ry)*sp*dt;
  npc.z+=Math.cos(npc.ry)*sp*dt;
- if((npc.y||0)<1.6)resolveCircle(npc,.26,true);
+ if((npc.y||0)<1.6&&stairY(npc.x,npc.z)===null)resolveCircle(npc,.30,false);
  else{npc.x=Math.max(1.2,Math.min(30.8,npc.x));npc.z=Math.max(1.2,Math.min(18.8,npc.z));}
  const nsy=stairY(npc.x,npc.z);
  npc.y=nsy!==null&&(npc.floorY>1||npc.y>.1)?nsy:(npc.floorY||0);
@@ -2812,10 +2812,10 @@ function drawJuanModel(){
  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,juanIdx);
  const walking=npc.speed>0;const tt=performance.now()/1000;
  const dance=npc.state==="dance",wave=npc.state==="wave",talk=npc.talkT>0;
- let bob=walking?Math.abs(Math.sin(npc.phase))*.14:Math.sin(tt*2.2)*.025;
+ let bob=walking?Math.abs(Math.sin(npc.phase))*.045:Math.sin(tt*2.2)*.012;
  if(dance)bob=Math.abs(Math.sin(tt*7))*.22;
  if(talk)bob+=Math.abs(Math.sin(tt*9))*.03;
- let rock=walking?Math.sin(npc.phase)*.15:Math.sin(tt*1.6)*.045;
+ let rock=walking?Math.sin(npc.phase)*.035:Math.sin(tt*1.6)*.02;
  if(dance)rock=Math.sin(tt*7)*.28;
  if(wave)rock=.18+Math.sin(tt*8)*.1;
  const lean=walking?.1:(dance?Math.sin(tt*3.5)*.12:Math.sin(tt*1.1)*.02);
@@ -3165,24 +3165,8 @@ document.getElementById("again").addEventListener("click",()=>{
  document.getElementById("stars").textContent="⭐ 0/6";
  document.getElementById("win").classList.add("hidden");playing=true;});
 </script>
-<div id="chatJuan" style="display:none;position:fixed;right:10px;bottom:10px;width:min(300px,80vw);height:42vh;z-index:50;background:rgba(15,10,25,.94);border:2px solid #7c3aed;border-radius:16px;color:#fff;font-family:sans-serif;flex-direction:column;overflow:hidden">
-<div style="padding:10px;background:#7c3aed;font-weight:700;display:flex;justify-content:space-between"><span>💬 Juan IA</span><button id="cerrarChat" style="background:none;border:0;color:#fff;font-size:18px">✕</button></div>
-<div id="historial" style="flex:1;overflow-y:auto;padding:10px;font-size:14px;line-height:1.4"></div>
-<div style="display:flex;gap:6px;padding:8px"><input id="msgJuan" placeholder="Escríbele a Juan..." style="flex:1;padding:10px;border-radius:10px;border:0"><button id="enviarJuan" style="padding:10px 14px;border-radius:10px;border:0;background:#7c3aed;color:#fff;font-weight:700">Enviar</button></div></div>
-<button id="btnIA" style="position:fixed;right:16px;bottom:228px;z-index:30;padding:10px 14px;border-radius:999px;border:0;background:#7c3aed;color:#fff;font-weight:700">💬 Hablar con Juan IA</button>
+<button id="btnIA" style="position:fixed;right:16px;bottom:228px;z-index:30;padding:10px 14px;border-radius:999px;border:0;background:#7c3aed;color:#fff;font-weight:700">💬 Juan</button>
 <script>
-const chat=document.getElementById("chatJuan"),hist=document.getElementById("historial"),inp=document.getElementById("msgJuan");
-document.getElementById("btnIA").onclick=async()=>{chat.style.display="flex";chat.style.bottom="auto";chat.style.top="10px";burbuja("Juan","pensando...");
- try{const r=await fetch("https://manueljrgithubgithubio.vercel.app/api/juan",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mensaje:"Jose te acaba de picar el botón para hablar contigo. Dile algo corto y nuevo, sin repetir saludos, como hermano en su casa."})});const d=await r.json();hist.lastChild.innerHTML="<b>Juan:</b> "+d.texto;hist.scrollTop=hist.scrollHeight;if(d.audio&&window.playJuanVoice)window.playJuanVoice(d.audio);}catch(e){hist.lastChild.innerHTML="<b>Juan:</b> aquí ando, hermano.";}
- inp.focus();};
-document.getElementById("cerrarChat").onclick=()=>{chat.style.display="none";chat.style.top="auto";chat.style.bottom="10px";};
-function burbuja(quien,txt){const d=document.createElement("div");d.style.margin="6px 0";d.style.textAlign=quien==="Jose"?"right":"left";d.innerHTML="<b>"+quien+":</b> "+txt;hist.appendChild(d);hist.scrollTop=hist.scrollHeight;}
-async function enviar(){const m=inp.value.trim();if(!m)return;inp.value="";if(window.ordenJuan)window.ordenJuan(m);burbuja("Jose",m);burbuja("Juan","pensando...");
- try{const r=await fetch("https://manueljrgithubgithubio.vercel.app/api/juan",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mensaje:m})});
- const d=await r.json();hist.lastChild.innerHTML="<b>Juan:</b> "+d.texto;hist.scrollTop=hist.scrollHeight;
- if(d.audio){window.playJuanVoice(d.audio);}
- }catch(e){hist.lastChild.innerHTML="<b>Juan:</b> no te oí, hermano, intenta otra vez.";}}
-document.getElementById("enviarJuan").onclick=enviar;
-inp.addEventListener("keydown",e=>{if(e.key==="Enter")enviar();e.stopPropagation();});
+document.getElementById("btnIA").onclick=async()=>{try{const r=await fetch("https://manueljrgithubgithubio.vercel.app/api/juan",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mensaje:"Jose te picó para que le hables. Dile algo corto, nuevo y con sentido, sin repetir saludos."})});const d=await r.json();const b=document.getElementById("bubble");if(b){b.textContent="Juan Alejandro: "+d.texto;b.style.opacity=1;setTimeout(()=>b.style.opacity=0,4500);}if(d.audio&&window.playJuanVoice)window.playJuanVoice(d.audio);}catch(e){}};
 </script>
 </body></html>
