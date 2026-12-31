@@ -1278,7 +1278,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v43";
+const VERSION="v43.1";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0,baseY=0;
 let pyOff=0,vy=0,runToggle=false;
@@ -2938,9 +2938,7 @@ function render(t){
    gl.drawArrays(gl.TRIANGLES,0,doorBuf.count);}}
  curVP=vp;
  drawAnimals(t);drawCat(t);
- try{drawNPC(t);}catch(e){
-  part("box",T.orange,npc.x,.9,npc.z,0,0,0,.55,1.1,.35);
-  part("sphere",T.skin,npc.x,1.65,npc.z,0,0,0,.42,.48,.42);}drawMovingCar(t);drawDynamic(t);
+drawMovingCar(t);drawDynamic(t);
  if(!starGeo)starGeo=starGeometry();
  gl.uniform1f(loc.glow,.55);
  bindBuf(starGeo);
@@ -2951,6 +2949,10 @@ function render(t){
    gl.uniformMatrix4fv(loc.mvp,false,multiply(vp,model));
    gl.drawArrays(gl.TRIANGLES,0,starGeo.count);}
  gl.uniform1f(loc.glow,0);
+ curVP=vp;
+ try{drawNPC(t);}catch(e){
+  part("box",T.orange,npc.x,.9,npc.z,0,0,0,.55,1.1,.35);
+  part("sphere",T.skin,npc.x,1.65,npc.z,0,0,0,.42,.48,.42);}
  if(playing)drawHand(t);}
 let last=performance.now();
 function loop(now){
