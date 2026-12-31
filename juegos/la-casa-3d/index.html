@@ -132,6 +132,13 @@ html,body{margin:0;height:100%;overflow:hidden;background:#171008;font-family:sy
 <button class="btn" id="again">↻ Jugar otra vez</button>
 </div></div>
 <script>
+  // cache-bust: evitar quedarse en una versión vieja guardada
+  if (!location.search.includes("v=") && !sessionStorage.getItem("gameFresh")) {
+    sessionStorage.setItem("gameFresh","1");
+    location.replace(location.pathname + "?v=18.2&r=" + Date.now());
+  }
+</script>
+<script>
 "use strict";
 const MAP=[
 "################################",
@@ -1223,7 +1230,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v18.1";
+const VERSION="v18.2";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0,baseY=0;
 let pyOff=0,vy=0,runToggle=false;
