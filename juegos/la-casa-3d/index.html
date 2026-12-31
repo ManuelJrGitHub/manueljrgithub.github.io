@@ -9,7 +9,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#171008;font-family:sy
 .hud{position:fixed;z-index:5;pointer-events:none;text-shadow:0 1px 4px #000}
 #top{top:calc(env(safe-area-inset-top) + 10px);left:12px;right:12px;display:flex;justify-content:space-between;gap:8px}
 .pill{background:rgba(20,12,5,.62);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:7px 13px;font-weight:700;font-size:15px}
-#label{left:50%;bottom:calc(env(safe-area-inset-bottom) + 118px);transform:translateX(-50%);background:rgba(20,12,5,.68);
+#label{display:none;left:50%;bottom:calc(env(safe-area-inset-bottom) + 118px);transform:translateX(-50%);background:rgba(20,12,5,.68);
  border:1px solid rgba(255,209,102,.55);border-radius:12px;padding:8px 14px;font-weight:700;font-size:15px;text-align:center;
  max-width:88vw;opacity:0;transition:opacity .25s}
 #mini{position:fixed;z-index:5;right:12px;top:calc(env(safe-area-inset-top) + 56px);width:104px;height:64px;
@@ -29,6 +29,14 @@ html,body{margin:0;height:100%;overflow:hidden;background:#171008;font-family:sy
  animation:floatUp 1.6s ease-out forwards}
 @keyframes floatUp{from{transform:translateY(0) scale(.7);opacity:1}
  to{transform:translateY(-130px) scale(1.35);opacity:0}}
+#cross{position:fixed;z-index:5;left:50%;top:50%;width:22px;height:22px;
+ transform:translate(-50%,-50%);pointer-events:none;opacity:.9}
+#cross:before,#cross:after{content:"";position:absolute;background:rgba(255,255,255,.92);
+ box-shadow:0 0 4px #000c;border-radius:2px}
+#cross:before{left:50%;top:0;width:2.5px;height:100%;transform:translateX(-50%)}
+#cross:after{top:50%;left:0;height:2.5px;width:100%;transform:translateY(-50%)}
+#cross i{position:absolute;left:50%;top:50%;width:5px;height:5px;border-radius:50%;
+ background:#ffd166;transform:translate(-50%,-50%);box-shadow:0 0 5px #000c}
 #ver{position:fixed;z-index:5;left:10px;bottom:calc(env(safe-area-inset-bottom) + 6px);
  color:rgba(255,255,255,.55);font-size:11px;font-weight:600;letter-spacing:.04em;
  text-shadow:0 1px 3px #000a;pointer-events:none}
@@ -57,6 +65,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#171008;font-family:sy
 <div class="hud" id="top"><div class="pill" id="room">🏠 La Casa 3D</div><div class="pill" id="stars">⭐ 0/6</div></div>
 <canvas id="mini" width="208" height="128"></canvas>
 <div class="hud" id="label"></div>
+<div id="cross"><i></i></div>
 <div id="joy"><span class="arr" style="left:50%;top:5px;transform:translateX(-50%)">▲</span>
 <span class="arr" style="left:50%;bottom:5px;transform:translateX(-50%)">▼</span>
 <span class="arr" style="left:7px;top:50%;transform:translateY(-50%)">◀</span>
@@ -70,11 +79,12 @@ html,body{margin:0;height:100%;overflow:hidden;background:#171008;font-family:sy
 <div class="overlay" id="start"><div class="card">
 <h1>🏠 La Casa 3D</h1>
 <p>Recorre mi casa real en <b>modelos 3D de verdad</b>: el altar con la Virgen, la sala con su árbol,
-el comedor, la escalera con las bicicletas, la cocina, la recámara y el baño.
+el comedor con las bicicletas, la cocina, la recámara y el baño.
 Encuentra las <b>6 estrellas</b> escondidas, una en cada cuarto.</p>
 <p>📱💻 Celular <b>vertical u horizontal</b>: joystick para caminar, arrastra para mirar y botones para correr, saltar y actuar.<br>
 En computadora: <b>WASD</b>, clic para <b>capturar el mouse</b> y mirar, <b>Shift</b> para correr, <b>Espacio</b> para saltar y <b>E</b> para actuar.<br>
-🚪 Abre puertas, sal al <b>patio y la granja</b> 🐄🐷 y acaricia al <b>gato</b> 🐱 cuando se acerque.</p>
+🚪 Abre puertas, sal al <b>patio y la granja</b> 🐄🐷, acaricia al <b>gato</b> 🐱, usa los muebles
+(TV, sillón, cama, refri, estufa…) y <b>agarra vasos y cosas para aventarlas</b> con tu mano. ✋</p>
 <p id="err"></p>
 <button class="btn" id="play">▶ Jugar</button>
 </div></div>
@@ -708,7 +718,6 @@ function buildFurniture(){
  label(8.6,13.8,"Espejo grande del comedor");
  box(12.5,2.1,10.14,2.1,1.05,.07,{front:T.supper,side:T.woodDark});
  label(12.5,10.7,"Cuadro de la Última Cena");
- stairs(16.2,15.6);
  bike(14.6,17.9,.25,T.red);bike(15.9,18.1,-.15,T.white);
  box(14.15,.32,17.4,.45,.64,.3,T.black,.4);
  label(15.2,17.9,"Bicicletas y mochila bajo la escalera");
@@ -729,12 +738,12 @@ const DOORS=[
  {x:12.5,z:19.5,name:"Puerta al patio",open:false,angle:0,base:Math.PI/2}];
 function doorFrames(){
  for(const d of DOORS){
-  if(d.base){box(d.x,2.32,d.z,1.24,.24,.34,T.woodDark);
-    box(d.x-.56,1.12,d.z,.14,2.24,.34,T.woodDark);
-    box(d.x+.56,1.12,d.z,.14,2.24,.34,T.woodDark);}
-  else{box(d.x,2.32,d.z,.34,.24,1.24,T.woodDark);
-    box(d.x,1.12,d.z-.56,.34,2.24,.14,T.woodDark);
-    box(d.x,1.12,d.z+.56,.34,2.24,.14,T.woodDark);}
+  if(d.base){box(d.x,2.2,d.z,1.14,.16,.3,T.woodDark);
+    box(d.x-.53,1.06,d.z,.1,2.12,.3,T.woodDark);
+    box(d.x+.53,1.06,d.z,.1,2.12,.3,T.woodDark);}
+  else{box(d.x,2.2,d.z,.3,.16,1.14,T.woodDark);
+    box(d.x,1.06,d.z-.53,.3,2.12,.1,T.woodDark);
+    box(d.x,1.06,d.z+.53,.3,2.12,.1,T.woodDark);}
   label(d.x,d.z,d.name);}}
 function extraDetails(){
  // Cuarto inicial: cubetas, cajas, cables, escoba
@@ -923,10 +932,10 @@ function initGL(){
  staticBuf=makeBuffer(POS,NOR,UV,COL);staticCount=staticBuf.count;
  // Modelo de puerta (local: bisagra en el origen, panel hacia +z)
  POS.length=NOR.length=UV.length=COL.length=0;
- box(0,1.1,.47,.09,2.2,.94,{front:T.woodRed,side:T.woodDark});
- box(.06,1.55,.47,.03,.85,.66,T.woodDark);box(-.06,1.55,.47,.03,.85,.66,T.woodDark);
- box(.06,.55,.47,.03,.75,.66,T.woodDark);box(-.06,.55,.47,.03,.75,.66,T.woodDark);
- sphere(.11,1.05,.82,.055,T.yellow);sphere(-.11,1.05,.82,.055,T.yellow);
+ box(0,1.06,.48,.07,2.12,.96,{front:T.woodRed,side:T.woodDark});
+ box(.05,1.52,.48,.025,.82,.68,T.woodDark);box(-.05,1.52,.48,.025,.82,.68,T.woodDark);
+ box(.05,.52,.48,.025,.72,.68,T.woodDark);box(-.05,.52,.48,.025,.72,.68,T.woodDark);
+ sphere(.1,1.02,.86,.055,T.yellow);sphere(-.1,1.02,.86,.055,T.yellow);
  cyl(.07,1.05,.82,.025,.12,T.metal,8,"x");
  doorBuf=makeBuffer(POS,NOR,UV,COL);
  initParts();
@@ -987,7 +996,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v7";
+const VERSION="v8";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0;
 let pyOff=0,vy=0,runToggle=false;
@@ -1041,7 +1050,7 @@ function resize(){const dpr=Math.min(devicePixelRatio||1,1.75);
  if(gl)gl.viewport(0,0,cv.width,cv.height);}
 addEventListener("resize",resize);
 function blocked(x,z){
- const r=.32;
+ const r=.27;
  if(isWall(x-r,z-r)||isWall(x+r,z-r)||isWall(x-r,z+r)||isWall(x+r,z+r))return true;
  for(const c of colliders)
    if(x>c[0]-r&&x<c[2]+r&&z>c[1]-r&&z<c[3]+r)return true;
@@ -1056,8 +1065,19 @@ function nearestDoor(){let best=null,bd=2.3;
 function toggleDoor(){const d=nearestDoor();if(!d||!playing)return;
  d.open=!d.open;}
 function interact(){
- if(typeof petCat==="function"&&catNear()){petCat();return;}
- toggleDoor();}
+ if(!playing)return;
+ if(sitting){sitting=false;eyeTarget=0;handDo("reach");blip(560);return;}
+ if(heldObj){throwObject();return;}
+ const obj=nearestObject(),it=nearestInteract(),nd=nearestDoor();
+ const cands=[];
+ if(obj)cands.push({d:Math.hypot(px-obj.x,pz-obj.z),fn:()=>{
+   obj.held=true;heldObj=obj;obj.vx=obj.vy=obj.vz=0;handDo("grab");blip(740,.09);}});
+ if(typeof petCat==="function"&&catNear())
+   cands.push({d:Math.hypot(px-cat.x,pz-cat.z),fn:()=>{handDo("pet");petCat();}});
+ if(it)cands.push({d:Math.hypot(px-it.x,pz-it.z),fn:()=>{handDo("reach");it.act();}});
+ if(nd)cands.push({d:Math.hypot(px-nd.x,pz-nd.z),fn:()=>{handDo("reach");toggleDoor();}});
+ cands.sort((a,b)=>a.d-b.d);
+ if(cands.length)cands[0].fn();}
 document.getElementById("act").addEventListener("click",interact);
 addEventListener("keydown",e=>{
  if(e.code==="KeyE")interact();
@@ -1069,6 +1089,9 @@ runBtn.addEventListener("click",()=>{runToggle=!runToggle;
 document.getElementById("jump").addEventListener("click",doJump);
 function update(dt){
  if(!playing)return;
+ updatePhysics(dt);
+ eyeOff+=(eyeTarget-eyeOff)*Math.min(1,dt*6);
+ if(hand.anim>0)hand.anim=Math.max(0,hand.anim-dt*2.4);
  let fwd=0,str=0;
  if(keys.KeyW||keys.ArrowUp)fwd+=1;
  if(keys.KeyS||keys.ArrowDown)fwd-=1;
@@ -1078,6 +1101,7 @@ function update(dt){
  // Joystick: arriba = adelante (hacia donde miras), lados = de lado
  const jx=Math.abs(joyX)<.12?0:joyX, jy=Math.abs(joyY)<.12?0:joyY;
  fwd+=-jy;str+=jx;
+ if(sitting){fwd=0;str=0;}
  const m=Math.hypot(fwd,str);
  const running=keys.ShiftLeft||keys.ShiftRight||runToggle;
  if(m>0.01){const sp=(running?5.8:3.3)*dt/Math.max(1,m);
@@ -1103,17 +1127,17 @@ function update(dt){
  let best=null,bd=3.4;
  for(const L of labels){const d=Math.hypot(px-L.x,pz-L.z);
    if(d<bd){bd=d;best=L;}}
- const lab=document.getElementById("label");
  const nd=nearestDoor();
  const act=document.getElementById("act");
- const nearCat=catNear();
- act.innerHTML=nearCat?"🐱<br>Acariciar":
-   (nd?(nd.open?"🚪<br>Cerrar":"🚪<br>Abrir"):"🚪<br>Abrir");
- act.style.opacity=(nd||nearCat)?1:.45;
- if(nearCat&&cat.happy<=0){lab.textContent="🐱 El gato está cerca: tócalo para acariciarlo";lab.style.opacity=1;}
- else if(nd){lab.textContent=(nd.open?"Cerrar: ":"Abrir: ")+nd.name;lab.style.opacity=1;}
- else if(best){lab.textContent=best.text;lab.style.opacity=1;}
- else lab.style.opacity=0;
+ const nearCat=catNear(),it=nearestInteract(),obj=nearestObject();
+ if(sitting){act.innerHTML="🧍<br>Levantarse";act.style.opacity=1;}
+ else if(heldObj){act.innerHTML="🤾<br>Aventar";act.style.opacity=1;}
+ else if(obj&&(!it||Math.hypot(px-obj.x,pz-obj.z)<=Math.hypot(px-it.x,pz-it.z))){
+   act.innerHTML="✋<br>Agarrar";act.style.opacity=1;}
+ else if(nearCat){act.innerHTML="🐱<br>Acariciar";act.style.opacity=1;}
+ else if(it){act.innerHTML=it.icon+"<br>"+it.verb();act.style.opacity=1;}
+ else if(nd){act.innerHTML=nd.open?"🚪<br>Cerrar":"🚪<br>Abrir";act.style.opacity=1;}
+ else{act.innerHTML="✋<br>Acción";act.style.opacity=.45;}
  drawMini();}
 const mini=document.getElementById("mini").getContext("2d");
 function drawMini(){
@@ -1377,28 +1401,192 @@ function drawMovingCar(now){
  part("box",T.yellow,x+1.82,.62,z+.5,0,0,0,.06,.18,.4);
  part("box",T.yellow,x+1.82,.62,z-.5,0,0,0,.06,.18,.4);}
 let starGeo=null;
+/* ===== Interacciones con muebles, objetos con física y mano ===== */
+const FURN={tv:true,fridge:false,stove:false,sink:false,lamp:true,candle:true,drawer:false};
+let sitting=false,eyeOff=0,eyeTarget=0;
+const hand={anim:0,type:"idle",bob:0};
+function handDo(type){hand.anim=1;hand.type=type;}
+function blip(f,dur){
+ try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+  const t0=audioCtx.currentTime,o=audioCtx.createOscillator(),g=audioCtx.createGain();
+  o.type="sine";o.frequency.value=f;
+  g.gain.setValueAtTime(.07,t0);g.gain.exponentialRampToValueAtTime(.001,t0+(dur||.18));
+  o.connect(g);g.connect(audioCtx.destination);o.start(t0);o.stop(t0+(dur||.18)+.02);}catch(_){}}
+const INTERACTS=[
+ {x:12.5,z:7.6,r:2.2,icon:"📺",verb:()=>FURN.tv?"Apagar TV":"Prender TV",
+  act:()=>{FURN.tv=!FURN.tv;blip(FURN.tv?880:440);}},
+ {x:12.3,z:3.4,r:2.0,icon:"🛋️",verb:()=>"Sentarse",
+  act:()=>{px=12.3;pz=2.45;yaw=Math.PI;pitch=0;sitting=true;eyeTarget=-.55;blip(520);}},
+ {x:21.4,z:16.6,r:2.0,icon:"🛏️",verb:()=>"Acostarse",
+  act:()=>{px=21.4;pz=14.9;yaw=0;pitch=.45;sitting=true;eyeTarget=-.82;blip(392,.3);}},
+ {x:30.1,z:4.6,r:2.0,icon:"🧊",verb:()=>FURN.fridge?"Cerrar refri":"Abrir refri",
+  act:()=>{FURN.fridge=!FURN.fridge;blip(300);}},
+ {x:20.3,z:3.5,r:1.9,icon:"🔥",verb:()=>FURN.stove?"Apagar estufa":"Prender estufa",
+  act:()=>{FURN.stove=!FURN.stove;blip(FURN.stove?200:160,.25);}},
+ {x:24.6,z:2.9,r:1.9,icon:"🚰",verb:()=>FURN.sink?"Cerrar llave":"Abrir llave",
+  act:()=>{FURN.sink=!FURN.sink;blip(700,.12);}},
+ {x:15.6,z:8.5,r:1.8,icon:"💡",verb:()=>FURN.lamp?"Apagar lámpara":"Prender lámpara",
+  act:()=>{FURN.lamp=!FURN.lamp;blip(990,.08);}},
+ {x:4,z:3.6,r:2.0,icon:"🕯️",verb:()=>FURN.candle?"Apagar veladoras":"Prender veladoras",
+  act:()=>{FURN.candle=!FURN.candle;blip(660,.15);}},
+ {x:24.9,z:17.0,r:1.9,icon:"🗄️",verb:()=>FURN.drawer?"Cerrar cajonera":"Abrir cajonera",
+  act:()=>{FURN.drawer=!FURN.drawer;blip(260);}},
+ {x:28.5,z:12.4,r:1.9,icon:"🚽",verb:()=>"Bajarle al baño",
+  act:()=>{blip(180,.5);setTimeout(()=>blip(240,.4),180);}}];
+function nearestInteract(){let best=null,bd=1e9;
+ for(const it of INTERACTS){const d=Math.hypot(px-it.x,pz-it.z);
+  if(d<it.r&&d<bd){bd=d;best=it;}}return best;}
+const SURFACES=[{x:12.5,z:13.8,r:1.15,y:.86},{x:24,z:5.6,r:1.8,y:1.18},
+ {x:7,z:24.5,r:1.0,y:.84},{x:4,z:2.4,r:1.15,y:1.12},{x:11.2,z:17.9,r:.9,y:.5}];
+const PHYS=[
+ {kind:"vaso",x:12.0,y:.98,z:13.4,vx:0,vy:0,vz:0,ry:0,spin:0,held:false},
+ {kind:"taza",x:13.1,y:.98,z:14.2,vx:0,vy:0,vz:0,ry:1,spin:0,held:false},
+ {kind:"plato",x:12.5,y:.9,z:13.0,vx:0,vy:0,vz:0,ry:0,spin:0,held:false},
+ {kind:"botella",x:24.6,y:1.42,z:5.3,vx:0,vy:0,vz:0,ry:0,spin:0,held:false},
+ {kind:"manzana",x:23.4,y:1.3,z:5.9,vx:0,vy:0,vz:0,ry:0,spin:0,held:false},
+ {kind:"pelota",x:11.0,y:.22,z:7.6,vx:0,vy:0,vz:0,ry:0,spin:0,held:false},
+ {kind:"caja",x:5.2,y:.25,z:15.6,vx:0,vy:0,vz:0,ry:.4,spin:0,held:false},
+ {kind:"vaso",x:7.4,y:.96,z:24.2,vx:0,vy:0,vz:0,ry:0,spin:0,held:false}];
+let heldObj=null;
+function nearestObject(){let best=null,bd=2.1;
+ for(const o of PHYS){if(o.held)continue;
+  const d=Math.hypot(px-o.x,pz-o.z);
+  if(d<bd){bd=d;best=o;}}return best;}
+function throwObject(){
+ const o=heldObj;if(!o)return;
+ const cp=Math.cos(pitch),sp=Math.sin(pitch);
+ o.held=false;heldObj=null;
+ o.x=px+Math.sin(yaw)*.6;o.z=pz-Math.cos(yaw)*.6;o.y=1.45+pyOff;
+ o.vx=Math.sin(yaw)*cp*7.5;o.vz=-Math.cos(yaw)*cp*7.5;o.vy=sp*7.5+2.6;
+ o.spin=6;handDo("throw");blip(500,.1);}
+function updatePhysics(dt){
+ for(const o of PHYS){if(o.held)continue;
+  const moving=Math.abs(o.vx)+Math.abs(o.vy)+Math.abs(o.vz)>.01;
+  if(!moving)continue;
+  o.vy-=11*dt;
+  let nx=o.x+o.vx*dt,nz=o.z+o.vz*dt,ny=o.y+o.vy*dt;
+  if(blocked(nx,o.z)){o.vx*=-.45;nx=o.x;}
+  if(blocked(o.x,nz)){o.vz*=-.45;nz=o.z;}
+  let floor=.14;
+  for(const sf of SURFACES)
+   if(Math.hypot(nx-sf.x,nz-sf.z)<sf.r&&o.y>=sf.y-.1)floor=Math.max(floor,sf.y+.1);
+  if(ny<floor){ny=floor;
+   if(Math.abs(o.vy)>1.2){o.vy*=-.42;o.vx*=.72;o.vz*=.72;blip(220,.07);}
+   else{o.vy=0;o.vx*=.8;o.vz*=.8;
+    if(Math.hypot(o.vx,o.vz)<.15){o.vx=0;o.vz=0;}}}
+  o.x=nx;o.z=nz;o.y=ny;o.ry+=o.spin*dt;
+  if(o.vy===0)o.spin*=.85;}}
+function drawObject(o,x,y,z,ry){
+ if(o.kind==="vaso"){part("cyl",T.glass,x,y,z,ry,0,0,.15,.24,.15);
+   part("cyl",T.water,x,y-.03,z,ry,0,0,.12,.16,.12);}
+ else if(o.kind==="taza"){part("cyl",T.red,x,y,z,ry,0,0,.17,.15,.17);
+   part("box",T.red,x+Math.cos(ry)*.11,y,z+Math.sin(ry)*.11,ry,0,0,.04,.1,.1);}
+ else if(o.kind==="plato"){part("cyl",T.white,x,y,z,ry,0,0,.34,.045,.34);}
+ else if(o.kind==="botella"){part("cyl",T.green,x,y,z,ry,0,0,.15,.34,.15);
+   part("cyl",T.green,x,y+.24,z,ry,0,0,.07,.16,.07);
+   part("cyl",T.red,x,y+.34,z,ry,0,0,.075,.05,.075);}
+ else if(o.kind==="manzana"){part("sphere",T.red,x,y,z,ry,0,0,.17,.17,.17);
+   part("cyl",T.woodDark,x,y+.1,z,ry,0,.3,.025,.09,.025);}
+ else if(o.kind==="pelota"){part("sphere",T.red,x,y,z,ry,0,0,.34,.34,.34);
+   part("sphere",T.white,x,y+.1,z,ry,0,0,.2,.12,.2);}
+ else{part("box",T.book,x,y,z,ry,0,0,.42,.34,.42);}}
+function drawDynamic(t){
+ // TV prendida/apagada
+ part("box",FURN.tv?T.screen:T.black,12.5,1.28,8.5,Math.PI,0,0,1.95,1.1,.1);
+ // Refrigerador abierto con luz y comida
+ if(FURN.fridge){
+   part("box",T.cream,30.1,1.05,3.86,0,0,0,.92,1.9,.06);
+   part("sphere",T.red,29.9,1.5,3.95,0,0,0,.16,.16,.16);
+   part("sphere",T.orange,30.3,1.2,3.95,0,0,0,.16,.16,.16);
+   part("box",T.teal,30.1,.75,3.95,0,0,0,.3,.42,.2);
+   part("box",T.white,29.55,1.05,4.25,-.9,0,0,.95,2.0,.07);}
+ // Flamas de la estufa
+ if(FURN.stove)for(const dx of[-.3,.3])for(const dz of[-.2,.2]){
+   const f=.16+Math.sin(t*17+dx*9+dz*7)*.045;
+   part("cone",T.orange,20.3+dx,1.1+f/2,2.35+dz,0,0,0,.17,f*1.6,.17);
+   part("cone",T.yellow,20.3+dx,1.1+f/3,2.35+dz,0,0,0,.09,f,.09);}
+ // Agua del fregadero
+ if(FURN.sink){part("cyl",T.water,24.6,1.22,1.48,0,0,0,.055,.5,.055);
+   part("cyl",T.water,24.6,1.0,1.6,0,0,0,1.0,.05,.55);}
+ // Lámpara y veladoras
+ if(FURN.lamp)part("sphere",T.yellow,15.6,1.6,8.5,0,0,0,.34,.4,.34);
+ if(FURN.candle)for(const dx of[-.92,-.68,.68,.92]){
+   const f=.09+Math.sin(t*13+dx*11)*.02;
+   part("cone",T.orange,4+dx,1.42+f/2,2.65,0,0,0,.055,f*1.7,.055);}
+ // Cajón abierto
+ if(FURN.drawer)part("box",T.pink,24.9,.76,16.55,0,0,0,.9,.3,.55);
+ for(const o of PHYS)if(!o.held)drawObject(o,o.x,o.y,o.z,o.ry);}
+function drawHand(t){
+ gl.clear(gl.DEPTH_BUFFER_BIT);
+ const cp=Math.cos(pitch),sp=Math.sin(pitch);
+ const fwd=[Math.sin(yaw)*cp,sp,-Math.cos(yaw)*cp];
+ const right=[Math.cos(yaw),0,Math.sin(yaw)];
+ const up=[right[1]*fwd[2]-right[2]*fwd[1],
+           right[2]*fwd[0]-right[0]*fwd[2],
+           right[0]*fwd[1]-right[1]*fwd[0]];
+ const moving=(keys.KeyW||keys.KeyS||keys.KeyA||keys.KeyD||
+   Math.abs(joyX)>.15||Math.abs(joyY)>.15)&&!sitting;
+ hand.bob+= (moving?1:0)*.016;
+ const bobY=moving?Math.sin(hand.bob*9)*.018:Math.sin(t*1.8)*.006;
+ const bobX=moving?Math.cos(hand.bob*4.5)*.014:0;
+ let reach=0,lift=0;
+ if(hand.anim>0){const k=Math.sin((1-hand.anim)*Math.PI);
+   if(hand.type==="throw"){reach=k*.34;lift=k*.3;}
+   else if(hand.type==="pet"){reach=k*.4;lift=Math.sin((1-hand.anim)*Math.PI*3)*.07;}
+   else{reach=k*.36;lift=k*.1;}}
+ const base=[px,1.62+pyOff+eyeOff,pz];
+ const P=(r,u,f)=>[base[0]+right[0]*r+up[0]*u+fwd[0]*f,
+                   base[1]+right[1]*r+up[1]*u+fwd[1]*f,
+                   base[2]+right[2]*r+up[2]*u+fwd[2]*f];
+ const hx=.4+bobX,hy=-.4+bobY+lift,hf=.72+reach;
+ let p;
+ // Manga y antebrazo
+ p=P(hx+.1,hy-.24,hf-.34);
+ part("cyl",T.teal,p[0],p[1],p[2],yaw,1.15,0,.17,.52,.17);
+ p=P(hx+.05,hy-.13,hf-.16);
+ part("cyl",T.skin,p[0],p[1],p[2],yaw,1.15,0,.135,.34,.135);
+ // Palma
+ p=P(hx,hy,hf);
+ part("sphere",T.skin,p[0],p[1],p[2],yaw,-.5,0,.17,.2,.23);
+ // Dedos articulados (se cierran al agarrar)
+ const curl=heldObj?.95:(hand.anim>0?.45:.18);
+ const fingers=[[-.062,.15],[-.021,.175],[.021,.165],[.062,.13]];
+ fingers.forEach((fg,i)=>{
+   const bend=curl*(.9+i*.06);
+   p=P(hx+fg[0],hy+.045,hf+.1);
+   part("cyl",T.skin,p[0],p[1],p[2],yaw,1.35-bend*.8,0,.038,fg[1],.038);
+   p=P(hx+fg[0],hy+.045+Math.sin(bend)*.055,hf+.1+Math.cos(bend)*.075);
+   part("sphere",T.skin,p[0],p[1],p[2],yaw,0,0,.04,.045,.05);
+   p=P(hx+fg[0],hy+.075+Math.sin(bend)*.055,hf+.115+Math.cos(bend)*.075);
+   part("sphere",T.cream,p[0],p[1],p[2],yaw,0,0,.032,.016,.04);});
+ // Pulgar
+ p=P(hx-.095,hy+.01,hf+.045);
+ part("cyl",T.skin,p[0],p[1],p[2],yaw,1.1,.75-curl*.4,.042,.14,.042);
+ // Objeto agarrado en la mano
+ if(heldObj){p=P(hx,hy+.1,hf+.14);
+   drawObject(heldObj,p[0],p[1],p[2],yaw);}}
 function render(t){
  if(!gl)return;
  gl.clearColor(.62,.8,.92,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
  const asp=cv.width/cv.height;
  const fov=asp<1?1.25:1.05;
  const proj=perspective(fov,asp,.08,60);
- const view=viewMatrix(px,1.62+pyOff,pz,yaw,pitch);
+ const view=viewMatrix(px,1.62+pyOff+eyeOff,pz,yaw,pitch);
  const vp=multiply(proj,view);
- gl.uniform3f(loc.camPos,px,1.62+pyOff,pz);
+ gl.uniform3f(loc.camPos,px,1.62+pyOff+eyeOff,pz);
  gl.uniform1f(loc.glow,0);
  gl.uniformMatrix4fv(loc.model,false,IDENTITY);
  gl.uniformMatrix4fv(loc.mvp,false,vp);
  bindBuf(staticBuf);gl.drawArrays(gl.TRIANGLES,0,staticCount);
  if(doorBuf){bindBuf(doorBuf);
   for(const d of DOORS){
-   const hx=d.base?d.x-.47:d.x, hz=d.base?d.z:d.z-.47;
+   const hx=d.base?d.x-.48:d.x, hz=d.base?d.z:d.z-.48;
    const model=modelMatrix(hx,0,hz,(d.base||0)+d.angle,1);
    gl.uniformMatrix4fv(loc.model,false,model);
    gl.uniformMatrix4fv(loc.mvp,false,multiply(vp,model));
    gl.drawArrays(gl.TRIANGLES,0,doorBuf.count);}}
  curVP=vp;
- drawAnimals(t);drawCat(t);drawMovingCar(t);
+ drawAnimals(t);drawCat(t);drawMovingCar(t);drawDynamic(t);
  if(!starGeo)starGeo=starGeometry();
  gl.uniform1f(loc.glow,.55);
  bindBuf(starGeo);
@@ -1408,7 +1596,8 @@ function render(t){
    gl.uniformMatrix4fv(loc.model,false,model);
    gl.uniformMatrix4fv(loc.mvp,false,multiply(vp,model));
    gl.drawArrays(gl.TRIANGLES,0,starGeo.count);}
- gl.uniform1f(loc.glow,0);}
+ gl.uniform1f(loc.glow,0);
+ if(playing)drawHand(t);}
 let last=performance.now();
 function loop(now){
  const dt=Math.min(.05,(now-last)/1000);last=now;
