@@ -1278,7 +1278,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v78";
+const VERSION="v79";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0,baseY=0;
 let pyOff=0,vy=0,runToggle=false;
@@ -2443,7 +2443,7 @@ async function processSayQueue(){
   else await new Promise(r=>setTimeout(r,dur));
   b.style.opacity=0;
   SAYQ.lastAt=performance.now();
-  await new Promise(r=>setTimeout(r,650));}
+  await new Promise(r=>setTimeout(r,2500));}
  SAYQ.busy=false;}
 let npcIAbusy=false;
 async function npcSay(text,priority){
@@ -2769,8 +2769,8 @@ function drawJuanModel(){
  bindBuf(juanBuf);
  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,juanIdx);
  const walking=npc.speed>0;
- const bob=walking?Math.abs(Math.sin(npc.phase))*.07:Math.sin(performance.now()/600)*.015;
- const rock=walking?Math.sin(npc.phase)*.06:Math.sin(performance.now()/900)*.02;
+ const bob=walking?Math.abs(Math.sin(npc.phase))*.14:Math.sin(performance.now()/400)*.03;
+ const rock=walking?Math.sin(npc.phase)*.14:Math.sin(performance.now()/600)*.05;
  const lean=walking?.08:0;
  const m=matTRS(npc.x,(npc.y||0)+bob,npc.z,npc.ry,lean,rock,1,1,1);
  gl.uniformMatrix4fv(loc.model,false,m);
@@ -2990,7 +2990,6 @@ try{drawMovingCar(t);}catch(e){} try{drawDynamic(t);}catch(e){}
    gl.drawArrays(gl.TRIANGLES,0,starGeo.count);}
  gl.uniform1f(loc.glow,0);
  curVP=vp;
- gl.disable(gl.DEPTH_TEST);
  try{drawNPC(t);}catch(e){
   part("box",T.orange,npc.x,.9,npc.z,0,0,0,.55,1.1,.35);
   part("sphere",T.skin,npc.x,1.65,npc.z,0,0,0,.42,.48,.42);}
