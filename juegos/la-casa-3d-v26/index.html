@@ -149,7 +149,7 @@ Esc / P — pausa</p>
 <p>Recorriste toda la casa, hermano. Huss huss huss, sin cesar. 😄</p>
 <button class="btn" id="again">↻ Jugar otra vez</button>
 </div></div>
-<script src="voces.js?v=59"></script><script src="texturas.js?v=59"></script><script src="juan.js?v=59"></script>
+<script src="voces.js?v=59"></script><script src="texturas.js?v=59"></script><script src="juan.js?v=60"></script>
 <script>
   // cache-bust: evitar quedarse en una versión vieja guardada
   if (!location.search.includes("v=") && !sessionStorage.getItem("gameFresh")) {
@@ -1278,7 +1278,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v59";
+const VERSION="v60";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0,baseY=0;
 let pyOff=0,vy=0,runToggle=false;
@@ -2765,8 +2765,11 @@ function drawJuanModel(){
  initJuan();if(!juanBuf)return false;
  bindBuf(juanBuf);
  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,juanIdx);
- const bob=npc.speed>0?Math.abs(Math.sin(npc.phase))*.05:0;
- const m=modelMatrix(npc.x,(npc.y||0)+bob,npc.z,npc.ry,1);
+ const walking=npc.speed>0;
+ const bob=walking?Math.abs(Math.sin(npc.phase))*.07:Math.sin(performance.now()/600)*.015;
+ const rock=walking?Math.sin(npc.phase)*.06:Math.sin(performance.now()/900)*.02;
+ const lean=walking?.08:0;
+ const m=matTRS(npc.x,(npc.y||0)+bob,npc.z,npc.ry,lean,rock,1,1,1);
  gl.uniformMatrix4fv(loc.model,false,m);
  gl.uniformMatrix4fv(loc.mvp,false,multiply(curVP,m));
  gl.drawElements(gl.TRIANGLES,juanCount,gl.UNSIGNED_INT,0);
@@ -3027,7 +3030,7 @@ document.getElementById("confirmNo").addEventListener("click",()=>{
  document.getElementById("confirm").classList.add("hidden");
  confirmAction=null;blip(330);});
 function startGame(){
- npc.x=4.9;npc.z=13.6;npc.y=0;npc.floorY=0;npc.state="wave";npc.t=10;npc.queue=[];greetT=20;cat.x=3.2;cat.z=14.2;cat.y=0;cat.state="idle";cat.t=6;npc.stillT=0;npc.upT=0;npc.farT=0;
+ npc.x=4.9;npc.z=13.6;npc.y=0;npc.floorY=0;npc.state="wave";npc.t=10;npc.queue=[];greetT=5;cat.x=3.2;cat.z=14.2;cat.y=0;cat.state="idle";cat.t=6;npc.stillT=0;npc.upT=0;npc.farT=0;
  try{if(document.documentElement.requestFullscreen)
   document.documentElement.requestFullscreen().catch(()=>{});}catch(_){}
  setTimeout(resize,300);setTimeout(resize,800);
