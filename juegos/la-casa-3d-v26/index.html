@@ -149,7 +149,7 @@ Esc / P — pausa</p>
 <p>Recorriste toda la casa, hermano. Huss huss huss, sin cesar. 😄</p>
 <button class="btn" id="again">↻ Jugar otra vez</button>
 </div></div>
-<script src="voces.js"></script>
+<script src="voces.js"></script><script src="texturas.js"></script>
 <script>
   // cache-bust: evitar quedarse en una versión vieja guardada
   if (!location.search.includes("v=") && !sessionStorage.getItem("gameFresh")) {
@@ -204,7 +204,7 @@ const T={plaster:0,kitchen:1,bath:2,altarGeo:3,woodFloor:4,woodDark:5,woodRed:6,
  tileBrown:25,ceiling:26,black:27,blue:28,yellow:29,pink:30,gray:31,skin:32,teal:33,
  orange:34,purple:35,cream:36,glass:37,rug:38,book:39,fur:40,grass:41,dirt:42,hay:43,cow:44,pig:45,barn:46,road:47,concrete:48,roof:49,water:50,sand:51,fence:52,carPaint:53,leafDark:54,sky:55,skin2:56};
 function buildAtlas(){
- const c=document.createElement("canvas");c.width=c.height=2048;
+ const c=document.createElement("canvas");c.width=c.height=2048;window._atlas=c;
  const g=c.getContext("2d"),S=128;
  const tile=(i,fn)=>{g.save();g.translate((i%8)*S*2,Math.floor(i/8)*S*2);g.scale(2,2);
    g.beginPath();g.rect(0,0,S,S);g.clip();fn();
@@ -1182,7 +1182,7 @@ function initGL(){
  for(const name of["p","n","uv","c"])loc[name]=gl.getAttribLocation(prog,name);
  for(const name of["mvp","model","tex","glow","camPos"])loc[name]=gl.getUniformLocation(prog,name);
  const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);
- gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,buildAtlas());
+ window._tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,window._tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,buildAtlas());
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
@@ -1278,7 +1278,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v48";
+const VERSION="v49";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0,baseY=0;
 let pyOff=0,vy=0,runToggle=false;
@@ -2980,7 +2980,17 @@ function loopInner(now){
  update(dt);render(now/1000);
  requestAnimationFrame(loop);}
 try{
- if(gl){initGL();resize();drawMini();requestAnimationFrame(loop);}
+ if(gl){initGL();resize();drawMini();requestAnimationFrame(loop);
+ // Texturas reales gratis (Poly Haven, CC0) sobre el atlas
+ if(window.REAL_TEX&&window._atlas){
+  const g=window._atlas.getContext("2d");
+  const put=(src,tiles)=>{const im=new Image();im.onload=()=>{
+   for(const i of tiles)g.drawImage(im,(i%8)*256,Math.floor(i/8)*256,256,256);
+   gl.bindTexture(gl.TEXTURE_2D,window._tex);
+   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,window._atlas);
+   gl.generateMipmap(gl.TEXTURE_2D);};im.src=src;};
+  put(window.REAL_TEX.madera,[4,5,6]);
+  put(window.REAL_TEX.pared,[0]);}}
 }catch(err){
  document.getElementById("err").textContent=
   "Hubo un problema al iniciar el 3D: "+err.message;}
