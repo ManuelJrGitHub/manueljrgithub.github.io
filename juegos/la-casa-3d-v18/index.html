@@ -35,7 +35,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#171008;font-family:sy
  opacity:0;transition:opacity .3s;pointer-events:none;box-shadow:0 8px 24px #0007}
 #voice{position:fixed;z-index:6;left:12px;top:calc(env(safe-area-inset-top) + 100px);
  border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(20,12,5,.62);
- color:#fff;font-weight:700;font-size:13px;padding:7px 12px}
+ color:#fff;font-weight:600;font-size:10px;padding:4px 8px;opacity:.72}
 #cross{position:fixed;z-index:5;left:50%;top:50%;width:22px;height:22px;
  transform:translate(-50%,-50%);pointer-events:none;opacity:.9}
 #cross:before,#cross:after{content:"";position:absolute;background:rgba(255,255,255,.92);
@@ -91,7 +91,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#171008;font-family:sy
 <div id="cross"><i></i></div>
 <div id="bubble"></div>
 <button id="voice">🔊 Voz</button>
-<button id="realVoice" style="position:fixed;z-index:6;left:12px;top:calc(env(safe-area-inset-top) + 142px);border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(20,12,5,.62);color:#fff;font-weight:700;font-size:13px;padding:7px 12px">🎙️ Voz: cargando sola…</button>
+<button id="realVoice" style="position:fixed;z-index:6;left:12px;top:calc(env(safe-area-inset-top) + 142px);border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(20,12,5,.62);color:#fff;font-weight:600;font-size:10px;padding:4px 8px;opacity:.72">🎙️ Voz: cargando sola…</button>
 <div id="joy"><span class="arr" style="left:50%;top:5px;transform:translateX(-50%)">▲</span>
 <span class="arr" style="left:50%;bottom:5px;transform:translateX(-50%)">▼</span>
 <span class="arr" style="left:7px;top:50%;transform:translateY(-50%)">◀</span>
@@ -126,6 +126,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#171008;font-family:sy
 <button class="menuBtn danger" id="toMenuBtn">🏠 &nbsp;IR AL MENÚ</button>
 </div></div>
 <button id="pauseBtn">⏸</button>
+<button id="fsBtn" style="position:fixed;z-index:6;right:12px;top:calc(env(safe-area-inset-top) + 112px);width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(20,12,5,.55);color:#fff;font-size:18px;font-weight:800">⛶</button>
 <div class="overlay hidden" id="win"><div class="card">
 <h1>🎉 ¡Encontraste las 6 estrellas!</h1>
 <p>Recorriste toda la casa, hermano. Huss huss huss, sin cesar. 😄</p>
@@ -1230,7 +1231,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v18.3";
+const VERSION="v18.4";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0,baseY=0;
 let pyOff=0,vy=0,runToggle=false;
@@ -2447,6 +2448,16 @@ function openPause(){
  if(document.pointerLockElement)document.exitPointerLock();
  document.getElementById("pause").classList.remove("hidden");}
 document.getElementById("pauseBtn").addEventListener("click",openPause);
+let landscapeLock=false;
+document.getElementById("fsBtn").addEventListener("click",async()=>{
+ try{
+  if(!document.fullscreenElement)
+   await document.documentElement.requestFullscreen();
+  landscapeLock=!landscapeLock;
+  if(screen.orientation&&screen.orientation.lock)
+   await screen.orientation.lock(landscapeLock?"landscape":"portrait");
+ }catch(_){
+  try{if(document.fullscreenElement)await document.exitFullscreen();}catch(__){}}});
 document.getElementById("resumeBtn").addEventListener("click",()=>{
  paused=false;document.getElementById("pause").classList.add("hidden");});
 document.getElementById("toMenuBtn").addEventListener("click",()=>{
