@@ -1278,7 +1278,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v77";
+const VERSION="v78";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0,baseY=0;
 let pyOff=0,vy=0,runToggle=false;
@@ -2438,7 +2438,7 @@ async function processSayQueue(){
   b.textContent="Juan Alejandro: "+text;b.style.opacity=1;
   const dur=npc.muted?1800:Math.max(2200,text.length*78);
   if(!npc.muted){
-   try{const vr=await fetch("https://manueljrgithubgithubio.vercel.app/api/juan",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mensaje:text,soloVoz:true})});const vd=await vr.json();if(vd.audio){const bin=atob(vd.audio);const buf=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)buf[i]=bin.charCodeAt(i);const ctx=new AudioContext();const ab=ctx.createBuffer(1,buf.length/2,24000);const ch=ab.getChannelData(0);const dv=new DataView(buf.buffer);for(let i=0;i<ch.length;i++)ch[i]=dv.getInt16(i*2,true)/32768;const src=ctx.createBufferSource();src.buffer=ab;src.connect(ctx.destination);src.start();await new Promise(r=>setTimeout(r,ab.duration*1000));}}catch(e){}
+   try{const vr=await fetch("https://manueljrgithubgithubio.vercel.app/api/juan",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mensaje:text,soloVoz:true})});const vd=await vr.json();if(vd.audio){const bin=atob(vd.audio);const buf=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)buf[i]=bin.charCodeAt(i);const ctx=new AudioContext();ctx.resume();const ab=ctx.createBuffer(1,buf.length/2,24000);const ch=ab.getChannelData(0);const dv=new DataView(buf.buffer);for(let i=0;i<ch.length;i++)ch[i]=dv.getInt16(i*2,true)/32768;const src=ctx.createBufferSource();src.buffer=ab;src.connect(ctx.destination);src.start();await new Promise(r=>setTimeout(r,ab.duration*1000));}}catch(e){}
    }
   else await new Promise(r=>setTimeout(r,dur));
   b.style.opacity=0;
@@ -3133,14 +3133,14 @@ document.getElementById("jblBtn").addEventListener("click",()=>{
 <button id="btnIA" style="position:fixed;right:170px;bottom:175px;z-index:30;padding:10px 14px;border-radius:999px;border:0;background:#7c3aed;color:#fff;font-weight:700">💬 Hablar con Juan IA</button>
 <script>
 const chat=document.getElementById("chatJuan"),hist=document.getElementById("historial"),inp=document.getElementById("msgJuan");
-document.getElementById("btnIA").onclick=()=>{chat.style.display="flex";inp.focus();};
-document.getElementById("cerrarChat").onclick=()=>chat.style.display="none";
+document.getElementById("btnIA").onclick=()=>{chat.style.display="flex";inp.focus();chat.style.bottom="auto";chat.style.top="10px";};
+document.getElementById("cerrarChat").onclick=()=>{chat.style.display="none";chat.style.top="auto";chat.style.bottom="10px";};
 function burbuja(quien,txt){const d=document.createElement("div");d.style.margin="6px 0";d.style.textAlign=quien==="Jose"?"right":"left";d.innerHTML="<b>"+quien+":</b> "+txt;hist.appendChild(d);hist.scrollTop=hist.scrollHeight;}
 async function enviar(){const m=inp.value.trim();if(!m)return;inp.value="";burbuja("Jose",m);burbuja("Juan","pensando...");
  try{const r=await fetch("https://manueljrgithubgithubio.vercel.app/api/juan",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mensaje:m,soloTexto:true})});
  const d=await r.json();hist.lastChild.innerHTML="<b>Juan:</b> "+d.texto;hist.scrollTop=hist.scrollHeight;
- fetch("https://manueljrgithubgithubio.vercel.app/api/juan",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mensaje:d.texto,soloVoz:true})}).then(r=>r.json()).then(v=>{if(v.audio){const bin=atob(v.audio);const buf=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)buf[i]=bin.charCodeAt(i);const ctx=new AudioContext();const ab=ctx.createBuffer(1,buf.length/2,24000);const ch=ab.getChannelData(0);const dv=new DataView(buf.buffer);for(let i=0;i<ch.length;i++)ch[i]=dv.getInt16(i*2,true)/32768;const src=ctx.createBufferSource();src.buffer=ab;src.connect(ctx.destination);src.start();}}).catch(()=>{});
- if(d.audio){const bin=atob(d.audio);const buf=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)buf[i]=bin.charCodeAt(i);const ctx=new AudioContext();const ab=ctx.createBuffer(1,buf.length/2,24000);const ch=ab.getChannelData(0);const dv=new DataView(buf.buffer);for(let i=0;i<ch.length;i++)ch[i]=dv.getInt16(i*2,true)/32768;const src=ctx.createBufferSource();src.buffer=ab;src.connect(ctx.destination);src.start();}
+ fetch("https://manueljrgithubgithubio.vercel.app/api/juan",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mensaje:d.texto,soloVoz:true})}).then(r=>r.json()).then(v=>{if(v.audio){const bin=atob(v.audio);const buf=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)buf[i]=bin.charCodeAt(i);const ctx=new AudioContext();ctx.resume();const ab=ctx.createBuffer(1,buf.length/2,24000);const ch=ab.getChannelData(0);const dv=new DataView(buf.buffer);for(let i=0;i<ch.length;i++)ch[i]=dv.getInt16(i*2,true)/32768;const src=ctx.createBufferSource();src.buffer=ab;src.connect(ctx.destination);src.start();}}).catch(()=>{});
+ if(d.audio){const bin=atob(d.audio);const buf=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)buf[i]=bin.charCodeAt(i);const ctx=new AudioContext();ctx.resume();const ab=ctx.createBuffer(1,buf.length/2,24000);const ch=ab.getChannelData(0);const dv=new DataView(buf.buffer);for(let i=0;i<ch.length;i++)ch[i]=dv.getInt16(i*2,true)/32768;const src=ctx.createBufferSource();src.buffer=ab;src.connect(ctx.destination);src.start();}
  }catch(e){hist.lastChild.innerHTML="<b>Juan:</b> no te oí, hermano, intenta otra vez.";}}
 document.getElementById("enviarJuan").onclick=enviar;
 inp.addEventListener("keydown",e=>{if(e.key==="Enter")enviar();e.stopPropagation();});
