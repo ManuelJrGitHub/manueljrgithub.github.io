@@ -90,7 +90,7 @@ button:active{transform:scale(.94);filter:brightness(1.25)}
 .pill{background:linear-gradient(145deg,rgba(60,40,20,.82),rgba(20,14,8,.82))!important}
 </style></head><body>
 <canvas id="gl"></canvas>
-<div class="hud" id="top"><div class="pill" id="room">🏠 La Casa 3D</div></div>
+<div class="hud" id="top"><div class="pill" id="room">🏠 La Casa 3D</div><div class="pill" id="noche">🌙 Noche 1/5</div></div>
 <canvas id="mini" width="208" height="128"></canvas>
 <div class="hud" id="label"></div>
 <div id="rotateBlock" style="position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;background:#171008;color:#fff;text-align:center;padding:24px">
@@ -1138,7 +1138,7 @@ if(uWalk>0.01){
 vec4 wp=model*vec4(pp,1.0);vec4 clip=mvp*vec4(pp,1.0);
 gl_Position=clip;vUv=uv;vN=mat3(model)*n;vC=c;vD=clip.w;vW=wp.xyz;}`;
 const FS=`precision mediump float;
-uniform sampler2D tex;uniform float glow;uniform vec3 camPos;
+uniform sampler2D tex;uniform float glow;uniform vec3 camPos;uniform vec3 camDir;uniform float uFlash;
 varying vec2 vUv;varying vec3 vN;varying vec3 vC;varying float vD;varying vec3 vW;
 vec3 lamp(vec3 N,vec3 V,vec3 pos,vec3 tint,float power){
  vec3 Ld=pos-vW;float dist=length(Ld);vec3 L=Ld/max(dist,0.001);
@@ -1166,6 +1166,10 @@ light+=lamp(N,V,vec3(11.0,2.6,8.0),vec3(1.0,0.62,0.30),1.1)
   +lamp(N,V,vec3(24.0,2.6,5.0),vec3(1.0,0.72,0.42),0.9)
   +lamp(N,V,vec3(4.0,2.6,13.0),vec3(1.0,0.58,0.28),0.8)
   +lamp(N,V,vec3(14.0,2.6,14.0),vec3(1.0,0.66,0.36),0.7);
+vec3 toF=vW-camPos;float fd=length(toF);
+float cone=smoothstep(0.86,0.97,dot(toF/max(fd,0.001),camDir));
+float flash=cone*uFlash*2.6/(1.0+0.05*fd*fd);
+light=light*0.10+vec3(1.0,0.92,0.78)*flash+vec3(0.05,0.06,0.10);
 float ao=mix(0.72,1.0,smoothstep(0.0,0.55,vW.y));
 vec3 col=base.rgb*vC*light*ao+glow*vec3(1.0,0.82,0.25);
 float lum=dot(col,vec3(0.299,0.587,0.114));
@@ -1198,7 +1202,7 @@ function initGL(){
    throw new Error(gl.getProgramInfoLog(prog));
  gl.useProgram(prog);
  for(const name of["p","n","uv","c"])loc[name]=gl.getAttribLocation(prog,name);
- for(const name of["mvp","model","tex","glow","camPos","uPhase","uWalk"])loc[name]=gl.getUniformLocation(prog,name);
+ for(const name of["mvp","model","tex","glow","camPos","uPhase","uWalk","camDir","uFlash"])loc[name]=gl.getUniformLocation(prog,name);
  const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);
  window._tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,window._tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,buildAtlas());
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
@@ -1296,7 +1300,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v94";
+const VERSION="v95";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0,baseY=0;
 let pyOff=0,vy=0,runToggle=false;
@@ -1481,6 +1485,15 @@ runBtn.addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation()
 document.getElementById("jump").addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();doJump();});
 function update(dt){
  if(paused)return;
+ window._noche=window._noche||1;
+ if(playing&&npc.state!=="chase"&&npc.state!=="carry"&&(npc.anger||0)<2.5){npc.anger=2.6;}
+ if(playing&&Math.hypot(px-npc.x,pz-npc.z)<0.9&&Math.abs(baseY-(npc.y||0))<1.2){
+   if(!window._catchCd||performance.now()>window._catchCd){window._catchCd=performance.now()+6000;
+     window._noche++;npc.anger=0;
+     if(window._noche>5){alert("¡Escapaste de la casa! 🏆");window._noche=1;}
+     else alert("Juan te atrapó. 🌙 Noche "+window._noche+" de 5");
+     document.getElementById("noche").textContent="🌙 Noche "+window._noche+"/5";
+     px=4;pz=16.5;baseY=0;npc.x=12.5;npc.z=7.5;npc.state="idle";npc.t=3;}}
  {const d=Math.hypot(px-npc.x,pz-npc.z);if(d<0.58&&Math.abs(baseY-(npc.y||0))<1.2&&d>0.001){npc.x=px-(px-npc.x)/d*0.58;npc.z=pz-(pz-npc.z)/d*0.58;if(stairY(npc.x,npc.z)===null)resolveCircle(npc,.30,false);}}
  if(!playing)return;
  updatePhysics(dt);
@@ -3001,6 +3014,8 @@ function render(t){
  const view=viewMatrix(px,1.62+baseY+pyOff+eyeOff,pz,yaw,pitch);
  const vp=multiply(proj,view);
  gl.uniform3f(loc.camPos,px,1.62+baseY+pyOff+eyeOff,pz);
+ gl.uniform3f(loc.camDir,-Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),-Math.cos(yaw)*Math.cos(pitch));
+ gl.uniform1f(loc.uFlash,window._flash===false?0:1);
  gl.uniform1f(loc.glow,0);
  gl.uniformMatrix4fv(loc.model,false,IDENTITY);
  gl.uniformMatrix4fv(loc.mvp,false,vp);
@@ -3147,4 +3162,6 @@ document.getElementById("again").addEventListener("click",()=>{
 </script>
 <script>
 </script>
+<button id="btnFlash" style="position:fixed;right:16px;bottom:228px;z-index:30;width:56px;height:56px;border-radius:50%;background:rgba(40,34,20,.85);color:#fff;font-size:24px">🔦</button>
+<script>document.getElementById("btnFlash").onclick=()=>{window._flash=window._flash===false?true:false;};</script>
 </body></html>
