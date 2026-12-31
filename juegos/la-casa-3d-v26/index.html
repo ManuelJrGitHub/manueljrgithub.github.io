@@ -5,7 +5,7 @@
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#171008;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff}
-#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#gl{position:fixed;inset:0;width:100dvw;height:100dvh;display:block;touch-action:none}
 .hud{position:fixed;z-index:5;pointer-events:none;text-shadow:0 1px 4px #000}
 #top{top:calc(env(safe-area-inset-top) + 10px);left:12px;right:12px;display:flex;justify-content:space-between;gap:8px}
 .pill{background:rgba(20,12,5,.62);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:7px 13px;font-weight:700;font-size:15px}
@@ -1243,7 +1243,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v32.1";
+const VERSION="v32.2";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0,baseY=0;
 let pyOff=0,vy=0,runToggle=false;
@@ -1299,7 +1299,6 @@ function resize(){
  while(w*h*dpr*dpr>2600000)dpr*=.85;
  const nw=Math.max(2,Math.floor(w*dpr)),nh=Math.max(2,Math.floor(h*dpr));
  if(cv.width!==nw||cv.height!==nh){cv.width=nw;cv.height=nh;}
- cv.style.width=w+"px";cv.style.height=h+"px";
  if(gl)gl.viewport(0,0,cv.width,cv.height);}
 addEventListener("resize",resize);
 addEventListener("orientationchange",()=>{
@@ -2747,6 +2746,8 @@ function render(t){
  if(playing)drawHand(t);}
 let last=performance.now();
 function loop(now){
+ if(cv.clientWidth&&Math.abs(cv.clientWidth-innerWidth)>2)resize();
+ if(cv.clientHeight&&Math.abs(cv.clientHeight-innerHeight)>2)resize();
  const dt=Math.min(.05,(now-last)/1000);last=now;
  update(dt);render(now/1000);
  requestAnimationFrame(loop);}
