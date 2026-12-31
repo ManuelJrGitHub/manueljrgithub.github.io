@@ -29,6 +29,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#171008;font-family:sy
  animation:floatUp 1.6s ease-out forwards}
 @keyframes floatUp{from{transform:translateY(0) scale(.7);opacity:1}
  to{transform:translateY(-130px) scale(1.35);opacity:0}}
+#ver{position:fixed;z-index:5;left:10px;bottom:calc(env(safe-area-inset-bottom) + 6px);
+ color:rgba(255,255,255,.55);font-size:11px;font-weight:600;letter-spacing:.04em;
+ text-shadow:0 1px 3px #000a;pointer-events:none}
 #inv{position:fixed;z-index:6;left:12px;top:calc(env(safe-area-inset-top) + 56px);
  border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(20,12,5,.62);
  color:#fff;font-weight:700;font-size:13px;padding:7px 12px}
@@ -63,6 +66,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#171008;font-family:sy
 <button class="sidebtn" id="run">🏃<br>Correr</button>
 <button class="sidebtn" id="jump">⬆<br>Saltar</button>
 <button id="inv">↔ Invertir mirada</button>
+<div id="ver"></div>
 <div class="overlay" id="start"><div class="card">
 <h1>🏠 La Casa 3D</h1>
 <p>Recorre mi casa real en <b>modelos 3D de verdad</b>: el altar con la Virgen, la sala con su árbol,
@@ -983,6 +987,8 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
+const VERSION="v7";
+document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0;
 let pyOff=0,vy=0,runToggle=false;
 let invertLook=false;
