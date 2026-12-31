@@ -149,7 +149,7 @@ Esc / P — pausa</p>
 <p>Recorriste toda la casa, hermano. Huss huss huss, sin cesar. 😄</p>
 <button class="btn" id="again">↻ Jugar otra vez</button>
 </div></div>
-<script src="voces.js?v=59"></script><script src="texturas.js?v=59"></script><script src="juan.js?v=60"></script>
+<script src="voces.js?v=67"></script><script src="texturas.js?v=59"></script><script src="juan.js?v=60"></script>
 <script>
   // cache-bust: evitar quedarse en una versión vieja guardada
   if (!location.search.includes("v=") && !sessionStorage.getItem("gameFresh")) {
@@ -1278,7 +1278,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v66";
+const VERSION="v67";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0,baseY=0;
 let pyOff=0,vy=0,runToggle=false;
@@ -2722,7 +2722,7 @@ function npcWalk(dt,sp){
  const ox=npc.x,oz=npc.z;
  npc.x+=Math.sin(npc.ry)*sp*dt;
  npc.z+=Math.cos(npc.ry)*sp*dt;
- if((npc.y||0)<1.6)resolveCircle(npc,.26,false);
+ if((npc.y||0)<1.6)resolveCircle(npc,.26,true);
  else{npc.x=Math.max(1.2,Math.min(30.8,npc.x));npc.z=Math.max(1.2,Math.min(18.8,npc.z));}
  const nsy=stairY(npc.x,npc.z);
  npc.y=nsy!==null&&(npc.floorY>1||npc.y>.1)?nsy:(npc.floorY||0);
