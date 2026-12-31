@@ -1278,7 +1278,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v52";
+const VERSION="v53";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0,baseY=0;
 let pyOff=0,vy=0,runToggle=false;
@@ -2956,14 +2956,6 @@ try{drawMovingCar(t);}catch(e){} try{drawDynamic(t);}catch(e){}
  gl.uniform1f(loc.glow,0);
  curVP=vp;
  gl.disable(gl.DEPTH_TEST);
- // Cuerpo base garantizado (mismo método que las estrellas, que sí se ven)
- if(!starGeo)starGeo=starGeometry();
- bindBuf(starGeo);
- for(const [yy,ss] of [[.55,1.4],[1.15,1.2],[1.68,.75]]){
-  const m=modelMatrix(npc.x,yy+(npc.y||0),npc.z,t*1.2,ss);
-  gl.uniformMatrix4fv(loc.model,false,m);
-  gl.uniformMatrix4fv(loc.mvp,false,multiply(vp,m));
-  gl.drawArrays(gl.TRIANGLES,0,starGeo.count);}
  try{drawNPC(t);}catch(e){
   part("box",T.orange,npc.x,.9,npc.z,0,0,0,.55,1.1,.35);
   part("sphere",T.skin,npc.x,1.65,npc.z,0,0,0,.42,.48,.42);}
@@ -2988,7 +2980,7 @@ try{
    gl.bindTexture(gl.TEXTURE_2D,window._tex);
    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,window._atlas);
    gl.generateMipmap(gl.TEXTURE_2D);};im.src=src;};
-  put(window.REAL_TEX.madera,[4,5,6]);
+  put(window.REAL_TEX.madera,[4]);
   put(window.REAL_TEX.pared,[0]);}}
 }catch(err){
  document.getElementById("err").textContent=
@@ -3006,7 +2998,7 @@ document.getElementById("confirmNo").addEventListener("click",()=>{
  document.getElementById("confirm").classList.add("hidden");
  confirmAction=null;blip(330);});
 function startGame(){
- npc.x=4.9;npc.z=13.6;npc.y=0;npc.floorY=0;npc.state="wave";npc.t=10;npc.queue=[];greetT=6;cat.x=3.2;cat.z=14.2;cat.y=0;cat.state="idle";cat.t=6;npc.stillT=0;npc.upT=0;npc.farT=0;
+ npc.x=4.9;npc.z=13.6;npc.y=0;npc.floorY=0;npc.state="wave";npc.t=10;npc.queue=[];greetT=0;cat.x=3.2;cat.z=14.2;cat.y=0;cat.state="idle";cat.t=6;npc.stillT=0;npc.upT=0;npc.farT=0;
  try{if(document.documentElement.requestFullscreen)
   document.documentElement.requestFullscreen().catch(()=>{});}catch(_){}
  setTimeout(resize,300);setTimeout(resize,800);
