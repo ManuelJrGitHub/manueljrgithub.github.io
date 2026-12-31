@@ -1278,7 +1278,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v42";
+const VERSION="v42.1";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0,baseY=0;
 let pyOff=0,vy=0,runToggle=false;
@@ -2222,7 +2222,7 @@ function drawHand(t){
    drawObject(heldObj,p[0],p[1],p[2],yaw);}}
 
 /* ===== Juan Alejandro: tu hermano en 3D, con mente y voz propias ===== */
-const npc={x:4.9,z:13.6,y:0,floorY:0,ry:0.15,state:"idle",t:3,tx:4.9,tz:13.6,queue:[],farT:0,
+const npc={x:4.9,z:13.6,y:0,floorY:0,ry:0.15,state:"wave",t:8,tx:4.9,tz:13.6,queue:[],farT:0,
  phase:0,speed:0,talkT:0,blink:0,sayT:14,greeted:false,muted:false};
 const NPC_SPOTS=[{x:11,z:8.2},{x:13.5,z:11.5},{x:10,z:15.5},{x:20,z:8},
  {x:22.5,z:7.5},{x:4.5,z:10},{x:5,z:14},{x:21,z:16.8},{x:28,z:17.5},
