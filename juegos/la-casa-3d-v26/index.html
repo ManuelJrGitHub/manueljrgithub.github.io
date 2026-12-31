@@ -1151,7 +1151,14 @@ float bounce=max(dot(N,vec3(-0.62,0.25,-0.42)),0.0)*0.16;
 vec3 light=hemi*0.78+vec3(1.25,0.72,0.38)*(sun*1.15+wrap*0.30)
   +vec3(1.0,0.62,0.32)*bounce+vec3(1.0,0.62,0.34)*spec
   +vec3(0.95,0.55,0.30)*fres*floorK*0.30;
-vec3 col=base.rgb*vC*light+glow*vec3(1.0,0.82,0.25);
+light+=lamp(N,V,vec3(11.0,2.6,8.0),vec3(1.0,0.62,0.30),1.1)
+  +lamp(N,V,vec3(24.0,2.6,5.0),vec3(1.0,0.72,0.42),0.9)
+  +lamp(N,V,vec3(4.0,2.6,13.0),vec3(1.0,0.58,0.28),0.8)
+  +lamp(N,V,vec3(14.0,2.6,14.0),vec3(1.0,0.66,0.36),0.7);
+float ao=mix(0.72,1.0,smoothstep(0.0,0.55,vW.y));
+vec3 col=base.rgb*vC*light*ao+glow*vec3(1.0,0.82,0.25);
+float lum=dot(col,vec3(0.299,0.587,0.114));
+col=mix(vec3(lum),col,1.14)*vec3(1.05,0.99,0.92);
 float fog=smoothstep(22.0,55.0,vD);
 col=mix(col,vec3(0.48,0.30,0.20),fog*0.45);
 gl_FragColor=vec4(pow(col,vec3(0.92)),1.0);}`;
@@ -1278,7 +1285,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v83";
+const VERSION="v84";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0,baseY=0;
 let pyOff=0,vy=0,runToggle=false;
@@ -2016,6 +2023,8 @@ function drawObject(o,x,y,z,ry){
    part("sphere",T.red,x+.1,y+.06,z,ry,0,0,.05,.04,.05);}
  else{part("box",T.book,x,y,z,ry,0,0,.42,.34,.42);}}
 function drawDynamic(t){
+ for(let i=0;i<36;i++){const dx=3+((i*7.3)%24)+Math.sin(t*.0003+i)*.4,dy=.6+((i*1.7)%2.2)+Math.sin(t*.0005+i*2)*.15,dz=3+((i*5.1)%15)+Math.cos(t*.0004+i)*.4;
+  part("sphere",T.yellow,dx,dy,dz,0,0,0,.035,.035,.035);}
  // TV prendida/apagada
  part("box",FURN.tv?T.screen:T.black,12.5,1.28,8.5,Math.PI,0,0,1.95,1.1,.1);
  if(XBOX.on){
@@ -2792,11 +2801,18 @@ function drawJuanModel(){
  initJuan();if(!juanBuf)return false;
  bindBuf(juanBuf);
  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,juanIdx);
- const walking=npc.speed>0;
- const bob=walking?Math.abs(Math.sin(npc.phase))*.14:Math.sin(performance.now()/400)*.03;
- const rock=walking?Math.sin(npc.phase)*.14:Math.sin(performance.now()/600)*.05;
- const lean=walking?.08:0;
- const m=matTRS(npc.x,(npc.y||0)+bob,npc.z,npc.ry,lean,rock,1,1,1);
+ const walking=npc.speed>0;const tt=performance.now()/1000;
+ const dance=npc.state==="dance",wave=npc.state==="wave",talk=npc.talkT>0;
+ let bob=walking?Math.abs(Math.sin(npc.phase))*.14:Math.sin(tt*2.2)*.025;
+ if(dance)bob=Math.abs(Math.sin(tt*7))*.22;
+ if(talk)bob+=Math.abs(Math.sin(tt*9))*.03;
+ let rock=walking?Math.sin(npc.phase)*.15:Math.sin(tt*1.6)*.045;
+ if(dance)rock=Math.sin(tt*7)*.28;
+ if(wave)rock=.18+Math.sin(tt*8)*.1;
+ const lean=walking?.1:(dance?Math.sin(tt*3.5)*.12:Math.sin(tt*1.1)*.02);
+ const squash=walking?1+Math.sin(npc.phase*2)*.035:(dance?1+Math.sin(tt*14)*.05:1+Math.sin(tt*2.2)*.012);
+ const spin=dance?Math.sin(tt*3.5)*.7:0;
+ const m=matTRS(npc.x,(npc.y||0)+bob,npc.z,npc.ry+spin,lean,rock,2-squash>1.06?1.03:1,squash,1);
  gl.uniformMatrix4fv(loc.model,false,m);
  gl.uniformMatrix4fv(loc.mvp,false,multiply(curVP,m));
  gl.drawElements(gl.TRIANGLES,juanCount,gl.UNSIGNED_INT,0);
