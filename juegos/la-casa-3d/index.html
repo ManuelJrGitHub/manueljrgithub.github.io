@@ -1176,7 +1176,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v11";
+const VERSION="v13";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0,baseY=0;
 let pyOff=0,vy=0,runToggle=false;
@@ -1248,7 +1248,45 @@ function blocked(x,z){
    if(Math.abs(d.angle)<0.7&&(d.base?
      (Math.abs(x-d.x)<.62&&Math.abs(z-d.z)<.42):
      (Math.abs(x-d.x)<.42&&Math.abs(z-d.z)<.62)))return true;
+ if(Math.hypot(x-npc.x,z-npc.z)<.62)return true;
+ if(cat.y<.4&&Math.hypot(x-cat.x,z-cat.z)<.45)return true;
+ for(const a of ANIMALS)
+  if(Math.hypot(x-a.x,z-a.z)<(a.kind==="cow"?.95:.65))return true;
  return false;}
+function resolveCircle(o,r,skipFurniture){
+ for(let iter=0;iter<3;iter++){
+  // Paredes del mapa
+  for(const[ox,oz]of[[-r,-r],[r,-r],[-r,r],[r,r]]){
+   if(isWall(o.x+ox,o.z+oz)){
+    const tx=Math.floor(o.x+ox),tz=Math.floor(o.z+oz);
+    const cx=Math.max(tx,Math.min(tx+1,o.x)),cz=Math.max(tz,Math.min(tz+1,o.z));
+    let dx=o.x-cx,dz=o.z-cz;const d=Math.hypot(dx,dz);
+    if(d<.001){o.x+=ox>0?-.05:.05;o.z+=oz>0?-.05:.05;}
+    else if(d<r){o.x=cx+dx/d*r;o.z=cz+dz/d*r;}}}
+  // Muebles y objetos sólidos
+  if(!skipFurniture)for(const c of colliders){
+   const cx=Math.max(c[0],Math.min(c[2],o.x)),cz=Math.max(c[1],Math.min(c[3],o.z));
+   let dx=o.x-cx,dz=o.z-cz;const d=Math.hypot(dx,dz);
+   if(d<.001){
+    const left=o.x-c[0],right=c[2]-o.x,top=o.z-c[1],bot=c[3]-o.z;
+    const m=Math.min(left,right,top,bot);
+    if(m===left)o.x=c[0]-r;else if(m===right)o.x=c[2]+r;
+    else if(m===top)o.z=c[1]-r;else o.z=c[3]+r;}
+   else if(d<r){o.x=cx+dx/d*r;o.z=cz+dz/d*r;}}
+  // Puertas cerradas
+  for(const d of DOORS){
+   if(Math.abs(d.angle)>=0.7)continue;
+   const hw=d.base?.55:.3,hd=d.base?.3:.55;
+   const cx=Math.max(d.x-hw,Math.min(d.x+hw,o.x));
+   const cz=Math.max(d.z-hd,Math.min(d.z+hd,o.z));
+   let dx=o.x-cx,dz=o.z-cz;const dist=Math.hypot(dx,dz);
+   if(dist>.001&&dist<r){o.x=cx+dx/dist*r;o.z=cz+dz/dist*r;}}}
+ o.x=Math.max(.6,Math.min(31.4,o.x));
+ o.z=Math.max(.6,Math.min(28.4,o.z));}
+function separate(a,b,minD){
+ const dx=b.x-a.x,dz=b.z-a.z,d=Math.hypot(dx,dz);
+ if(d>.001&&d<minD){const push=(minD-d)/2;
+  a.x-=dx/d*push;a.z-=dz/d*push;b.x+=dx/d*push;b.z+=dz/d*push;}}
 function nearestDoor(){let best=null,bd=2.3;
  for(const d of DOORS){const dist=Math.hypot(px-d.x,pz-d.z);
    if(dist<bd){bd=dist;best=d;}}return best;}
@@ -1316,6 +1354,7 @@ function update(dt){
  if(vy!==0||pyOff>0){pyOff+=vy*dt;vy-=12.5*dt;
    if(pyOff<=0){pyOff=0;vy=0;}}
  updateCat(dt,performance.now()/1000);
+ updateAnimals(dt,performance.now()/1000);
  updateNPC(dt);
  // Animación de puertas
  for(const d of DOORS){const target=d.open?-1.85:0;
@@ -1450,6 +1489,10 @@ function updateCat(dt,now){
      cat.speed=sp;
      cat.x+=Math.sin(cat.ry)*sp*dt;
      cat.z+=Math.cos(cat.ry)*sp*dt;
+     resolveCircle(cat,.2,cat.y>.3);
+     separate(cat,npc,.55);
+     for(const d of DOORS)
+      if(!d.open&&Math.hypot(cat.x-d.x,cat.z-d.z)<.75)d.open=true;
      if(cat.y>cat.ty)cat.y=Math.max(cat.ty,cat.y-dt*2.2);
      cat.phase+=dt*sp*7;}}
  else if(cat.state==="jump"){
@@ -1560,6 +1603,20 @@ const ANIMALS=[
  {kind:"cow",x:21,z:23.5,ry:.6,phase:0},{kind:"cow",x:25.5,z:22.5,ry:-.8,phase:2},
  {kind:"pig",x:19,z:25.5,ry:1.2,phase:1},{kind:"pig",x:23.5,z:27,ry:-2,phase:3},
  {kind:"pig",x:20.5,z:21.8,ry:.2,phase:4}];
+let animalT=0;
+function updateAnimals(dt,now){
+ animalT+=dt;
+ for(const a of ANIMALS){
+  const graze=Math.sin(now*.5+a.phase)>0.25;
+  if(!graze){
+   a.ry+=Math.sin(now*.23+a.phase*3)*dt*.35;
+   a.x+=Math.sin(a.ry)*dt*.32;a.z+=Math.cos(a.ry)*dt*.32;}
+  a.x=Math.max(17.2,Math.min(29.6,a.x));
+  a.z=Math.max(20.9,Math.min(27.9,a.z));
+  resolveCircle(a,a.kind==="cow"?.8:.5,false);}
+ for(let i=0;i<ANIMALS.length;i++)
+  for(let j=i+1;j<ANIMALS.length;j++)
+   separate(ANIMALS[i],ANIMALS[j],1.7);}
 function drawAnimals(now){
  for(const a of ANIMALS){
    const graze=Math.sin(now*.5+a.phase)>0.25;
@@ -1672,6 +1729,12 @@ function updatePhysics(dt){
   const moving=Math.abs(o.vx)+Math.abs(o.vy)+Math.abs(o.vz)>.01;
   if(!moving)continue;
   o.vy-=11*dt;
+   if(Math.hypot(o.x-npc.x,o.z-npc.z)<.5&&o.y<1.9&&Math.hypot(o.vx,o.vz)>1.5){
+    o.vx*=-.35;o.vz*=-.35;o.vy=Math.abs(o.vy)*.4;
+    npc.state="wave";npc.t=2;npcSay("¡Ay! ¡Me pegaste, hermano!");}
+   if(Math.hypot(o.x-cat.x,o.z-cat.z)<.42&&o.y<.8&&Math.hypot(o.vx,o.vz)>1.5){
+    o.vx*=-.35;o.vz*=-.35;cat.happy=3;cat.state="jump";cat.jumpT=0;
+    cat.fromY=cat.y;cat.ty=cat.y;meow();}
   let nx=o.x+o.vx*dt,nz=o.z+o.vz*dt,ny=o.y+o.vy*dt;
   if(blocked(nx,o.z)){o.vx*=-.45;nx=o.x;}
   if(blocked(o.x,nz)){o.vz*=-.45;nz=o.z;}
@@ -1871,19 +1934,62 @@ const NPC_LINES={
   "Mira, ahí va un carro en la calle."],
  cerca:["¿Qué andas haciendo, hermano?","Si quieres te sigo un rato.",
   "Aviéntame el vaso, a ver si lo cacho.","Huss huss huss."]};
+function pickMaleVoice(){
+ const voices=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.startsWith("es"));
+ if(!voices.length)return null;
+ const male=/jorge|raul|raúl|diego|carlos|miguel|pablo|juan|male|hombre|enrique|alvaro|álvaro|gerardo/i;
+ const female=/paulina|monica|mónica|lucia|lucía|elena|sofia|sofía|female|mujer|laura|carmen/i;
+ const score=v=>{
+  let sc=0;const n=v.name||"";
+  if(male.test(n))sc+=50;
+  if(female.test(n))sc-=50;
+  if(/natural|neural|premium|enhanced|wavenet/i.test(n))sc+=30;
+  if(v.lang==="es-MX")sc+=20;else if(v.lang.startsWith("es-"))sc+=8;
+  if(!v.localService)sc+=6;
+  return sc;};
+ return voices.sort((a,b)=>score(b)-score(a))[0];}
+function breath(vol){
+ try{
+  audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==="suspended")audioCtx.resume();
+  const t0=audioCtx.currentTime,dur=.38;
+  const buf=audioCtx.createBuffer(1,audioCtx.sampleRate*dur,audioCtx.sampleRate);
+  const data=buf.getChannelData(0);
+  for(let i=0;i<data.length;i++)
+   data[i]=(Math.random()*2-1)*Math.sin(i/data.length*Math.PI);
+  const src=audioCtx.createBufferSource();src.buffer=buf;
+  const filter=audioCtx.createBiquadFilter();
+  filter.type="bandpass";filter.frequency.value=900;filter.Q.value=.7;
+  const gain=audioCtx.createGain();
+  gain.gain.setValueAtTime(0,t0);
+  gain.gain.linearRampToValueAtTime(vol||.05,t0+dur*.45);
+  gain.gain.linearRampToValueAtTime(0,t0+dur);
+  src.connect(filter).connect(gain).connect(audioCtx.destination);
+  src.start();}catch(_){}}
 function npcSay(text){
- npc.talkT=3.2;
+ npc.talkT=Math.max(2.6,text.length*.085);
  const b=document.getElementById("bubble");
  b.textContent="Juan Alejandro: "+text;b.style.opacity=1;
  clearTimeout(npcSay._t);
- npcSay._t=setTimeout(()=>{b.style.opacity=0;},3400);
+ npcSay._t=setTimeout(()=>{b.style.opacity=0;},4200);
  if(npc.muted||!window.speechSynthesis)return;
  try{speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(text);
-  u.lang="es-MX";u.rate=1.02;u.pitch=.95;
-  const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith("es"));
-  if(v)u.voice=v;
-  speechSynthesis.speak(u);}catch(_){}}
+  const voice=pickMaleVoice();
+  // Expresión: frases cortas con pausas, respiración y tono que varía
+  const chunks=text.split(/(?<=[.!?…])\s+/).filter(Boolean);
+  breath(.045);
+  chunks.forEach((chunk,i)=>{
+   const u=new SpeechSynthesisUtterance(chunk);
+   u.lang=(voice&&voice.lang)||"es-MX";
+   if(voice)u.voice=voice;
+   const excited=/¡|!/.test(chunk),question=/\?/.test(chunk);
+   u.pitch=excited?.98:(question?.92:.84)+Math.random()*.05;
+   u.rate=(excited?1.02:.95)+Math.random()*.05;
+   u.volume=.96;
+   u.onstart=()=>{if(i>0)breath(.03);npc.talkT=Math.max(npc.talkT,1.4);};
+   speechSynthesis.speak(u);});
+ }catch(_){}}
+if(window.speechSynthesis)speechSynthesis.onvoiceschanged=()=>pickMaleVoice();
 function npcLine(kind){
  const arr=NPC_LINES[kind]||NPC_LINES.casa;
  npcSay(arr[Math.floor(Math.random()*arr.length)]);}
@@ -1944,8 +2050,16 @@ function npcFace(tx,tz,dt){
 function npcWalk(dt,sp){
  npcFace(npc.tx,npc.tz,dt*1.6);
  npc.speed=sp;
+ const ox=npc.x,oz=npc.z;
  npc.x+=Math.sin(npc.ry)*sp*dt;
  npc.z+=Math.cos(npc.ry)*sp*dt;
+ resolveCircle(npc,.34,false);
+ separate(npc,cat,.55);
+ for(const d of DOORS)
+  if(!d.open&&Math.hypot(npc.x-d.x,npc.z-d.z)<1.0)d.open=true;
+ npc.stuck=(npc.stuck||0)+
+  (Math.hypot(npc.x-ox,npc.z-oz)<sp*dt*.25?dt:-dt*2);
+ if(npc.stuck>1.4){npc.stuck=0;npc.queue=[];npcDecide();}
  npc.phase+=dt*sp*4.6;}
 function drawNPC(t){
  const walking=npc.speed>0;
