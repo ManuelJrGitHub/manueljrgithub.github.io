@@ -1278,7 +1278,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v63";
+const VERSION="v64";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0,baseY=0;
 let pyOff=0,vy=0,runToggle=false;
@@ -2526,7 +2526,7 @@ function updateNPC(dt){
  if(playing&&greetT>0){greetT-=dt;
   npc.x=4.2;npc.z=13.2;cat.x=3.2;cat.z=14.2;cat.y=0;
   npc.y=baseY;npc.floorY=baseY;npc.state="wave";npc.speed=0;
-  npcFace(px,pz,dt*2);if(greetT<=0){npc.greeted=true;npc.queue=npcRoute(12.5,7.5);npc.queue.push({x:12.5,z:7.5});const f=npc.queue.shift();npc.tx=f.x;npc.tz=f.z;npc.state="walk";}return;}
+  npcFace(px,pz,dt*2);if(greetT<=0){npc.greeted=true;npc.queue=npcRoute(12.5,7.5).filter(p=>Math.hypot(p.x-npc.x,p.z-npc.z)>.6);npc.queue.push({x:12.5,z:7.5});const f=npc.queue.shift();npc.tx=f.x;npc.tz=f.z;npc.state="walk";}return;}
  for(const k of["x","z","y","floorY","ry","phase","speed","t","tx","tz","talkT","blink","sayT","anger"])
   if(!Number.isFinite(npc[k]))npc[k]=(k==="x"||k==="tx")?4.9:(k==="z"||k==="tz")?13.6:0;
  if(!Array.isArray(npc.queue))npc.queue=[];
