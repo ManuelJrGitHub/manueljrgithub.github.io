@@ -1285,7 +1285,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v85";
+const VERSION="v86";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0,baseY=0;
 let pyOff=0,vy=0,runToggle=false;
@@ -2460,8 +2460,8 @@ async function npcSay(text,priority){
  if(npcIAbusy&&!priority)return;
  npcIAbusy=true;
  try{
-  const r=await fetch("https://manueljrgithubgithubio.vercel.app/api/juan",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mensaje:"Di algo corto y nuevo como Juan en esta situación, sin repetir: "+text})});
-  const d=await r.json();text={t:d.texto||text,a:d.audio||null};
+  const r=await fetch("https://manueljrgithubgithubio.vercel.app/api/juan",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mensaje:"Situación: "+text+". Estás en "+catZone(npc.x,npc.z)+", Jose a "+Math.round(Math.hypot(px-npc.x,pz-npc.z))+" metros. Tu última frase fue: "+(npc.lastFrase||"ninguna")+". Di algo nuevo y distinto, sin saludar otra vez."})});
+  const d=await r.json();npc.lastFrase=d.texto;text={t:d.texto||text,a:d.audio||null};
  }catch(e){}
  SAYQ.queue.length=0;SAYQ.queue.push(text);processSayQueue();
  setTimeout(()=>npcIAbusy=false,4000);}
