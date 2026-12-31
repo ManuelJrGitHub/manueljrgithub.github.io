@@ -7,10 +7,11 @@ export default async function handler(req,res){
  const key=process.env.GEMINI_KEY;
  let d=null;for(const modelo of ["gemini-3.1-flash-lite","gemini-helium","gemini-flash-latest"]){const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+modelo+":generateContent",{
   method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},
-  body:JSON.stringify({contents:[{parts:[{text:"Eres Juan Alejandro, hermano de Jose, viviendo en su casa. Contesta directamente su pregunta, corto y claro, en español mexicano alegre. No cambies de tema. Jose pregunta: "+mensaje}]}]})});
+  body:JSON.stringify({contents:[{parts:[{text:(req.body&&req.body.accion)?"Eres Juan Alejandro viviendo en casa de tu hermano Jose. Decide qué hacer ahora según el contexto. Acciones: caminar, seguir, saludar, bailar, xbox, alitas, gato, arriba, descansar. Responde SOLO JSON {\"accion\":\"una\",\"frase\":\"frase corta en español mexicano sobre lo que harás\"}. Contexto: "+mensaje:"Eres Juan Alejandro, hermano de Jose, viviendo en su casa. Contesta directamente su pregunta, corto y claro, en español mexicano alegre. No cambies de tema. Jose pregunta: "+mensaje}]}]})});
  d=await r.json();if(d.candidates?.[0]?.content?.parts?.[0]?.text)break;}
- const texto=d.candidates?.[0]?.content?.parts?.[0]?.text||"Perdón, hermano, no te oí.";
+ let texto=d.candidates?.[0]?.content?.parts?.[0]?.text||"Perdón, hermano, no te oí.";let accion=null;
+ if(req.body&&req.body.accion){try{const j=JSON.parse(texto.replace(/```json|```/g,""));accion=j.accion;texto=j.frase||texto;}catch(e){}}
  let audio=null;if(req.body&&req.body.soloTexto)return res.status(200).json({texto});
  try{const t=await fetch("https://api.deepgram.com/v1/speak?model=aura-2-javier-es&encoding=linear16&sample_rate=24000",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Token "+process.env.DEEPGRAM_KEY},body:JSON.stringify({text:texto})});const buf=Buffer.from(await t.arrayBuffer());if(buf.length>1000)audio=buf.subarray(44).toString("base64");}catch(e){}
- res.status(200).json({texto,audio});
+ res.status(200).json({texto,audio,accion});
 }

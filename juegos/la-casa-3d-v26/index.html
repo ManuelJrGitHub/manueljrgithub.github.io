@@ -1278,7 +1278,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v81";
+const VERSION="v82";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0,baseY=0;
 let pyOff=0,vy=0,runToggle=false;
@@ -2478,8 +2478,10 @@ function npcLine(kind){
    const j=Math.floor(Math.random()*(i+1));
    [SAYBAGS[kind][i],SAYBAGS[kind][j]]=[SAYBAGS[kind][j],SAYBAGS[kind][i]];}}
  npcSay(SAYBAGS[kind].pop(),true);}
-function npcDecide(){
- const r=Math.random(),dPlayer=Math.hypot(px-npc.x,pz-npc.z);
+function npcDecide(){if(!npc.greeted||npc.anger>0){npcDecideLocal(Math.random());return;}
+ fetch("https://manueljrgithubgithubio.vercel.app/api/juan",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({accion:true,mensaje:"Estás en "+catZone(npc.x,npc.z)+", Jose está a "+Math.round(Math.hypot(px-npc.x,pz-npc.z))+" metros, el gato está cerca: "+(Math.hypot(cat.x-npc.x,cat.z-npc.z)<4?"sí":"no")+", enojo "+npc.anger})}).then(r=>r.json()).then(d=>{const map={arriba:.05,caminar:.25,seguir:.46,saludar:.57,bailar:.67,xbox:.8,alitas:.915,gato:.95,descansar:.99};npcDecideLocal(map[d.accion]!==undefined?map[d.accion]:Math.random());if(d.texto){SAYQ.queue.length=0;SAYQ.queue.push({t:d.texto,a:d.audio||null});processSayQueue();}}).catch(()=>npcDecideLocal(Math.random()));}
+function npcDecideLocal(rIn){
+ const r=rIn,dPlayer=Math.hypot(px-npc.x,pz-npc.z);
  if(!npc.greeted){npc.greeted=true;npc.state="wave";npc.t=2.6;npcLine("hola");return;}
  if(r<.10){
   const up=(npc.y||0)<1.6;
