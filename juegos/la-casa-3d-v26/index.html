@@ -1278,7 +1278,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v38";
+const VERSION="v39";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0,baseY=0;
 let pyOff=0,vy=0,runToggle=false;
@@ -2443,7 +2443,7 @@ function npcSay(text,priority){
  SAYQ.history.push(text);
  if(SAYQ.history.length>14)SAYQ.history.shift();
  if(priority)SAYQ.queue.length=0;
- if(SAYQ.queue.length<1)SAYQ.queue.push(text);
+ SAYQ.queue.length=0;SAYQ.queue.push(text);
  processSayQueue();}
 function npcContextLine(){
  const d=Math.hypot(px-npc.x,pz-npc.z);
@@ -2877,7 +2877,13 @@ function openPause(){
  if(document.pointerLockElement)document.exitPointerLock();
  document.getElementById("pause").classList.remove("hidden");}
 document.getElementById("pauseBtn").addEventListener("click",openPause);
+let shoutCount=0,shoutReset=0;
 function shoutJuan(){
+ shoutCount++;shoutReset=performance.now()+20000;
+ npc.anger=Math.min(5,(npc.anger||0)+(shoutCount>3?.6:.15));
+ if(shoutCount===3){npc.state="follow";npc.t=12;
+  npcSay("¿Dónde estás? ¡Ya te busco!",true);return;}
+ if(shoutCount>3){npcSay(shoutCount>5?"¡Ya me enojé de tanto grito!":"¡No me grites tanto, hermano!",true);return;}
  const d=Math.hypot(px-npc.x,pz-npc.z);
  const lab=document.getElementById("label");
  lab.textContent="📣 ¡JUAN!";lab.style.opacity=1;
