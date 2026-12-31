@@ -55,7 +55,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#171008;font-family:sy
  background:rgba(255,255,255,.10);border:2px solid rgba(255,255,255,.4);touch-action:none}
 #stick{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;border-radius:50%;
  background:rgba(255,209,102,.85);border:2px solid #fff3;box-shadow:0 4px 14px #0008}
-#pauseBtn{position:fixed;z-index:6;right:12px;top:calc(env(safe-area-inset-top) + 58px);
+#pauseBtn{position:fixed;z-index:6;right:124px;top:calc(env(safe-area-inset-top) + 58px);
  width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.45);
  background:rgba(20,12,5,.62);color:#fff;font-size:19px;font-weight:800}
 .menuCard{background:linear-gradient(160deg,rgba(43,26,14,.94),rgba(20,12,5,.96))!important;
@@ -1239,7 +1239,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v28";
+const VERSION="v28.1";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0,baseY=0;
 let pyOff=0,vy=0,runToggle=false;
