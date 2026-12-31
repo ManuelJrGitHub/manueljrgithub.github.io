@@ -42,6 +42,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#171008;font-family:sy
  box-shadow:0 0 4px #000c;border-radius:2px}
 #cross:before{left:50%;top:0;width:2.5px;height:100%;transform:translateX(-50%)}
 #cross:after{top:50%;left:0;height:2.5px;width:100%;transform:translateY(-50%)}
+#cross.on:before,#cross.on:after{background:#3dff6e}
+#cross.on i{background:#3dff6e!important}
 #cross i{position:absolute;left:50%;top:50%;width:5px;height:5px;border-radius:50%;
  background:#ffd166;transform:translate(-50%,-50%);box-shadow:0 0 5px #000c}
 #ver{position:fixed;z-index:5;left:10px;bottom:calc(env(safe-area-inset-bottom) + 6px);
@@ -1239,7 +1241,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v28.1";
+const VERSION="v29";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0,baseY=0;
 let pyOff=0,vy=0,runToggle=false;
@@ -1358,6 +1360,11 @@ function toggleDoor(){const d=nearestDoor();if(!d||!playing)return;
 function standUp(){
  sitting=false;eyeTarget=0;handDo("reach");blip(560);
  if(sitExit){px=sitExit.x;pz=sitExit.z;sitExit=null;}}
+function npcPrank(){
+ npc.anger=Math.min(5,(npc.anger||0)+1);
+ if(XBOX.on){XBOX.on=false;FURN.tv=false;
+  npc.state="angry";npc.t=6;
+  npcSay("¿Por qué me apagas el Xbox? ¡Iba ganando!");}}
 function interact(){
  if(!playing)return;
  if(sitting){standUp();return;}
@@ -1455,6 +1462,9 @@ function update(dt){
  else if(nd){act.innerHTML=nd.open?"🚪<br>Cerrar":"🚪<br>Abrir";act.style.opacity=1;}
  else if(Math.hypot(px-npc.x,pz-npc.z)<2.4){act.innerHTML="🗣️<br>Hablar";act.style.opacity=1;}
  else{act.innerHTML="✋<br>Acción";act.style.opacity=.45;}
+ document.getElementById("cross").classList.toggle("on",
+  !!(sitting||heldObj||obj||nearCat||it||nd||
+     Math.hypot(px-npc.x,pz-npc.z)<2.4));
  drawMini();}
 const mini=document.getElementById("mini").getContext("2d");
 function drawMini(){
@@ -1786,7 +1796,7 @@ function blip(f,dur){
   o.connect(g);g.connect(audioCtx.destination);o.start(t0);o.stop(t0+(dur||.18)+.02);}catch(_){}}
 const INTERACTS=[
  {x:12.5,z:7.6,r:2.2,icon:"📺",verb:()=>FURN.tv?"Apagar TV":"Prender TV",
-  act:()=>{FURN.tv=!FURN.tv;blip(FURN.tv?880:440);}},
+  act:()=>{if(XBOX.on&&FURN.tv)npcPrank();else{FURN.tv=!FURN.tv;blip(FURN.tv?880:440);}}},
  {x:12.3,z:3.4,r:2.0,icon:"🛋️",verb:()=>"Sentarse",
   act:()=>{px=12.3;pz=2.45;yaw=Math.PI;pitch=0;sitting=true;eyeTarget=-.55;
    sitExit={x:12.3,z:3.9};blip(520);}},
@@ -1865,7 +1875,13 @@ function updatePhysics(dt){
   o.vy-=11*dt;
    if(Math.hypot(o.x-npc.x,o.z-npc.z)<.5&&o.y<1.9&&Math.hypot(o.vx,o.vz)>1.5){
     o.vx*=-.35;o.vz*=-.35;o.vy=Math.abs(o.vy)*.4;
-    npc.state="wave";npc.t=2;npcSay("¡Ay! ¡Me pegaste, hermano!");}
+    npc.anger=Math.min(5,(npc.anger||0)+1);
+    if(npc.anger>=3){npc.state="angry";npc.t=6;
+     npcSay(npc.anger>=4?"¡Otra vez! Ya van varias, hermano.":
+      "Estoy enojado, hermano. Dame un momento.");}
+    else{npc.state="wave";npc.t=2;
+     npcSay(npc.anger===2?"Ya párale con las bromas, Jose.":
+      "¡Ey! ¡Eso dolió, hermano!");}}
    if(Math.hypot(o.x-cat.x,o.z-cat.z)<.42&&o.y<.8&&Math.hypot(o.vx,o.vz)>1.5){
     o.vx*=-.35;o.vz*=-.35;cat.happy=3;cat.state="jump";cat.jumpT=0;
     cat.fromY=cat.y;cat.ty=cat.y;meow();}
@@ -1934,6 +1950,24 @@ function drawDynamic(t){
   const dz=2+((i*41)%15)+Math.cos(t*.3+i*1.7)*.25;
   const dy=.5+((i*29)%22)/10+Math.sin(t*.6+i*2.3)*.12;
   part("sphere",T.cream,dx,dy,dz,0,0,0,.022,.022,.022);}
+ // Control de Xbox detallado: cuerpo, sticks, botones de colores, cruceta
+ part("box",T.white,11.55,.62,8.35,.4,0,0,.34,.07,.22);
+ part("sphere",T.black,11.46,.68,8.3,0,0,0,.07,.05,.07);
+ part("sphere",T.black,11.62,.68,8.42,0,0,0,.07,.05,.07);
+ part("sphere",T.teal,11.68,.67,8.28,0,0,0,.045,.03,.045);
+ part("sphere",T.red,11.72,.67,8.34,0,0,0,.045,.03,.045);
+ part("sphere",T.blue,11.64,.67,8.34,0,0,0,.045,.03,.045);
+ part("sphere",T.yellow,11.68,.67,8.4,0,0,0,.045,.03,.045);
+ part("box",T.gray,11.5,.67,8.44,.4,0,0,.09,.025,.03);
+ part("box",T.gray,11.5,.67,8.44,.4,0,0,.03,.025,.09);
+ // Vaso de vidrio con agua y popote en la mesa del comedor
+ part("cyl",T.glass,16.2,1.02,12.4,0,0,0,.11,.2,.11);
+ part("cyl",T.blue,16.2,.99,12.4,0,0,0,.095,.15,.095);
+ part("cyl",T.red,16.26,1.16,12.4,0,.35,0,.018,.24,.018);
+ // Taza con café y asa
+ part("cyl",T.white,15.6,1.0,12.9,0,0,0,.13,.12,.13);
+ part("cyl",T.woodDark,15.6,1.055,12.9,0,0,0,.11,.02,.11);
+ part("sphere",T.white,15.74,1.0,12.9,0,0,0,.05,.09,.03);
  // Freidora: vapor y alitas
  if(WINGS.state==="cooking"||WINGS.state==="cooked"){
   const golden=WINGS.state==="cooked";
@@ -2368,6 +2402,12 @@ function updateNPC(dt){
  if(Math.random()<dt*.3)npc.blink=.13;
  npc.talkT=Math.max(0,npc.talkT-dt);
  npc.sayT-=dt;
+ npc.anger=Math.max(0,(npc.anger||0)-dt*.03);
+ if(npc.state==="angry"){
+  npc.speed=0;npc.t-=dt;npcFace(px,pz,dt*3);
+  if(npc.t<=0){npc.anger=0;
+   npcSay("Bueno, ya se me pasó. Somos hermanos.");npcDecide();}
+  return;}
  const dPlayer=Math.hypot(px-npc.x,pz-npc.z);
  if(npc.sayT<=0){npc.sayT=48+Math.random()*30;
   if(dPlayer<8)npcLine(dPlayer<3.2?"cerca":"casa");}
@@ -2574,6 +2614,9 @@ function drawNPC(t){
    el=[.4,shY-.28,.3];ha=[.16,shY+.08+Math.sin(t*5)*.05,.34];}
   else if((npc.state==="cook"||npc.state==="wingsFry")&&side>0){
    el=[.38,shY-.34,.3];ha=[.2,shY-.44+Math.sin(t*7)*.04,.55];}
+  else if(npc.state==="angry"){
+   el=[side*.34,shY-.34,.24];
+   ha=[-side*.22,shY-.2,.34];}
   else if(npc.state==="gatoJuan"&&side>0){
    el=[.4,shY-.08,.3];ha=[.3,shY+.02,.68];}
   else if(pet&&side>0){
