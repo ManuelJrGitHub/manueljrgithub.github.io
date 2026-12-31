@@ -1239,7 +1239,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v27";
+const VERSION="v28";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0,baseY=0;
 let pyOff=0,vy=0,runToggle=false;
@@ -1660,13 +1660,14 @@ function drawCat(now){
  const bob=walking?Math.abs(Math.sin(cat.phase))*.05:
    Math.sin(now*2.2)*.014-stretchK*.05;          // respiración/estirón
  const sleep=cat.state==="sleep",sit=cat.state==="sit"||cat.state==="groom";
- const bodyY=cat.y+(sleep?.17:sit?.3:.36)+bob;
+ const biped=cat.state==="gatoJuan";
+ const bodyY=cat.y+(sleep?.17:sit?.3:biped?.52:.36)+bob;
  const cs=Math.cos(cat.ry),sn=Math.sin(cat.ry);
  const L=(lx,ly,lz)=>[cat.x+lx*cs+lz*sn,ly,cat.z-lx*sn+lz*cs];
  let p;
  // Cuerpo y pecho
  p=L(0,bodyY,0);
- part("sphere",T.fur,p[0],p[1],p[2],cat.ry,sleep?.15:(sit?-.5:stretchK*.35),0,.42,sleep?.3:.4,.72+stretchK*.22);
+ part("sphere",T.fur,p[0],p[1],p[2],cat.ry,sleep?.15:(sit?-.5:biped?-.95:stretchK*.35),0,.42,sleep?.3:.4,.72+stretchK*.22);
  p=L(0,bodyY-.04,.3);
  part("sphere",T.white,p[0],p[1],p[2],cat.ry,0,0,.34,.36,.34);
  // Cabeza con orejas que se mueven, ojos que parpadean
@@ -2376,6 +2377,34 @@ function updateNPC(dt){
    npcWalk(dt,1.9);}
   else{npc.speed=0;npcFace(px,pz,dt);}
   if(npc.t<=0)npcDecide();return;}
+ npc.gatoCd=Math.max(0,(npc.gatoCd||0)-dt);
+ if(npc.state==="gatoJuan"){
+  npc.speed=0;cat.speed=0;
+  npcFace(cat.x,cat.z,dt*4);
+  cat.ry=Math.atan2(npc.x-cat.x,npc.z-cat.z);
+  npc.t-=dt;
+  if(npc.t<=0){
+   npc.gatoN=(npc.gatoN||0)+1;
+   const total=npc.gatoTotal||6;
+   const b=document.getElementById("bubble");
+   if(npc.gatoN%2===1){
+    b.textContent="Juan Alejandro: "+"¡Gato! ".repeat(Math.min(3,total)).trim();
+    b.style.opacity=1;meow();}
+   else{
+    b.textContent="🐱 Gato: "+"¡Juan! ".repeat(Math.min(3,total)).trim();
+    b.style.opacity=1;meow();}
+   npc.t=.85;
+   if(npc.gatoN>=total*2){
+    b.style.opacity=0;cat.state="idle";cat.t=1;
+    npc.gatoCd=180+Math.random()*240;npcDecide();}}
+  return;}
+ if(npc.gatoCd<=0&&Math.hypot(cat.x-npc.x,cat.z-npc.z)<3.2&&
+    Math.random()<dt*.012){
+  npc.state="gatoJuan";npc.t=.4;npc.gatoN=0;
+  npc.gatoTotal=5+Math.floor(Math.random()*6);
+  cat.state="gatoJuan";cat.speed=0;cat.queue=[];
+  npcSay("¡Gato! ¡Gato!");
+  return;}
  if(npc.state==="pet"){
   const dc=Math.hypot(cat.x-npc.x,cat.z-npc.z);
   if(dc>1.1){npc.tx=cat.x;npc.tz=cat.z;npcWalk(dt,1.6);}
@@ -2545,6 +2574,8 @@ function drawNPC(t){
    el=[.4,shY-.28,.3];ha=[.16,shY+.08+Math.sin(t*5)*.05,.34];}
   else if((npc.state==="cook"||npc.state==="wingsFry")&&side>0){
    el=[.38,shY-.34,.3];ha=[.2,shY-.44+Math.sin(t*7)*.04,.55];}
+  else if(npc.state==="gatoJuan"&&side>0){
+   el=[.4,shY-.08,.3];ha=[.3,shY+.02,.68];}
   else if(pet&&side>0){
    el=[.36,1.05+bob,.3];
    ha=[.2,.72+Math.sin(t*6)*.07,.55];}
