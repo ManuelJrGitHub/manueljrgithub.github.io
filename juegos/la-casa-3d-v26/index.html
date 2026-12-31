@@ -88,6 +88,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#171008;font-family:sy
 button,.pill{box-shadow:0 4px 14px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -3px 8px rgba(0,0,0,.35);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.35)!important}
 button:active{transform:scale(.94);filter:brightness(1.25)}
 .pill{background:linear-gradient(145deg,rgba(60,40,20,.82),rgba(20,14,8,.82))!important}
+.difBtn{padding:9px 13px;border-radius:999px;background:rgba(30,10,10,.85);color:#ffd9cc;font-weight:800}
+.difBtn.sel{background:#b91c1c;color:#fff;box-shadow:0 0 18px rgba(255,40,20,.8)}
+.menuCard{background:radial-gradient(circle at 50% 18%,rgba(120,20,15,.92),rgba(8,4,6,.96) 70%)!important}
 </style></head><body>
 <canvas id="gl"></canvas>
 <div class="hud" id="top"><div class="pill" id="room">🏠 La Casa 3D</div><div class="pill" id="noche">🌙 Noche 1/5</div></div>
@@ -113,7 +116,13 @@ button:active{transform:scale(.94);filter:brightness(1.25)}
 <button id="inv" style="display:none">↔ Invertir mirada</button>
 <div id="ver"></div>
 <div class="overlay" id="start"><div class="card menuCard">
-<h1>🏠 La Casa 3D</h1>
+<div style="font-size:74px;line-height:1;text-shadow:0 0 34px rgba(255,60,40,.75)">🧔🏽‍♂️</div>
+<h1 style="color:#ffb199;text-shadow:0 0 22px rgba(255,40,20,.65)">🏠 La Casa 3D</h1>
+<div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:10px 0">
+<button class="difBtn" data-d="facil">😌 Fácil</button>
+<button class="difBtn" data-d="normal">😐 Normal</button>
+<button class="difBtn" data-d="dificil">😤 Difícil</button>
+<button class="difBtn" data-d="pesadilla">💀 Pesadilla</button></div>
 <p class="menuSub">La casa de Jose, con Juan Alejandro, el gato,<br>el Xbox, la granja y las alitas. 🍗</p>
 <p id="err"></p>
 <button class="menuBtn" id="play">▶ &nbsp;JUGAR</button>
@@ -1300,7 +1309,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v96";
+const VERSION="v97";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0,baseY=0;
 let pyOff=0,vy=0,runToggle=false;
@@ -1484,7 +1493,7 @@ runBtn.addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation()
  runToggle=!runToggle;runBtn.classList.toggle("on",runToggle);});
 document.getElementById("jump").addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();doJump();});
 function update(dt){
- window.playing=playing;window.px=px;window.pz=pz;window.npc=npc;window._moving=Math.abs(joy.x)+Math.abs(joy.y)>0.15;
+ window.playing=playing;window.px=px;window.pz=pz;window.npc=npc;window._moving=Math.abs(joy.x)+Math.abs(joy.y)>0.15;if(window._trapped){joy.x=0;joy.y=0;}
  if(paused)return;
  window._noche=window._noche||1;
  if(playing&&npc.state!=="chase"&&npc.state!=="carry"&&(npc.anger||0)<2.5){npc.anger=2.6;}
@@ -2765,7 +2774,7 @@ function npcFace(tx,tz,dt){
  while(diff>Math.PI)diff-=Math.PI*2;
  while(diff<-Math.PI)diff+=Math.PI*2;
  npc.ry+=diff*Math.min(1,dt*5);}
-function npcWalk(dt,sp){
+function npcWalk(dt,sp){sp*=window._difSpeed?window._difSpeed():1;
  npcFace(npc.tx,npc.tz,dt*1.6);
  npc.speed=sp;
  const ox=npc.x,oz=npc.z;
@@ -2825,7 +2834,7 @@ function drawJuanModel(){
  const lean=walking?.1:(dance?Math.sin(tt*3.5)*.12:Math.sin(tt*1.1)*.02);
  const squash=walking?1+Math.sin(npc.phase*2)*.035:(dance?1+Math.sin(tt*14)*.05:1+Math.sin(tt*2.2)*.012);
  const spin=dance?Math.sin(tt*3.5)*.7:0;
- const m=matTRS(npc.x,(npc.y||0)+bob,npc.z,npc.ry+spin,lean,rock,2-squash>1.06?1.03:1,squash,1);
+ const fat=window._dif==="pesadilla"?1.65:1;const m=matTRS(npc.x,(npc.y||0)+bob,npc.z,npc.ry+spin,lean,rock,fat,squash,fat);
  gl.uniformMatrix4fv(loc.model,false,m);
  gl.uniformMatrix4fv(loc.mvp,false,multiply(curVP,m));
  gl.uniform1f(loc.uPhase,npc.phase);gl.uniform1f(loc.uWalk,walking?1:(dance?0.7:0));
@@ -3191,5 +3200,26 @@ setInterval(()=>{try{if(!window.playing)return;
 }catch(e){}},120);
 document.addEventListener("pointerdown",()=>ctx(),{once:false});
 })();
+</script>
+<button id="btnEscape" style="display:none;position:fixed;left:50%;bottom:24%;transform:translateX(-50%);z-index:40;padding:18px 26px;border-radius:18px;background:#b91c1c;color:#fff;font-weight:900;font-size:19px">🪤 ¡PICA PARA SALIR! 0/8</button>
+<script>
+window._dif=localStorage.getItem("dif")||"normal";
+document.querySelectorAll(".difBtn").forEach(b=>{if(b.dataset.d===window._dif)b.classList.add("sel");
+ b.onclick=()=>{window._dif=b.dataset.d;localStorage.setItem("dif",window._dif);
+ document.querySelectorAll(".difBtn").forEach(x=>x.classList.toggle("sel",x===b));};});
+window._difSpeed=()=>({facil:.55,normal:1,dificil:1.35,pesadilla:1.7}[window._dif]||1);
+let traps=[],trapTimer=0,esc=0;
+setInterval(()=>{try{if(!window.playing)return;
+ if((window._dif==="dificil"||window._dif==="pesadilla")&&window.npc){
+  trapTimer+=1;
+  if(trapTimer>18){trapTimer=0;traps.push({x:npc.x,z:npc.z});
+   if(window._creak)window._creak();}
+  for(const t of traps){if(Math.hypot(px-t.x,pz-t.z)<0.55&&!window._trapped){
+   window._trapped=true;esc=0;const b=document.getElementById("btnEscape");
+   b.style.display="block";b.textContent="🪤 ¡PICA PARA SALIR! 0/8";}}}
+}catch(e){}},1000);
+document.getElementById("btnEscape").onclick=()=>{esc++;
+ const b=document.getElementById("btnEscape");b.textContent="🪤 ¡PICA PARA SALIR! "+esc+"/8";
+ if(esc>=8){window._trapped=false;b.style.display="none";traps=[];}};
 </script>
 </body></html>
