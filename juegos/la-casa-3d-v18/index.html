@@ -192,7 +192,7 @@ function buildAtlas(){
  const tile=(i,fn)=>{g.save();g.translate((i%8)*S*2,Math.floor(i/8)*S*2);g.scale(2,2);
    g.beginPath();g.rect(0,0,S,S);g.clip();fn();
    // grano fino y viñeta para que la textura no se vea plana
-   for(let k=0;k<3200;k++){g.fillStyle=k%2?"rgba(0,0,0,.07)":"rgba(255,255,255,.07)";
+   for(let k=0;k<6500;k++){g.fillStyle=k%2?"rgba(0,0,0,.1)":"rgba(255,255,255,.1)";
      g.fillRect(Math.random()*S,Math.random()*S,.8,.8);}
    for(let k=0;k<90;k++){g.strokeStyle=k%2?"rgba(0,0,0,.06)":"rgba(255,255,255,.06)";
      g.beginPath();const x=Math.random()*S,y=Math.random()*S;
@@ -205,7 +205,7 @@ function buildAtlas(){
    g.fillStyle=dark?"rgba(60,40,20,"+(Math.random()*a)+")":"rgba(255,255,255,"+(Math.random()*a)+")";
    g.fillRect(Math.random()*S,Math.random()*S,2,2);}};
  const wood=(base,dark,light)=>{fill(base);
-   for(let i=0;i<26;i++){g.strokeStyle=i%3?dark:light;g.globalAlpha=.25+Math.random()*.3;
+   for(let i=0;i<60;i++){g.strokeStyle=i%3?dark:light;g.globalAlpha=.25+Math.random()*.3;
      g.lineWidth=1+Math.random()*2.4;g.beginPath();const y=Math.random()*S;g.moveTo(0,y);
      g.bezierCurveTo(40,y+6-Math.random()*12,90,y+6-Math.random()*12,S,y+4-Math.random()*8);g.stroke();}
    g.globalAlpha=1;for(let i=0;i<3;i++){g.strokeStyle=dark;g.globalAlpha=.5;g.beginPath();
@@ -1103,15 +1103,15 @@ vec3 lamp(vec3 N,vec3 V,vec3 pos,vec3 tint,float power){
 void main(){vec4 base=texture2D(tex,vUv);
 vec3 N=normalize(vN);
 vec3 V=normalize(camPos-vW);
-vec3 sunDir=normalize(vec3(0.62,0.78,0.42));
+vec3 sunDir=normalize(vec3(0.78,0.34,0.45));
 float sun=max(dot(N,sunDir),0.0);
 float wrap=max((dot(N,sunDir)+0.45)/1.45,0.0);
 vec3 hemi=mix(vec3(0.36,0.30,0.24),vec3(0.58,0.66,0.80),N.y*0.5+0.5);
 vec3 H=normalize(sunDir+V);
-float spec=pow(max(dot(N,H),0.0),42.0)*0.28*sun;
+float spec=pow(max(dot(N,H),0.0),64.0)*0.55*sun;
 float bounce=max(dot(N,vec3(-0.62,0.25,-0.42)),0.0)*0.16;
 vec3 light=hemi*0.72+vec3(1.05,0.88,0.66)*(sun*1.05+wrap*0.22)
-  +vec3(1.0,0.85,0.62)*bounce+spec;
+  +vec3(1.0,0.72,0.42)*bounce+vec3(1.0,0.8,0.55)*spec;
 vec3 col=base.rgb*vC*light+glow*vec3(1.0,0.82,0.25);
 float fog=smoothstep(22.0,55.0,vD);
 col=mix(col,vec3(0.72,0.85,0.94),fog*0.6);
@@ -1239,7 +1239,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v22";
+const VERSION="v23";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0,baseY=0;
 let pyOff=0,vy=0,runToggle=false;
@@ -1888,7 +1888,13 @@ function drawDynamic(t){
   part("sphere",T.teal,11.15,.95,8.27,0,0,0,.05,.05,.03);}
  // Sol entrando por ventanas: manchas cálidas y polvo flotando
  for(const[wx,wz]of[[4,2.6],[12,2.6],[20,2.6],[27,2.6],[4,17.4],[21,17.4]]){
-  part("box",T.yellow,wx+.7,.035,wz+(wz<10?1.1:-1.1),.5,0,0,1.7,.012,2.3);}
+  const dir=wz<10?1:-1;
+  part("box",T.yellow,wx+1.1,.035,wz+dir*1.7,.55,0,0,2.1,.012,3.4);
+  // Rayos de sol de la tarde entrando inclinados por la ventana
+  for(let r=0;r<3;r++)
+   part("box",T.cream,wx+.55+r*.5,1.55,wz+dir*1.15,.5,dir*.62,0,.3,.02,3.1);
+  // Reflejo dorado en el piso
+  part("box",T.white,wx+1.15,.045,wz+dir*1.75,.55,0,0,1.5,.008,2.6);}
  for(let i=0;i<26;i++){
   const dx=2+((i*73)%27)+Math.sin(t*.4+i)*.25;
   const dz=2+((i*41)%15)+Math.cos(t*.3+i*1.7)*.25;
