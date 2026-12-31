@@ -16,4 +16,4 @@ La tarjeta del juego aparecerá automáticamente en la sección **Mis juegos**, 
 
 ## Juegos publicados
 
-- **La Casa 3D** (`juegos/la-casa-3d/`): recorre la casa en primera persona y encuentra las 6 estrellas. Funciona en celular (vertical u horizontal) y en computadora.
+- **La Casa 3D · v18** (`juegos/la-casa-3d/`): versión v18. Mi casa en videojuego en primera persona con luz solar realista: dos pisos, patio y granja, gato con mente propia, Juan Alejandro con voz realista que juega en su Xbox Series S, freidora de aire con alitas, menú con confirmación y pausa con Esc o botón. Encuentra las 6 estrellas. Celular (vertical u horizontal) y computadora.
