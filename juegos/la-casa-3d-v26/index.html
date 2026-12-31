@@ -1278,7 +1278,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v74";
+const VERSION="v75";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0,baseY=0;
 let pyOff=0,vy=0,runToggle=false;
@@ -3130,7 +3130,7 @@ document.getElementById("jblBtn").addEventListener("click",()=>{
 <div style="padding:10px;background:#7c3aed;font-weight:700;display:flex;justify-content:space-between"><span>💬 Juan IA</span><button id="cerrarChat" style="background:none;border:0;color:#fff;font-size:18px">✕</button></div>
 <div id="historial" style="flex:1;overflow-y:auto;padding:10px;font-size:14px;line-height:1.4"></div>
 <div style="display:flex;gap:6px;padding:8px"><input id="msgJuan" placeholder="Escríbele a Juan..." style="flex:1;padding:10px;border-radius:10px;border:0"><button id="enviarJuan" style="padding:10px 14px;border-radius:10px;border:0;background:#7c3aed;color:#fff;font-weight:700">Enviar</button></div></div>
-<button id="btnIA" style="position:fixed;right:12px;bottom:150px;z-index:30;padding:10px 14px;border-radius:999px;border:0;background:#7c3aed;color:#fff;font-weight:700">💬 Hablar con Juan IA</button>
+<button id="btnIA" style="position:fixed;right:12px;bottom:175px;z-index:30;padding:10px 14px;border-radius:999px;border:0;background:#7c3aed;color:#fff;font-weight:700">💬 Hablar con Juan IA</button>
 <script>
 const chat=document.getElementById("chatJuan"),hist=document.getElementById("historial"),inp=document.getElementById("msgJuan");
 document.getElementById("btnIA").onclick=()=>{chat.style.display="flex";inp.focus();};
