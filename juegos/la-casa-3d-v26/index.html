@@ -90,6 +90,10 @@ html,body{margin:0;height:100%;overflow:hidden;background:#171008;font-family:sy
 <div class="hud" id="top"><div class="pill" id="room">🏠 La Casa 3D</div><div class="pill" id="stars">⭐ 0/6</div></div>
 <canvas id="mini" width="208" height="128"></canvas>
 <div class="hud" id="label"></div>
+<div id="rotateBlock" style="position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;background:#171008;color:#fff;text-align:center;padding:24px">
+ <div><div style="font-size:64px">📱↻</div>
+ <h2 style="margin:12px 0 6px">Gira tu celular</h2>
+ <p style="opacity:.85;margin:0">La Casa 3D se juega en <b>horizontal</b>.</p></div></div>
 <div id="cross"><i></i></div>
 <div id="bubble"></div>
 <button id="voice">🔊 Voz</button>
@@ -1243,7 +1247,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v32.2";
+const VERSION="v33";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0,baseY=0;
 let pyOff=0,vy=0,runToggle=false;
@@ -1301,6 +1305,13 @@ function resize(){
  if(cv.width!==nw||cv.height!==nh){cv.width=nw;cv.height=nh;}
  if(gl)gl.viewport(0,0,cv.width,cv.height);}
 addEventListener("resize",resize);
+function checkOrientation(){
+ const portrait=innerHeight>innerWidth;
+ document.getElementById("rotateBlock").style.display=portrait?"flex":"none";
+ if(portrait)resize();}
+addEventListener("resize",checkOrientation);
+addEventListener("orientationchange",()=>setTimeout(checkOrientation,150));
+setInterval(checkOrientation,600);checkOrientation();
 addEventListener("orientationchange",()=>{
  resize();setTimeout(resize,120);setTimeout(resize,400);setTimeout(resize,900);});
 if(window.visualViewport)visualViewport.addEventListener("resize",resize);
