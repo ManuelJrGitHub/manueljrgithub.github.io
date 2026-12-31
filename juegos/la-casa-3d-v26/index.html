@@ -1278,7 +1278,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v72";
+const VERSION="v73";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0,baseY=0;
 let pyOff=0,vy=0,runToggle=false;
@@ -3136,6 +3136,7 @@ function burbuja(quien,txt){const d=document.createElement("div");d.style.margin
 async function enviar(){const m=inp.value.trim();if(!m)return;inp.value="";burbuja("Jose",m);burbuja("Juan","pensando...");
  try{const r=await fetch("https://manueljrgithubgithubio.vercel.app/api/juan",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mensaje:m,soloTexto:true})});
  const d=await r.json();hist.lastChild.innerHTML="<b>Juan:</b> "+d.texto;hist.scrollTop=hist.scrollHeight;
+ fetch("https://manueljrgithubgithubio.vercel.app/api/juan",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mensaje:d.texto,soloVoz:true})}).then(r=>r.json()).then(v=>{if(v.audio){const bin=atob(v.audio);const buf=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)buf[i]=bin.charCodeAt(i);const ctx=new AudioContext();const ab=ctx.createBuffer(1,buf.length/2,24000);const ch=ab.getChannelData(0);const dv=new DataView(buf.buffer);for(let i=0;i<ch.length;i++)ch[i]=dv.getInt16(i*2,true)/32768;const src=ctx.createBufferSource();src.buffer=ab;src.connect(ctx.destination);src.start();}}).catch(()=>{});
  if(d.audio){const bin=atob(d.audio);const buf=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)buf[i]=bin.charCodeAt(i);const ctx=new AudioContext();const ab=ctx.createBuffer(1,buf.length/2,24000);const ch=ab.getChannelData(0);const dv=new DataView(buf.buffer);for(let i=0;i<ch.length;i++)ch[i]=dv.getInt16(i*2,true)/32768;const src=ctx.createBufferSource();src.buffer=ab;src.connect(ctx.destination);src.start();}
  }catch(e){hist.lastChild.innerHTML="<b>Juan:</b> no te oí, hermano, intenta otra vez.";}}
 document.getElementById("enviarJuan").onclick=enviar;
