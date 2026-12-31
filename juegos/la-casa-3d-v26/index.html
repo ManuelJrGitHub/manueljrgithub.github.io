@@ -1248,7 +1248,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v35";
+const VERSION="v36";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0,baseY=0;
 let pyOff=0,vy=0,runToggle=false;
@@ -1316,10 +1316,10 @@ setInterval(checkOrientation,600);checkOrientation();
 document.getElementById("forceLand").addEventListener("click",async()=>{
  try{await document.documentElement.requestFullscreen();
   if(screen.orientation&&screen.orientation.lock)
-   await screen.orientation.lock("landscape");}catch(_){}
+   }catch(_){}
  resize();setTimeout(checkOrientation,300);});
 addEventListener("orientationchange",()=>{
- resize();setTimeout(resize,120);setTimeout(resize,400);setTimeout(resize,900);});
+ [350,700,1200,2000].forEach(ms=>setTimeout(()=>{resize();render(performance.now()/1000);},ms));});
 if(window.visualViewport)visualViewport.addEventListener("resize",resize);
 document.addEventListener("fullscreenchange",()=>{
  resize();setTimeout(resize,200);setTimeout(resize,600);});
@@ -2788,7 +2788,7 @@ document.getElementById("confirmNo").addEventListener("click",()=>{
 function startGame(){
  try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()
   .then(()=>{if(screen.orientation&&screen.orientation.lock)
-   screen.orientation.lock("landscape").catch(()=>{});})
+   })
   .catch(()=>{});}catch(_){}
  setTimeout(resize,300);setTimeout(resize,800);
  document.getElementById("start").classList.add("hidden");
