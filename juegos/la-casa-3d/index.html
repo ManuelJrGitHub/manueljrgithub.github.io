@@ -132,6 +132,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#171008;font-family:sy
 <p>Recorriste toda la casa, hermano. Huss huss huss, sin cesar. 😄</p>
 <button class="btn" id="again">↻ Jugar otra vez</button>
 </div></div>
+<script src="voces.js"></script>
 <script>
   // cache-bust: evitar quedarse en una versión vieja guardada
   if (!location.search.includes("v=") && !sessionStorage.getItem("gameFresh")) {
@@ -1231,7 +1232,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v20";
+const VERSION="v21";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0,baseY=0;
 let pyOff=0,vy=0,runToggle=false;
@@ -2193,6 +2194,15 @@ function deviceSpeak(text){
    speechSynthesis.speak(u);});
  }catch(_){}}
 const SAYQ={queue:[],busy:false,history:[],lastAt:0};
+function recordedSpeak(text){
+ return new Promise(resolve=>{
+  try{
+   const a=new Audio(NPC_VOICES[text]);
+   npc.talkT=Math.max(2,text.length*.07);
+   a.onended=resolve;a.onerror=resolve;
+   a.play().catch(resolve);
+   setTimeout(resolve,12000);
+  }catch(_){resolve();}});}
 async function processSayQueue(){
  if(SAYQ.busy)return;
  SAYQ.busy=true;
@@ -2205,7 +2215,8 @@ async function processSayQueue(){
   b.textContent="Juan Alejandro: "+text;b.style.opacity=1;
   const dur=npc.muted?1800:Math.max(2200,text.length*78);
   if(!npc.muted){
-   if(KOKORO.ready)await kokoroSpeak(text);
+   if(window.NPC_VOICES&&NPC_VOICES[text])await recordedSpeak(text);
+   else if(KOKORO.ready)await kokoroSpeak(text);
    else{deviceSpeak(text);
     await new Promise(r=>setTimeout(r,dur));}}
   else await new Promise(r=>setTimeout(r,dur));
