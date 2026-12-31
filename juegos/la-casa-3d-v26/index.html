@@ -1177,7 +1177,7 @@ light+=lamp(N,V,vec3(11.0,2.6,8.0),vec3(1.0,0.62,0.30),1.1)
   +lamp(N,V,vec3(14.0,2.6,14.0),vec3(1.0,0.66,0.36),0.7);
 vec3 toF=vW-camPos;float fd=length(toF);
 float cone=smoothstep(0.72,0.95,dot(toF/max(fd,0.001),camDir));
-float flash=cone*uFlash*3.4/(1.0+0.035*fd*fd);
+float flash=cone*uFlash*1.7/(1.0+0.05*fd*fd);
 light=light*0.10+vec3(1.0,0.92,0.78)*flash+vec3(0.05,0.06,0.10);
 float ao=mix(0.72,1.0,smoothstep(0.0,0.55,vW.y));
 vec3 col=base.rgb*vC*light*ao+glow*vec3(1.0,0.82,0.25);
@@ -1309,7 +1309,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v100";
+const VERSION="v101";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0,baseY=0;
 let pyOff=0,vy=0,runToggle=false;
@@ -1503,7 +1503,7 @@ function update(dt){
      if(window._noche>5){window._banner("¡Escapaste de la casa! 🏆");window._noche=1;}
      else window._banner("Juan te atrapó 😱 🌙 Noche "+window._noche+" de 5");
      document.getElementById("noche").textContent="🌙 Noche "+window._noche+"/5";
-     px=4;pz=16.5;baseY=0;npc.x=12.5;npc.z=7.5;npc.state="idle";npc.t=3;}}
+     px=4;pz=16.5;baseY=0;pitch=0;yaw=0;npc.x=12.5;npc.z=7.5;npc.state="idle";npc.t=3;}}
  {const d=Math.hypot(px-npc.x,pz-npc.z);if(d<0.58&&Math.abs(baseY-(npc.y||0))<1.2&&d>0.001){npc.x=px-(px-npc.x)/d*0.58;npc.z=pz-(pz-npc.z)/d*0.58;if(stairY(npc.x,npc.z)===null)resolveCircle(npc,.30,false);}}
  if(!playing)return;
  updatePhysics(dt);
@@ -2485,7 +2485,7 @@ async function processSayQueue(){
 window._juanSrc=null;window.playJuanVoice=function(b64){return new Promise(res=>{try{if(window._juanSrc){try{window._juanSrc.stop()}catch(e){}}const bin=atob(b64);const buf=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)buf[i]=bin.charCodeAt(i);const ctx=window._juanCtx||(window._juanCtx=new AudioContext());ctx.resume();const ab=ctx.createBuffer(1,buf.length/2,24000);const ch=ab.getChannelData(0);const dv=new DataView(buf.buffer);for(let i=0;i<ch.length;i++)ch[i]=dv.getInt16(i*2,true)/32768;const src=ctx.createBufferSource();src.buffer=ab;src.connect(ctx.destination);window._juanSrc=src;src.onended=()=>res();src.start();setTimeout(res,ab.duration*1000+300);}catch(e){res()}})};
 let npcIAbusy=false;
 async function npcSay(text,priority){
- if(window.GRANNY_VOICES&&GRANNY_VOICES[text]){try{const a=new Audio(GRANNY_VOICES[text]);a.play();}catch(e){}return;}
+ if(window.GRANNY_VOICES&&GRANNY_VOICES[text]){try{if(window._grannyAudio){window._grannyAudio.pause();}const a=new Audio(GRANNY_VOICES[text]);window._grannyAudio=a;a.play();}catch(e){}return;}
  if(npcIAbusy&&!priority)return;
  npcIAbusy=true;
  try{
@@ -3109,7 +3109,7 @@ function openPause(){
  document.getElementById("pause").classList.remove("hidden");}
 document.getElementById("pauseBtn").addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();openPause();});
 let shoutCount=0,shoutReset=0;
-function shoutJuan(){
+function shoutJuan(){if(window._makeNoise)window._makeNoise(px,pz,2);
  shoutCount++;shoutReset=performance.now()+20000;
  try{const v=window.NPC_VOICES&&NPC_VOICES[shoutCount%2?"¡Juan!":"¡Juaaan!"];
   if(v){const a=new Audio(v);a.volume=.9;a.play().catch(()=>{});}}catch(_){}
@@ -3166,7 +3166,7 @@ document.getElementById("voice").addEventListener("click",e=>{
  else npcSay("¡Aquí sigo, hermano!");});
 document.getElementById("again").addEventListener("click",()=>{
  px=4;pz=16.5;yaw=0;pitch=0;found=0;baseY=0;
- npc.x=4.9;npc.z=13.6;npc.y=0;npc.floorY=0;npc.ry=.15;npc.queue=[];npc.state="idle";npc.t=3;npc.farT=0;npc.greeted=false;
+ npc.x=12.5;npc.z=7.5;npc.y=0;npc.floorY=0;npc.ry=.15;npc.queue=[];npc.state="idle";window._catchCd=performance.now()+15000;npc.t=3;npc.farT=0;npc.greeted=false;
  for(const s of STARS)s.taken=false;
  
  document.getElementById("win").classList.add("hidden");playing=true;});
@@ -3197,7 +3197,10 @@ setInterval(()=>{try{if(!window.playing)return;
  const now=performance.now();
  if(window._moving&&now-lastStep>380){lastStep=now;thump(0.05,90);}
  const d=Math.hypot((window.px||0)-(window.npc?npc.x:99),(window.pz||0)-(window.npc?npc.z:99));
- if(d<9&&now-lastNpc>520){lastNpc=now;thump(Math.max(0.008,0.07-d*0.007),70);}
+ const moved=window.npc?Math.hypot(npc.x-(window._npcPx??npc.x),npc.z-(window._npcPz??npc.z)):0;
+ if(window.npc){window._npcPx=npc.x;window._npcPz=npc.z;}
+ const boom=window._dif==="pesadilla"?2.2:1;
+ if(moved>0.01&&d<11&&now-lastNpc>(window._dif==="pesadilla"?620:520)){lastNpc=now;thump(Math.max(0.008,0.075-d*0.006)*boom,window._dif==="pesadilla"?48:70);}
 }catch(e){}},120);
 document.addEventListener("pointerdown",()=>ctx(),{once:false});
 })();
@@ -3226,20 +3229,40 @@ document.getElementById("btnEscape").onclick=()=>{esc++;
 <div id="banner" style="display:none;position:fixed;left:50%;top:22%;transform:translateX(-50%);z-index:50;background:rgba(20,5,5,.92);color:#ffd9cc;padding:18px 26px;border-radius:18px;font-weight:900;font-size:21px;text-align:center;box-shadow:0 0 30px rgba(255,40,20,.55)"></div>
 <script>window._banner=function(t){const b=document.getElementById("banner");b.textContent=t;b.style.display="block";setTimeout(()=>b.style.display="none",3500);};</script>
 <script>
+window._grannyMode="patrol";window._noise=null;window._lastSeen=null;
+window._makeNoise=function(x,z,fuerza){window._noise={x:x,z:z,f:fuerza||1,t:Date.now()};};
 setInterval(()=>{try{if(!window.playing||!window.npc)return;
  const d=Math.hypot(px-npc.x,pz-npc.z);
- const frases=["¿Jose? ¿Dónde estás, hermano?","Te voy a encontrar, Jose.","Voy a revisar la cocina.","Ahora voy a la sala.","Voy al patio a buscarte.","¿Estás en el baño?","Pon atención a mis pasos."];
- if(d<7&&npc.state!=="chase"){npc.state="chase";npcSay("¡Ahí estás! Ven acá.",true);}
- else if(d>=7&&npc.state==="chase"){npc.state="follow";npc.t=10;npcSay("Se me perdió... ¿a dónde se fue?",true);}
- else if(Math.random()<0.10)npcSay(frases[Math.floor(Math.random()*frases.length)]);
-}catch(e){}},4000);
+ const sameFloor=Math.abs((window.baseY||0)-(npc.y||0))<1.6;
+ const frases=["¿Jose? ¿Dónde estás, hermano?","Te voy a encontrar, Jose.","Voy a revisar la cocina.","Ahora voy a la sala.","Voy al patio a buscarte.","¿Estás en el baño?","Pon atención a mis pasos.","Voy a dar una vuelta por la casa.","La casa es mía de noche.","Camina despacio, Jose."];
+ const goTo=(x,z,state)=>{npc.queue=npcRoute(x,z);npc.queue.push({x:x,z:z});
+   const f=npc.queue.shift();if(f){npc.tx=f.x;npc.tz=f.z;npc.state=state||"walk";}};
+ if(sameFloor&&d<6.5){
+   if(window._grannyMode!=="chase")npcSay("¡Ahí estás! Ven acá.",true);
+   window._grannyMode="chase";window._lastSeen={x:px,z:pz,t:Date.now()};
+   npc.state="chase";
+ }else if(window._grannyMode==="chase"){
+   window._grannyMode="search";
+   npcSay("Se me perdió... ¿a dónde se fue?",true);
+   if(window._lastSeen)goTo(window._lastSeen.x,window._lastSeen.z,"walk");
+ }else if(window._noise&&Date.now()-window._noise.t<12000){
+   const n=window._noise;window._noise=null;window._grannyMode="investigate";
+   npcSay("¿Ese ruido qué fue?",true);goTo(n.x,n.z,"walk");
+ }else if(npc.state==="idle"||npc.state==="wave"){
+   window._grannyMode="patrol";
+   const pts=[[11,8.2],[22.5,7.5],[14,14],[8,23.5],[4,13],[24,15],[27,14],[18,5]];
+   const t=pts[Math.floor(Math.random()*pts.length)];goTo(t[0],t[1],"walk");
+   if(Math.random()<0.35)npcSay(frases[Math.floor(Math.random()*frases.length)]);
+ }
+ if(window._moving&&window.runToggle&&d<10)window._makeNoise(px,pz,1);
+}catch(e){}},1500);
 </script>
-<div id="llaveHud" style="position:fixed;left:12px;bottom:12px;z-index:30;background:rgba(20,10,5,.8);color:#ffd98a;padding:7px 12px;border-radius:999px;font-weight:800;font-size:13px">🔑 Busca la llave</div>
+<div id="llaveHud" style="position:fixed;left:12px;bottom:44px;z-index:30;background:rgba(20,10,5,.8);color:#ffd98a;padding:7px 12px;border-radius:999px;font-weight:800;font-size:13px">🔑 Busca la llave</div>
 <script>
 (function(){
  const spots=[[11,8.6,"sala"],[22.6,2.4,"cocina"],[14,14,"comedor"],[4,13,"cuarto"],[24,7.5,"cocina"],[18,16,"recámara"],[27,14,"baño"],[5.5,7,"cuarto de Juan"]];
  const s=spots[Math.floor(Math.random()*spots.length)];
- window._key={x:s[0],z:s[1],zona:s[2],got:false};
+ window._key={x:s[0],z:s[1],zona:s[2],got:false,t0:Date.now(),hinted:false};
  const cajones=[[11,8.6],[22.6,2.4],[14,14],[24,7.5],[18,16],[27,14]];
  let cd=0;
  setInterval(()=>{try{if(!window.playing)return;
@@ -3248,14 +3271,18 @@ setInterval(()=>{try{if(!window.playing||!window.npc)return;
     window._key.got=true;hud.textContent="🔑 ¡Tienes la llave! Ve a la puerta del patio";
     window._banner("🔑 ¡Encontraste la llave! Sal por la puerta del patio");
     npcSay("Suelta esa llave.",true);}
+  if(!window._key.got&&!window._key.hinted&&Date.now()-window._key.t0>90000){
+    window._key.hinted=true;hud.textContent="🔑 Pista: busca en "+window._key.zona;}
+  if(!window._key.got&&Math.hypot(px-12.5,pz-19.5)<1.2&&performance.now()>cd){
+    cd=performance.now()+5000;window._banner("🔒 Puerta de salida cerrada. Busca la llave.");}
   if(window._key.got&&Math.hypot(px-12.5,pz-19.5)<1.4){
     window._banner("🏆 ¡Escapaste de la casa, Jose!");
     hud.textContent="🏆 ¡Escapaste!";window._key.got=false;
     const n=spots[Math.floor(Math.random()*spots.length)];
-    window._key={x:n[0],z:n[1],zona:n[2],got:false};}
+    window._key={x:n[0],z:n[1],zona:n[2],got:false,t0:Date.now(),hinted:false};}
   if(performance.now()>cd){for(const c of cajones){
     if(Math.hypot(px-c[0],pz-c[1])<1.2){cd=performance.now()+6000;
-      if(window._creak)window._creak();
+      if(window._creak)window._creak();if(window._makeNoise)window._makeNoise(px,pz,1);
       window._banner(Math.hypot(c[0]-window._key.x,c[1]-window._key.z)<0.1&&!window._key.got?"🗄️ Cajón abierto... ¡aquí hay algo!":"🗄️ Cajón abierto, nada útil.");
       break;}}}
  }catch(e){}},600);
