@@ -1278,7 +1278,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v39";
+const VERSION="v40";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0,baseY=0;
 let pyOff=0,vy=0,runToggle=false;
@@ -2836,6 +2836,8 @@ function render(t){
  if(playing)drawHand(t);}
 let last=performance.now();
 function loop(now){
+ try{loopInner(now);}catch(err){requestAnimationFrame(loop);}}
+function loopInner(now){
  if(cv.clientWidth&&Math.abs(cv.clientWidth-innerWidth)>2)resize();
  if(cv.clientHeight&&Math.abs(cv.clientHeight-innerHeight)>2)resize();
  const dt=Math.min(.05,(now-last)/1000);last=now;
@@ -2880,6 +2882,8 @@ document.getElementById("pauseBtn").addEventListener("click",openPause);
 let shoutCount=0,shoutReset=0;
 function shoutJuan(){
  shoutCount++;shoutReset=performance.now()+20000;
+ try{const v=window.NPC_VOICES&&NPC_VOICES[shoutCount%2?"¡Juan!":"¡Juaaan!"];
+  if(v){const a=new Audio(v);a.volume=.9;a.play().catch(()=>{});}}catch(_){}
  npc.anger=Math.min(5,(npc.anger||0)+(shoutCount>3?.6:.15));
  if(shoutCount===3){npc.state="follow";npc.t=12;
   npcSay("¿Dónde estás? ¡Ya te busco!",true);return;}
