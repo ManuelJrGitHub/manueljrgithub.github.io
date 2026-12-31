@@ -14,6 +14,12 @@ html,body{margin:0;height:100%;overflow:hidden;background:#171008;font-family:sy
  max-width:88vw;opacity:0;transition:opacity .25s}
 #mini{position:fixed;z-index:5;right:12px;top:calc(env(safe-area-inset-top) + 56px);width:104px;height:64px;
  background:rgba(20,12,5,.55);border:1px solid rgba(255,255,255,.3);border-radius:10px;pointer-events:none}
+#act{position:fixed;z-index:6;right:22px;bottom:calc(env(safe-area-inset-bottom) + 34px);
+ width:92px;height:92px;border-radius:50%;border:2px solid rgba(255,255,255,.55);
+ background:rgba(179,84,30,.88);color:#fff;font-weight:800;font-size:15px;touch-action:none;
+ box-shadow:0 8px 22px #0009}
+#act:active{transform:scale(.95)}
+#joy .arr{position:absolute;color:rgba(255,255,255,.75);font-size:15px;pointer-events:none}
 #joy{position:fixed;z-index:6;left:22px;bottom:calc(env(safe-area-inset-bottom) + 26px);width:128px;height:128px;border-radius:50%;
  background:rgba(255,255,255,.10);border:2px solid rgba(255,255,255,.4);touch-action:none}
 #stick{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;border-radius:50%;
@@ -35,14 +41,19 @@ html,body{margin:0;height:100%;overflow:hidden;background:#171008;font-family:sy
 <div class="hud" id="top"><div class="pill" id="room">🏠 La Casa 3D</div><div class="pill" id="stars">⭐ 0/6</div></div>
 <canvas id="mini" width="208" height="128"></canvas>
 <div class="hud" id="label"></div>
-<div id="joy"><div id="stick"></div></div>
+<div id="joy"><span class="arr" style="left:50%;top:5px;transform:translateX(-50%)">▲</span>
+<span class="arr" style="left:50%;bottom:5px;transform:translateX(-50%)">▼</span>
+<span class="arr" style="left:7px;top:50%;transform:translateY(-50%)">◀</span>
+<span class="arr" style="right:7px;top:50%;transform:translateY(-50%)">▶</span>
+<div id="stick"></div></div>
+<button id="act">🚪<br>Abrir</button>
 <div class="overlay" id="start"><div class="card">
 <h1>🏠 La Casa 3D</h1>
 <p>Recorre mi casa real en <b>modelos 3D de verdad</b>: el altar con la Virgen, la sala con su árbol,
 el comedor, la escalera con las bicicletas, la cocina, la recámara y el baño.
 Encuentra las <b>6 estrellas</b> escondidas, una en cada cuarto.</p>
 <p>📱💻 Celular <b>vertical u horizontal</b>: joystick para caminar y arrastra para mirar.<br>
-En computadora: <b>WASD</b> o flechas y arrastra el ratón.</p>
+En computadora: <b>WASD</b> o flechas y arrastra el ratón.<br>🚪 Acércate a una puerta y toca <b>Abrir</b> (o tecla <b>E</b>) para abrirla y cerrarla.</p>
 <p id="err"></p>
 <button class="btn" id="play">▶ Jugar</button>
 </div></div>
@@ -88,10 +99,16 @@ const T={plaster:0,kitchen:1,bath:2,altarGeo:3,woodFloor:4,woodDark:5,woodRed:6,
  tileBrown:25,ceiling:26,black:27,blue:28,yellow:29,pink:30,gray:31,skin:32,teal:33,
  orange:34,purple:35,cream:36,glass:37,rug:38,book:39};
 function buildAtlas(){
- const c=document.createElement("canvas");c.width=c.height=1024;
+ const c=document.createElement("canvas");c.width=c.height=2048;
  const g=c.getContext("2d"),S=128;
- const tile=(i,fn)=>{g.save();g.translate((i%8)*S,Math.floor(i/8)*S);
-   g.beginPath();g.rect(0,0,S,S);g.clip();fn();g.restore();};
+ const tile=(i,fn)=>{g.save();g.translate((i%8)*S*2,Math.floor(i/8)*S*2);g.scale(2,2);
+   g.beginPath();g.rect(0,0,S,S);g.clip();fn();
+   // grano fino y viñeta para que la textura no se vea plana
+   for(let k=0;k<700;k++){g.fillStyle=k%2?"rgba(0,0,0,.05)":"rgba(255,255,255,.05)";
+     g.fillRect(Math.random()*S,Math.random()*S,1.3,1.3);}
+   const vg=g.createRadialGradient(64,64,40,64,64,95);
+   vg.addColorStop(0,"rgba(0,0,0,0)");vg.addColorStop(1,"rgba(40,25,10,.16)");
+   g.fillStyle=vg;g.fillRect(0,0,S,S);g.restore();};
  const fill=col=>{g.fillStyle=col;g.fillRect(0,0,S,S);};
  const noise=(n,a,dark)=>{for(let i=0;i<n;i++){
    g.fillStyle=dark?"rgba(60,40,20,"+(Math.random()*a)+")":"rgba(255,255,255,"+(Math.random()*a)+")";
@@ -583,7 +600,67 @@ function buildFurniture(){
  collide(11.2,17.9,.9,.45);label(11.2,17.6,"Escritorio con monitor");
  kitchen();bedroom();bathroom();
 }
-buildArchitecture();buildFurniture();
+/* Puertas interactuables en los vanos reales del mapa */
+const DOORS=[
+ {x:7.5,z:8.5,name:"Puerta del cuarto inicial",open:false,angle:0},
+ {x:18.5,z:5.5,name:"Puerta de la cocina",open:false,angle:0},
+ {x:18.5,z:14.5,name:"Puerta de la recámara",open:true,angle:-1.85},
+ {x:26.5,z:13.5,name:"Puerta del baño",open:false,angle:0},
+ {x:26.5,z:17.5,name:"Puerta del pasillo",open:false,angle:0}];
+function doorFrames(){
+ for(const d of DOORS){
+  box(d.x,2.32,d.z,.34,.24,1.24,T.woodDark);          // dintel
+  box(d.x,1.12,d.z-.56,.34,2.24,.14,T.woodDark);      // marcos
+  box(d.x,1.12,d.z+.56,.34,2.24,.14,T.woodDark);
+  label(d.x,d.z,d.name);}}
+function extraDetails(){
+ // Cuarto inicial: cubetas, cajas, cables, escoba
+ cyl(2.0,.32,16.6,.3,.64,T.teal,12);cyl(2.75,.28,16.9,.26,.56,T.orange,12);
+ box(5.9,.35,17.9,.9,.7,.9,T.book,.25);box(5.85,.95,17.85,.7,.5,.7,T.cream,-.15);
+ cyl(6.6,1.0,10.2,.03,2.0,T.black,6);cyl(6.45,.75,10.5,.025,1.5,T.black,6);
+ cyl(1.7,.8,12.6,.035,1.6,T.woodDark,8);cone(1.7,.18,12.6,.2,.36,T.yellow,10);
+ // Sala: guirnalda, botas navideñas, reloj, cortinas, ventilador
+ for(let i=0;i<11;i++)sphere(9.2+i*.62,2.72-Math.sin(i/10*Math.PI)*.22,1.12,.07,T.leaves);
+ for(let i=0;i<4;i++){box(10.4+i*1.3,2.28,1.14,.24,.42,.06,[T.red,T.teal,T.pink,T.yellow][i]);
+   box(10.48+i*1.3,2.1,1.14,.3,.14,.06,[T.red,T.teal,T.pink,T.yellow][i]);}
+ disc(17.9,2.3,5,.36,T.white,Math.PI/2);disc(17.88,2.3,5,.3,T.cream,Math.PI/2);
+ box(8.14,2.0,3.4,.07,1.5,.7,T.apples);box(8.14,2.0,7.6,.07,1.5,.7,T.apples);
+ box(8.12,2.0,5.5,.06,1.45,3.2,T.glass);
+ cyl(12.5,2.72,5,.07,.5,T.black,8);
+ for(let i=0;i<4;i++)box(12.5+Math.cos(i*Math.PI/2+.4)*.62,2.5,5+Math.sin(i*Math.PI/2+.4)*.62,
+   1.15,.04,.3,T.woodDark,-i*Math.PI/2-.4);
+ sphere(12.5,2.42,5,.14,T.yellow);
+ cyl(9.0,.35,8.6,.3,.7,T.orange,12);sphere(9.0,1.05,8.6,.45,T.leaves);
+ // Comedor: tapete, frutero extra, cuadros
+ quad([10.2,.02,16.2],[14.8,.02,16.2],[14.8,.02,11.4],[10.2,.02,11.4],[0,1,0],T.rug);
+ box(17.9,1.95,16.5,.07,.9,.7,{front:T.photos,side:T.woodDark});
+ box(17.9,1.95,11.5,.07,.9,.7,{front:T.virgin,side:T.woodDark});
+ // Cocina: llavero, cartel, escurridor con platos, utensilios
+ box(18.14,1.8,8.6,.06,.7,.55,T.woodDark);
+ for(let i=0;i<3;i++){sphere(18.2,1.95-i*.18,8.45+i*.16,.045,T.yellow);}
+ box(18.14,2.25,7.4,.06,.55,.8,{front:T.photos,side:T.woodDark});
+ label(18.6,8.2,"Llavero y cartel de la cocina");
+ box(25.9,1.12,1.6,.9,.08,.6,T.metal);
+ for(let i=0;i<4;i++)cyl(25.62+i*.2,1.32,1.6,.13,.04,T.white,12);
+ cyl(19.2,1.3,2.0,.14,.34,T.teal,10);
+ for(let i=0;i<3;i++)cyl(19.14+i*.07,1.62,2.0,.02,.42,T.woodDark,6);
+ box(29.2,.18,8.9,.7,.36,.5,T.red,.2);sphere(29.2,.48,8.9,.2,T.skin);
+ label(29.2,8.9,"Plato y camita del perro");
+ // Recámara: libros, despertador, ropa, focos del tocador
+ box(22.75,.84,13.2,.34,.07,.26,T.purple,.2);box(22.75,.91,13.2,.3,.07,.24,T.teal,-.1);
+ box(23.45,.86,13.15,.3,.16,.1,T.black);box(23.45,.86,13.21,.24,.11,.02,T.screen);
+ box(24.9,2.02,15.8,.8,.22,.55,T.pink,.15);box(24.85,2.2,15.8,.65,.16,.45,T.teal,-.1);
+ for(let i=0;i<5;i++)sphere(19.05+i*.28,2.32,11.5,.05,T.yellow);
+ // Baño: papel, champús, cepillos, canasta
+ cyl(27.95,.95,11.35,.09,.16,T.white,12);
+ cyl(29.55,1.14,12.65,.06,.26,T.teal,8);cyl(29.72,1.12,12.8,.055,.22,T.pink,8);
+ cyl(29.8,1.08,13.75,.09,.18,T.blue,10);
+ cyl(26.7,.34,15.1,.34,.68,T.fabricPat,12);sphere(26.7,.72,15.1,.3,T.white,.6);
+ // Pasillo: zapatos junto a la puerta
+ for(const dz of[-.14,.14]){box(27.2,.09,18.35+dz,.42,.16,.17,T.red,.1);
+   box(27.75,.09,18.35+dz,.42,.16,.17,T.teal,-.08);}
+}
+buildArchitecture();buildFurniture();doorFrames();extraDetails();
 
 /* ===== Motor WebGL ligero (sin librerías pesadas) ===== */
 const cv=document.getElementById("gl");
@@ -611,7 +688,7 @@ function shader(type,src){const s=gl.createShader(type);
  gl.shaderSource(s,src);gl.compileShader(s);
  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))
    throw new Error(gl.getShaderInfoLog(s));return s;}
-let prog,loc={},staticBuf,staticCount,starBuf;
+let prog,loc={},staticBuf,staticCount,starBuf,doorBuf=null;
 function makeBuffer(pos,nor,uv,col){
  const data=new Float32Array(pos.length+nor.length+uv.length+col.length);
  let o=0;const stride=11;
@@ -642,6 +719,14 @@ function initGL(){
  gl.generateMipmap(gl.TEXTURE_2D);
  gl.uniform1i(loc.tex,0);
  staticBuf=makeBuffer(POS,NOR,UV,COL);staticCount=staticBuf.count;
+ // Modelo de puerta (local: bisagra en el origen, panel hacia +z)
+ POS.length=NOR.length=UV.length=COL.length=0;
+ box(0,1.1,.47,.09,2.2,.94,{front:T.woodRed,side:T.woodDark});
+ box(.06,1.55,.47,.03,.85,.66,T.woodDark);box(-.06,1.55,.47,.03,.85,.66,T.woodDark);
+ box(.06,.55,.47,.03,.75,.66,T.woodDark);box(-.06,.55,.47,.03,.75,.66,T.woodDark);
+ sphere(.11,1.05,.82,.055,T.yellow);sphere(-.11,1.05,.82,.055,T.yellow);
+ cyl(.07,1.05,.82,.025,.12,T.metal,8,"x");
+ doorBuf=makeBuffer(POS,NOR,UV,COL);
  gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);}
 function bindBuf(b){
  gl.bindBuffer(gl.ARRAY_BUFFER,b.buf);
@@ -705,7 +790,16 @@ function blocked(x,z){
  if(isWall(x-r,z-r)||isWall(x+r,z-r)||isWall(x-r,z+r)||isWall(x+r,z+r))return true;
  for(const c of colliders)
    if(x>c[0]-r&&x<c[2]+r&&z>c[1]-r&&z<c[3]+r)return true;
+ for(const d of DOORS)
+   if(Math.abs(d.angle)<0.7&&Math.abs(x-d.x)<.42&&Math.abs(z-d.z)<.62)return true;
  return false;}
+function nearestDoor(){let best=null,bd=2.3;
+ for(const d of DOORS){const dist=Math.hypot(px-d.x,pz-d.z);
+   if(dist<bd){bd=dist;best=d;}}return best;}
+function toggleDoor(){const d=nearestDoor();if(!d||!playing)return;
+ d.open=!d.open;}
+document.getElementById("act").addEventListener("click",toggleDoor);
+addEventListener("keydown",e=>{if(e.code==="KeyE")toggleDoor();});
 function update(dt){
  if(!playing)return;
  let fwd=0,str=0;
@@ -714,13 +808,20 @@ function update(dt){
  if(keys.KeyD)str+=1;if(keys.KeyA)str-=1;
  if(keys.ArrowLeft)yaw-=1.9*dt;
  if(keys.ArrowRight)yaw+=1.9*dt;
- fwd+=-joyY;str+=joyX;
+ // Joystick: arriba = adelante (hacia donde miras), lados = de lado
+ const jx=Math.abs(joyX)<.12?0:joyX, jy=Math.abs(joyY)<.12?0:joyY;
+ fwd+=-jy;str+=jx;
  const m=Math.hypot(fwd,str);
  if(m>0.01){const sp=3.4*dt/Math.max(1,m);
-   const dx=(Math.sin(yaw)*fwd+Math.cos(yaw)*str)*sp;
-   const dz=(-Math.cos(yaw)*fwd+Math.sin(yaw)*str)*sp;
+   const fx=Math.sin(yaw),fz=-Math.cos(yaw);   // adelante de la cámara
+   const rx=Math.cos(yaw),rz=Math.sin(yaw);    // derecha de la cámara
+   const dx=(fx*fwd+rx*str)*sp;
+   const dz=(fz*fwd+rz*str)*sp;
    if(!blocked(px+dx,pz))px+=dx;
    if(!blocked(px,pz+dz))pz+=dz;}
+ // Animación de puertas
+ for(const d of DOORS){const target=d.open?-1.85:0;
+   d.angle+=(target-d.angle)*Math.min(1,dt*7);}
  for(const s of STARS)if(!s.taken&&Math.hypot(px-s.x,pz-s.z)<.85){
    s.taken=true;found++;
    document.getElementById("stars").textContent="⭐ "+found+"/6";
@@ -731,7 +832,12 @@ function update(dt){
  for(const L of labels){const d=Math.hypot(px-L.x,pz-L.z);
    if(d<bd){bd=d;best=L;}}
  const lab=document.getElementById("label");
- if(best){lab.textContent=best.text;lab.style.opacity=1;}
+ const nd=nearestDoor();
+ const act=document.getElementById("act");
+ act.innerHTML=nd?(nd.open?"🚪<br>Cerrar":"🚪<br>Abrir"):"🚪<br>Abrir";
+ act.style.opacity=nd?1:.45;
+ if(nd){lab.textContent=(nd.open?"Cerrar: ":"Abrir: ")+nd.name;lab.style.opacity=1;}
+ else if(best){lab.textContent=best.text;lab.style.opacity=1;}
  else lab.style.opacity=0;
  drawMini();}
 const mini=document.getElementById("mini").getContext("2d");
@@ -775,6 +881,12 @@ function render(t){
  gl.uniformMatrix4fv(loc.model,false,IDENTITY);
  gl.uniformMatrix4fv(loc.mvp,false,vp);
  bindBuf(staticBuf);gl.drawArrays(gl.TRIANGLES,0,staticCount);
+ if(doorBuf){bindBuf(doorBuf);
+  for(const d of DOORS){
+   const model=modelMatrix(d.x,0,d.z-.47,d.angle,1);
+   gl.uniformMatrix4fv(loc.model,false,model);
+   gl.uniformMatrix4fv(loc.mvp,false,multiply(vp,model));
+   gl.drawArrays(gl.TRIANGLES,0,doorBuf.count);}}
  if(!starGeo)starGeo=starGeometry();
  gl.uniform1f(loc.glow,.55);
  bindBuf(starGeo);
