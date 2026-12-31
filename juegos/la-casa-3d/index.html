@@ -138,7 +138,7 @@ const T={plaster:0,kitchen:1,bath:2,altarGeo:3,woodFloor:4,woodDark:5,woodRed:6,
  fabricPat:8,white:9,metal:10,green:11,red:12,cabinet:13,marble:14,screen:15,mirror:16,
  virgin:17,supper:18,photos:19,apples:20,shutter:21,grid:22,leaves:23,blanket:24,
  tileBrown:25,ceiling:26,black:27,blue:28,yellow:29,pink:30,gray:31,skin:32,teal:33,
- orange:34,purple:35,cream:36,glass:37,rug:38,book:39,fur:40,grass:41,dirt:42,hay:43,cow:44,pig:45,barn:46,road:47,concrete:48,roof:49,water:50,sand:51,fence:52,carPaint:53,leafDark:54,sky:55};
+ orange:34,purple:35,cream:36,glass:37,rug:38,book:39,fur:40,grass:41,dirt:42,hay:43,cow:44,pig:45,barn:46,road:47,concrete:48,roof:49,water:50,sand:51,fence:52,carPaint:53,leafDark:54,sky:55,skin2:56};
 function buildAtlas(){
  const c=document.createElement("canvas");c.width=c.height=2048;
  const g=c.getContext("2d"),S=128;
@@ -328,6 +328,12 @@ function buildAtlas(){
    g.fillStyle=gr;g.fillRect(0,0,S,S);g.fillStyle="rgba(255,255,255,.9)";
    for(let i=0;i<6;i++){const x=Math.random()*S,y=14+Math.random()*44;
      g.beginPath();g.ellipse(x,y,20,7,0,0,7);g.ellipse(x+14,y+3,15,6,0,0,7);g.fill();}});
+ tile(T.skin2,()=>{const gr=g.createLinearGradient(0,0,S,S);
+   gr.addColorStop(0,"#e0aa78");gr.addColorStop(.5,"#d29a66");gr.addColorStop(1,"#bd8452");
+   g.fillStyle=gr;g.fillRect(0,0,S,S);noise(900,.06,true);noise(500,.05,false);
+   g.strokeStyle="rgba(140,90,55,.35)";g.lineWidth=1.4;
+   for(let i=0;i<14;i++){const y=8+i*9;g.beginPath();g.moveTo(0,y);
+     g.quadraticCurveTo(S/2,y+4,S,y);g.stroke();}});
  return c;
 }
 
@@ -996,7 +1002,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v8";
+const VERSION="v9";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0;
 let pyOff=0,vy=0,runToggle=false;
@@ -1404,7 +1410,8 @@ let starGeo=null;
 /* ===== Interacciones con muebles, objetos con física y mano ===== */
 const FURN={tv:true,fridge:false,stove:false,sink:false,lamp:true,candle:true,drawer:false};
 let sitting=false,eyeOff=0,eyeTarget=0;
-const hand={anim:0,type:"idle",bob:0};
+const hand={anim:0,type:"idle",bob:0,lagX:0,lagY:0,velX:0,velY:0,
+ lastYaw:0,lastPitch:0,lastT:0,curl:.18,dip:0,wasAir:false};
 function handDo(type){hand.anim=1;hand.type=type;}
 function blip(f,dur){
  try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
