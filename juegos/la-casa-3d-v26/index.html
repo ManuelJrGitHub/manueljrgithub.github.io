@@ -12,7 +12,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#171008;font-family:sy
 #label{display:none;left:50%;bottom:calc(env(safe-area-inset-bottom) + 118px);transform:translateX(-50%);background:rgba(20,12,5,.68);
  border:1px solid rgba(255,209,102,.55);border-radius:12px;padding:8px 14px;font-weight:700;font-size:15px;text-align:center;
  max-width:88vw;opacity:0;transition:opacity .25s}
-#mini{position:fixed;z-index:5;right:12px;top:calc(env(safe-area-inset-top) + 56px);width:104px;height:64px;
+#mini{position:fixed;z-index:5;right:12px;top:calc(env(safe-area-inset-top) + 110px);width:104px;height:64px;
  background:rgba(20,12,5,.55);border:1px solid rgba(255,255,255,.3);border-radius:10px;pointer-events:none}
 #act{position:fixed;z-index:6;right:22px;bottom:calc(env(safe-area-inset-bottom) + 34px);
  width:92px;height:92px;border-radius:50%;border:2px solid rgba(255,255,255,.55);
@@ -23,8 +23,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#171008;font-family:sy
  border:2px solid rgba(255,255,255,.5);background:rgba(30,40,60,.72);color:#fff;
  font-weight:800;font-size:14px;touch-action:none;box-shadow:0 8px 22px #0009}
 .sidebtn.on{background:rgba(46,139,87,.92)}
-#run{right:126px;bottom:calc(env(safe-area-inset-bottom) + 40px);width:64px;height:64px;font-size:12px}
-#jump{right:22px;bottom:calc(env(safe-area-inset-bottom) + 140px);width:72px;height:72px;border-radius:10px;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.65);font-size:26px;backdrop-filter:blur(2px)}
+#run{right:128px;bottom:calc(env(safe-area-inset-bottom) + 36px);width:64px;height:64px;font-size:12px}
+#jump{right:26px;bottom:calc(env(safe-area-inset-bottom) + 142px);width:72px;height:72px;border-radius:10px;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.65);font-size:26px;backdrop-filter:blur(2px)}
 .heart{position:fixed;z-index:8;font-size:30px;pointer-events:none;
  animation:floatUp 1.6s ease-out forwards}
 @keyframes floatUp{from{transform:translateY(0) scale(.7);opacity:1}
@@ -57,7 +57,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#171008;font-family:sy
  background:rgba(255,255,255,.10);border:2px solid rgba(255,255,255,.4);touch-action:none}
 #stick{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;border-radius:50%;
  background:rgba(255,209,102,.85);border:2px solid #fff3;box-shadow:0 4px 14px #0008}
-#pauseBtn{position:fixed;z-index:6;right:124px;top:calc(env(safe-area-inset-top) + 58px);
+#pauseBtn{position:fixed;z-index:7;right:12px;top:calc(env(safe-area-inset-top) + 56px);touch-action:none;
  width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.45);
  background:rgba(20,12,5,.62);color:#fff;font-size:19px;font-weight:800}
 .menuCard{background:linear-gradient(160deg,rgba(43,26,14,.94),rgba(20,12,5,.96))!important;
@@ -141,9 +141,9 @@ Esc / P — pausa</p>
 <button class="menuBtn danger" id="toMenuBtn">🏠 &nbsp;IR AL MENÚ</button>
 </div></div>
 <button id="pauseBtn">⏸</button>
-<button id="shoutBtn" style="position:fixed;z-index:6;right:12px;top:calc(env(safe-area-inset-top) + 166px);width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(179,84,30,.75);color:#fff;font-size:18px">📣</button>
+<button id="shoutBtn" aria-label="Gritar Juan" style="position:fixed;z-index:7;right:120px;top:calc(env(safe-area-inset-top) + 56px);width:46px;height:46px;touch-action:none;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(179,84,30,.75);color:#fff;font-size:18px">📣</button>
 <div style="position:fixed;z-index:6;left:12px;top:calc(env(safe-area-inset-top) + 52px);font-size:10px;font-weight:800;color:#ffb09a;text-shadow:0 1px 2px #000">😤 Enojo</div><div id="angerWrap" style="position:fixed;z-index:6;left:12px;top:calc(env(safe-area-inset-top) + 64px);width:110px;height:10px;border-radius:6px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.4);overflow:hidden"><div id="angerBar" style="height:100%;width:0%;background:linear-gradient(90deg,#ffb03a,#e83c3c)"></div></div>
-<button id="fsBtn" style="position:fixed;z-index:6;right:12px;top:calc(env(safe-area-inset-top) + 112px);width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(20,12,5,.55);color:#fff;font-size:18px;font-weight:800">⛶</button>
+<button id="fsBtn" style="position:fixed;z-index:7;right:66px;top:calc(env(safe-area-inset-top) + 56px);width:46px;height:46px;touch-action:none;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(20,12,5,.55);color:#fff;font-size:18px;font-weight:800">⛶</button>
 <div class="overlay hidden" id="win"><div class="card">
 <h1>🎉 ¡Encontraste las 6 estrellas!</h1>
 <p>Recorriste toda la casa, hermano. Huss huss huss, sin cesar. 😄</p>
@@ -1278,7 +1278,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v41.1";
+const VERSION="v42";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0,baseY=0;
 let pyOff=0,vy=0,runToggle=false;
@@ -1452,15 +1452,15 @@ function interact(){
  if(nd)cands.push({d:Math.hypot(px-nd.x,pz-nd.z),fn:()=>{handDo("reach");toggleDoor();}});
  cands.sort((a,b)=>a.d-b.d);
  if(cands.length)cands[0].fn();}
-document.getElementById("act").addEventListener("click",interact);
+document.getElementById("act").addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();interact();});
 addEventListener("keydown",e=>{
  if(e.code==="KeyE")interact();
  if(e.code==="Space")doJump();});
 function doJump(){if(playing&&pyOff<=0.001)vy=4.6;}
 const runBtn=document.getElementById("run");
-runBtn.addEventListener("click",()=>{runToggle=!runToggle;
- runBtn.classList.toggle("on",runToggle);});
-document.getElementById("jump").addEventListener("click",doJump);
+runBtn.addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();
+ runToggle=!runToggle;runBtn.classList.toggle("on",runToggle);});
+document.getElementById("jump").addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();doJump();});
 function update(dt){
  if(paused)return;
  if(!playing)return;
@@ -2222,7 +2222,7 @@ function drawHand(t){
    drawObject(heldObj,p[0],p[1],p[2],yaw);}}
 
 /* ===== Juan Alejandro: tu hermano en 3D, con mente y voz propias ===== */
-const npc={x:10.5,z:8.6,y:0,floorY:0,ry:2.8,state:"idle",t:3,tx:10.5,tz:8.6,queue:[],
+const npc={x:4.9,z:13.6,y:0,floorY:0,ry:0.15,state:"idle",t:3,tx:4.9,tz:13.6,queue:[],farT:0,
  phase:0,speed:0,talkT:0,blink:0,sayT:14,greeted:false,muted:false};
 const NPC_SPOTS=[{x:11,z:8.2},{x:13.5,z:11.5},{x:10,z:15.5},{x:20,z:8},
  {x:22.5,z:7.5},{x:4.5,z:10},{x:5,z:14},{x:21,z:16.8},{x:28,z:17.5},
@@ -2522,6 +2522,23 @@ function npcDecide(){
      ["casa","chiste","animo","xbox","arriba"];
    npcLine(kinds[Math.floor(Math.random()*kinds.length)]);}}}
 function updateNPC(dt){
+ for(const k of["x","z","y","floorY","ry","phase","speed","t","tx","tz","talkT","blink","sayT","anger"])
+  if(!Number.isFinite(npc[k]))npc[k]=(k==="x"||k==="tx")?4.9:(k==="z"||k==="tz")?13.6:0;
+ if(!Array.isArray(npc.queue))npc.queue=[];
+ // Lejos demasiado tiempo: camina hacia el jugador o reaparece cerca
+ const farD=Math.hypot(px-npc.x,pz-npc.z);
+ npc.farT=(farD>12&&playing)?(npc.farT||0)+dt:0;
+ if(npc.farT>20&&!npc.locked&&
+    !["chase","carry","gatoJuan","xbox"].includes(npc.state)){
+  npc.farT=0;
+  if((npc.y||0)>1.6||baseY>1.6){
+   // reaparece discretamente detrás del jugador, en su mismo piso
+   const bx=px-Math.sin(yaw)*3.2,bz=pz+Math.cos(yaw)*3.2;
+   npc.x=Math.max(1.6,Math.min(30.4,bx));npc.z=Math.max(1.6,Math.min(18.4,bz));
+   npc.y=baseY;npc.floorY=baseY;npc.queue=[];npc.state="follow";npc.t=10;
+  }else{
+   npc.queue=npcRoute(px,pz);npc.state="follow";npc.t=14;
+   const f=npc.queue.shift();if(f){npc.tx=f.x;npc.tz=f.z;}}}
  // Rescate anti-desaparición: arriba o atorado demasiado -> vuelve abajo
  npc.upT=(npc.y||0)>1.6?(npc.upT||0)+dt:0;
  const movedFar=Math.hypot(npc.x-(npc.lastX??npc.x),npc.z-(npc.lastZ??npc.z));
@@ -2721,6 +2738,11 @@ function npcWalk(dt,sp){
  if(npc.stuck>1.6){npc.stuck=0;npc.queue=[];npcDecide();}
  npc.phase+=dt*sp*4.6;}
 function drawNPC(t){
+ if(!Number.isFinite(npc.x)||!Number.isFinite(npc.z)){npc.x=4.9;npc.z=13.6;}
+ if(!Number.isFinite(npc.y))npc.y=0;
+ if(!Number.isFinite(npc.ry))npc.ry=0;
+ if(!Number.isFinite(npc.phase))npc.phase=0;
+ if(!Number.isFinite(npc.speed))npc.speed=0;
  const walking=npc.speed>0;
  const gaming=npc.state==="xbox";
  const dance=npc.state==="dance",wave=npc.state==="wave",pet=npc.state==="pet"||npc.state==="playCat";
@@ -2818,37 +2840,77 @@ function drawNPC(t){
    seg([fx,ha[1]-.03,ha[2]+.03],[fx,ha[1]-.1,ha[2]+.06],.013,T.skin2);}
   seg([ha[0]-side*.05,ha[1]-.02,ha[2]+.02],
       [ha[0]-side*.09,ha[1]-.07,ha[2]+.05],.014,T.skin2);}
- // Cabeza: cabello oscuro ondulado, barba ligera, ojos, boca que habla
+ // Cabeza súper realista: cabello ondulado con volumen, barba ligera,
+ // ojos que miran al jugador y parpadean, boca que habla
  const headY=1.68+bob-sitDrop;
- p=L(0,headY,0);
- part("sphere",T.skin2,p[0],p[1],p[2],npc.ry,0,0,.34,.4,.36);
- p=L(0,headY+.13,-.045);
- part("sphere",T.black,p[0],p[1],p[2],npc.ry,0,0,.37,.3,.38);
- for(let i=0;i<7;i++){const a=-1.1+i*.37;
-  p=L(Math.sin(a)*.15,headY+.2+Math.cos(i*2.3)*.025,Math.cos(a)*.13-.02);
-  part("sphere",T.black,p[0],p[1],p[2],npc.ry,0,0,.13,.12,.13);}
- p=L(0,headY-.13,.1);
- part("sphere",T.woodDark,p[0],p[1],p[2],npc.ry,0,0,.27,.2,.2);
- const eyeS=npc.blink>0?.012:.04;
+ // Cuello
+ p=L(0,headY-.24,.01);
+ part("cyl",T.skin2,p[0],p[1],p[2],npc.ry,0,0,.13,.2,.13);
+ // Cráneo y rostro (mandíbula más angosta que la frente)
+ p=L(0,headY+.02,0);
+ part("sphere",T.skin2,p[0],p[1],p[2],npc.ry,0,0,.34,.42,.36);
+ p=L(0,headY-.16,.05);
+ part("sphere",T.skin2,p[0],p[1],p[2],npc.ry,0,0,.26,.24,.26);
+ // Barba ligera en mandíbula y mentón
+ p=L(0,headY-.2,.09);
+ part("sphere",T.woodDark,p[0],p[1],p[2],npc.ry,0,0,.27,.19,.2);
  for(const side of[-1,1]){
-  p=L(side*.065,headY+.03,.165);
-  part("sphere",T.black,p[0],p[1],p[2],npc.ry,0,0,.045,eyeS*2,.03);
-  p=L(side*.065,headY+.1,.16);
-  part("box",T.black,p[0],p[1],p[2],npc.ry,0,side*.15,.09,.025,.03);}
- p=L(0,headY-.04,.185);
- part("sphere",T.skin,p[0],p[1],p[2],npc.ry,0,0,.06,.09,.06);
- for(const side of[-1,1]){ // orejas y mejillas
-  p=L(side*.175,headY-.01,0);
-  part("sphere",T.skin2,p[0],p[1],p[2],npc.ry,0,0,.05,.09,.07);
-  p=L(side*.11,headY-.07,.14);
+  p=L(side*.12,headY-.13,.1);
+  part("sphere",T.woodDark,p[0],p[1],p[2],npc.ry,0,0,.1,.16,.12);}
+ // Cabello oscuro ondulado con mucho volumen (capas + mechones)
+ p=L(0,headY+.15,-.05);
+ part("sphere",T.black,p[0],p[1],p[2],npc.ry,0,0,.39,.32,.4);
+ p=L(0,headY+.24,-.02);
+ part("sphere",T.black,p[0],p[1],p[2],npc.ry,0,0,.34,.24,.34);
+ for(let i=0;i<9;i++){const a=-1.25+i*.31;
+  p=L(Math.sin(a)*.16,headY+.2+Math.cos(i*2.1)*.03,Math.cos(a)*.14-.03);
+  part("sphere",T.black,p[0],p[1],p[2],npc.ry,0,0,.14,.13,.14);}
+ for(let i=0;i<6;i++){ // mechones frontales cayendo a la frente
+  const a=-.85+i*.34;
+  p=L(Math.sin(a)*.15,headY+.15-Math.abs(i-2.5)*.012,Math.cos(a)*.16);
+  part("sphere",T.black,p[0],p[1],p[2],npc.ry,0,0,.12,.11,.12);}
+ for(const side of[-1,1]){ // patillas
+  p=L(side*.165,headY+.02,.03);
+  part("sphere",T.black,p[0],p[1],p[2],npc.ry,0,0,.06,.18,.1);}
+ // Ojos: blanco, iris que sigue al jugador, pupila y brillo; parpadeo
+ const dxp=px-npc.x,dzp=pz-npc.z;
+ const lookA=Math.atan2(dxp,dzp)-npc.ry;
+ const lookX=Math.max(-1,Math.min(1,Math.sin(lookA)))*.018;
+ const lookY=Math.max(-.012,Math.min(.012,((1.62+baseY)-(headY+(npc.y||0)))*.02));
+ const blinkK=npc.blink>0?.12:1;
+ for(const side of[-1,1]){
+  p=L(side*.068,headY+.035,.168);
+  part("sphere",T.white,p[0],p[1],p[2],npc.ry,0,0,.055,.05*blinkK,.03);
+  p=L(side*.068+lookX,headY+.035+lookY,.188);
+  part("sphere",T.woodDark,p[0],p[1],p[2],npc.ry,0,0,.03,.034*blinkK,.02);
+  p=L(side*.068+lookX,headY+.035+lookY,.2);
+  part("sphere",T.black,p[0],p[1],p[2],npc.ry,0,0,.016,.02*blinkK,.012);
+  p=L(side*.06+lookX,headY+.05+lookY,.205);
+  part("sphere",T.white,p[0],p[1],p[2],npc.ry,0,0,.008,.008,.006);
+  // Cejas (se fruncen si está enojado)
+  const angry=(npc.anger||0)>1.2||npc.state==="angry"||npc.state==="chase";
+  p=L(side*.07,headY+.105-(angry?.012:0),.17);
+  part("box",T.black,p[0],p[1],p[2],npc.ry,0,side*(angry?.45:.12),.095,.026,.03);
+  // Orejas y mejillas
+  p=L(side*.178,headY-.01,0);
+  part("sphere",T.skin2,p[0],p[1],p[2],npc.ry,0,0,.05,.1,.075);
+  p=L(side*.11,headY-.07,.145);
   part("sphere",T.skin,p[0],p[1],p[2],npc.ry,0,0,.09,.07,.05);}
- for(let i=0;i<5;i++){ // mechones frontales ondulados
-  const a=-.8+i*.4;
-  p=L(Math.sin(a)*.14,headY+.16-Math.abs(i-2)*.015,Math.cos(a)*.15);
-  part("sphere",T.black,p[0],p[1],p[2],npc.ry,0,0,.11,.1,.11);}
- const mouth=npc.talkT>0?.035+Math.abs(Math.sin(t*16))*.045:.018;
- p=L(0,headY-.14,.165);
- part("sphere",T.pink,p[0],p[1],p[2],npc.ry,0,0,.09,mouth,.04);}
+ // Nariz con puente y punta
+ p=L(0,headY-.015,.185);
+ part("sphere",T.skin,p[0],p[1],p[2],npc.ry,0,0,.045,.1,.05);
+ p=L(0,headY-.07,.2);
+ part("sphere",T.skin,p[0],p[1],p[2],npc.ry,0,0,.06,.05,.05);
+ // Boca que habla: labios, interior y dientes al abrir
+ const talk=npc.talkT>0;
+ const mouthOpen=talk?.02+Math.abs(Math.sin(t*15))*.05:.008;
+ p=L(0,headY-.155,.175);
+ part("sphere",T.pink,p[0],p[1],p[2],npc.ry,0,0,.1,.035+mouthOpen,.035);
+ if(talk){
+  p=L(0,headY-.15,.19);
+  part("box",T.white,p[0],p[1],p[2],npc.ry,0,0,.07,.018,.015);
+  p=L(0,headY-.175,.185);
+  part("sphere",T.pink,p[0],p[1],p[2],npc.ry,0,0,.06,.02,.02);}}
 function render(t){
  if(!gl)return;
  gl.clearColor(.62,.8,.92,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
@@ -2926,7 +2988,7 @@ function openPause(){
  paused=true;
  if(document.pointerLockElement)document.exitPointerLock();
  document.getElementById("pause").classList.remove("hidden");}
-document.getElementById("pauseBtn").addEventListener("click",openPause);
+document.getElementById("pauseBtn").addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();openPause();});
 let shoutCount=0,shoutReset=0;
 function shoutJuan(){
  shoutCount++;shoutReset=performance.now()+20000;
@@ -2946,14 +3008,14 @@ function shoutJuan(){
  else if(d<14)npcSay("¿Qué? ¡No te oigo bien!",true);
  else npcSay("¡Aquí estoy, Jose!",true);
  if(d>=2.5&&npc.state!=="chase"){npc.state="follow";npc.t=8;}}
-document.getElementById("shoutBtn").addEventListener("click",shoutJuan);
+document.getElementById("shoutBtn").addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();shoutJuan();});
 addEventListener("keydown",e=>{
  if(!playing||paused)return;
  if(e.code==="KeyR")shoutJuan();
  if(e.code==="KeyT")interact();
- if(e.code==="KeyF")document.getElementById("fsBtn").click();});
+ if(e.code==="KeyF")toggleFS();});
 let landscapeLock=false;
-document.getElementById("fsBtn").addEventListener("click",async()=>{
+async function toggleFS(){
  try{
   if(!document.fullscreenElement)
    await document.documentElement.requestFullscreen();
@@ -2961,7 +3023,9 @@ document.getElementById("fsBtn").addEventListener("click",async()=>{
   if(screen.orientation&&screen.orientation.lock)
    await screen.orientation.lock(landscapeLock?"landscape":"portrait");
  }catch(_){
-  try{if(document.fullscreenElement)await document.exitFullscreen();}catch(__){}}});
+  try{if(document.fullscreenElement)await document.exitFullscreen();}catch(__){}}}
+document.getElementById("fsBtn").addEventListener("pointerdown",e=>{
+ e.preventDefault();e.stopPropagation();toggleFS();});
 document.getElementById("resumeBtn").addEventListener("click",()=>{
  paused=false;document.getElementById("pause").classList.add("hidden");});
 document.getElementById("toMenuBtn").addEventListener("click",()=>{
@@ -2982,7 +3046,8 @@ document.getElementById("voice").addEventListener("click",e=>{
  if(npc.muted&&window.speechSynthesis)speechSynthesis.cancel();
  else npcSay("¡Aquí sigo, hermano!");});
 document.getElementById("again").addEventListener("click",()=>{
- px=4;pz=16.5;yaw=0;pitch=0;found=0;
+ px=4;pz=16.5;yaw=0;pitch=0;found=0;baseY=0;
+ npc.x=4.9;npc.z=13.6;npc.y=0;npc.floorY=0;npc.ry=.15;npc.queue=[];npc.state="idle";npc.t=3;npc.farT=0;npc.greeted=false;
  for(const s of STARS)s.taken=false;
  document.getElementById("stars").textContent="⭐ 0/6";
  document.getElementById("win").classList.add("hidden");playing=true;});
