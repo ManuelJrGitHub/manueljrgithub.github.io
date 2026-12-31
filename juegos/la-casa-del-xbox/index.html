@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>La Casa del Xbox · v3</title>
+<title>La Casa del Xbox · v3.1</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 html,body{margin:0;height:100%;overflow:hidden;background:#05070d;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff}
@@ -19,8 +19,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#05070d;font-family:sy
 #cross{left:50%;top:50%;transform:translate(-50%,-50%);font-size:18px;opacity:.85}
 #chargeWrap{left:50%;top:calc(50% + 22px);transform:translateX(-50%);width:90px;height:7px;background:rgba(255,255,255,.18);border-radius:4px;display:none}
 #charge{height:100%;width:0;background:#ffd166;border-radius:4px}
-#prompt{left:50%;bottom:24dvh;transform:translateX(-50%);background:rgba(5,8,16,.72);border:1px solid rgba(255,209,102,.6);border-radius:12px;padding:8px 14px;font-weight:800;font-size:15px;text-align:center;max-width:86vw;display:none}
-#subtitle{left:50%;bottom:calc(env(safe-area-inset-bottom) + 14px);transform:translateX(-50%);width:min(640px,58vw);text-align:center;font-size:16px;font-weight:700;line-height:1.3;background:rgba(0,0,0,.55);border-radius:10px;padding:7px 12px;display:none}
+#prompt{left:50%;bottom:calc(env(safe-area-inset-bottom) + 132px);z-index:7;transform:translateX(-50%);background:rgba(5,8,16,.72);border:1px solid rgba(255,209,102,.6);border-radius:12px;padding:8px 14px;font-weight:800;font-size:15px;text-align:center;max-width:86vw;display:none}
+#subtitle{left:50%;bottom:calc(env(safe-area-inset-bottom) + 14px);transform:translateX(-50%);width:min(600px,54vw);max-height:84px;overflow:hidden;text-align:center;font-size:16px;font-weight:700;line-height:1.3;background:rgba(0,0,0,.55);border-radius:10px;padding:7px 12px;display:none}
 #version{left:10px;bottom:calc(env(safe-area-inset-bottom) + 6px);font-size:11px;opacity:.55;font-weight:700}
 #joy{position:fixed;z-index:6;left:16px;bottom:calc(env(safe-area-inset-bottom) + 34px);width:112px;height:112px;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:rgba(10,16,30,.4);touch-action:none}
 #joyKnob{position:absolute;left:50%;top:50%;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.35);transform:translate(-50%,-50%)}
@@ -42,7 +42,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#05070d;font-family:sy
 .setrow input[type=range]{flex:1}
 .setrow select{background:#16233f;color:#fff;border:1px solid #446;border-radius:8px;padding:6px}
 .hidden{display:none!important}
-@media (orientation:portrait){#subtitle{bottom:218px;width:86vw}#prompt{bottom:31dvh}}
+@media (orientation:portrait){#subtitle{bottom:218px;width:86vw}#prompt{bottom:322px}}
 @media (max-height:480px){.card{padding:14px}.card p{font-size:13px}.ctrls{font-size:12px;line-height:1.45}.bigbtn{padding:11px;margin:7px 0}}
 </style></head><body>
 <canvas id="gl"></canvas>
@@ -53,7 +53,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#05070d;font-family:sy
 <div class="hud" id="chargeWrap"><div id="charge"></div></div>
 <div class="hud" id="prompt"></div>
 <div class="hud" id="subtitle"></div>
-<div class="hud" id="version">La Casa del Xbox · v3</div>
+<div class="hud" id="version">La Casa del Xbox · v3.1</div>
 <div id="joy"><div id="joyKnob"></div></div>
 <div id="btns">
 <button class="tbtn" id="btnInteract">E<br>Usar</button>
@@ -77,7 +77,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#05070d;font-family:sy
   </div>
   <button class="bigbtn" id="btnPlay">▶ Jugar</button>
   <button class="bigbtn alt" id="btnFullMenu">⛶ Pantalla completa</button>
-  <p style="font-size:12px;opacity:.7">v3 · Casa más amplia · Dos escaleras y caminos conectados · Pantalla completa · Tele rompible · Armario para esconderte</p>
+  <p style="font-size:12px;opacity:.7">v3.1 · Avisos y subtítulo sin encimarse · Haz de luz corregido · Casa más amplia · Dos escaleras y caminos conectados · Pantalla completa · Tele rompible · Armario para esconderte</p>
  </div>
 </div>
 
@@ -105,7 +105,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#05070d;font-family:sy
 
 <script>
 "use strict";
-/* ============ LA CASA DEL XBOX v3 — motor WebGL ligero propio ============ */
+/* ============ LA CASA DEL XBOX v3.1 — motor WebGL ligero propio ============ */
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t;
 const dist2=(x1,z1,x2,z2)=>{const dx=x2-x1,dz=z2-z1;return Math.hypot(dx,dz)};
@@ -1588,11 +1588,30 @@ function updateProps(dt){
 function nearestInteract(){
  const e=playerEye();
  const fx=Math.sin(player.yaw)*Math.cos(player.pitch),fy=Math.sin(player.pitch),fz=Math.cos(player.yaw)*Math.cos(player.pitch);
- const aim=(x,y,z,maxD)=>{
+ const losTo=(x,y,z,ignore)=>{
+  const d=Math.hypot(x-e.x,y-e.y,z-e.z),steps=Math.max(4,Math.ceil(d/0.12));
+  for(let i=1;i<steps;i++){const t=i/steps;
+   if(d*(1-t)<0.32)break; // no contar el propio objeto/mueble destino
+   const px=lerp(e.x,x,t),py=lerp(e.y,y,t),pz=lerp(e.z,z,t);
+   for(const c of colliders)
+    if(px>c.x1&&px<c.x2&&pz>c.z1&&pz<c.z2&&py>c.y1+0.03&&py<c.y2-0.03)return false;
+   for(const dr of doors){
+    if(dr===ignore||(ignore&&ignore.indexOf&&ignore.indexOf(dr)>=0))continue;
+    if(dr.angle>0.5||Math.abs(py-dr.yBase)>2.1)continue;
+    const l=doorLeaf(dr);
+    if(segPointDist(px,pz,l.x1,l.z1,l.x2,l.z2)<0.06)return false;
+   }
+  }
+  return true;
+ };
+ const sameFloor=(ty)=>player.y<1.2?ty<2.2:player.y>1.8?ty>2.2:true;
+ const aim=(x,y,z,maxD,ignore,minDot)=>{
+  if(!sameFloor(y))return -1;
   const dx=x-e.x,dy=y-e.y,dz=z-e.z,d=Math.hypot(dx,dy,dz);
   if(d>maxD)return -1;
   const dot=(dx*fx+dy*fy+dz*fz)/Math.max(d,0.001);
-  return dot>0.55?d:-1;
+  if(dot<(minDot||0.82))return -1;
+  return losTo(x,y,z,ignore)?d:-1;
  };
  let best=null,bd=1e9;
  if(inWardrobe())return{kind:"wardrobe",
@@ -1603,18 +1622,18 @@ function nearestInteract(){
   :G.tvOn?"Apagar la TV (o aviéntale algo…)":"Prender la TV"}}
  d=aim(0.44,0.58,1.72,2.1);
  if(d>0&&d<bd){bd=d;best={kind:"xbox",label:(G.xboxOn?"Apagar":"Prender")+" el Xbox Series S"}}
- d=aim(wardrobe.x,1.05,0.74,2.3);
+ d=aim(wardrobe.x,1.05,0.74,2.3,wardrobe.doors);
  if(d>0&&d<bd){bd=d;best={kind:"wardrobe",
   label:wardrobeClosed()?"Abrir armario":"Cerrar armario"}}
  for(const door of doors){
   if(door.wardrobe)continue;
   const c=doorCenter(door);
-  d=aim(c[0],door.yBase+1.05,c[1],2.2);
+  d=aim(c[0],door.yBase+1.05,c[1],2.2,door);
   if(d>0&&d<bd){bd=d;best={kind:"door",door,label:(door.target>0.5?"Cerrar":"Abrir")+" puerta ("+door.name+")"}}
  }
  if(!player.held)for(const p of props){
   if(p.held)continue;
-  d=aim(p.x,p.y,p.z,2.3);
+  d=aim(p.x,p.y,p.z,2.3,null,0.74);
   if(d>0&&d<bd){bd=d;best={kind:"prop",prop:p,label:"Agarrar "+p.name}}
  }
  if(player.held&&!best)best={kind:"held",label:"Aventar "+player.held.name+" (mantén para cargar)"};
@@ -1829,9 +1848,8 @@ function drawTransparent(){
  // haces de luz lunar
  if(G.quality!=="bajo"){
   gl.blendFunc(gl.SRC_ALPHA,gl.ONE);
-  drawBox(2.7,1.05,1.5,2.1,0.02,2.6,0x5a7ab8,MAT.flat,0.5,0,0.62,0,0.10);
-  drawBox(2.6,3.95,1.5,1.7,0.02,2.6,0x5a7ab8,MAT.flat,0.5,0,0.62,0,0.10);
-  drawBox(6.1,3.95,6.5,1.1,0.02,2.6,0x5a7ab8,MAT.flat,0.5,0,-0.62,0,0.10);
+  drawBox(2.7,1.15,1.15,1.8,0.02,1.7,0x5a7ab8,MAT.flat,0.5,0,0.62,0,0.055);
+  drawBox(2.6,4.05,1.15,1.5,0.02,1.7,0x5a7ab8,MAT.flat,0.5,0,0.62,0,0.055);
   gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
  }
  gl.depthMask(true);gl.disable(gl.BLEND);
@@ -2111,7 +2129,7 @@ window.__game={
  giveProp(i){const p=props[i||0];p.held=true;p.rest=false;player.held=p;
   const e=playerEye();p.x=e.x+Math.sin(player.yaw)*0.55;p.z=e.z+Math.cos(player.yaw)*0.55;p.y=e.y-0.18;return p.name},
  throwProp(charge){dropProp(true,charge===undefined?0.4:charge)},
- interact,reset:resetGame,breakTV,wardrobe,ACTIVITIES,
+ interact,nearestInteract,reset:resetGame,breakTV,wardrobe,ACTIVITIES,
  nextActivity(){pickActivity();return npc.activity&&npc.activity.id},
  setActivity(id){pickActivity(id);return npc.activity&&npc.activity.id},
  toggleFullscreen,isFullscreen,
