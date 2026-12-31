@@ -161,7 +161,7 @@ Esc / P — pausa</p>
 <p>Recorriste toda la casa, hermano. Huss huss huss, sin cesar. 😄</p>
 <button class="btn" id="again">↻ Jugar otra vez</button>
 </div></div>
-<script src="texturas.js?v=59"></script><script src="juan.js?v=60"></script><script src="grito.js?v=88"></script><script src="granny.js?v=99"></script>
+<script src="texturas.js?v=59"></script><script src="juan.js?v=60"></script><script src="grito.js?v=88"></script><script src="granny.js?v=100"></script>
 <script>
   // cache-bust: evitar quedarse en una versión vieja guardada
   if (!location.search.includes("v=") && !sessionStorage.getItem("gameFresh")) {
@@ -1309,7 +1309,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v99";
+const VERSION="v100";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0,baseY=0;
 let pyOff=0,vy=0,runToggle=false;
@@ -3233,5 +3233,32 @@ setInterval(()=>{try{if(!window.playing||!window.npc)return;
  else if(d>=7&&npc.state==="chase"){npc.state="follow";npc.t=10;npcSay("Se me perdió... ¿a dónde se fue?",true);}
  else if(Math.random()<0.10)npcSay(frases[Math.floor(Math.random()*frases.length)]);
 }catch(e){}},4000);
+</script>
+<div id="llaveHud" style="position:fixed;left:12px;bottom:12px;z-index:30;background:rgba(20,10,5,.8);color:#ffd98a;padding:7px 12px;border-radius:999px;font-weight:800;font-size:13px">🔑 Busca la llave</div>
+<script>
+(function(){
+ const spots=[[11,8.6,"sala"],[22.6,2.4,"cocina"],[14,14,"comedor"],[4,13,"cuarto"],[24,7.5,"cocina"],[18,16,"recámara"],[27,14,"baño"],[5.5,7,"cuarto de Juan"]];
+ const s=spots[Math.floor(Math.random()*spots.length)];
+ window._key={x:s[0],z:s[1],zona:s[2],got:false};
+ const cajones=[[11,8.6],[22.6,2.4],[14,14],[24,7.5],[18,16],[27,14]];
+ let cd=0;
+ setInterval(()=>{try{if(!window.playing)return;
+  const hud=document.getElementById("llaveHud");
+  if(!window._key.got&&Math.hypot(px-window._key.x,pz-window._key.z)<1.1){
+    window._key.got=true;hud.textContent="🔑 ¡Tienes la llave! Ve a la puerta del patio";
+    window._banner("🔑 ¡Encontraste la llave! Sal por la puerta del patio");
+    npcSay("Suelta esa llave.",true);}
+  if(window._key.got&&Math.hypot(px-12.5,pz-19.5)<1.4){
+    window._banner("🏆 ¡Escapaste de la casa, Jose!");
+    hud.textContent="🏆 ¡Escapaste!";window._key.got=false;
+    const n=spots[Math.floor(Math.random()*spots.length)];
+    window._key={x:n[0],z:n[1],zona:n[2],got:false};}
+  if(performance.now()>cd){for(const c of cajones){
+    if(Math.hypot(px-c[0],pz-c[1])<1.2){cd=performance.now()+6000;
+      if(window._creak)window._creak();
+      window._banner(Math.hypot(c[0]-window._key.x,c[1]-window._key.z)<0.1&&!window._key.got?"🗄️ Cajón abierto... ¡aquí hay algo!":"🗄️ Cajón abierto, nada útil.");
+      break;}}}
+ }catch(e){}},600);
+})();
 </script>
 </body></html>
