@@ -1278,7 +1278,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v46";
+const VERSION="v47";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0,baseY=0;
 let pyOff=0,vy=0,runToggle=false;
@@ -2991,7 +2991,7 @@ document.getElementById("confirmNo").addEventListener("click",()=>{
  document.getElementById("confirm").classList.add("hidden");
  confirmAction=null;blip(330);});
 function startGame(){
- npc.x=4.9;npc.z=13.6;npc.y=0;npc.floorY=0;npc.state="wave";npc.t=10;npc.queue=[];greetT=90;npc.stillT=0;npc.upT=0;npc.farT=0;
+ npc.x=4.9;npc.z=13.6;npc.y=0;npc.floorY=0;npc.state="wave";npc.t=10;npc.queue=[];greetT=90;cat.x=3.2;cat.z=14.2;cat.y=0;cat.state="idle";cat.t=6;npc.stillT=0;npc.upT=0;npc.farT=0;
  try{if(document.documentElement.requestFullscreen)
   document.documentElement.requestFullscreen().catch(()=>{});}catch(_){}
  setTimeout(resize,300);setTimeout(resize,800);
