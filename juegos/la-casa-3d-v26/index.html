@@ -1278,7 +1278,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v82";
+const VERSION="v83";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0,baseY=0;
 let pyOff=0,vy=0,runToggle=false;
@@ -2478,8 +2478,29 @@ function npcLine(kind){
    const j=Math.floor(Math.random()*(i+1));
    [SAYBAGS[kind][i],SAYBAGS[kind][j]]=[SAYBAGS[kind][j],SAYBAGS[kind][i]];}}
  npcSay(SAYBAGS[kind].pop(),true);}
+
+window.ordenJuan=function(m){const t=m.toLowerCase();let acc=null;
+ if(/ven|venga|sígueme|sigueme|acércate|acercate|aquí|aqui/.test(t))acc="seguir";
+ else if(/xbox|juega|jugar/.test(t))acc="xbox";
+ else if(/alita|freidora|cocina.*(haz|prepara)|haz.*comer/.test(t))acc="alitas";
+ else if(/gato/.test(t))acc="gato";
+ else if(/baila/.test(t))acc="bailar";
+ else if(/arriba|sube|escalera|tu cuarto/.test(t))acc="arriba";
+ else if(/patio/.test(t))acc="patio";
+ else if(/cocina/.test(t))acc="cocina";
+ else if(/sala/.test(t))acc="sala";
+ else if(/descansa|siéntate|sientate|quieto|párate|parate/.test(t))acc="descansar";
+ if(!acc)return false;
+ npc.queue=[];npc.anger=0;
+ const irA=(x,z)=>{npc.queue=npcRoute(x,z);npc.queue.push({x:x,z:z});const f=npc.queue.shift();if(f){npc.tx=f.x;npc.tz=f.z;}npc.state="walk";};
+ if(acc==="seguir"){npc.queue=npcRoute(px,pz);npc.state="follow";npc.t=20;}
+ else if(acc==="patio")irA(8,23.5);
+ else if(acc==="cocina")irA(22.5,7.5);
+ else if(acc==="sala")irA(11,8.2);
+ else{const map={arriba:.05,bailar:.67,xbox:.8,alitas:.915,gato:.95,descansar:.99};npcDecideLocal(map[acc]);}
+ npc.lastAccion=acc;return true;};
 function npcDecide(){if(!npc.greeted||npc.anger>0){npcDecideLocal(Math.random());return;}
- fetch("https://manueljrgithubgithubio.vercel.app/api/juan",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({accion:true,mensaje:"Estás en "+catZone(npc.x,npc.z)+", Jose está a "+Math.round(Math.hypot(px-npc.x,pz-npc.z))+" metros, el gato está cerca: "+(Math.hypot(cat.x-npc.x,cat.z-npc.z)<4?"sí":"no")+", enojo "+npc.anger})}).then(r=>r.json()).then(d=>{const map={arriba:.05,caminar:.25,seguir:.46,saludar:.57,bailar:.67,xbox:.8,alitas:.915,gato:.95,descansar:.99};npcDecideLocal(map[d.accion]!==undefined?map[d.accion]:Math.random());if(d.texto){SAYQ.queue.length=0;SAYQ.queue.push({t:d.texto,a:d.audio||null});processSayQueue();}}).catch(()=>npcDecideLocal(Math.random()));}
+ fetch("https://manueljrgithubgithubio.vercel.app/api/juan",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({accion:true,mensaje:"Estás en "+catZone(npc.x,npc.z)+", Jose está a "+Math.round(Math.hypot(px-npc.x,pz-npc.z))+" metros, el gato está cerca: "+(Math.hypot(cat.x-npc.x,cat.z-npc.z)<4?"sí":"no")+", enojo "+npc.anger+", última acción: "+(npc.lastAccion||"ninguna")+", no repitas Xbox si ya lo hiciste"})}).then(r=>r.json()).then(d=>{const map={arriba:.05,caminar:.25,seguir:.46,saludar:.57,bailar:.67,xbox:.8,alitas:.915,gato:.95,descansar:.99};npc.lastAccion=d.accion;npcDecideLocal(map[d.accion]!==undefined?map[d.accion]:Math.random());if(d.texto){SAYQ.queue.length=0;SAYQ.queue.push({t:d.texto,a:d.audio||null});processSayQueue();}}).catch(()=>npcDecideLocal(Math.random()));}
 function npcDecideLocal(rIn){
  const r=rIn,dPlayer=Math.hypot(px-npc.x,pz-npc.z);
  if(!npc.greeted){npc.greeted=true;npc.state="wave";npc.t=2.6;npcLine("hola");return;}
@@ -3138,7 +3159,7 @@ const chat=document.getElementById("chatJuan"),hist=document.getElementById("his
 document.getElementById("btnIA").onclick=()=>{chat.style.display="flex";inp.focus();chat.style.bottom="auto";chat.style.top="10px";};
 document.getElementById("cerrarChat").onclick=()=>{chat.style.display="none";chat.style.top="auto";chat.style.bottom="10px";};
 function burbuja(quien,txt){const d=document.createElement("div");d.style.margin="6px 0";d.style.textAlign=quien==="Jose"?"right":"left";d.innerHTML="<b>"+quien+":</b> "+txt;hist.appendChild(d);hist.scrollTop=hist.scrollHeight;}
-async function enviar(){const m=inp.value.trim();if(!m)return;inp.value="";burbuja("Jose",m);burbuja("Juan","pensando...");
+async function enviar(){const m=inp.value.trim();if(!m)return;inp.value="";if(window.ordenJuan)window.ordenJuan(m);burbuja("Jose",m);burbuja("Juan","pensando...");
  try{const r=await fetch("https://manueljrgithubgithubio.vercel.app/api/juan",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mensaje:m})});
  const d=await r.json();hist.lastChild.innerHTML="<b>Juan:</b> "+d.texto;hist.scrollTop=hist.scrollHeight;
  if(d.audio){window.playJuanVoice(d.audio);}
