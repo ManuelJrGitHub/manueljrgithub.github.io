@@ -118,7 +118,15 @@ html,body{margin:0;height:100%;overflow:hidden;background:#171008;font-family:sy
 <p class="menuSub" id="howText" style="display:none;text-align:left">
 📱 Celular: joystick para caminar, arrastra para mirar, botones para correr, saltar, actuar y ⏸ pausa.<br>
 💻 Computadora: WASD, clic para capturar el mouse, Shift correr, Espacio saltar, E actuar, Esc pausa.<br>
-⭐ Encuentra las 6 estrellas. 🚪 Abre puertas, sube al segundo piso, acaricia al gato y fríe alitas.</p>
+⭐ Encuentra las 6 estrellas. 🚪 Abre puertas, sube al segundo piso, acaricia al gato y fríe alitas.<br><br>
+⌨️ <b>Teclas:</b><br>
+W A S D / Flechas — caminar<br>
+Shift — correr &nbsp;·&nbsp; Espacio — saltar<br>
+E — actuar / abrir / agarrar / aventar<br>
+R — 📣 gritar «¡JUAN!»<br>
+T — 💬 hablar con Juan<br>
+F — ⛶ pantalla completa<br>
+Esc / P — pausa</p>
 </div></div>
 <div class="overlay hidden" id="confirm" style="z-index:30"><div class="card menuCard">
 <h1 id="confirmTitle">¿Seguro?</h1>
@@ -1248,7 +1256,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v36.1";
+const VERSION="v37";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0,baseY=0;
 let pyOff=0,vy=0,runToggle=false;
@@ -2802,7 +2810,7 @@ function openPause(){
  if(document.pointerLockElement)document.exitPointerLock();
  document.getElementById("pause").classList.remove("hidden");}
 document.getElementById("pauseBtn").addEventListener("click",openPause);
-document.getElementById("shoutBtn").addEventListener("click",()=>{
+function shoutJuan(){
  const d=Math.hypot(px-npc.x,pz-npc.z);
  const lab=document.getElementById("label");
  lab.textContent="📣 ¡JUAN!";lab.style.opacity=1;
@@ -2812,7 +2820,13 @@ document.getElementById("shoutBtn").addEventListener("click",()=>{
  else if(d<7)npcSay("¡Te oigo, hermano! ¿Qué pasó?");
  else if(d<14)npcSay("¿Qué? ¡No te oigo bien!");
  else npcSay("¡Aquí estoy, Jose!");
- if(d>=2.5&&npc.state!=="chase"){npc.state="follow";npc.t=8;}});
+ if(d>=2.5&&npc.state!=="chase"){npc.state="follow";npc.t=8;}}
+document.getElementById("shoutBtn").addEventListener("click",shoutJuan);
+addEventListener("keydown",e=>{
+ if(!playing||paused)return;
+ if(e.code==="KeyR")shoutJuan();
+ if(e.code==="KeyT")interact();
+ if(e.code==="KeyF")document.getElementById("fsBtn").click();});
 let landscapeLock=false;
 document.getElementById("fsBtn").addEventListener("click",async()=>{
  try{
