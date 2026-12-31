@@ -161,7 +161,7 @@ Esc / P — pausa</p>
 <p>Recorriste toda la casa, hermano. Huss huss huss, sin cesar. 😄</p>
 <button class="btn" id="again">↻ Jugar otra vez</button>
 </div></div>
-<script src="texturas.js?v=59"></script><script src="juan.js?v=60"></script><script src="grito.js?v=88"></script>
+<script src="texturas.js?v=59"></script><script src="juan.js?v=60"></script><script src="grito.js?v=88"></script><script src="granny.js?v=99"></script>
 <script>
   // cache-bust: evitar quedarse en una versión vieja guardada
   if (!location.search.includes("v=") && !sessionStorage.getItem("gameFresh")) {
@@ -1309,7 +1309,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v98";
+const VERSION="v99";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0,baseY=0;
 let pyOff=0,vy=0,runToggle=false;
@@ -2485,6 +2485,7 @@ async function processSayQueue(){
 window._juanSrc=null;window.playJuanVoice=function(b64){return new Promise(res=>{try{if(window._juanSrc){try{window._juanSrc.stop()}catch(e){}}const bin=atob(b64);const buf=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)buf[i]=bin.charCodeAt(i);const ctx=window._juanCtx||(window._juanCtx=new AudioContext());ctx.resume();const ab=ctx.createBuffer(1,buf.length/2,24000);const ch=ab.getChannelData(0);const dv=new DataView(buf.buffer);for(let i=0;i<ch.length;i++)ch[i]=dv.getInt16(i*2,true)/32768;const src=ctx.createBufferSource();src.buffer=ab;src.connect(ctx.destination);window._juanSrc=src;src.onended=()=>res();src.start();setTimeout(res,ab.duration*1000+300);}catch(e){res()}})};
 let npcIAbusy=false;
 async function npcSay(text,priority){
+ if(window.GRANNY_VOICES&&GRANNY_VOICES[text]){try{const a=new Audio(GRANNY_VOICES[text]);a.play();}catch(e){}return;}
  if(npcIAbusy&&!priority)return;
  npcIAbusy=true;
  try{
@@ -3224,4 +3225,13 @@ document.getElementById("btnEscape").onclick=()=>{esc++;
 </script>
 <div id="banner" style="display:none;position:fixed;left:50%;top:22%;transform:translateX(-50%);z-index:50;background:rgba(20,5,5,.92);color:#ffd9cc;padding:18px 26px;border-radius:18px;font-weight:900;font-size:21px;text-align:center;box-shadow:0 0 30px rgba(255,40,20,.55)"></div>
 <script>window._banner=function(t){const b=document.getElementById("banner");b.textContent=t;b.style.display="block";setTimeout(()=>b.style.display="none",3500);};</script>
+<script>
+setInterval(()=>{try{if(!window.playing||!window.npc)return;
+ const d=Math.hypot(px-npc.x,pz-npc.z);
+ const frases=["¿Jose? ¿Dónde estás, hermano?","Te voy a encontrar, Jose.","Voy a revisar la cocina.","Ahora voy a la sala.","Voy al patio a buscarte.","¿Estás en el baño?","Pon atención a mis pasos."];
+ if(d<7&&npc.state!=="chase"){npc.state="chase";npcSay("¡Ahí estás! Ven acá.",true);}
+ else if(d>=7&&npc.state==="chase"){npc.state="follow";npc.t=10;npcSay("Se me perdió... ¿a dónde se fue?",true);}
+ else if(Math.random()<0.10)npcSay(frases[Math.floor(Math.random()*frases.length)]);
+}catch(e){}},4000);
+</script>
 </body></html>
