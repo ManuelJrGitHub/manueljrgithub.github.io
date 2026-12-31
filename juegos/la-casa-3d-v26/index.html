@@ -782,16 +782,16 @@ function buildFurniture(){
  sofa(9.2,5.6,1.35,T.fabricPat,Math.PI/2);label(9.2,5.6,"Sillón individual estampado");
  christmasTree(16.3,2.3);
  tvUnit(12.5,8.55,Math.PI);
- cyl(15.6,.75,8.5,.05,1.5,T.black,8);cone(15.6,1.62,8.5,.34,.42,T.cream,14);
- label(15.6,8.5,"Lámpara de la sala");
+ cyl(9.0,.75,8.7,.05,1.5,T.black,8);cone(9.0,1.62,8.7,.3,.4,T.cream,14);
+ label(9.0,8.7,"Lámpara de la sala");
  // Comedor
  tableSet(12.5,13.8);
  box(8.14,1.7,13.8,.08,2.0,1.5,{front:T.mirror,side:T.woodDark});
  label(8.6,13.8,"Espejo grande del comedor");
  box(12.5,2.1,10.14,2.1,1.05,.07,{front:T.supper,side:T.woodDark});
  label(12.5,10.7,"Cuadro de la Última Cena");
- bike(14.6,17.9,.25,T.red);bike(15.9,18.1,-.15,T.white);
- box(14.15,.32,17.4,.45,.64,.3,T.black,.4);
+ bike(13.2,18.2,.25,T.red);bike(14.3,18.3,-.15,T.white);
+ box(12.6,.32,18.2,.45,.64,.3,T.black,.4);
  label(15.2,17.9,"Bicicletas y mochila bajo la escalera");
  box(11.2,.42,17.9,1.7,.08,.75,T.woodDark);
  box(10.5,.2,17.9,.08,.4,.7,T.woodDark);box(11.9,.2,17.9,.08,.4,.7,T.woodDark);
@@ -813,9 +813,9 @@ function doorFrames(){
   if(d.base){box(d.x,2.2,d.z,1.14,.16,.3,T.woodDark);
     box(d.x-.53,1.06,d.z,.1,2.12,.3,T.woodDark);
     box(d.x+.53,1.06,d.z,.1,2.12,.3,T.woodDark);}
-  else{box(d.x,2.2,d.z,.3,.16,1.14,T.woodDark);
-    box(d.x,1.06,d.z-.53,.3,2.12,.1,T.woodDark);
-    box(d.x,1.06,d.z+.53,.3,2.12,.1,T.woodDark);}
+  else{box(d.x,2.2,d.z,.18,.16,1.14,T.woodDark);
+    box(d.x,1.06,d.z-.56,.18,2.12,.08,T.woodDark);
+    box(d.x,1.06,d.z+.56,.18,2.12,.08,T.woodDark);}
   label(d.x,d.z,d.name);}}
 function extraDetails(){
  // Cuarto inicial: cubetas, cajas, cables, escoba
@@ -1278,7 +1278,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v40";
+const VERSION="v41";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0,baseY=0;
 let pyOff=0,vy=0,runToggle=false;
@@ -1925,7 +1925,7 @@ const INTERACTS=[
   act:()=>{FURN.stove=!FURN.stove;blip(FURN.stove?200:160,.25);}},
  {x:24.6,z:2.9,r:1.9,icon:"🚰",verb:()=>FURN.sink?"Cerrar llave":"Abrir llave",
   act:()=>{FURN.sink=!FURN.sink;blip(700,.12);}},
- {x:15.6,z:8.5,r:1.8,icon:"💡",verb:()=>FURN.lamp?"Apagar lámpara":"Prender lámpara",
+ {x:9.0,z:8.7,r:1.8,icon:"💡",verb:()=>FURN.lamp?"Apagar lámpara":"Prender lámpara",
   act:()=>{FURN.lamp=!FURN.lamp;blip(990,.08);}},
  {x:4,z:3.6,r:2.0,icon:"🕯️",verb:()=>FURN.candle?"Apagar veladoras":"Prender veladoras",
   act:()=>{FURN.candle=!FURN.candle;blip(660,.15);}},
@@ -2100,7 +2100,7 @@ function drawDynamic(t){
  if(FURN.sink){part("cyl",T.water,24.6,1.22,1.48,0,0,0,.055,.5,.055);
    part("cyl",T.water,24.6,1.0,1.6,0,0,0,1.0,.05,.55);}
  // Lámpara y veladoras
- if(FURN.lamp)part("sphere",T.yellow,15.6,1.6,8.5,0,0,0,.34,.4,.34);
+ if(FURN.lamp)part("sphere",T.yellow,9.0,1.55,8.7,0,0,0,.2,.24,.2);
  if(FURN.candle)for(const dx of[-.92,-.68,.68,.92]){
    const f=.09+Math.sin(t*13+dx*11)*.02;
    part("cone",T.orange,4+dx,1.42+f/2,2.65,0,0,0,.055,f*1.7,.055);}
@@ -2285,11 +2285,14 @@ const NPC_LINES={
   "El comedor es mi lugar favorito para las alitas.",
   "¿Escuchas? Hasta el gato ronronea de gusto.",
   "Un día de estos pintamos la sala, ¿va?","La ventana de la cocina deja entrar un solazo.",
-  "Yo digo que esta casa ya es nivel videojuego profesional."],
+  "Yo digo que esta casa ya es nivel videojuego profesional.",
+  "¿Ya viste qué bonita se ve la tarde?","Huss huss huss, sin cesar, hermano.",
+  "¿Te hago unas alitas o qué?","¡A la granja a ver las vacas!","¡Aquí ando, no desaparezco!"],
  gato:["Ven, gatito, ven.","Ese gato tiene mente propia, como yo.",
   "Miau. ¿Viste? Me hace caso a veces.","El gato duerme donde quiere, es el dueño.",
   "Si lo acaricias, te sigue a todos lados.","Ese gato se sube a todo, no perdona mueble.",
-  "Míralo, se cree el rey de la casa.","El gato y yo somos compas."],
+  "Míralo, se cree el rey de la casa.","El gato y yo somos compas.",
+  "¿Jugamos con el gato o qué?","Ven, gatito, a jugar un rato.","¡Ese gato es mi compa!"],
  cocina:["Huele a que alguien va a cocinar.","¿Prendemos la estufa o qué?",
   "El refri tiene comida, ya revisé.","Hay alitas en el refri, hermano. Tú sabes qué hacer.",
   "La freidora de aire es mi mejor amiga.","¿Un cafecito o qué, hermano?",
@@ -2314,6 +2317,10 @@ const NPC_LINES={
  chiste:["¿Por qué el gato no usa computadora? Porque le da miedo el ratón.",
   "Huss huss huss, sin cesar, como debe ser.","Yo no ronco, sueño que soy tractor.",
   "La vaca me miró feo. Creo que le debo dinero.","Si la vida te da limones, haz alitas. No sé cómo, pero hazlas."],
+ enojo:["¡Ya estoy enojado, hermano, en serio!","¡No me provoques, Jose!",
+  "¡Última advertencia, hermano!","¡Me tienes harto con las bromas!",
+  "¡Respira, Juan, respira!","¡Ya, ya, se me está pasando!",
+  "Perdón por enojarme, hermano.","Si me gritas, te busco, ¿eh?"],
  animo:["Échale ganas, hermano. Tú puedes.","Hoy es buen día para lograr cosas.",
   "Paso a paso, sin prisa pero sin pausa.","Eres mi hermano y estoy orgulloso de ti.",
   "Si algo sale mal, lo arreglamos. Así nomás."]};
@@ -2441,7 +2448,7 @@ async function processSayQueue(){
 function npcSay(text,priority){
  if(SAYQ.history.includes(text)&&!priority)return;
  SAYQ.history.push(text);
- if(SAYQ.history.length>14)SAYQ.history.shift();
+ if(SAYQ.history.length>140)SAYQ.history.shift();
  if(priority)SAYQ.queue.length=0;
  SAYQ.queue.length=0;SAYQ.queue.push(text);
  processSayQueue();}
@@ -2458,11 +2465,15 @@ function npcContextLine(){
  if(zone==="cocina")return npcLine("cocina");
  if(zone==="patio"||zone==="granja")return npcLine("patio");
  npcLine(["casa","chiste","animo"][Math.floor(Math.random()*3)]);}
+const SAYBAGS={};
 function npcLine(kind){
- const arr=NPC_LINES[kind]||NPC_LINES.casa;
- const fresh=arr.filter(l=>!SAYQ.history.includes(l));
- const pool=fresh.length?fresh:arr;
- npcSay(pool[Math.floor(Math.random()*pool.length)]);}
+ // Bolsa barajada por categoría: no repite hasta agotar todas sus frases
+ if(!SAYBAGS[kind]||!SAYBAGS[kind].length){
+  SAYBAGS[kind]=[...(NPC_LINES[kind]||NPC_LINES.casa)];
+  for(let i=SAYBAGS[kind].length-1;i>0;i--){
+   const j=Math.floor(Math.random()*(i+1));
+   [SAYBAGS[kind][i],SAYBAGS[kind][j]]=[SAYBAGS[kind][j],SAYBAGS[kind][i]];}}
+ npcSay(SAYBAGS[kind].pop(),true);}
 function npcDecide(){
  const r=Math.random(),dPlayer=Math.hypot(px-npc.x,pz-npc.z);
  if(!npc.greeted){npc.greeted=true;npc.state="wave";npc.t=2.6;npcLine("hola");return;}
@@ -2511,6 +2522,19 @@ function npcDecide(){
      ["casa","chiste","animo","xbox","arriba"];
    npcLine(kinds[Math.floor(Math.random()*kinds.length)]);}}}
 function updateNPC(dt){
+ // Rescate anti-desaparición: arriba o atorado demasiado -> vuelve abajo
+ npc.upT=(npc.y||0)>1.6?(npc.upT||0)+dt:0;
+ const movedFar=Math.hypot(npc.x-(npc.lastX??npc.x),npc.z-(npc.lastZ??npc.z));
+ npc.stillT=movedFar<.02?(npc.stillT||0)+dt:0;
+ npc.lastX=npc.x;npc.lastZ=npc.z;
+ if((npc.upT>25||npc.stillT>25)&&!npc.locked&&
+    !["chase","carry","xbox","gatoJuan"].includes(npc.state)){
+  const spots=NPC_SPOTS.filter(sp=>
+   Math.hypot(sp.x-px,sp.z-pz)>3&&Math.hypot(sp.x-px,sp.z-pz)<9);
+  const sp=spots.length?spots[Math.floor(Math.random()*spots.length)]:NPC_SPOTS[0];
+  npc.x=sp.x;npc.z=sp.z;npc.y=0;npc.floorY=0;npc.queue=[];
+  npc.state="idle";npc.t=2;npc.upT=0;npc.stillT=0;npc.stuck=0;
+  npcSay("¡Aquí ando, no desaparezco!",true);}
  npc.blink=Math.max(0,npc.blink-dt);
  if(Math.random()<dt*.3)npc.blink=.13;
  npc.talkT=Math.max(0,npc.talkT-dt);
@@ -2519,7 +2543,7 @@ function updateNPC(dt){
  const ab=document.getElementById("angerBar");
  if(ab)ab.style.width=Math.min(100,(npc.anger||0)/5*100)+"%";
  if((npc.anger||0)>=2.5&&!["chase","carry","gatoJuan"].includes(npc.state)&&!npc.locked){
-  npc.state="chase";npcSay("¡Estoy enojado! ¡Ven acá!");}
+  npc.state="chase";npcLine("enojo");}
  if(npc.state==="chase"){
   npc.tx=px;npc.tz=pz;npcWalk(dt,2.6);
   if(Math.hypot(px-npc.x,pz-npc.z)<.85){
@@ -2543,8 +2567,11 @@ function updateNPC(dt){
    npcSay("Bueno, ya se me pasó. Somos hermanos.");npcDecide();}
   return;}
  const dPlayer=Math.hypot(px-npc.x,pz-npc.z);
- if(npc.sayT<=0){npc.sayT=48+Math.random()*30;
-  if(dPlayer<8)npcLine(dPlayer<3.2?"cerca":"casa");}
+ if(npc.sayT<=0){npc.sayT=20+Math.random()*18;
+  if(dPlayer<10){
+   const kinds=Object.keys(NPC_LINES);
+   npcLine(dPlayer<3.2&&Math.random()<.4?"cerca":
+    kinds[Math.floor(Math.random()*kinds.length)]);}}
  if(npc.state==="follow"){
   npc.t-=dt;
   if(dPlayer>2.2){npc.tx=px-Math.sin(yaw)*1.6;npc.tz=pz+Math.cos(yaw)*1.6;
@@ -2718,7 +2745,11 @@ function drawNPC(t){
   seg(hip,knee,.085,T.blue);joint(knee,.075,T.blue);
   seg(knee,foot,.065,T.blue);
   const F=L(foot[0],foot[1],foot[2]+.06);
-  part("box",T.white,F[0],F[1],F[2],npc.ry,0,0,.13,.09,.27);}
+  part("box",T.white,F[0],F[1],F[2],npc.ry,0,0,.13,.09,.27);
+  const S2=L(foot[0],foot[1]-.045,foot[2]+.06);
+  part("box",T.black,S2[0],S2[1],S2[2],npc.ry,0,0,.14,.03,.29);
+  const S3=L(foot[0],foot[1]+.02,foot[2]-.02);
+  part("box",T.orange,S3[0],S3[1],S3[2],npc.ry,0,0,.135,.035,.1);}
  // Torso: sudadera óxido con bolsillo, camiseta gris y capucha
  let p=L(0,1.18+bob-sitDrop,0);
  part("sphere",T.orange,p[0],p[1],p[2],npc.ry,0,0,.52,.62,.36);
@@ -2726,6 +2757,8 @@ function drawNPC(t){
  part("box",T.gray,p[0],p[1],p[2],npc.ry,0,0,.3,.42,.1);
  p=L(0,.98+bob-sitDrop,.17);
  part("box",T.orange,p[0],p[1],p[2],npc.ry,0,0,.34,.2,.08);
+ p=L(0,1.26+bob-sitDrop,.205);
+ part("box",T.black,p[0],p[1],p[2],npc.ry,0,0,.025,.5,.02);
  p=L(0,shY+.04,-.16);
  part("sphere",T.orange,p[0],p[1],p[2],npc.ry,0,0,.34,.3,.22);
  for(const side of[-1,1]){
@@ -2778,7 +2811,13 @@ function drawNPC(t){
    el=[side*.38,1.08+bob-sitDrop,swing*.55];
    ha=[side*.34,.78+bob-sitDrop,swing];}
   seg(sh,el,.075,T.orange);joint(el,.065,T.orange);
-  seg(el,ha,.055,T.skin2);joint(ha,.06,T.skin2);}
+  seg(el,ha,.055,T.skin2);joint(ha,.06,T.skin2);
+  // Dedos de la mano
+  for(let f=0;f<4;f++){
+   const fx=ha[0]+(f-1.5)*.028;
+   seg([fx,ha[1]-.03,ha[2]+.03],[fx,ha[1]-.1,ha[2]+.06],.013,T.skin2);}
+  seg([ha[0]-side*.05,ha[1]-.02,ha[2]+.02],
+      [ha[0]-side*.09,ha[1]-.07,ha[2]+.05],.014,T.skin2);}
  // Cabeza: cabello oscuro ondulado, barba ligera, ojos, boca que habla
  const headY=1.68+bob-sitDrop;
  p=L(0,headY,0);
@@ -2798,6 +2837,15 @@ function drawNPC(t){
   part("box",T.black,p[0],p[1],p[2],npc.ry,0,side*.15,.09,.025,.03);}
  p=L(0,headY-.04,.185);
  part("sphere",T.skin,p[0],p[1],p[2],npc.ry,0,0,.06,.09,.06);
+ for(const side of[-1,1]){ // orejas y mejillas
+  p=L(side*.175,headY-.01,0);
+  part("sphere",T.skin2,p[0],p[1],p[2],npc.ry,0,0,.05,.09,.07);
+  p=L(side*.11,headY-.07,.14);
+  part("sphere",T.skin,p[0],p[1],p[2],npc.ry,0,0,.09,.07,.05);}
+ for(let i=0;i<5;i++){ // mechones frontales ondulados
+  const a=-.8+i*.4;
+  p=L(Math.sin(a)*.14,headY+.16-Math.abs(i-2)*.015,Math.cos(a)*.15);
+  part("sphere",T.black,p[0],p[1],p[2],npc.ry,0,0,.11,.1,.11);}
  const mouth=npc.talkT>0?.035+Math.abs(Math.sin(t*16))*.045:.018;
  p=L(0,headY-.14,.165);
  part("sphere",T.pink,p[0],p[1],p[2],npc.ry,0,0,.09,mouth,.04);}
