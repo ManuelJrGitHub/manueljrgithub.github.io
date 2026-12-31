@@ -1278,7 +1278,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v42.3";
+const VERSION="v42.4";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0,baseY=0;
 let pyOff=0,vy=0,runToggle=false;
@@ -2544,7 +2544,7 @@ function updateNPC(dt){
  const movedFar=Math.hypot(npc.x-(npc.lastX??npc.x),npc.z-(npc.lastZ??npc.z));
  npc.stillT=movedFar<.02?(npc.stillT||0)+dt:0;
  npc.lastX=npc.x;npc.lastZ=npc.z;
- if((npc.upT>8||npc.stillT>25)&&!npc.locked&&
+ if(playing&&(npc.upT>8||npc.stillT>25)&&!npc.locked&&
     !["chase","carry","xbox","gatoJuan"].includes(npc.state)){
   const spots=NPC_SPOTS.filter(sp=>
    Math.hypot(sp.x-px,sp.z-pz)>3&&Math.hypot(sp.x-px,sp.z-pz)<9);
@@ -2974,7 +2974,7 @@ document.getElementById("confirmNo").addEventListener("click",()=>{
  document.getElementById("confirm").classList.add("hidden");
  confirmAction=null;blip(330);});
 function startGame(){
- npc.x=4.9;npc.z=13.6;npc.y=0;npc.floorY=0;npc.state="wave";npc.t=10;npc.queue=[];
+ npc.x=4.9;npc.z=13.6;npc.y=0;npc.floorY=0;npc.state="wave";npc.t=10;npc.queue=[];npc.stillT=0;npc.upT=0;npc.farT=0;
  try{if(document.documentElement.requestFullscreen)
   document.documentElement.requestFullscreen().catch(()=>{});}catch(_){}
  setTimeout(resize,300);setTimeout(resize,800);
