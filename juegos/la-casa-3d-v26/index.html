@@ -29,7 +29,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#171008;font-family:sy
  animation:floatUp 1.6s ease-out forwards}
 @keyframes floatUp{from{transform:translateY(0) scale(.7);opacity:1}
  to{transform:translateY(-130px) scale(1.35);opacity:0}}
-#bubble{position:fixed;z-index:7;left:50%;top:calc(env(safe-area-inset-top) + 64px);
+#bubble{display:none;position:fixed;z-index:7;left:50%;top:calc(env(safe-area-inset-top) + 64px);
  transform:translateX(-50%);max-width:86vw;background:rgba(255,248,235,.95);color:#33241a;
  border-radius:16px;padding:9px 15px;font-weight:700;font-size:15px;text-align:center;
  opacity:0;transition:opacity .3s;pointer-events:none;box-shadow:0 8px 24px #0007}
@@ -85,6 +85,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#171008;font-family:sy
 .hidden{display:none!important}
 #err{color:#a33;font-weight:700}
 @media (max-height:500px){#joy{width:104px;height:104px}#mini{display:none}.card{padding:16px}}
+button,.pill{box-shadow:0 4px 14px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -3px 8px rgba(0,0,0,.35);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.35)!important}
+button:active{transform:scale(.94);filter:brightness(1.25)}
+.pill{background:linear-gradient(145deg,rgba(60,40,20,.82),rgba(20,14,8,.82))!important}
 </style></head><body>
 <canvas id="gl"></canvas>
 <div class="hud" id="top"><div class="pill" id="room">🏠 La Casa 3D</div></div>
@@ -1293,7 +1296,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v92";
+const VERSION="v93";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0,baseY=0;
 let pyOff=0,vy=0,runToggle=false;
