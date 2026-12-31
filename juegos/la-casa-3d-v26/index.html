@@ -1285,7 +1285,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v84";
+const VERSION="v85";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0,baseY=0;
 let pyOff=0,vy=0,runToggle=false;
@@ -2506,15 +2506,16 @@ window.ordenJuan=function(m){const t=m.toLowerCase();let acc=null;
  else if(acc==="patio")irA(8,23.5);
  else if(acc==="cocina")irA(22.5,7.5);
  else if(acc==="sala")irA(11,8.2);
- else{const map={arriba:.05,bailar:.67,xbox:.8,alitas:.915,gato:.95,descansar:.99};npcDecideLocal(map[acc]);}
+ else{const map={arriba:.05,bailar:.67,xbox:.8,alitas:.915,gato:.95,descansar:.99};if(acc==="arriba")npc.forceUp=true;npcDecideLocal(map[acc]);}
  npc.lastAccion=acc;return true;};
 function npcDecide(){if(!npc.greeted||npc.anger>0){npcDecideLocal(Math.random());return;}
- fetch("https://manueljrgithubgithubio.vercel.app/api/juan",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({accion:true,mensaje:"Estás en "+catZone(npc.x,npc.z)+", Jose está a "+Math.round(Math.hypot(px-npc.x,pz-npc.z))+" metros, el gato está cerca: "+(Math.hypot(cat.x-npc.x,cat.z-npc.z)<4?"sí":"no")+", enojo "+npc.anger+", última acción: "+(npc.lastAccion||"ninguna")+", no repitas Xbox si ya lo hiciste"})}).then(r=>r.json()).then(d=>{const map={arriba:.05,caminar:.25,seguir:.46,saludar:.57,bailar:.67,xbox:.8,alitas:.915,gato:.95,descansar:.99};npc.lastAccion=d.accion;npcDecideLocal(map[d.accion]!==undefined?map[d.accion]:Math.random());if(d.texto){SAYQ.queue.length=0;SAYQ.queue.push({t:d.texto,a:d.audio||null});processSayQueue();}}).catch(()=>npcDecideLocal(Math.random()));}
+ fetch("https://manueljrgithubgithubio.vercel.app/api/juan",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({accion:true,mensaje:"Estás en "+catZone(npc.x,npc.z)+", Jose está a "+Math.round(Math.hypot(px-npc.x,pz-npc.z))+" metros, el gato está cerca: "+(Math.hypot(cat.x-npc.x,cat.z-npc.z)<4?"sí":"no")+", enojo "+npc.anger+", última acción: "+(npc.lastAccion||"ninguna")+", no repitas Xbox si ya lo hiciste"})}).then(r=>r.json()).then(d=>{const map={arriba:.05,caminar:.25,seguir:.46,saludar:.57,bailar:.67,xbox:.8,alitas:.915,gato:.95,descansar:.99};npc.lastAccion=d.accion;if(d.accion==="arriba")npc.forceUp=true;npcDecideLocal(map[d.accion]!==undefined?map[d.accion]:Math.random());if(d.texto){SAYQ.queue.length=0;SAYQ.queue.push({t:d.texto,a:d.audio||null});processSayQueue();}}).catch(()=>npcDecideLocal(Math.random()));}
 function npcDecideLocal(rIn){
  const r=rIn,dPlayer=Math.hypot(px-npc.x,pz-npc.z);
  if(!npc.greeted){npc.greeted=true;npc.state="wave";npc.t=2.6;npcLine("hola");return;}
  if(r<.10){
-  const up=(npc.y||0)<1.6;
+  const up=npc.forceUp?true:(npc.y||0)<1.6;npc.forceUp=false;
+  if(up&&(npc.y||0)>=1.6){npc.queue=[{x:5.5,z:7,fy:UP_Y}];const f=npc.queue.shift();npc.tx=f.x;npc.tz=f.z;npc.floorY=f.fy;npc.state="walk";return;}
   const dest=up?[{x:5.5,z:7},{x:16.8,z:7},{x:25,z:10}][Math.floor(Math.random()*3)]
                :NPC_SPOTS[Math.floor(Math.random()*NPC_SPOTS.length)];
   npc.queue=up?[...npcRoute(16.8,16.4),...stairWaypoints(true).map(p=>({x:p.x,z:p.z,fy:p.y})),{x:dest.x,z:dest.z,fy:UP_Y}]
@@ -2543,7 +2544,7 @@ function npcDecideLocal(rIn){
    {x:8,z:23.5,state:"plants",line:"Voy a regar las plantas del patio."},
    {x:4.5,z:10,state:"stretch",line:"Uf, a estirarse tantito."},
    {x:20,z:8,state:"cook",line:"Huele rico por aquí."}];
-  const a=acts[Math.floor(Math.random()*acts.length)];
+  const a=r===.915?acts[0]:acts[Math.floor(Math.random()*acts.length)];
   npc.queue=npcRoute(a.x,a.z);npc.queue.push({x:a.x,z:a.z,act:a.state,line:a.line});
   const f=npc.queue.shift();npc.tx=f.x;npc.tz=f.z;
   npc.pendingAct=f.act||null;npc.pendingLine=f.line||null;
@@ -3154,22 +3155,12 @@ document.getElementById("again").addEventListener("click",()=>{
  document.getElementById("stars").textContent="⭐ 0/6";
  document.getElementById("win").classList.add("hidden");playing=true;});
 </script>
-<button id="jblBtn" style="position:fixed;right:170px;bottom:120px;z-index:50;background:#111;color:#fff;border:2px solid #f60;border-radius:14px;padding:10px 14px;font-weight:700">🔊 Prender JBL</button>
-<div id="jblBox" style="display:none;position:fixed;right:12px;bottom:170px;z-index:50;width:min(320px,80vw)"></div>
-<script>
-let jblOn=false;
-document.getElementById("jblBtn").addEventListener("click",()=>{
- jblOn=!jblOn;
- const b=document.getElementById("jblBtn"),box=document.getElementById("jblBox");
- b.textContent=jblOn?"🔇 Apagar JBL":"🔊 Prender JBL";
- box.style.display=jblOn?"block":"none";
- box.innerHTML=jblOn?'<iframe style="border-radius:12px" src="https://open.spotify.com/embed/playlist/1It2p3ZATsY6QriixU2QcO?utm_source=generator&theme=0" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>':"";
-});
-</script><div id="chatJuan" style="display:none;position:fixed;right:10px;bottom:10px;width:min(300px,80vw);height:42vh;z-index:50;background:rgba(15,10,25,.94);border:2px solid #7c3aed;border-radius:16px;color:#fff;font-family:sans-serif;flex-direction:column;overflow:hidden">
+<div id="chatJuan" style="display:none;position:fixed;right:10px;bottom:10px;width:min(300px,80vw);height:42vh;z-index:50;background:rgba(15,10,25,.94);border:2px solid #7c3aed;border-radius:16px;color:#fff;font-family:sans-serif;flex-direction:column;overflow:hidden">
 <div style="padding:10px;background:#7c3aed;font-weight:700;display:flex;justify-content:space-between"><span>💬 Juan IA</span><button id="cerrarChat" style="background:none;border:0;color:#fff;font-size:18px">✕</button></div>
 <div id="historial" style="flex:1;overflow-y:auto;padding:10px;font-size:14px;line-height:1.4"></div>
 <div style="display:flex;gap:6px;padding:8px"><input id="msgJuan" placeholder="Escríbele a Juan..." style="flex:1;padding:10px;border-radius:10px;border:0"><button id="enviarJuan" style="padding:10px 14px;border-radius:10px;border:0;background:#7c3aed;color:#fff;font-weight:700">Enviar</button></div></div>
-<button id="btnIA" style="position:fixed;right:170px;bottom:175px;z-index:30;padding:10px 14px;border-radius:999px;border:0;background:#7c3aed;color:#fff;font-weight:700">💬 Hablar con Juan IA</button>
+<button id="btnMic" style="position:fixed;right:16px;bottom:274px;z-index:30;padding:10px 14px;border-radius:999px;border:0;background:#0ea5e9;color:#fff;font-weight:700">🎤 Hablarle</button>
+<button id="btnIA" style="position:fixed;right:16px;bottom:228px;z-index:30;padding:10px 14px;border-radius:999px;border:0;background:#7c3aed;color:#fff;font-weight:700">💬 Hablar con Juan IA</button>
 <script>
 const chat=document.getElementById("chatJuan"),hist=document.getElementById("historial"),inp=document.getElementById("msgJuan");
 document.getElementById("btnIA").onclick=()=>{chat.style.display="flex";inp.focus();chat.style.bottom="auto";chat.style.top="10px";};
@@ -3181,6 +3172,7 @@ async function enviar(){const m=inp.value.trim();if(!m)return;inp.value="";if(wi
  if(d.audio){window.playJuanVoice(d.audio);}
  }catch(e){hist.lastChild.innerHTML="<b>Juan:</b> no te oí, hermano, intenta otra vez.";}}
 document.getElementById("enviarJuan").onclick=enviar;
+document.getElementById("btnMic").onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert("Tu celular no deja usar micrófono aquí, bro");return;}const rec=new SR();rec.lang="es-MX";rec.interimResults=false;document.getElementById("btnMic").textContent="🎤 Escuchando...";rec.onresult=e=>{inp.value=e.results[0][0].transcript;chat.style.display="flex";chat.style.bottom="auto";chat.style.top="10px";enviar();};rec.onend=()=>document.getElementById("btnMic").textContent="🎤 Hablarle";rec.onerror=()=>document.getElementById("btnMic").textContent="🎤 Hablarle";rec.start();};
 inp.addEventListener("keydown",e=>{if(e.key==="Enter")enviar();e.stopPropagation();});
 </script>
 </body></html>
