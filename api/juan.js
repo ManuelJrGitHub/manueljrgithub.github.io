@@ -4,7 +4,7 @@ export default async function handler(req,res){
  if(req.method==="OPTIONS")return res.status(200).end();
  const mensaje=(req.body&&req.body.mensaje)||"hola";
  const key=process.env.GEMINI_KEY;
- const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent",{
+ const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-helium:generateContent",{
   method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},
   body:JSON.stringify({contents:[{parts:[{text:"Eres Juan Alejandro, hermano de Jose, viviendo en su casa. Contesta directamente su pregunta, corto y claro, en español mexicano alegre. No cambies de tema. Jose pregunta: "+mensaje}]}]})});
  const d=await r.json();
