@@ -584,10 +584,10 @@ function kitchen(){
  cyl(25.5,1.28,5.9,.09,.26,T.glass,10);
  collide(24,5.6,1.85,.75);label(24,6.2,"Barra de azulejo con bancos negros");
  // Dispensador con garrafón
- box(19.3,.5,5.4,.55,1,.55,T.cream);cyl(19.3,1.32,5.4,.24,.62,T.blue,14);
- sphere(19.3,1.63,5.4,.24,T.blue,.5);
- cyl(19.18,.78,5.7,.04,.08,T.red,8,"z");cyl(19.42,.78,5.7,.04,.08,T.blue,8,"z");
- collide(19.3,5.4,.35,.35);label(19.3,5.4,"Dispensador con garrafón");
+ box(19.4,.5,8.45,.55,1,.55,T.cream);cyl(19.4,1.32,8.45,.24,.62,T.blue,14);
+ sphere(19.4,1.63,8.45,.24,T.blue,.5);
+ cyl(19.28,.78,8.15,.04,.08,T.red,8,"z");cyl(19.52,.78,8.15,.04,.08,T.blue,8,"z");
+ collide(19.4,8.45,.35,.35);label(19.4,8.45,"Dispensador con garrafón");
  // TV montada en cocina
  box(28.6,2.15,9.9,1.5,.9,.08,{front:T.screen,side:T.black});
 }
@@ -950,7 +950,7 @@ function multiply(a,b){const o=new Array(16);
  for(let col=0;col<4;col++)for(let row=0;row<4;row++){
    let s=0;for(let k=0;k<4;k++)s+=a[k*4+row]*b[col*4+k];o[col*4+row]=s;}return o;}
 function viewMatrix(px,py,pz,yaw,pitch){
- const cy=Math.cos(-yaw),sy=Math.sin(-yaw),cp=Math.cos(-pitch),sp=Math.sin(-pitch);
+ const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
  const rotY=[cy,0,-sy,0, 0,1,0,0, sy,0,cy,0, 0,0,0,1];
  const rotX=[1,0,0,0, 0,cp,sp,0, 0,-sp,cp,0, 0,0,0,1];
  const tr=[1,0,0,0, 0,1,0,0, 0,0,1,0, -px,-py,-pz,1];
@@ -983,17 +983,14 @@ cv.addEventListener("pointerdown",e=>{
  lookId=e.pointerId;lx=e.clientX;ly=e.clientY;});
 addEventListener("pointermove",e=>{
  if(!playing)return;
+ const sgn=invertLook?-1:1;
  if(document.pointerLockElement===cv){
-   // Mouse capturado: mover a la derecha = mirar a la derecha
-   const sgn=invertLook?-1:1;
    yaw+=e.movementX*.0026*sgn;
    pitch-=e.movementY*.0022*sgn;
    pitch=Math.max(-1.15,Math.min(1.15,pitch));return;}
  if(e.pointerId!==lookId)return;
- // Dedo: arrastras el mundo, como en los mapas (corregido, ya no invertido)
- const sgn=invertLook?1:-1;
  yaw+=(e.clientX-lx)*.0048*sgn;
- pitch+=(e.clientY-ly)*.0038*sgn;
+ pitch-=(e.clientY-ly)*.0038*sgn;
  pitch=Math.max(-1.15,Math.min(1.15,pitch));lx=e.clientX;ly=e.clientY;});
 addEventListener("pointerup",e=>{if(e.pointerId===lookId)lookId=null;});
 addEventListener("pointercancel",()=>lookId=null);
