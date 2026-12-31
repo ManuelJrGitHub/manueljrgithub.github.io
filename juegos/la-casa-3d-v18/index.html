@@ -1231,7 +1231,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v19";
+const VERSION="v20";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0,baseY=0;
 let pyOff=0,vy=0,runToggle=false;
@@ -2159,7 +2159,7 @@ async function kokoroSpeak(text){
    breath(.04);
    const spoken=line.replace(/¡/g,"").replace(/¿/g,"")
      .replace(/\.\.\./g,", ").replace(/\s+/g," ");
-   const audio=await KOKORO.tts.generate(spoken,{voice:"em_alex",speed:.94});
+   const audio=await KOKORO.tts.generate(spoken,{voice:"em_santa",speed:.92});
    audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
    if(audioCtx.state==="suspended")await audioCtx.resume();
    const buf=audioCtx.createBuffer(1,audio.audio.length,audio.sampling_rate);
@@ -2254,7 +2254,19 @@ function npcDecide(){
   npc.queue=npcRoute(12.3,4.3);npc.queue.push({x:12.3,z:4.3});
   const f=npc.queue.shift();npc.tx=f.x;npc.tz=f.z;
   npc.state="toXbox";npc.t=25;}
- else if(r<.95){npc.state="pet";npc.t=3;
+ else if(r<.93){const acts=[
+   {x:22.6,z:3.6,state:"cook",line:"Voy a revisar la freidora, hermano."},
+   {x:29.2,z:4.6,state:"fridge",line:"A ver qué hay en el refri."},
+   {x:12.3,z:4.3,state:"tv",line:"Un ratito de tele, ¿va?"},
+   {x:8,z:23.5,state:"plants",line:"Voy a regar las plantas del patio."},
+   {x:4.5,z:10,state:"stretch",line:"Uf, a estirarse tantito."},
+   {x:20,z:8,state:"cook",line:"Huele rico por aquí."}];
+  const a=acts[Math.floor(Math.random()*acts.length)];
+  npc.queue=npcRoute(a.x,a.z);npc.queue.push({x:a.x,z:a.z,act:a.state,line:a.line});
+  const f=npc.queue.shift();npc.tx=f.x;npc.tz=f.z;
+  npc.pendingAct=f.act||null;npc.pendingLine=f.line||null;
+  npc.state="toAct";npc.t=25;}
+ else if(r<.97){npc.state="pet";npc.t=3;
   npc.tx=cat.x;npc.tz=cat.z;}
  else{npc.state="idle";npc.t=2.5+Math.random()*3;
   if(Math.random()<.6){
@@ -2304,6 +2316,28 @@ function updateNPC(dt){
   if(npc.t<=0){XBOX.on=false;npc.x=12.3;npc.z=4.1;
    npcSay("Bueno, ya jugué un rato.");npcDecide();}
   return;}
+ if(npc.state==="toAct"){
+  const d=Math.hypot(npc.tx-npc.x,npc.tz-npc.z);
+  if(d<.32){
+   if(npc.queue.length){const n=npc.queue.shift();npc.tx=n.x;npc.tz=n.z;
+    npc.pendingAct=n.act||npc.pendingAct;npc.pendingLine=n.line||npc.pendingLine;}
+   else{npc.state=npc.pendingAct||"idle";npc.t=4+Math.random()*3;
+    if(npc.pendingLine)npcSay(npc.pendingLine);
+    npc.pendingAct=null;npc.pendingLine=null;}}
+  else npcWalk(dt,1.6);
+  return;}
+ if(["cook","fridge","tv","plants","stretch"].includes(npc.state)){
+  npc.speed=0;npc.t-=dt;
+  if(npc.state==="tv")npcFace(12.5,8.5,dt*2);
+  if(npc.state==="fridge"&&npc.t>3.4)FURN.fridge=true;
+  if(npc.state==="fridge"&&npc.t<.4)FURN.fridge=false;
+  if(npc.t<=0)npcDecide();
+  return;}
+ if(npc.state==="bump"){
+  npc.speed=0;npc.t-=dt;
+  if(npc.t<=0){npc.ry+= (Math.random()<.5?1:-1)*(.7+Math.random()*.6);
+   npc.state="walk";}
+  return;}
  if(npc.state==="walk"){
   const d=Math.hypot(npc.tx-npc.x,npc.tz-npc.z);
   if(d<.3){
@@ -2330,9 +2364,14 @@ function npcWalk(dt,sp){
  separate(npc,cat,.55);
  for(const d of DOORS)
   if(!d.open&&Math.hypot(npc.x-d.x,npc.z-d.z)<1.0)d.open=true;
- npc.stuck=(npc.stuck||0)+
-  (Math.hypot(npc.x-ox,npc.z-oz)<sp*dt*.25?dt:-dt*2);
- if(npc.stuck>1.4){npc.stuck=0;npc.queue=[];npcDecide();}
+ const moved=Math.hypot(npc.x-ox,npc.z-oz);
+ npc.stuck=(npc.stuck||0)+(moved<sp*dt*.25?dt:-dt*2);
+ if(npc.stuck>.55&&npc.state!=="bump"){
+  npc.stuck=0;npc.state="bump";npc.t=1.1;
+  npcSay(["¡Ay! Choqué, hermano.","Perdón, mueble. No te vi.",
+   "Uy, casi me caigo.","Ese mueble se movió, te lo juro."]
+   [Math.floor(Math.random()*4)]);}
+ if(npc.stuck>1.6){npc.stuck=0;npc.queue=[];npcDecide();}
  npc.phase+=dt*sp*4.6;}
 function drawNPC(t){
  const walking=npc.speed>0;
@@ -2385,6 +2424,14 @@ function drawNPC(t){
   else if(gaming){
    el=[side*.36,shY-.34,.3];
    ha=[side*.13,shY-.42+Math.sin(t*11+side)*.012,.52];}
+  else if(npc.state==="bump"&&side>0){
+   el=[.42,shY+.05,.18];ha=[.18,shY+.34,.22];}
+  else if(npc.state==="stretch"){
+   el=[side*.46,shY+.3,.02];ha=[side*.3,shY+.66,.05];}
+  else if(npc.state==="plants"&&side>0){
+   el=[.4,shY-.32,.34];ha=[.24,shY-.5+Math.sin(t*4)*.05,.62];}
+  else if(npc.state==="cook"&&side>0){
+   el=[.38,shY-.34,.3];ha=[.2,shY-.44+Math.sin(t*7)*.04,.55];}
   else if(pet&&side>0){
    el=[.36,1.05+bob,.3];
    ha=[.2,.72+Math.sin(t*6)*.07,.55];}
