@@ -1231,7 +1231,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v18.5";
+const VERSION="v19";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0,baseY=0;
 let pyOff=0,vy=0,runToggle=false;
@@ -1519,6 +1519,8 @@ function catDecide(){
  else if(r<.84&&cat.y<.2){cat.state="sleep";cat.t=5+Math.random()*5;}
  else{cat.state="idle";cat.t=1.5+Math.random()*2.5;}}
 function updateCat(dt,now){
+ cat.stretch=Math.max(0,(cat.stretch||0)-dt);
+ if(cat.state==="idle"&&Math.random()<dt*.06)cat.stretch=1.6;
  cat.blink=Math.max(0,cat.blink-dt);
  if(Math.random()<dt*.35)cat.blink=.14;
  if(Math.random()<dt*.5)cat.ear=.25;
@@ -1610,8 +1612,9 @@ function petCat(){
  lab.style.opacity=1;}
 function drawCat(now){
  const walking=cat.speed>0;
- const bob=walking?Math.abs(Math.sin(cat.phase))*.045:
-   Math.sin(now*2.2)*.012;                       // respiración
+ const stretchK=cat.stretch>0?Math.sin(Math.min(1,cat.stretch/1.6)*Math.PI):0;
+ const bob=walking?Math.abs(Math.sin(cat.phase))*.05:
+   Math.sin(now*2.2)*.014-stretchK*.05;          // respiración/estirón
  const sleep=cat.state==="sleep",sit=cat.state==="sit"||cat.state==="groom";
  const bodyY=cat.y+(sleep?.17:sit?.3:.36)+bob;
  const cs=Math.cos(cat.ry),sn=Math.sin(cat.ry);
@@ -1619,11 +1622,11 @@ function drawCat(now){
  let p;
  // Cuerpo y pecho
  p=L(0,bodyY,0);
- part("sphere",T.fur,p[0],p[1],p[2],cat.ry,sleep?.15:(sit?-.5:0),0,.42,sleep?.3:.4,.72);
+ part("sphere",T.fur,p[0],p[1],p[2],cat.ry,sleep?.15:(sit?-.5:stretchK*.35),0,.42,sleep?.3:.4,.72+stretchK*.22);
  p=L(0,bodyY-.04,.3);
  part("sphere",T.white,p[0],p[1],p[2],cat.ry,0,0,.34,.36,.34);
  // Cabeza con orejas que se mueven, ojos que parpadean
- const headY=bodyY+(sleep?.02:sit?.34:.24)+(cat.state==="groom"?-.14:0);
+ const headY=bodyY+(sleep?.02:sit?.34:.24)+(cat.state==="groom"?-.14:0)+(walking?Math.sin(cat.phase*2)*.018:0)-stretchK*.1;
  const headZ=sleep?.34:.46;
  p=L(0,headY,headZ);
  part("sphere",T.fur,p[0],p[1],p[2],cat.ry,cat.state==="groom"?.7:0,0,.34,.32,.34);
@@ -1654,7 +1657,7 @@ function drawCat(now){
  const tailUp=cat.happy>0||cat.state==="rub";
  let tx2=0,ty2=bodyY+.05,tz2=-.36;
  for(let i=0;i<4;i++){
-   const sway=Math.sin(now*2.6-i*.9)*(tailUp?.16:.3);
+   const sway=Math.sin(now*3.4-i*1.1)*(tailUp?.2:.38);
    tx2+=sway*.09;ty2+=(tailUp?.15:(sleep?-.02:.045));tz2-=.13;
    p=L(tx2,ty2,tz2);
    part("sphere",i===3?T.white:T.fur,p[0],p[1],p[2],cat.ry,0,0,.1,.1,.16);}}
@@ -2154,13 +2157,20 @@ async function kokoroSpeak(text){
   const line=KOKORO.queue.shift();
   try{
    breath(.04);
-   const audio=await KOKORO.tts.generate(line,{voice:"em_alex",speed:.98});
+   const spoken=line.replace(/¡/g,"").replace(/¿/g,"")
+     .replace(/\.\.\./g,", ").replace(/\s+/g," ");
+   const audio=await KOKORO.tts.generate(spoken,{voice:"em_alex",speed:.94});
    audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
    if(audioCtx.state==="suspended")await audioCtx.resume();
    const buf=audioCtx.createBuffer(1,audio.audio.length,audio.sampling_rate);
    buf.getChannelData(0).set(audio.audio);
    const src=audioCtx.createBufferSource();src.buffer=buf;
-   src.connect(audioCtx.destination);
+   src.playbackRate.value=.96;
+   const warm=audioCtx.createBiquadFilter();
+   warm.type="lowshelf";warm.frequency.value=220;warm.gain.value=3.5;
+   const soft=audioCtx.createBiquadFilter();
+   soft.type="lowpass";soft.frequency.value=7200;
+   src.connect(warm).connect(soft).connect(audioCtx.destination);
    npc.talkT=Math.max(npc.talkT,buf.duration);
    await new Promise(res=>{src.onended=res;src.start();});
   }catch(e){deviceSpeak(line);}}
@@ -2182,21 +2192,52 @@ function deviceSpeak(text){
    u.onstart=()=>{if(i>0)breath(.03);npc.talkT=Math.max(npc.talkT,1.4);};
    speechSynthesis.speak(u);});
  }catch(_){}}
-function npcSay(text){
- npc.talkT=Math.max(2.6,text.length*.085);
- const b=document.getElementById("bubble");
- b.textContent="Juan Alejandro: "+text;b.style.opacity=1;
- clearTimeout(npcSay._t);
- npcSay._t=setTimeout(()=>{b.style.opacity=0;},5200);
- if(npc.muted)return;
- if(KOKORO.ready)kokoroSpeak(text);
- else deviceSpeak(text);}
+const SAYQ={queue:[],busy:false,history:[],lastAt:0};
+async function processSayQueue(){
+ if(SAYQ.busy)return;
+ SAYQ.busy=true;
+ while(SAYQ.queue.length){
+  const text=SAYQ.queue.shift();
+  const wait=Math.max(0,900-(performance.now()-SAYQ.lastAt));
+  if(wait)await new Promise(r=>setTimeout(r,wait));
+  npc.talkT=Math.max(2.2,text.length*.075);
+  const b=document.getElementById("bubble");
+  b.textContent="Juan Alejandro: "+text;b.style.opacity=1;
+  const dur=npc.muted?1800:Math.max(2200,text.length*78);
+  if(!npc.muted){
+   if(KOKORO.ready)await kokoroSpeak(text);
+   else{deviceSpeak(text);
+    await new Promise(r=>setTimeout(r,dur));}}
+  else await new Promise(r=>setTimeout(r,dur));
+  b.style.opacity=0;
+  SAYQ.lastAt=performance.now();
+  await new Promise(r=>setTimeout(r,650));}
+ SAYQ.busy=false;}
+function npcSay(text,priority){
+ if(SAYQ.history.includes(text)&&!priority)return;
+ SAYQ.history.push(text);
+ if(SAYQ.history.length>14)SAYQ.history.shift();
+ if(priority)SAYQ.queue.length=0;
+ if(SAYQ.queue.length<3)SAYQ.queue.push(text);
+ processSayQueue();}
+function npcContextLine(){
+ const d=Math.hypot(px-npc.x,pz-npc.z);
+ if(XBOX.on)return npcLine("xbox");
+ if(WINGS.state==="cooking")return npcSay("Ya huele a alitas, hermano. Aguanta tantito.");
+ if(WINGS.state==="cooked")return npcSay("Esas alitas ya están listas. Éntrale.");
+ if(baseY>1.6)return npcLine("arriba");
+ if(sitting)return npcSay("Descansa, hermano. Yo aquí te acompaño.");
+ if(cat.happy>1)return npcLine("gato");
+ if(d<2.6)return npcLine("cerca");
+ const zone=catZone(npc.x,npc.z);
+ if(zone==="cocina")return npcLine("cocina");
+ if(zone==="patio"||zone==="granja")return npcLine("patio");
+ npcLine(["casa","chiste","animo"][Math.floor(Math.random()*3)]);}
 function npcLine(kind){
  const arr=NPC_LINES[kind]||NPC_LINES.casa;
- let line=arr[Math.floor(Math.random()*arr.length)];
- if(line===npcLine._last&&arr.length>1)
-  line=arr[(arr.indexOf(line)+1)%arr.length];
- npcLine._last=line;npcSay(line);}
+ const fresh=arr.filter(l=>!SAYQ.history.includes(l));
+ const pool=fresh.length?fresh:arr;
+ npcSay(pool[Math.floor(Math.random()*pool.length)]);}
 function npcDecide(){
  const r=Math.random(),dPlayer=Math.hypot(px-npc.x,pz-npc.z);
  if(!npc.greeted){npc.greeted=true;npc.state="wave";npc.t=2.6;npcLine("hola");return;}
@@ -2347,11 +2388,15 @@ function drawNPC(t){
   else if(pet&&side>0){
    el=[.36,1.05+bob,.3];
    ha=[.2,.72+Math.sin(t*6)*.07,.55];}
+  else if(npc.talkT>0&&!walking){
+   const g=Math.sin(t*5.2+side*1.8);
+   el=[side*.42,shY-.3,.22];
+   ha=[side*(.3+g*.06),shY-.38+Math.abs(g)*.14,.48];}
   else{
-   const swing=walking?Math.sin(npc.phase+(side<0?Math.PI:0))*.3:
-     Math.sin(t*1.9+side)*.04;
-   el=[side*.38,1.08+bob,swing*.5];
-   ha=[side*.34,.78+bob,swing];}
+   const swing=walking?Math.sin(npc.phase+(side<0?Math.PI:0))*.34:
+     Math.sin(t*1.9+side)*.045;
+   el=[side*.38,1.08+bob-sitDrop,swing*.55];
+   ha=[side*.34,.78+bob-sitDrop,swing];}
   seg(sh,el,.075,T.orange);joint(el,.065,T.orange);
   seg(el,ha,.055,T.skin2);joint(ha,.06,T.skin2);}
  // Cabeza: cabello oscuro ondulado, barba ligera, ojos, boca que habla
@@ -2437,8 +2482,7 @@ function startGame(){
  paused=false;playing=true;
  if(window.speechSynthesis)speechSynthesis.getVoices();
  loadKokoro();}
-document.getElementById("play").addEventListener("click",()=>{
- askConfirm("▶ ¿A jugar?","¿Seguro que quieres entrar a la casa, hermano?",startGame);});
+document.getElementById("play").addEventListener("click",startGame);
 document.getElementById("howBtn").addEventListener("click",()=>{
  const h=document.getElementById("howText");
  h.style.display=h.style.display==="none"?"block":"none";});
