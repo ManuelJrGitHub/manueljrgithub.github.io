@@ -1278,7 +1278,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v50";
+const VERSION="v51";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0,baseY=0;
 let pyOff=0,vy=0,runToggle=false;
@@ -2937,7 +2937,12 @@ function render(t){
    gl.uniformMatrix4fv(loc.mvp,false,multiply(vp,model));
    gl.drawArrays(gl.TRIANGLES,0,doorBuf.count);}}
  curVP=vp;
- try{drawAnimals(t);}catch(e){} try{drawCat(t);}catch(e){}
+ try{ // Bocina JBL
+ part("cyl",T.black,10.2,.45,8.6,0,0,0,.34,.9,.34);
+ part("cyl",T.orange,10.2,.92,8.6,0,0,0,.3,.06,.3);
+ part("box",T.white,10.2,.55,8.42,0,0,0,.16,.1,.02);
+}catch(e){}
+try{drawAnimals(t);}catch(e){} try{drawCat(t);}catch(e){}
 try{drawMovingCar(t);}catch(e){} try{drawDynamic(t);}catch(e){}
  if(!starGeo)starGeo=starGeometry();
  gl.uniform1f(loc.glow,.55);
@@ -3089,4 +3094,15 @@ document.getElementById("again").addEventListener("click",()=>{
  document.getElementById("stars").textContent="⭐ 0/6";
  document.getElementById("win").classList.add("hidden");playing=true;});
 </script>
-</body></html>
+<button id="jblBtn" style="position:fixed;right:12px;bottom:120px;z-index:50;background:#111;color:#fff;border:2px solid #f60;border-radius:14px;padding:10px 14px;font-weight:700">🔊 Prender JBL</button>
+<div id="jblBox" style="display:none;position:fixed;right:12px;bottom:170px;z-index:50;width:min(320px,80vw)"></div>
+<script>
+let jblOn=false;
+document.getElementById("jblBtn").addEventListener("click",()=>{
+ jblOn=!jblOn;
+ const b=document.getElementById("jblBtn"),box=document.getElementById("jblBox");
+ b.textContent=jblOn?"🔇 Apagar JBL":"🔊 Prender JBL";
+ box.style.display=jblOn?"block":"none";
+ box.innerHTML=jblOn?'<iframe style="border-radius:12px" src="https://open.spotify.com/embed/playlist/1It2p3ZATsY6QriixU2QcO?utm_source=generator&theme=0" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>':"";
+});
+</script></body></html>
