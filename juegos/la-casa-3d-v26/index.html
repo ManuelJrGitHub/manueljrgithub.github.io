@@ -1248,7 +1248,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v34";
+const VERSION="v35";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0,baseY=0;
 let pyOff=0,vy=0,runToggle=false;
@@ -1300,15 +1300,15 @@ joy.addEventListener("pointerup",joyEnd);joy.addEventListener("pointercancel",jo
 function resize(){
  const w=innerWidth||document.documentElement.clientWidth||360;
  const h=innerHeight||document.documentElement.clientHeight||640;
- let dpr=Math.min(devicePixelRatio||1,1.6);
- while(w*h*dpr*dpr>2600000)dpr*=.85;
+ let dpr=Math.min(devicePixelRatio||1,1.25);
+ while(w*h*dpr*dpr>1400000)dpr*=.85;
  const nw=Math.max(2,Math.floor(w*dpr)),nh=Math.max(2,Math.floor(h*dpr));
  if(cv.width!==nw||cv.height!==nh){cv.width=nw;cv.height=nh;}
  if(gl)gl.viewport(0,0,cv.width,cv.height);}
 addEventListener("resize",resize);
 function checkOrientation(){
  const portrait=innerHeight>innerWidth;
- document.getElementById("rotateBlock").style.display=portrait?"flex":"none";
+ document.getElementById("rotateBlock").style.display="none";
  if(portrait)resize();}
 addEventListener("resize",checkOrientation);
 addEventListener("orientationchange",()=>setTimeout(checkOrientation,150));
@@ -2786,6 +2786,11 @@ document.getElementById("confirmNo").addEventListener("click",()=>{
  document.getElementById("confirm").classList.add("hidden");
  confirmAction=null;blip(330);});
 function startGame(){
+ try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()
+  .then(()=>{if(screen.orientation&&screen.orientation.lock)
+   screen.orientation.lock("landscape").catch(()=>{});})
+  .catch(()=>{});}catch(_){}
+ setTimeout(resize,300);setTimeout(resize,800);
  document.getElementById("start").classList.add("hidden");
  document.getElementById("pause").classList.add("hidden");
  paused=false;playing=true;
