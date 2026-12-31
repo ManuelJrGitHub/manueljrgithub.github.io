@@ -2660,13 +2660,6 @@ function updateNPC(dt){
     b.style.opacity=0;cat.state="idle";cat.t=1;
     npc.gatoCd=180+Math.random()*240;npcDecide();}}
   return;}
- if(npc.gatoCd<=0&&Math.hypot(cat.x-npc.x,cat.z-npc.z)<3.2&&
-    Math.random()<dt*.012){
-  npc.state="gatoJuan";npc.t=.4;npc.gatoN=0;
-  npc.gatoTotal=5+Math.floor(Math.random()*6);
-  cat.state="gatoJuan";cat.speed=0;cat.queue=[];
-  npcSay("¡Gato! ¡Gato!");
-  return;}
  if(npc.state==="pet"||npc.state==="playCat"){
   const dc=Math.hypot(cat.x-npc.x,cat.z-npc.z);
   if(dc>1.1){npc.tx=cat.x;npc.tz=cat.z;npcWalk(dt,1.6);}
