@@ -23,8 +23,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#171008;font-family:sy
  border:2px solid rgba(255,255,255,.5);background:rgba(30,40,60,.72);color:#fff;
  font-weight:800;font-size:14px;touch-action:none;box-shadow:0 8px 22px #0009}
 .sidebtn.on{background:rgba(46,139,87,.92)}
-#run{bottom:calc(env(safe-area-inset-bottom) + 140px)}
-#jump{bottom:calc(env(safe-area-inset-bottom) + 228px)}
+#run{right:126px;bottom:calc(env(safe-area-inset-bottom) + 40px);width:64px;height:64px;font-size:12px}
+#jump{right:22px;bottom:calc(env(safe-area-inset-bottom) + 140px);width:72px;height:72px;border-radius:10px;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.65);font-size:26px;backdrop-filter:blur(2px)}
 .heart{position:fixed;z-index:8;font-size:30px;pointer-events:none;
  animation:floatUp 1.6s ease-out forwards}
 @keyframes floatUp{from{transform:translateY(0) scale(.7);opacity:1}
@@ -106,7 +106,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#171008;font-family:sy
 <div id="stick"></div></div>
 <button id="act">🚪<br>Abrir</button>
 <button class="sidebtn" id="run">🏃<br>Correr</button>
-<button class="sidebtn" id="jump">⬆<br>Saltar</button>
+<button class="sidebtn" id="jump" aria-label="Saltar">▲</button>
 <button id="inv" style="display:none">↔ Invertir mirada</button>
 <div id="ver"></div>
 <div class="overlay" id="start"><div class="card menuCard">
@@ -822,7 +822,6 @@ function extraDetails(){
  cyl(2.0,.32,16.6,.3,.64,T.teal,12);cyl(2.75,.28,16.9,.26,.56,T.orange,12);
  box(5.9,.35,17.9,.9,.7,.9,T.book,.25);box(5.85,.95,17.85,.7,.5,.7,T.cream,-.15);
  cyl(6.6,1.0,10.2,.03,2.0,T.black,6);cyl(6.45,.75,10.5,.025,1.5,T.black,6);
- cyl(1.7,.8,12.6,.035,1.6,T.woodDark,8);cone(1.7,.18,12.6,.2,.36,T.yellow,10);
  // Sala: guirnalda, botas navideñas, reloj, cortinas, ventilador
  for(let i=0;i<11;i++)sphere(9.2+i*.62,2.72-Math.sin(i/10*Math.PI)*.22,1.12,.07,T.leaves);
  for(let i=0;i<4;i++){box(10.4+i*1.3,2.28,1.14,.24,.42,.06,[T.red,T.teal,T.pink,T.yellow][i]);
@@ -834,7 +833,7 @@ function extraDetails(){
  for(let i=0;i<4;i++)box(12.5+Math.cos(i*Math.PI/2+.4)*.62,2.5,5+Math.sin(i*Math.PI/2+.4)*.62,
    1.15,.04,.3,T.woodDark,-i*Math.PI/2-.4);
  sphere(12.5,2.42,5,.14,T.yellow);
- cyl(9.0,.35,8.6,.3,.7,T.orange,12);sphere(9.0,1.05,8.6,.45,T.leaves);
+ cyl(8.55,.35,9.35,.3,.7,T.orange,12);sphere(8.55,1.05,9.35,.45,T.leaves);
  // Comedor: tapete, frutero extra, cuadros
  quad([10.2,.02,16.2],[14.8,.02,16.2],[14.8,.02,11.4],[10.2,.02,11.4],[0,1,0],T.rug);
  box(17.9,1.95,16.5,.07,.9,.7,{front:T.photos,side:T.woodDark});
@@ -1049,6 +1048,26 @@ function secondFloor(){
  cyl(29.9,UP_Y+.62,13.05,.3,.5,T.white,14);
  box(30.5,UP_Y+1.8,12.4,.06,1.0,.8,{front:T.mirror,side:T.gray});
  upCollide(29.9,12.6,.5,.6);label(29.9,12.6,"Baño de arriba");
+ // Fascia que sella bordes de la losa y del hueco de escalera (sin huecos)
+ box(15.8,UP_Y-.08,12.4,.14,.3,5.8,T.woodDark);
+ box(17.8,UP_Y-.08,12.4,.14,.3,5.8,T.woodDark);
+ box(16.8,UP_Y-.08,9.6,2.1,.3,.14,T.woodDark);
+ box(16.8,UP_Y-.08,15.2,2.1,.3,.14,T.woodDark);
+ box(16,UP_Y-.08,.06,32,.3,.12,T.woodDark);
+ box(16,UP_Y-.08,19.94,32,.3,.12,T.woodDark);
+ // Más muebles arriba: librero, mesa de juegos, sillas, planta, tapete
+ box(13.2,UP_Y+1.0,2.2,2.4,2.0,.5,T.woodDark);upCollide(13.2,2.2,1.25,.35);
+ for(let i=0;i<8;i++)box(12.35+i*.25,UP_Y+.55+(i%3)*.55,2.48,.18,.42,.06,[T.red,T.teal,T.yellow,T.purple][i%4]);
+ box(16.8,UP_Y+.38,5.2,2.2,.12,1.2,T.woodDark);upCollide(16.8,5.2,1.15,.65);
+ for(const dx of[-.95,.95])for(const dz of[-.45,.45])
+  cyl(16.8+dx,UP_Y+.18,5.2+dz,.05,.36,T.black,8);
+ chairUp(15.9,6.4,Math.PI,T.teal);chairUp(17.7,6.4,Math.PI,T.orange);
+ chairUp(15.9,4.0,0,T.teal);chairUp(17.7,4.0,0,T.orange);
+ quad([14.2,UP_Y+.02,7.4],[19.4,UP_Y+.02,7.4],[19.4,UP_Y+.02,3.2],[14.2,UP_Y+.02,3.2],[0,1,0],T.rug);
+ cyl(19.8,UP_Y+.32,2.4,.32,.64,T.orange,12);sphere(19.8,UP_Y+1.0,2.4,.45,T.leaves);
+ box(24,UP_Y+.45,14.5,2.0,.9,.8,T.woodDark);upCollide(24,14.5,1.05,.45);
+ box(24,UP_Y+1.05,14.5,1.7,.3,.6,T.teal);
+ label(16.8,5.2,"Mesa de juegos de arriba");
 }
 function sofaUp(x,z,w,tile,ry){
  const cs=Math.cos(ry),sn=Math.sin(ry);
@@ -1123,15 +1142,18 @@ vec3 V=normalize(camPos-vW);
 vec3 sunDir=normalize(vec3(0.78,0.34,0.45));
 float sun=max(dot(N,sunDir),0.0);
 float wrap=max((dot(N,sunDir)+0.45)/1.45,0.0);
-vec3 hemi=mix(vec3(0.42,0.36,0.30),vec3(0.62,0.70,0.84),N.y*0.5+0.5);
+vec3 hemi=mix(vec3(0.30,0.20,0.15),vec3(0.52,0.42,0.38),N.y*0.5+0.5);
 vec3 H=normalize(sunDir+V);
-float spec=pow(max(dot(N,H),0.0),64.0)*0.55*sun;
+float fres=pow(1.0-max(dot(N,V),0.0),3.0);
+float floorK=smoothstep(0.75,0.98,N.y);
+float spec=pow(max(dot(N,H),0.0),90.0)*(0.55+floorK*1.5)*sun+fres*floorK*0.38;
 float bounce=max(dot(N,vec3(-0.62,0.25,-0.42)),0.0)*0.16;
-vec3 light=hemi*0.85+vec3(1.15,0.82,0.52)*(sun*1.25+wrap*0.35)
-  +vec3(1.0,0.72,0.42)*bounce+vec3(1.0,0.8,0.55)*spec;
+vec3 light=hemi*0.78+vec3(1.25,0.72,0.38)*(sun*1.15+wrap*0.30)
+  +vec3(1.0,0.62,0.32)*bounce+vec3(1.0,0.62,0.34)*spec
+  +vec3(0.95,0.55,0.30)*fres*floorK*0.30;
 vec3 col=base.rgb*vC*light+glow*vec3(1.0,0.82,0.25);
 float fog=smoothstep(22.0,55.0,vD);
-col=mix(col,vec3(0.45,0.38,0.34),fog*0.45);
+col=mix(col,vec3(0.48,0.30,0.20),fog*0.45);
 gl_FragColor=vec4(pow(col,vec3(0.92)),1.0);}`;
 function shader(type,src){const s=gl.createShader(type);
  gl.shaderSource(s,src);gl.compileShader(s);
@@ -1256,7 +1278,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v37.1";
+const VERSION="v38";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0,baseY=0;
 let pyOff=0,vy=0,runToggle=false;
@@ -1552,7 +1574,9 @@ const CAT_SPOTS=[
  {x:12.3,z:2.3,y:1.02,name:"el sillón"},{x:12.5,z:13.8,y:.98,name:"la mesa"},
  {x:21.4,z:15.2,y:.98,name:"la cama"},{x:24,z:5.6,y:1.28,name:"la barra"},
  {x:11,z:8.2,y:0},{x:9.5,z:12,y:0},{x:20,z:8,y:0},{x:22,z:16.5,y:0},
- {x:4,z:9,y:0},{x:7,z:24.5,y:0},{x:10,z:26,y:0},{x:14,z:15,y:0}];
+ {x:4,z:9,y:0},{x:7,z:24.5,y:0},{x:10,z:26,y:0},{x:14,z:15,y:0},
+ {x:5.5,z:7,y:3.2,name:"arriba"},{x:16.8,z:7,y:3.2,name:"arriba"},
+ {x:25,z:10,y:3.2,name:"arriba"}];
 function catZone(x,z){
  if(z>=20)return x<16?"patio":"granja";
  if(x<8)return "cuarto";
@@ -1579,12 +1603,22 @@ function catRoute(tx,tz){
  while(prev[cur]){pts.unshift({x:prev[cur].x,z:prev[cur].z,y:0});cur=prev[cur].from;}
  return pts;}
 function catNear(){return Math.hypot(px-cat.x,pz-cat.z)<2.0&&Math.abs(pyOff-cat.y)<1.6;}
+function stairY(x,z){
+ if(x>15.8&&x<17.8&&z>9.55&&z<15.25)
+  return Math.max(0,Math.min(UP_Y,(15.25-z)/5.7*UP_Y));
+ return null;}
+function stairWaypoints(up){
+ return up?[{x:16.8,z:16.4,y:0},{x:16.8,z:12.4,y:1.6},{x:16.8,z:8.6,y:UP_Y}]
+          :[{x:16.8,z:8.6,y:UP_Y},{x:16.8,z:12.4,y:1.6},{x:16.8,z:16.4,y:0}];}
 function catDecide(){
  const r=Math.random();
  if(cat.follow>0){cat.state="follow";return;}
  if(r<.42){const s=CAT_SPOTS[Math.floor(Math.random()*CAT_SPOTS.length)];
    const fx=s.x+(Math.random()-.5)*.5,fz=s.z+(Math.random()-.5)*.5;
-   cat.queue=catRoute(fx,fz);
+   const up=s.y>2,wasUp=cat.y>2;
+   cat.queue=(up||wasUp)?[]:catRoute(fx,fz);
+   if(up&&!wasUp)cat.queue.push(...catRoute(16.8,16.4),...stairWaypoints(true));
+   if(!up&&wasUp)cat.queue.push(...stairWaypoints(false),...catRoute(fx,fz));
    cat.queue.push({x:fx,z:fz,y:s.y});
    const first=cat.queue.shift();
    cat.tx=first.x;cat.tz=first.z;cat.ty=first.y;
@@ -1625,7 +1659,12 @@ function updateCat(dt,now){
      const cox=cat.x,coz=cat.z;
      cat.x+=Math.sin(cat.ry)*sp*dt;
      cat.z+=Math.cos(cat.ry)*sp*dt;
-     resolveCircle(cat,.2,cat.y>.3);
+     if(cat.y<1.6)resolveCircle(cat,.2,cat.y>.3);
+     else{cat.x=Math.max(1.2,Math.min(30.8,cat.x));cat.z=Math.max(1.2,Math.min(18.8,cat.z));}
+     const sy=stairY(cat.x,cat.z);
+     if(sy!==null&&(cat.ty>2||cat.y>.1))cat.y=sy;
+     else if(cat.ty>2&&cat.y<UP_Y)cat.y=Math.min(UP_Y,cat.y+dt*2.2);
+     else if(cat.ty<1&&cat.y>1.6&&sy===null)cat.y=Math.max(0,cat.y-dt*2.2);
      const cmoved=Math.hypot(cat.x-cox,cat.z-coz);
      cat.speed=cmoved>sp*dt*.3?sp:0;
      cat.stuck=(cat.stuck||0)+(cmoved<sp*dt*.3?dt:-dt*2);
@@ -1907,7 +1946,11 @@ const PHYS=[
  {kind:"manzana",x:23.4,y:1.3,z:5.9,vx:0,vy:0,vz:0,ry:0,spin:0,held:false},
  {kind:"pelota",x:11.0,y:.22,z:7.6,vx:0,vy:0,vz:0,ry:0,spin:0,held:false},
  {kind:"caja",x:5.2,y:.25,z:15.6,vx:0,vy:0,vz:0,ry:.4,spin:0,held:false},
- {kind:"vaso",x:7.4,y:.96,z:24.2,vx:0,vy:0,vz:0,ry:0,spin:0,held:false}];
+ {kind:"vaso",x:7.4,y:.96,z:24.2,vx:0,vy:0,vz:0,ry:0,spin:0,held:false},
+ {kind:"escoba",x:1.7,y:.85,z:12.6,vx:0,vy:0,vz:0,ry:.2,spin:0,held:false},
+ {kind:"cubeta",x:2.0,y:.35,z:16.6,vx:0,vy:0,vz:0,ry:0,spin:0,held:false},
+ {kind:"libro",x:12.8,y:.98,z:13.6,vx:0,vy:0,vz:0,ry:.5,spin:0,held:false},
+ {kind:"control",x:11.55,y:.68,z:8.35,vx:0,vy:0,vz:0,ry:.4,spin:0,held:false}];
 let heldObj=null;
 function nearestObject(){let best=null,bd=2.1;
  for(const o of PHYS){if(o.held)continue;
@@ -1962,6 +2005,15 @@ function drawObject(o,x,y,z,ry){
    part("cyl",T.woodDark,x,y+.1,z,ry,0,.3,.025,.09,.025);}
  else if(o.kind==="pelota"){part("sphere",T.red,x,y,z,ry,0,0,.34,.34,.34);
    part("sphere",T.white,x,y+.1,z,ry,0,0,.2,.12,.2);}
+ else if(o.kind==="escoba"){part("cyl",T.woodDark,x,y+.35,z,ry,0,.18,.045,1.35,.045);
+   part("cone",T.yellow,x,y-.42,z,ry,0,0,.34,.5,.34);}
+ else if(o.kind==="cubeta"){part("cyl",T.teal,x,y,z,ry,0,0,.5,.55,.5);
+   part("cyl",T.water,x,y+.24,z,ry,0,0,.42,.06,.42);}
+ else if(o.kind==="libro"){part("box",T.book,x,y,z,ry,0,0,.34,.07,.46);
+   part("box",T.white,x,y+.045,z,ry,0,0,.3,.02,.42);}
+ else if(o.kind==="control"){part("box",T.white,x,y,z,ry,0,0,.36,.08,.24);
+   part("sphere",T.black,x-.08,y+.06,z,ry,0,0,.07,.05,.07);
+   part("sphere",T.red,x+.1,y+.06,z,ry,0,0,.05,.04,.05);}
  else{part("box",T.book,x,y,z,ry,0,0,.42,.34,.42);}}
 function drawDynamic(t){
  // TV prendida/apagada
@@ -2170,7 +2222,7 @@ function drawHand(t){
    drawObject(heldObj,p[0],p[1],p[2],yaw);}}
 
 /* ===== Juan Alejandro: tu hermano en 3D, con mente y voz propias ===== */
-const npc={x:10.5,z:8.6,ry:2.8,state:"idle",t:3,tx:10.5,tz:8.6,queue:[],
+const npc={x:10.5,z:8.6,y:0,floorY:0,ry:2.8,state:"idle",t:3,tx:10.5,tz:8.6,queue:[],
  phase:0,speed:0,talkT:0,blink:0,sayT:14,greeted:false,muted:false};
 const NPC_SPOTS=[{x:11,z:8.2},{x:13.5,z:11.5},{x:10,z:15.5},{x:20,z:8},
  {x:22.5,z:7.5},{x:4.5,z:10},{x:5,z:14},{x:21,z:16.8},{x:28,z:17.5},
@@ -2414,7 +2466,16 @@ function npcLine(kind){
 function npcDecide(){
  const r=Math.random(),dPlayer=Math.hypot(px-npc.x,pz-npc.z);
  if(!npc.greeted){npc.greeted=true;npc.state="wave";npc.t=2.6;npcLine("hola");return;}
- if(r<.4){const s=NPC_SPOTS[Math.floor(Math.random()*NPC_SPOTS.length)];
+ if(r<.10){
+  const up=(npc.y||0)<1.6;
+  const dest=up?[{x:5.5,z:7},{x:16.8,z:7},{x:25,z:10}][Math.floor(Math.random()*3)]
+               :NPC_SPOTS[Math.floor(Math.random()*NPC_SPOTS.length)];
+  npc.queue=up?[...npcRoute(16.8,16.4),...stairWaypoints(true).map(p=>({x:p.x,z:p.z,fy:p.y})),{x:dest.x,z:dest.z,fy:UP_Y}]
+              :[...stairWaypoints(false).map(p=>({x:p.x,z:p.z,fy:p.y})),...npcRoute(dest.x,dest.z),{x:dest.x,z:dest.z,fy:0}];
+  const f=npc.queue.shift();npc.tx=f.x;npc.tz=f.z;if(f.fy!==undefined)npc.floorY=f.fy;
+  npc.state="walk";
+  if(Math.random()<.6)npcSay(up?"Voy a mi cuarto un rato, hermano.":"Ya bajé, hermano.");}
+ else if(r<.4){const s=NPC_SPOTS[Math.floor(Math.random()*NPC_SPOTS.length)];
   npc.queue=npcRoute(s.x,s.z);npc.queue.push({x:s.x,z:s.z});
   const f=npc.queue.shift();npc.tx=f.x;npc.tz=f.z;npc.state="walk";}
  else if(r<.52){npc.state="follow";npc.t=7+Math.random()*5;}
@@ -2440,7 +2501,7 @@ function npcDecide(){
   const f=npc.queue.shift();npc.tx=f.x;npc.tz=f.z;
   npc.pendingAct=f.act||null;npc.pendingLine=f.line||null;
   npc.state="toAct";npc.t=25;}
- else if(r<.97){npc.state="pet";npc.t=3;
+ else if(r<.97){npc.state=Math.random()<.45?"playCat":"pet";npc.t=4;
   npc.tx=cat.x;npc.tz=cat.z;}
  else{npc.state="idle";npc.t=2.5+Math.random()*3;
   if(Math.random()<.6){
@@ -2518,11 +2579,13 @@ function updateNPC(dt){
   cat.state="gatoJuan";cat.speed=0;cat.queue=[];
   npcSay("¡Gato! ¡Gato!");
   return;}
- if(npc.state==="pet"){
+ if(npc.state==="pet"||npc.state==="playCat"){
   const dc=Math.hypot(cat.x-npc.x,cat.z-npc.z);
   if(dc>1.1){npc.tx=cat.x;npc.tz=cat.z;npcWalk(dt,1.6);}
   else{npc.speed=0;npcFace(cat.x,cat.z,dt);npc.t-=dt;
-   if(npc.t>2.7)npcLine("gato");
+   if(npc.state==="playCat"){cat.happy=Math.max(cat.happy,3);
+    if(cat.state!=="gatoJuan"){cat.state="rub";cat.t=.8;}}
+   if(npc.t>3.7)npcLine("gato");
    if(npc.t<=0){cat.happy=Math.max(cat.happy,2.5);npcDecide();}}
   return;}
  if(npc.state==="toXbox"){
@@ -2590,7 +2653,8 @@ function updateNPC(dt){
  if(npc.state==="walk"){
   const d=Math.hypot(npc.tx-npc.x,npc.tz-npc.z);
   if(d<.3){
-   if(npc.queue.length){const n=npc.queue.shift();npc.tx=n.x;npc.tz=n.z;}
+   if(npc.queue.length){const n=npc.queue.shift();npc.tx=n.x;npc.tz=n.z;
+    if(n.fy!==undefined)npc.floorY=n.fy;}
    else{npc.speed=0;npcDecide();}}
   else npcWalk(dt,1.55);
   return;}
@@ -2609,7 +2673,10 @@ function npcWalk(dt,sp){
  const ox=npc.x,oz=npc.z;
  npc.x+=Math.sin(npc.ry)*sp*dt;
  npc.z+=Math.cos(npc.ry)*sp*dt;
- resolveCircle(npc,.26,false);
+ if((npc.y||0)<1.6)resolveCircle(npc,.26,false);
+ else{npc.x=Math.max(1.2,Math.min(30.8,npc.x));npc.z=Math.max(1.2,Math.min(18.8,npc.z));}
+ const nsy=stairY(npc.x,npc.z);
+ npc.y=nsy!==null&&(npc.floorY>1||npc.y>.1)?nsy:(npc.floorY||0);
  separate(npc,cat,.55);
  for(const d of DOORS)
   if(!d.open&&Math.hypot(npc.x-d.x,npc.z-d.z)<1.0)d.open=true;
@@ -2629,11 +2696,11 @@ function npcWalk(dt,sp){
 function drawNPC(t){
  const walking=npc.speed>0;
  const gaming=npc.state==="xbox";
- const dance=npc.state==="dance",wave=npc.state==="wave",pet=npc.state==="pet";
+ const dance=npc.state==="dance",wave=npc.state==="wave",pet=npc.state==="pet"||npc.state==="playCat";
  const bob=walking?Math.abs(Math.sin(npc.phase))*.05:
    dance?Math.abs(Math.sin(t*7))*.09:Math.sin(t*1.9)*.012;
  const cs=Math.cos(npc.ry),sn=Math.sin(npc.ry);
- const L=(lx,ly,lz)=>[npc.x+lx*cs+lz*sn,ly,npc.z-lx*sn+lz*cs];
+ const L=(lx,ly,lz)=>[npc.x+lx*cs+lz*sn,ly+(npc.y||0),npc.z-lx*sn+lz*cs];
  const seg=(a,b,r,tile)=>segWorld(L(a[0],a[1],a[2]),L(b[0],b[1],b[2]),r,tile);
  const joint=(a,r,tile)=>{const A=L(a[0],a[1],a[2]);
   part("sphere",tile,A[0],A[1],A[2],npc.ry,0,0,r*2,r*2,r*2);};
