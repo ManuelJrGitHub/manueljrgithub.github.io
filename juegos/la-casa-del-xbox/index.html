@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>La Casa del Xbox · v1.2</title>
+<title>La Casa del Xbox · v1.3</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 html,body{margin:0;height:100%;overflow:hidden;background:#05070d;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff}
@@ -52,7 +52,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#05070d;font-family:sy
 <div class="hud" id="chargeWrap"><div id="charge"></div></div>
 <div class="hud" id="prompt"></div>
 <div class="hud" id="subtitle"></div>
-<div class="hud" id="version">La Casa del Xbox · v1.2</div>
+<div class="hud" id="version">La Casa del Xbox · v1.3</div>
 <div id="joy"><div id="joyKnob"></div></div>
 <div id="btns">
 <button class="tbtn" id="btnInteract">E<br>Usar</button>
@@ -74,7 +74,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#05070d;font-family:sy
    ⌨️ <b>Computadora:</b> WASD + ratón · Shift correr · Ctrl/C agacharse · Espacio saltar · <b>E</b> interactuar/agarrar · clic aventar (mantén para cargar) · clic derecho/G soltar · <b>F</b> linterna · Esc pausa.
   </div>
   <button class="bigbtn" id="btnPlay">▶ Jugar</button>
-  <p style="font-size:12px;opacity:.7">v1.2 · Casa nueva de 2 pisos · Siempre de noche: luna, tele y tu linterna</p>
+  <p style="font-size:12px;opacity:.7">v1.3 · Casa nueva de 2 pisos · Siempre de noche: luna, tele y tu linterna</p>
  </div>
 </div>
 
@@ -102,7 +102,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#05070d;font-family:sy
 
 <script>
 "use strict";
-/* ============ LA CASA DEL XBOX v1.2 — motor WebGL ligero propio ============ */
+/* ============ LA CASA DEL XBOX v1.3 — motor WebGL ligero propio ============ */
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t;
 const dist2=(x1,z1,x2,z2)=>{const dx=x2-x1,dz=z2-z1;return Math.hypot(dx,dz)};
@@ -816,13 +816,17 @@ function initAudio(){
   const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
   voiceFilter=AC.createBiquadFilter();voiceFilter.type="lowpass";voiceFilter.frequency.value=22000;
   voiceAnalyser=AC.createAnalyser();voiceAnalyser.fftSize=256;
-  voiceGain=AC.createGain();voiceGain.gain.value=1.0;
+  voiceGain=AC.createGain();voiceGain.gain.value=1.5;
   if(AC.createPanner){voicePanner=AC.createPanner();voicePanner.panningModel="HRTF";voicePanner.distanceModel="inverse";
-   voicePanner.refDistance=1.5;voicePanner.maxDistance=22;
+   voicePanner.refDistance=3;voicePanner.rolloffFactor=0.6;voicePanner.maxDistance=22;
    voiceFilter.connect(voiceAnalyser);voiceAnalyser.connect(voiceGain);voiceGain.connect(voicePanner);voicePanner.connect(masterGain);
   }else{voiceFilter.connect(voiceAnalyser);voiceAnalyser.connect(voiceGain);voiceGain.connect(masterGain)}
  }catch(e){AC=null}
 }
+function resumeAudio(){if(AC&&AC.state==="suspended"){try{const r=AC.resume();if(r&&r.catch)r.catch(()=>{})}catch(e){}}}
+addEventListener("pointerdown",resumeAudio,true);
+addEventListener("touchstart",resumeAudio,{passive:true,capture:true});
+addEventListener("keydown",resumeAudio,true);
 function playNoise(dur,freq,gain,type){
  if(!AC)return;const t=AC.currentTime;
  const src=AC.createBufferSource();src.buffer=noiseBuf;src.loop=true;
@@ -876,15 +880,20 @@ function pickLine(cat){
 }
 function fetchVoice(text){
  if(voiceCache.has(text))return voiceCache.get(text);
- const pr=fetch("https://manueljrgithubgithubio.vercel.app/api/juan",{
+ const attempt=()=>fetch("https://manueljrgithubgithubio.vercel.app/api/juan",{
   method:"POST",headers:{"Content-Type":"application/json"},
   body:JSON.stringify({mensaje:text,soloVoz:true})})
-  .then(r=>r.json()).then(d=>{
-   if(!d||!d.audio)return null;
+  .then(r=>r.ok?r.json():null).then(d=>{
+   if(!d||!d.audio||!AC)return null;
    const bin=atob(d.audio),n=bin.length/2,buf=AC.createBuffer(1,n,24000),ch=buf.getChannelData(0);
    for(let i=0;i<n;i++){let v=bin.charCodeAt(i*2)|(bin.charCodeAt(i*2+1)<<8);if(v>32767)v-=65536;ch[i]=v/32768}
    return buf;
   }).catch(()=>null);
+ /* si falla, reintenta una vez y no dejes el fallo cacheado para siempre */
+ const pr=attempt().then(buf=>buf||attempt()).then(buf=>{
+  if(!buf&&voiceCache.get(text)===pr)voiceCache.delete(text);
+  return buf;
+ });
  voiceCache.set(text,pr);return pr;
 }
 function speak(cat,prio){
@@ -896,18 +905,23 @@ function speak(cat,prio){
  if(subtitlesOn){const el=$("subtitle");el.textContent="«"+text+"»";el.style.display="block";
   clearTimeout(speak._t);speak._t=setTimeout(()=>{el.style.display="none"},estDur*1000+350)}
  if(AC){
+  const myStart=speakStart,myPrio=prio;
   fetchVoice(text).then(buf=>{
-   if(!buf||performance.now()/1000>speakStart+4.5)return;
+   const t=performance.now()/1000;
+   /* ventana amplia por si la voz tarda; si otra línea ya tomó el turno, no encimar */
+   if(!buf||t>myStart+9||speakStart!==myStart)return;
+   resumeAudio();
    const src=AC.createBufferSource();src.buffer=buf;src.connect(voiceFilter);src.start();
-   speakingUntil=Math.max(speakingUntil,performance.now()/1000+buf.duration);
-   if(subtitlesOn){clearTimeout(speak._t);speak._t=setTimeout(()=>{$("subtitle").style.display="none"},buf.duration*1000+300)}
+   speakingUntil=Math.max(speakingUntil,t+buf.duration);speakingPrio=myPrio;
+   if(subtitlesOn){const el=$("subtitle");el.textContent="«"+text+"»";el.style.display="block";
+    clearTimeout(speak._t);speak._t=setTimeout(()=>{el.style.display="none"},buf.duration*1000+300)}
   });
  }
  return text;
 }
 function prefetchVoices(){
  if(!AC)return;
- const lines=[LINES.burst[0],LINES.sabotage[0],LINES.headshot[0],LINES.caught[0],
+ const lines=[LINES.idle[0],LINES.burst[0],LINES.sabotage[0],LINES.headshot[0],LINES.caught[0],
   LINES.flash[0],LINES.tvblock[0],LINES.door[0],LINES.warn[0]];
  let i=0;const next=()=>{if(i<lines.length)fetchVoice(lines[i++]).then(()=>setTimeout(next,250))};
  setTimeout(next,600);
@@ -924,7 +938,7 @@ const player={x:7.4,y:0,z:1.1,yaw:-Math.PI/2+0.35,pitch:0,vy:0,crouch:false,runT
  stamina:100,stamWait:0,held:null,bob:0,stepAcc:0,eyeH:1.62};
 const npc={x:SEAT.x,y:0,z:SEAT.z,yaw:-Math.PI/2,state:"JUGANDO_XBOX",stateT:0,
  path:[],pathI:0,speed:0,walkPhase:0,headYaw:0,headPitch:0,coverEyes:0,hitT:0,hitHead:false,
- lastKnown:null,loseT:0,lookT:0,idleLineT:9,chaseLineT:6,searchLineT:5,doorWait:0,doorTarget:null,
+ lastKnown:null,loseT:0,lookT:0,idleLineT:3.5,chaseLineT:6,searchLineT:5,doorWait:0,doorTarget:null,
  stuckT:0,lastX:SEAT.x,lastZ:SEAT.z,seePlayer:false,repathT:0,gestureT:0,sitBlend:1,reactT:rnd(6,12),reactKind:0};
 let chargeStart=0,charging=false;
 function provoke(amount,cat,prio){
@@ -1069,7 +1083,7 @@ function updateNPC(dt){
     if(npc.loseT>2.2){npc.state="BUSCANDO";npc.stateT=0;npc.lookT=0;
      if(npc.lastKnown)npcRepath(npc.lastKnown.x,npc.lastKnown.z,npc.lastKnown.y);break}
    }
-   if(npc.doorWait<=0)npcGoTo(player.x,player.z,player.y,4.75,dt);
+   if(npc.doorWait<=0)npcGoTo(player.x,player.z,player.y,3.9,dt);
    npc.chaseLineT-=dt;
    if(npc.chaseLineT<=0){npc.chaseLineT=rnd(5,9);speak("chase",3)}
    const d=dist2(npc.x,npc.z,player.x,player.z);
@@ -1420,7 +1434,7 @@ function resetGame(){
  player.x=7.4;player.y=0;player.z=1.1;player.yaw=-Math.PI/2+0.35;player.pitch=0;player.vy=0;
  player.stamina=100;player.held=null;player.crouch=false;player.runToggle=false;
  npc.x=SEAT.x;npc.y=0;npc.z=SEAT.z;npc.yaw=-Math.PI/2;npc.state="JUGANDO_XBOX";npc.path=[];
- npc.sitBlend=1;npc.hitT=0;npc.doorWait=0;npc.doorTarget=null;npc.idleLineT=9;
+ npc.sitBlend=1;npc.hitT=0;npc.doorWait=0;npc.doorTarget=null;npc.idleLineT=3.5;
  for(const d of doors){d.angle=0;d.target=0}
  $("caughtMenu").classList.add("hidden");
  $("btnFlash").classList.remove("on");$("btnRun").classList.remove("on");$("btnCrouch").classList.remove("on");
@@ -1718,7 +1732,7 @@ bindBtn("btnJump",()=>jump());
 bindBtn("btnPause",()=>setPaused(!G.paused));
 /* menú y ajustes */
 $("btnPlay").addEventListener("click",()=>{
- initAudio();if(AC&&AC.state==="suspended")AC.resume();
+ initAudio();resumeAudio();
  G.started=true;$("menu").classList.add("hidden");
  prefetchVoices();updatePatienceHUD();
  if(matchMedia("(pointer:fine)").matches)(function(){try{const r=canvas.requestPointerLock&&canvas.requestPointerLock();if(r&&r.catch)r.catch(()=>{})}catch(e){}})();
