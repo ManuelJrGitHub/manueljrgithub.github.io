@@ -75,7 +75,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#171008;font-family:sy
 <div id="cross"><i></i></div>
 <div id="bubble"></div>
 <button id="voice">🔊 Voz</button>
-<button id="realVoice" style="position:fixed;z-index:6;left:12px;top:calc(env(safe-area-inset-top) + 142px);border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(20,12,5,.62);color:#fff;font-weight:700;font-size:13px;padding:7px 12px">🎙️ Voz realista</button>
+<button id="realVoice" style="position:fixed;z-index:6;left:12px;top:calc(env(safe-area-inset-top) + 142px);border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(20,12,5,.62);color:#fff;font-weight:700;font-size:13px;padding:7px 12px">🎙️ Voz: cargando sola…</button>
 <div id="joy"><span class="arr" style="left:50%;top:5px;transform:translateX(-50%)">▲</span>
 <span class="arr" style="left:50%;bottom:5px;transform:translateX(-50%)">▼</span>
 <span class="arr" style="left:7px;top:50%;transform:translateY(-50%)">◀</span>
@@ -1197,7 +1197,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v15";
+const VERSION="v16";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0,baseY=0;
 let pyOff=0,vy=0,runToggle=false;
@@ -2059,7 +2059,7 @@ async function loadKokoro(){
  if(KOKORO.ready||KOKORO.loading)return;
  KOKORO.loading=true;
  const btn=document.getElementById("realVoice");
- btn.textContent="🎙️ Cargando voz…";
+ btn.textContent="🎙️ Voz: cargando sola…";
  try{
   const mod=await import("https://cdn.jsdelivr.net/npm/kokoro-js@1.2.1/+esm");
   KOKORO.tts=await mod.KokoroTTS.from_pretrained(
@@ -2340,7 +2340,8 @@ try{
   "Hubo un problema al iniciar el 3D: "+err.message;}
 document.getElementById("play").addEventListener("click",()=>{
  document.getElementById("start").classList.add("hidden");playing=true;
- if(window.speechSynthesis)speechSynthesis.getVoices();});
+ if(window.speechSynthesis)speechSynthesis.getVoices();
+ loadKokoro();});
 document.getElementById("realVoice").addEventListener("click",()=>loadKokoro());
 document.getElementById("voice").addEventListener("click",e=>{
  npc.muted=!npc.muted;
