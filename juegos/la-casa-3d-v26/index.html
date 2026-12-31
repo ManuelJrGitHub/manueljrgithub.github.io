@@ -1278,7 +1278,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v57";
+const VERSION="v58";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0,baseY=0;
 let pyOff=0,vy=0,runToggle=false;
@@ -1767,7 +1767,7 @@ function drawCat(now){
  let p;
  // Cuerpo y pecho
  p=L(0,bodyY,0);
- part("sphere",T.fur,p[0],p[1],p[2],cat.ry,sleep?.15:(sit?-.5:biped?-.95:stretchK*.35),roll,.42,sleep?.3:.4,.72+stretchK*.22);
+ part("sphere",T.fur,p[0],p[1],p[2],cat.ry,sleep?.15:(sit?-.5:biped?-.95:stretchK*.35),0,.42,sleep?.3:.4,.72+stretchK*.22);
  p=L(0,bodyY-.04,.3);
  part("sphere",T.white,p[0],p[1],p[2],cat.ry,0,0,.34,.36,.34);
  // Cabeza con orejas que se mueven, ojos que parpadean
