@@ -75,6 +75,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#171008;font-family:sy
 <div id="cross"><i></i></div>
 <div id="bubble"></div>
 <button id="voice">🔊 Voz</button>
+<button id="realVoice" style="position:fixed;z-index:6;left:12px;top:calc(env(safe-area-inset-top) + 142px);border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(20,12,5,.62);color:#fff;font-weight:700;font-size:13px;padding:7px 12px">🎙️ Voz realista</button>
 <div id="joy"><span class="arr" style="left:50%;top:5px;transform:translateX(-50%)">▲</span>
 <span class="arr" style="left:50%;bottom:5px;transform:translateX(-50%)">▼</span>
 <span class="arr" style="left:7px;top:50%;transform:translateY(-50%)">◀</span>
@@ -1196,7 +1197,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v14";
+const VERSION="v15";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0,baseY=0;
 let pyOff=0,vy=0,runToggle=false;
@@ -2053,16 +2054,46 @@ function breath(vol){
   gain.gain.linearRampToValueAtTime(0,t0+dur);
   src.connect(filter).connect(gain).connect(audioCtx.destination);
   src.start();}catch(_){}}
-function npcSay(text){
- npc.talkT=Math.max(2.6,text.length*.085);
- const b=document.getElementById("bubble");
- b.textContent="Juan Alejandro: "+text;b.style.opacity=1;
- clearTimeout(npcSay._t);
- npcSay._t=setTimeout(()=>{b.style.opacity=0;},4200);
- if(npc.muted||!window.speechSynthesis)return;
+const KOKORO={tts:null,loading:false,ready:false,queue:[],busy:false};
+async function loadKokoro(){
+ if(KOKORO.ready||KOKORO.loading)return;
+ KOKORO.loading=true;
+ const btn=document.getElementById("realVoice");
+ btn.textContent="🎙️ Cargando voz…";
+ try{
+  const mod=await import("https://cdn.jsdelivr.net/npm/kokoro-js@1.2.1/+esm");
+  KOKORO.tts=await mod.KokoroTTS.from_pretrained(
+   "onnx-community/Kokoro-82M-v1.0-ONNX",{dtype:"q8",device:"wasm"});
+  KOKORO.ready=true;
+  btn.textContent="🎙️ Voz realista ✓";
+  npcSay("¡Ya tengo mi voz realista, hermano! ¿Cómo se escucha?");
+ }catch(e){
+  btn.textContent="🎙️ Voz realista";
+  npcSay("No se pudo cargar la voz realista. Sigo con la voz normal.");
+ }finally{KOKORO.loading=false;}}
+async function kokoroSpeak(text){
+ KOKORO.queue.push(text);
+ if(KOKORO.busy)return;
+ KOKORO.busy=true;
+ while(KOKORO.queue.length){
+  const line=KOKORO.queue.shift();
+  try{
+   breath(.04);
+   const audio=await KOKORO.tts.generate(line,{voice:"em_alex",speed:.98});
+   audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+   if(audioCtx.state==="suspended")await audioCtx.resume();
+   const buf=audioCtx.createBuffer(1,audio.audio.length,audio.sampling_rate);
+   buf.getChannelData(0).set(audio.audio);
+   const src=audioCtx.createBufferSource();src.buffer=buf;
+   src.connect(audioCtx.destination);
+   npc.talkT=Math.max(npc.talkT,buf.duration);
+   await new Promise(res=>{src.onended=res;src.start();});
+  }catch(e){deviceSpeak(line);}}
+ KOKORO.busy=false;}
+function deviceSpeak(text){
+ if(!window.speechSynthesis)return;
  try{speechSynthesis.cancel();
   const voice=pickMaleVoice();
-  // Expresión: frases cortas con pausas, respiración y tono que varía
   const chunks=text.split(/(?<=[.!?…])\s+/).filter(Boolean);
   breath(.045);
   chunks.forEach((chunk,i)=>{
@@ -2076,7 +2107,15 @@ function npcSay(text){
    u.onstart=()=>{if(i>0)breath(.03);npc.talkT=Math.max(npc.talkT,1.4);};
    speechSynthesis.speak(u);});
  }catch(_){}}
-if(window.speechSynthesis)speechSynthesis.onvoiceschanged=()=>pickMaleVoice();
+function npcSay(text){
+ npc.talkT=Math.max(2.6,text.length*.085);
+ const b=document.getElementById("bubble");
+ b.textContent="Juan Alejandro: "+text;b.style.opacity=1;
+ clearTimeout(npcSay._t);
+ npcSay._t=setTimeout(()=>{b.style.opacity=0;},5200);
+ if(npc.muted)return;
+ if(KOKORO.ready)kokoroSpeak(text);
+ else deviceSpeak(text);}
 function npcLine(kind){
  const arr=NPC_LINES[kind]||NPC_LINES.casa;
  npcSay(arr[Math.floor(Math.random()*arr.length)]);}
@@ -2302,6 +2341,7 @@ try{
 document.getElementById("play").addEventListener("click",()=>{
  document.getElementById("start").classList.add("hidden");playing=true;
  if(window.speechSynthesis)speechSynthesis.getVoices();});
+document.getElementById("realVoice").addEventListener("click",()=>loadKokoro());
 document.getElementById("voice").addEventListener("click",e=>{
  npc.muted=!npc.muted;
  e.currentTarget.textContent=npc.muted?"🔇 Voz":"🔊 Voz";
