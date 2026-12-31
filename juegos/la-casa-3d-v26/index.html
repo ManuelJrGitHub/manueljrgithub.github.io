@@ -149,7 +149,7 @@ Esc / P — pausa</p>
 <p>Recorriste toda la casa, hermano. Huss huss huss, sin cesar. 😄</p>
 <button class="btn" id="again">↻ Jugar otra vez</button>
 </div></div>
-<script src="voces.js"></script><script src="texturas.js"></script>
+<script src="voces.js"></script><script src="texturas.js"></script><script src="juan.js"></script>
 <script>
   // cache-bust: evitar quedarse en una versión vieja guardada
   if (!location.search.includes("v=") && !sessionStorage.getItem("gameFresh")) {
@@ -1278,7 +1278,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v53";
+const VERSION="v54";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0,baseY=0;
 let pyOff=0,vy=0,runToggle=false;
@@ -2742,7 +2742,35 @@ function npcWalk(dt,sp){
    npc.tx=npc.queue[0].x;npc.tz=npc.queue[0].z;npc.queue.shift();}}
  if(npc.stuck>1.6){npc.stuck=0;npc.queue=[];npcDecide();}
  npc.phase+=dt*sp*4.6;}
-function drawNPC(t){
+
+let juanBuf=null,juanIdx=null,juanCount=0;
+function initJuan(){
+ if(juanBuf||!window.JUAN_MODEL)return;
+ const dec=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer;
+ const v=new Float32Array(dec(window.JUAN_MODEL.v));
+ const c=new Float32Array(dec(window.JUAN_MODEL.c));
+ const idx=new Uint32Array(dec(window.JUAN_MODEL.i));
+ const n=v.length/3,data=new Float32Array(n*11);
+ for(let i=0;i<n;i++){
+  data.set([v[i*3],v[i*3+1],v[i*3+2],0,1,0,.06,.06,c[i*3],c[i*3+1],c[i*3+2]],i*11);}
+ juanBuf={buf:gl.createBuffer(),count:idx.length,stride:44};
+ gl.bindBuffer(gl.ARRAY_BUFFER,juanBuf.buf);
+ gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);
+ juanIdx=gl.createBuffer();
+ gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,juanIdx);
+ gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,idx,gl.STATIC_DRAW);
+ juanCount=idx.length;}
+function drawJuanModel(){
+ initJuan();if(!juanBuf)return false;
+ bindBuf(juanBuf);
+ gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,juanIdx);
+ const bob=npc.speed>0?Math.abs(Math.sin(npc.phase))*.05:0;
+ const m=modelMatrix(npc.x,(npc.y||0)+bob,npc.z,npc.ry,1);
+ gl.uniformMatrix4fv(loc.model,false,m);
+ gl.uniformMatrix4fv(loc.mvp,false,multiply(curVP,m));
+ gl.drawElements(gl.TRIANGLES,juanCount,gl.UNSIGNED_INT,0);
+ return true;}
+function drawNPC(t){ if(drawJuanModel())return;
  if(!Number.isFinite(npc.x)||!Number.isFinite(npc.z)){npc.x=4.9;npc.z=13.6;}
  if(!Number.isFinite(npc.y))npc.y=0;
  if(!Number.isFinite(npc.ry))npc.ry=0;
