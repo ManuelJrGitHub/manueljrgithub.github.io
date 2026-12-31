@@ -29,6 +29,13 @@ html,body{margin:0;height:100%;overflow:hidden;background:#171008;font-family:sy
  animation:floatUp 1.6s ease-out forwards}
 @keyframes floatUp{from{transform:translateY(0) scale(.7);opacity:1}
  to{transform:translateY(-130px) scale(1.35);opacity:0}}
+#bubble{position:fixed;z-index:7;left:50%;top:calc(env(safe-area-inset-top) + 64px);
+ transform:translateX(-50%);max-width:86vw;background:rgba(255,248,235,.95);color:#33241a;
+ border-radius:16px;padding:9px 15px;font-weight:700;font-size:15px;text-align:center;
+ opacity:0;transition:opacity .3s;pointer-events:none;box-shadow:0 8px 24px #0007}
+#voice{position:fixed;z-index:6;left:12px;top:calc(env(safe-area-inset-top) + 100px);
+ border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(20,12,5,.62);
+ color:#fff;font-weight:700;font-size:13px;padding:7px 12px}
 #cross{position:fixed;z-index:5;left:50%;top:50%;width:22px;height:22px;
  transform:translate(-50%,-50%);pointer-events:none;opacity:.9}
 #cross:before,#cross:after{content:"";position:absolute;background:rgba(255,255,255,.92);
@@ -66,6 +73,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#171008;font-family:sy
 <canvas id="mini" width="208" height="128"></canvas>
 <div class="hud" id="label"></div>
 <div id="cross"><i></i></div>
+<div id="bubble"></div>
+<button id="voice">🔊 Voz</button>
 <div id="joy"><span class="arr" style="left:50%;top:5px;transform:translateX(-50%)">▲</span>
 <span class="arr" style="left:50%;bottom:5px;transform:translateX(-50%)">▼</span>
 <span class="arr" style="left:7px;top:50%;transform:translateY(-50%)">◀</span>
@@ -977,6 +986,24 @@ function part(shape,tile,x,y,z,ry,rx,rz,sx,sy,sz){
  gl.uniformMatrix4fv(loc.model,false,model);
  gl.uniformMatrix4fv(loc.mvp,false,multiply(curVP,model));
  gl.drawArrays(gl.TRIANGLES,0,b.count);}
+function partMat(shape,tile,model){
+ const b=makePart(shape,tile);bindBuf(b);
+ gl.uniformMatrix4fv(loc.model,false,model);
+ gl.uniformMatrix4fv(loc.mvp,false,multiply(curVP,model));
+ gl.drawArrays(gl.TRIANGLES,0,b.count);}
+function segWorld(A,B,r,tile){
+ const dx=B[0]-A[0],dy=B[1]-A[1],dz=B[2]-A[2];
+ const len=Math.hypot(dx,dy,dz)||.001;
+ const y=[dx/len,dy/len,dz/len];
+ let ref=Math.abs(y[1])>.9?[1,0,0]:[0,1,0];
+ let x=[ref[1]*y[2]-ref[2]*y[1],ref[2]*y[0]-ref[0]*y[2],ref[0]*y[1]-ref[1]*y[0]];
+ const xl=Math.hypot(x[0],x[1],x[2])||1;x=x.map(v=>v/xl);
+ const z=[x[1]*y[2]-x[2]*y[1],x[2]*y[0]-x[0]*y[2],x[0]*y[1]-x[1]*y[0]];
+ const d=r*2;
+ partMat("cyl",tile,[x[0]*d,x[1]*d,x[2]*d,0,
+   y[0]*len,y[1]*len,y[2]*len,0,
+   z[0]*d,z[1]*d,z[2]*d,0,
+   (A[0]+B[0])/2,(A[1]+B[1])/2,(A[2]+B[2])/2,1]);}
 function bindBuf(b){
  gl.bindBuffer(gl.ARRAY_BUFFER,b.buf);
  gl.enableVertexAttribArray(loc.p);gl.vertexAttribPointer(loc.p,3,gl.FLOAT,false,b.stride,0);
@@ -1002,7 +1029,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v9";
+const VERSION="v10";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0;
 let pyOff=0,vy=0,runToggle=false;
@@ -1070,9 +1097,12 @@ function nearestDoor(){let best=null,bd=2.3;
    if(dist<bd){bd=dist;best=d;}}return best;}
 function toggleDoor(){const d=nearestDoor();if(!d||!playing)return;
  d.open=!d.open;}
+function standUp(){
+ sitting=false;eyeTarget=0;handDo("reach");blip(560);
+ if(sitExit){px=sitExit.x;pz=sitExit.z;sitExit=null;}}
 function interact(){
  if(!playing)return;
- if(sitting){sitting=false;eyeTarget=0;handDo("reach");blip(560);return;}
+ if(sitting){standUp();return;}
  if(heldObj){throwObject();return;}
  const obj=nearestObject(),it=nearestInteract(),nd=nearestDoor();
  const cands=[];
@@ -1081,6 +1111,9 @@ function interact(){
  if(typeof petCat==="function"&&catNear())
    cands.push({d:Math.hypot(px-cat.x,pz-cat.z),fn:()=>{handDo("pet");petCat();}});
  if(it)cands.push({d:Math.hypot(px-it.x,pz-it.z),fn:()=>{handDo("reach");it.act();}});
+ const dNpc=Math.hypot(px-npc.x,pz-npc.z);
+ if(dNpc<2.4)cands.push({d:dNpc,fn:()=>{handDo("reach");
+   npc.state="wave";npc.t=2.4;npcLine("cerca");}});
  if(nd)cands.push({d:Math.hypot(px-nd.x,pz-nd.z),fn:()=>{handDo("reach");toggleDoor();}});
  cands.sort((a,b)=>a.d-b.d);
  if(cands.length)cands[0].fn();}
@@ -1107,6 +1140,7 @@ function update(dt){
  // Joystick: arriba = adelante (hacia donde miras), lados = de lado
  const jx=Math.abs(joyX)<.12?0:joyX, jy=Math.abs(joyY)<.12?0:joyY;
  fwd+=-jy;str+=jx;
+ if(sitting&&(Math.abs(fwd)>.2||Math.abs(str)>.2))standUp();
  if(sitting){fwd=0;str=0;}
  const m=Math.hypot(fwd,str);
  const running=keys.ShiftLeft||keys.ShiftRight||runToggle;
@@ -1121,6 +1155,7 @@ function update(dt){
  if(vy!==0||pyOff>0){pyOff+=vy*dt;vy-=12.5*dt;
    if(pyOff<=0){pyOff=0;vy=0;}}
  updateCat(dt,performance.now()/1000);
+ updateNPC(dt);
  // Animación de puertas
  for(const d of DOORS){const target=d.open?-1.85:0;
    d.angle+=(target-d.angle)*Math.min(1,dt*7);}
@@ -1140,6 +1175,7 @@ function update(dt){
  else if(heldObj){act.innerHTML="🤾<br>Aventar";act.style.opacity=1;}
  else if(obj&&(!it||Math.hypot(px-obj.x,pz-obj.z)<=Math.hypot(px-it.x,pz-it.z))){
    act.innerHTML="✋<br>Agarrar";act.style.opacity=1;}
+ else if(Math.hypot(px-npc.x,pz-npc.z)<2.4){act.innerHTML="🗣️<br>Hablar";act.style.opacity=1;}
  else if(nearCat){act.innerHTML="🐱<br>Acariciar";act.style.opacity=1;}
  else if(it){act.innerHTML=it.icon+"<br>"+it.verb();act.style.opacity=1;}
  else if(nd){act.innerHTML=nd.open?"🚪<br>Cerrar":"🚪<br>Abrir";act.style.opacity=1;}
@@ -1409,7 +1445,7 @@ function drawMovingCar(now){
 let starGeo=null;
 /* ===== Interacciones con muebles, objetos con física y mano ===== */
 const FURN={tv:true,fridge:false,stove:false,sink:false,lamp:true,candle:true,drawer:false};
-let sitting=false,eyeOff=0,eyeTarget=0;
+let sitting=false,eyeOff=0,eyeTarget=0,sitExit=null;
 const hand={anim:0,type:"idle",bob:0,lagX:0,lagY:0,velX:0,velY:0,
  lastYaw:0,lastPitch:0,lastT:0,curl:.18,dip:0,wasAir:false};
 function handDo(type){hand.anim=1;hand.type=type;}
@@ -1423,9 +1459,11 @@ const INTERACTS=[
  {x:12.5,z:7.6,r:2.2,icon:"📺",verb:()=>FURN.tv?"Apagar TV":"Prender TV",
   act:()=>{FURN.tv=!FURN.tv;blip(FURN.tv?880:440);}},
  {x:12.3,z:3.4,r:2.0,icon:"🛋️",verb:()=>"Sentarse",
-  act:()=>{px=12.3;pz=2.45;yaw=Math.PI;pitch=0;sitting=true;eyeTarget=-.55;blip(520);}},
+  act:()=>{px=12.3;pz=2.45;yaw=Math.PI;pitch=0;sitting=true;eyeTarget=-.55;
+   sitExit={x:12.3,z:3.9};blip(520);}},
  {x:21.4,z:16.6,r:2.0,icon:"🛏️",verb:()=>"Acostarse",
-  act:()=>{px=21.4;pz=14.9;yaw=0;pitch=.45;sitting=true;eyeTarget=-.82;blip(392,.3);}},
+  act:()=>{px=21.4;pz=14.9;yaw=0;pitch=.45;sitting=true;eyeTarget=-.82;
+   sitExit={x:21.4,z:17.3};blip(392,.3);}},
  {x:30.1,z:4.6,r:2.0,icon:"🧊",verb:()=>FURN.fridge?"Cerrar refri":"Abrir refri",
   act:()=>{FURN.fridge=!FURN.fridge;blip(300);}},
  {x:20.3,z:3.5,r:1.9,icon:"🔥",verb:()=>FURN.stove?"Apagar estufa":"Prender estufa",
@@ -1525,53 +1563,277 @@ function drawDynamic(t){
  for(const o of PHYS)if(!o.held)drawObject(o,o.x,o.y,o.z,o.ry);}
 function drawHand(t){
  gl.clear(gl.DEPTH_BUFFER_BIT);
+ const dt=Math.min(.05,Math.max(.001,t-(hand.lastT||t)));hand.lastT=t;
+ let dYaw=yaw-hand.lastYaw,dPitch=pitch-hand.lastPitch;
+ hand.lastYaw=yaw;hand.lastPitch=pitch;
+ const targetX=Math.max(-.14,Math.min(.14,-dYaw/dt*.04));
+ const targetY=Math.max(-.11,Math.min(.11,dPitch/dt*.035));
+ const K=95,D=15;
+ hand.velX+=((targetX-hand.lagX)*K-hand.velX*D)*dt;
+ hand.velY+=((targetY-hand.lagY)*K-hand.velY*D)*dt;
+ hand.lagX+=hand.velX*dt;hand.lagY+=hand.velY*dt;
+ if(pyOff>0)hand.wasAir=true;
+ if(hand.wasAir&&pyOff<=0){hand.wasAir=false;hand.dip=1;}
+ hand.dip=Math.max(0,hand.dip-dt*3.2);
  const cp=Math.cos(pitch),sp=Math.sin(pitch);
  const fwd=[Math.sin(yaw)*cp,sp,-Math.cos(yaw)*cp];
  const right=[Math.cos(yaw),0,Math.sin(yaw)];
  const up=[right[1]*fwd[2]-right[2]*fwd[1],
            right[2]*fwd[0]-right[0]*fwd[2],
            right[0]*fwd[1]-right[1]*fwd[0]];
+ const running=keys.ShiftLeft||keys.ShiftRight||runToggle;
  const moving=(keys.KeyW||keys.KeyS||keys.KeyA||keys.KeyD||
    Math.abs(joyX)>.15||Math.abs(joyY)>.15)&&!sitting;
- hand.bob+= (moving?1:0)*.016;
- const bobY=moving?Math.sin(hand.bob*9)*.018:Math.sin(t*1.8)*.006;
- const bobX=moving?Math.cos(hand.bob*4.5)*.014:0;
+ hand.bob+=(moving?(running?1.7:1):0)*dt*7;
+ const bobY=moving?Math.sin(hand.bob)*(running?.028:.018):Math.sin(t*1.7)*.006;
+ const bobX=moving?Math.cos(hand.bob*.5)*(running?.022:.014):0;
  let reach=0,lift=0;
  if(hand.anim>0){const k=Math.sin((1-hand.anim)*Math.PI);
-   if(hand.type==="throw"){reach=k*.34;lift=k*.3;}
-   else if(hand.type==="pet"){reach=k*.4;lift=Math.sin((1-hand.anim)*Math.PI*3)*.07;}
-   else{reach=k*.36;lift=k*.1;}}
+   if(hand.type==="throw"){reach=k*.32;lift=k*.28;}
+   else if(hand.type==="pet"){reach=k*.38;lift=Math.sin((1-hand.anim)*Math.PI*3)*.06;}
+   else{reach=k*.34;lift=k*.09;}}
  const base=[px,1.62+pyOff+eyeOff,pz];
  const P=(r,u,f)=>[base[0]+right[0]*r+up[0]*u+fwd[0]*f,
                    base[1]+right[1]*r+up[1]*u+fwd[1]*f,
                    base[2]+right[2]*r+up[2]*u+fwd[2]*f];
- const hx=.4+bobX,hy=-.4+bobY+lift,hf=.72+reach;
- let p;
- // Manga y antebrazo
- p=P(hx+.1,hy-.24,hf-.34);
- part("cyl",T.teal,p[0],p[1],p[2],yaw,1.15,0,.17,.52,.17);
- p=P(hx+.05,hy-.13,hf-.16);
- part("cyl",T.skin,p[0],p[1],p[2],yaw,1.15,0,.135,.34,.135);
- // Palma
- p=P(hx,hy,hf);
- part("sphere",T.skin,p[0],p[1],p[2],yaw,-.5,0,.17,.2,.23);
- // Dedos articulados (se cierran al agarrar)
- const curl=heldObj?.95:(hand.anim>0?.45:.18);
- const fingers=[[-.062,.15],[-.021,.175],[.021,.165],[.062,.13]];
+ const dipY=-Math.sin(hand.dip*Math.PI)*.06;
+ const wrist=[.33+bobX+hand.lagX,-.33+bobY+lift+dipY+hand.lagY,.6+reach];
+ const shoulder=[.55,-.58,.05];
+ const extend=Math.min(1,reach*2.2);
+ const elbow=[.48+hand.lagX*.55,-.52+hand.lagY*.5+extend*.12,.32+reach*.35];
+ const seg=(a,b,r,tile)=>segWorld(P(a[0],a[1],a[2]),P(b[0],b[1],b[2]),r,tile);
+ const joint=(a,r,tile)=>{const A=P(a[0],a[1],a[2]);
+   part("sphere",tile,A[0],A[1],A[2],yaw,0,0,r*2,r*2,r*2);};
+ seg(shoulder,elbow,.068,T.teal);
+ joint(elbow,.062,T.teal);
+ const cuff=[elbow[0]+(wrist[0]-elbow[0])*.22,
+             elbow[1]+(wrist[1]-elbow[1])*.22,
+             elbow[2]+(wrist[2]-elbow[2])*.22];
+ seg(elbow,cuff,.066,T.teal);
+ joint(cuff,.064,T.cream);
+ seg(cuff,wrist,.05,T.skin2);
+ joint(wrist,.047,T.skin2);
+ const palm=[wrist[0]-.01,wrist[1]+.03,wrist[2]+.075];
+ let p=P(palm[0],palm[1],palm[2]);
+ part("sphere",T.skin2,p[0],p[1],p[2],yaw,-.45,0,.135,.155,.185);
+ p=P(palm[0],palm[1]-.04,palm[2]-.015);
+ part("sphere",T.skin,p[0],p[1],p[2],yaw,-.45,0,.125,.125,.17);
+ const curlTarget=heldObj?.95:(hand.anim>0?.5:.2);
+ hand.curl+=(curlTarget-hand.curl)*Math.min(1,dt*10);
+ const fingers=[[-.055,.058],[-.018,.066],[.018,.062],[.055,.048]];
  fingers.forEach((fg,i)=>{
-   const bend=curl*(.9+i*.06);
-   p=P(hx+fg[0],hy+.045,hf+.1);
-   part("cyl",T.skin,p[0],p[1],p[2],yaw,1.35-bend*.8,0,.038,fg[1],.038);
-   p=P(hx+fg[0],hy+.045+Math.sin(bend)*.055,hf+.1+Math.cos(bend)*.075);
-   part("sphere",T.skin,p[0],p[1],p[2],yaw,0,0,.04,.045,.05);
-   p=P(hx+fg[0],hy+.075+Math.sin(bend)*.055,hf+.115+Math.cos(bend)*.075);
-   part("sphere",T.cream,p[0],p[1],p[2],yaw,0,0,.032,.016,.04);});
- // Pulgar
- p=P(hx-.095,hy+.01,hf+.045);
- part("cyl",T.skin,p[0],p[1],p[2],yaw,1.1,.75-curl*.4,.042,.14,.042);
- // Objeto agarrado en la mano
- if(heldObj){p=P(hx,hy+.1,hf+.14);
+   let pos=[palm[0]+fg[0],palm[1]+.05,palm[2]+.085];
+   joint(pos,.024,T.skin2);
+   let ang=-.25+hand.curl*.55;
+   for(let s2=0;s2<3;s2++){
+     const segLen=fg[1]*(1-s2*.22);
+     const next=[pos[0],pos[1]+Math.sin(ang)*segLen,pos[2]+Math.cos(ang)*segLen];
+     seg(pos,next,.019-s2*.003,T.skin2);
+     joint(next,.019-s2*.003,T.skin2);
+     pos=next;ang+=hand.curl*(.85+s2*.25)+.06;}
+   p=P(pos[0],pos[1]+.012,pos[2]+.007);
+   part("sphere",T.cream,p[0],p[1],p[2],yaw,-.6,0,.028,.013,.035);});
+ let tpos=[palm[0]-.078,palm[1]-.008,palm[2]+.026];
+ joint(tpos,.028,T.skin2);
+ let tang=.5-hand.curl*.5;
+ for(let s2=0;s2<2;s2++){
+   const segLen=.055-s2*.013;
+   const next=[tpos[0]+Math.sin(tang)*segLen*.75,
+               tpos[1]+Math.sin(.35+hand.curl*.4)*segLen,
+               tpos[2]+Math.cos(tang)*segLen];
+   seg(tpos,next,.022-s2*.004,T.skin2);
+   joint(next,.022-s2*.004,T.skin2);
+   tpos=next;tang-=.55+hand.curl*.5;}
+ p=P(tpos[0],tpos[1]+.012,tpos[2]+.006);
+ part("sphere",T.cream,p[0],p[1],p[2],yaw,-.6,0,.03,.014,.037);
+ if(heldObj){p=P(palm[0],palm[1]+.08,palm[2]+.12);
    drawObject(heldObj,p[0],p[1],p[2],yaw);}}
+
+/* ===== Juan Alejandro: tu hermano en 3D, con mente y voz propias ===== */
+const npc={x:10.5,z:8.6,ry:2.8,state:"idle",t:3,tx:10.5,tz:8.6,queue:[],
+ phase:0,speed:0,talkT:0,blink:0,sayT:14,greeted:false,muted:false};
+const NPC_SPOTS=[{x:11,z:8.2},{x:13.5,z:11.5},{x:10,z:15.5},{x:20,z:8},
+ {x:22.5,z:7.5},{x:4.5,z:10},{x:5,z:14},{x:21,z:16.8},{x:28,z:17.5},
+ {x:8,z:23.5},{x:11,z:26},{x:20,z:23},{x:14.5,z:6}];
+function npcRoute(tx,tz){
+ const from=catZone(npc.x,npc.z),to=catZone(tx,tz);
+ if(from===to)return[];
+ const prev={[from]:null},queue=[from];
+ while(queue.length){const cur=queue.shift();
+  if(cur===to)break;
+  for(const d of CAT_DOORS){
+   const nxt=d[0]===cur?d[1]:(d[1]===cur?d[0]:null);
+   if(nxt&&!(nxt in prev)){prev[nxt]={from:cur,x:d[2],z:d[3]};queue.push(nxt);}}}
+ if(!(to in prev))return[];
+ const pts=[];let cur=to;
+ while(prev[cur]){pts.unshift({x:prev[cur].x,z:prev[cur].z});cur=prev[cur].from;}
+ return pts;}
+const NPC_LINES={
+ hola:["¡Ey, hermano! Ya llegué.","¡Qué onda, Jose! Aquí ando en la casa.",
+  "¡Hermano! ¿Ya encontraste las estrellas?"],
+ casa:["Esta casa quedó chida, ¿verdad?","Me gusta cómo se ve la sala con el árbol.",
+  "Huss huss huss, sin cesar.","¿Ya viste la granja? Las vacas andan tranquilas.",
+  "Si me acerco al gato, a veces se deja acariciar."],
+ gato:["Ven, gatito, ven.","Ese gato tiene mente propia, como yo.",
+  "Miau. ¿Viste? Me hace caso a veces."],
+ cocina:["Huele a que alguien va a cocinar.","¿Prendemos la estufa o qué?",
+  "El refri tiene comida, ya revisé."],
+ patio:["Afuera se está bien a gusto.","Los cerdos están felices en la granja.",
+  "Mira, ahí va un carro en la calle."],
+ cerca:["¿Qué andas haciendo, hermano?","Si quieres te sigo un rato.",
+  "Aviéntame el vaso, a ver si lo cacho.","Huss huss huss."]};
+function npcSay(text){
+ npc.talkT=3.2;
+ const b=document.getElementById("bubble");
+ b.textContent="Juan Alejandro: "+text;b.style.opacity=1;
+ clearTimeout(npcSay._t);
+ npcSay._t=setTimeout(()=>{b.style.opacity=0;},3400);
+ if(npc.muted||!window.speechSynthesis)return;
+ try{speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang="es-MX";u.rate=1.02;u.pitch=.95;
+  const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith("es"));
+  if(v)u.voice=v;
+  speechSynthesis.speak(u);}catch(_){}}
+function npcLine(kind){
+ const arr=NPC_LINES[kind]||NPC_LINES.casa;
+ npcSay(arr[Math.floor(Math.random()*arr.length)]);}
+function npcDecide(){
+ const r=Math.random(),dPlayer=Math.hypot(px-npc.x,pz-npc.z);
+ if(!npc.greeted){npc.greeted=true;npc.state="wave";npc.t=2.6;npcLine("hola");return;}
+ if(r<.4){const s=NPC_SPOTS[Math.floor(Math.random()*NPC_SPOTS.length)];
+  npc.queue=npcRoute(s.x,s.z);npc.queue.push({x:s.x,z:s.z});
+  const f=npc.queue.shift();npc.tx=f.x;npc.tz=f.z;npc.state="walk";}
+ else if(r<.52){npc.state="follow";npc.t=7+Math.random()*5;}
+ else if(r<.62){npc.state="wave";npc.t=2.2;
+  if(dPlayer<6)npcLine("cerca");}
+ else if(r<.72){npc.state="dance";npc.t=3.5+Math.random()*2;
+  if(dPlayer<7)npcSay("¡A bailar, hermano!");}
+ else if(r<.82){npc.state="pet";npc.t=3;
+  npc.tx=cat.x;npc.tz=cat.z;}
+ else{npc.state="idle";npc.t=2.5+Math.random()*3;
+  if(Math.random()<.6){
+   const zone=catZone(npc.x,npc.z);
+   npcLine(zone==="cocina"?"cocina":(zone==="patio"||zone==="granja")?"patio":"casa");}}}
+function updateNPC(dt){
+ npc.blink=Math.max(0,npc.blink-dt);
+ if(Math.random()<dt*.3)npc.blink=.13;
+ npc.talkT=Math.max(0,npc.talkT-dt);
+ npc.sayT-=dt;
+ const dPlayer=Math.hypot(px-npc.x,pz-npc.z);
+ if(npc.sayT<=0){npc.sayT=20+Math.random()*16;
+  if(dPlayer<8)npcLine(dPlayer<3.2?"cerca":"casa");}
+ if(npc.state==="follow"){
+  npc.t-=dt;
+  if(dPlayer>2.2){npc.tx=px-Math.sin(yaw)*1.6;npc.tz=pz+Math.cos(yaw)*1.6;
+   npcWalk(dt,1.9);}
+  else{npc.speed=0;npcFace(px,pz,dt);}
+  if(npc.t<=0)npcDecide();return;}
+ if(npc.state==="pet"){
+  const dc=Math.hypot(cat.x-npc.x,cat.z-npc.z);
+  if(dc>1.1){npc.tx=cat.x;npc.tz=cat.z;npcWalk(dt,1.6);}
+  else{npc.speed=0;npcFace(cat.x,cat.z,dt);npc.t-=dt;
+   if(npc.t>2.7)npcLine("gato");
+   if(npc.t<=0){cat.happy=Math.max(cat.happy,2.5);npcDecide();}}
+  return;}
+ if(npc.state==="walk"){
+  const d=Math.hypot(npc.tx-npc.x,npc.tz-npc.z);
+  if(d<.3){
+   if(npc.queue.length){const n=npc.queue.shift();npc.tx=n.x;npc.tz=n.z;}
+   else{npc.speed=0;npcDecide();}}
+  else npcWalk(dt,1.55);
+  return;}
+ npc.speed=0;npc.t-=dt;
+ if(npc.state==="wave"||npc.state==="idle")npcFace(px,pz,dt*.7);
+ if(npc.t<=0)npcDecide();}
+function npcFace(tx,tz,dt){
+ const target=Math.atan2(tx-npc.x,tz-npc.z);
+ let diff=target-npc.ry;
+ while(diff>Math.PI)diff-=Math.PI*2;
+ while(diff<-Math.PI)diff+=Math.PI*2;
+ npc.ry+=diff*Math.min(1,dt*5);}
+function npcWalk(dt,sp){
+ npcFace(npc.tx,npc.tz,dt*1.6);
+ npc.speed=sp;
+ npc.x+=Math.sin(npc.ry)*sp*dt;
+ npc.z+=Math.cos(npc.ry)*sp*dt;
+ npc.phase+=dt*sp*4.6;}
+function drawNPC(t){
+ const walking=npc.speed>0;
+ const dance=npc.state==="dance",wave=npc.state==="wave",pet=npc.state==="pet";
+ const bob=walking?Math.abs(Math.sin(npc.phase))*.05:
+   dance?Math.abs(Math.sin(t*7))*.09:Math.sin(t*1.9)*.012;
+ const cs=Math.cos(npc.ry),sn=Math.sin(npc.ry);
+ const L=(lx,ly,lz)=>[npc.x+lx*cs+lz*sn,ly,npc.z-lx*sn+lz*cs];
+ const seg=(a,b,r,tile)=>segWorld(L(a[0],a[1],a[2]),L(b[0],b[1],b[2]),r,tile);
+ const joint=(a,r,tile)=>{const A=L(a[0],a[1],a[2]);
+  part("sphere",tile,A[0],A[1],A[2],npc.ry,0,0,r*2,r*2,r*2);};
+ const hipY=.92+bob,shY=1.42+bob;
+ // Piernas con pantalón y tenis, paso alternado
+ for(const side of[-1,1]){
+  const swing=walking?Math.sin(npc.phase+(side<0?0:Math.PI))*.34:
+    dance?Math.sin(t*7+side)*.16:0;
+  const hip=[side*.13,hipY,0];
+  const knee=[side*.14,.5+bob+Math.max(0,-swing)*.12,swing*.55];
+  const foot=[side*.14,.07,swing];
+  seg(hip,knee,.085,T.blue);joint(knee,.075,T.blue);
+  seg(knee,foot,.065,T.blue);
+  const F=L(foot[0],foot[1],foot[2]+.06);
+  part("box",T.white,F[0],F[1],F[2],npc.ry,0,0,.13,.09,.27);}
+ // Torso: sudadera óxido con bolsillo, camiseta gris y capucha
+ let p=L(0,1.18+bob,0);
+ part("sphere",T.orange,p[0],p[1],p[2],npc.ry,0,0,.52,.62,.36);
+ p=L(0,1.24+bob,.15);
+ part("box",T.gray,p[0],p[1],p[2],npc.ry,0,0,.3,.42,.1);
+ p=L(0,.98+bob,.17);
+ part("box",T.orange,p[0],p[1],p[2],npc.ry,0,0,.34,.2,.08);
+ p=L(0,shY+.04,-.16);
+ part("sphere",T.orange,p[0],p[1],p[2],npc.ry,0,0,.34,.3,.22);
+ for(const side of[-1,1]){
+  p=L(side*.07,shY-.08,.19);
+  part("cyl",T.cream,p[0],p[1],p[2],npc.ry,.25,0,.025,.3,.025);}
+ // Brazos articulados: balanceo, saludo, baile, acariciar
+ for(const side of[-1,1]){
+  const sh=[side*.3,shY,0];
+  let el,ha;
+  if(wave&&side>0){
+   el=[.48,shY+.22,.05];
+   ha=[.44+Math.sin(t*9)*.09,shY+.52,.08];}
+  else if(dance){
+   el=[side*.5,shY+.18+Math.sin(t*7+side*2)*.1,.05];
+   ha=[side*.42,shY+.5+Math.cos(t*7+side*2)*.12,.1];}
+  else if(pet&&side>0){
+   el=[.36,1.05+bob,.3];
+   ha=[.2,.72+Math.sin(t*6)*.07,.55];}
+  else{
+   const swing=walking?Math.sin(npc.phase+(side<0?Math.PI:0))*.3:
+     Math.sin(t*1.9+side)*.04;
+   el=[side*.38,1.08+bob,swing*.5];
+   ha=[side*.34,.78+bob,swing];}
+  seg(sh,el,.075,T.orange);joint(el,.065,T.orange);
+  seg(el,ha,.055,T.skin2);joint(ha,.06,T.skin2);}
+ // Cabeza: cabello oscuro ondulado, barba ligera, ojos, boca que habla
+ const headY=1.68+bob;
+ p=L(0,headY,0);
+ part("sphere",T.skin2,p[0],p[1],p[2],npc.ry,0,0,.34,.4,.36);
+ p=L(0,headY+.13,-.045);
+ part("sphere",T.black,p[0],p[1],p[2],npc.ry,0,0,.37,.3,.38);
+ for(let i=0;i<7;i++){const a=-1.1+i*.37;
+  p=L(Math.sin(a)*.15,headY+.2+Math.cos(i*2.3)*.025,Math.cos(a)*.13-.02);
+  part("sphere",T.black,p[0],p[1],p[2],npc.ry,0,0,.13,.12,.13);}
+ p=L(0,headY-.13,.1);
+ part("sphere",T.woodDark,p[0],p[1],p[2],npc.ry,0,0,.27,.2,.2);
+ const eyeS=npc.blink>0?.012:.04;
+ for(const side of[-1,1]){
+  p=L(side*.065,headY+.03,.165);
+  part("sphere",T.black,p[0],p[1],p[2],npc.ry,0,0,.045,eyeS*2,.03);
+  p=L(side*.065,headY+.1,.16);
+  part("box",T.black,p[0],p[1],p[2],npc.ry,0,side*.15,.09,.025,.03);}
+ p=L(0,headY-.04,.185);
+ part("sphere",T.skin,p[0],p[1],p[2],npc.ry,0,0,.06,.09,.06);
+ const mouth=npc.talkT>0?.035+Math.abs(Math.sin(t*16))*.045:.018;
+ p=L(0,headY-.14,.165);
+ part("sphere",T.pink,p[0],p[1],p[2],npc.ry,0,0,.09,mouth,.04);}
 function render(t){
  if(!gl)return;
  gl.clearColor(.62,.8,.92,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
@@ -1593,7 +1855,7 @@ function render(t){
    gl.uniformMatrix4fv(loc.mvp,false,multiply(vp,model));
    gl.drawArrays(gl.TRIANGLES,0,doorBuf.count);}}
  curVP=vp;
- drawAnimals(t);drawCat(t);drawMovingCar(t);drawDynamic(t);
+ drawAnimals(t);drawCat(t);drawNPC(t);drawMovingCar(t);drawDynamic(t);
  if(!starGeo)starGeo=starGeometry();
  gl.uniform1f(loc.glow,.55);
  bindBuf(starGeo);
@@ -1616,7 +1878,13 @@ try{
  document.getElementById("err").textContent=
   "Hubo un problema al iniciar el 3D: "+err.message;}
 document.getElementById("play").addEventListener("click",()=>{
- document.getElementById("start").classList.add("hidden");playing=true;});
+ document.getElementById("start").classList.add("hidden");playing=true;
+ if(window.speechSynthesis)speechSynthesis.getVoices();});
+document.getElementById("voice").addEventListener("click",e=>{
+ npc.muted=!npc.muted;
+ e.currentTarget.textContent=npc.muted?"🔇 Voz":"🔊 Voz";
+ if(npc.muted&&window.speechSynthesis)speechSynthesis.cancel();
+ else npcSay("¡Aquí sigo, hermano!");});
 document.getElementById("again").addEventListener("click",()=>{
  px=4;pz=16.5;yaw=0;pitch=0;found=0;
  for(const s of STARS)s.taken=false;
