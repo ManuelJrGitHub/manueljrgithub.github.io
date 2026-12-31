@@ -87,7 +87,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#171008;font-family:sy
 @media (max-height:500px){#joy{width:104px;height:104px}#mini{display:none}.card{padding:16px}}
 </style></head><body>
 <canvas id="gl"></canvas>
-<div class="hud" id="top"><div class="pill" id="room">🏠 La Casa 3D</div><div class="pill" id="stars">⭐ 0/6</div></div>
+<div class="hud" id="top"><div class="pill" id="room">🏠 La Casa 3D</div></div>
 <canvas id="mini" width="208" height="128"></canvas>
 <div class="hud" id="label"></div>
 <div id="rotateBlock" style="position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;background:#171008;color:#fff;text-align:center;padding:24px">
@@ -1293,7 +1293,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v89";
+const VERSION="v90";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0,baseY=0;
 let pyOff=0,vy=0,runToggle=false;
@@ -1478,6 +1478,7 @@ runBtn.addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation()
 document.getElementById("jump").addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();doJump();});
 function update(dt){
  if(paused)return;
+ {const d=Math.hypot(px-npc.x,pz-npc.z);if(d<0.58&&Math.abs(baseY-(npc.y||0))<1.2&&d>0.001){px=npc.x+(px-npc.x)/d*0.58;pz=npc.z+(pz-npc.z)/d*0.58;}}
  if(!playing)return;
  updatePhysics(dt);
  eyeOff+=(eyeTarget-eyeOff)*Math.min(1,dt*6);
@@ -1521,11 +1522,6 @@ function update(dt){
    if(!d.open&&Math.hypot(px-d.x,pz-d.z)<.62){
     if(d.base)pz=d.z+(pz>=d.z?.68:-.68);
     else px=d.x+(px>=d.x?.68:-.68);}}
- for(const s of STARS)if(!s.taken&&Math.hypot(px-s.x,pz-s.z)<.85){
-   s.taken=true;found++;
-   document.getElementById("stars").textContent="⭐ "+found+"/6";
-   if(found>=6){playing=false;
-     document.getElementById("win").classList.remove("hidden");}}
  document.getElementById("room").textContent="🏠 "+
   (baseY>1.6?(px<11?"Cuarto de Juan Alejandro":
    px>21?"Zona de juegos · 2° piso":"Pasillo · 2° piso"):roomAt(px,pz));
@@ -1562,8 +1558,6 @@ function drawMini(){
  for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)
    if(MAP[y][x]==="#")mini.fillRect(x*sx,y*sz,sx,sz);
  mini.fillStyle="#f4c542";
- for(const s of STARS)if(!s.taken){mini.beginPath();
-   mini.arc(s.x*sx,s.z*sz,3.4,0,7);mini.fill();}
  mini.fillStyle="#c1121f";mini.beginPath();mini.arc(px*sx,pz*sz,4.4,0,7);mini.fill();
  mini.strokeStyle="#fff";mini.lineWidth=2;mini.beginPath();
  mini.moveTo(px*sx,pz*sz);
@@ -2468,10 +2462,10 @@ async function npcSay(text,priority){
  if(npcIAbusy&&!priority)return;
  npcIAbusy=true;
  try{
-  const r=await fetch("https://manueljrgithubgithubio.vercel.app/api/juan",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mensaje:"Situación: "+text+". Estás en "+catZone(npc.x,npc.z)+", Jose a "+Math.round(Math.hypot(px-npc.x,pz-npc.z))+" metros. Tu última frase fue: "+(npc.lastFrase||"ninguna")+". Di algo nuevo y distinto, sin saludar otra vez."})});
-  const d=await r.json();npc.lastFrase=d.texto;text={t:d.texto||text,a:d.audio||null};
+  const r=await fetch("https://manueljrgithubgithubio.vercel.app/api/juan",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mensaje:"Situación: "+text+". Estás en "+catZone(npc.x,npc.z)+", Jose a "+Math.round(Math.hypot(px-npc.x,pz-npc.z))+" metros. Tu memoria reciente: "+((npc.memoria||[]).join(" | ")||"ninguna")+". Enojo: "+npc.anger+". Sé coherente con eso, no te contradigas ni repitas."})});
+  const d=await r.json();npc.lastFrase=d.texto;(npc.memoria=npc.memoria||[]).push(d.texto);if(npc.memoria.length>6)npc.memoria.shift();text={t:d.texto||text,a:d.audio||null};
  }catch(e){}
- SAYQ.queue.length=0;SAYQ.queue.push(text);processSayQueue();
+ if(SAYQ.queue.length<2)SAYQ.queue.push(text);processSayQueue();
  setTimeout(()=>npcIAbusy=false,4000);}
 function npcContextLine(){
  const d=Math.hypot(px-npc.x,pz-npc.z);
@@ -2517,7 +2511,7 @@ window.ordenJuan=function(m){const t=m.toLowerCase();let acc=null;
  else{const map={arriba:.05,bailar:.67,xbox:.8,alitas:.915,gato:.95,descansar:.99};if(acc==="arriba")npc.forceUp=true;npcDecideLocal(map[acc]);}
  npc.lastAccion=acc;return true;};
 function npcDecide(){if(!npc.greeted||npc.anger>0){npcDecideLocal(Math.random());return;}
- fetch("https://manueljrgithubgithubio.vercel.app/api/juan",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({accion:true,mensaje:"Estás en "+catZone(npc.x,npc.z)+", Jose está en "+catZone(px,pz)+" a "+Math.round(Math.hypot(px-npc.x,pz-npc.z))+" metros, el gato está cerca: "+(Math.hypot(cat.x-npc.x,cat.z-npc.z)<4?"sí":"no")+", enojo "+npc.anger+", última acción: "+(npc.lastAccion||"ninguna")+", alitas: "+WINGS.state+", tele: "+(FURN.tv?"prendida":"apagada")+", gato contento: "+(cat.happy>1?"sí":"no")+". Reacciona a lo que hace Jose, no repitas Xbox"})}).then(r=>r.json()).then(d=>{const map={arriba:.05,caminar:.25,seguir:.46,saludar:.57,bailar:.67,xbox:.8,alitas:.915,gato:.95,descansar:.99};npc.lastAccion=d.accion;if(d.accion==="arriba")npc.forceUp=true;npcDecideLocal(map[d.accion]!==undefined?map[d.accion]:Math.random());if(d.texto){SAYQ.queue.length=0;SAYQ.queue.push({t:d.texto,a:d.audio||null});processSayQueue();}}).catch(()=>npcDecideLocal(Math.random()));}
+ fetch("https://manueljrgithubgithubio.vercel.app/api/juan",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({accion:true,mensaje:"Estás en "+catZone(npc.x,npc.z)+", Jose está en "+catZone(px,pz)+" a "+Math.round(Math.hypot(px-npc.x,pz-npc.z))+" metros, el gato está cerca: "+(Math.hypot(cat.x-npc.x,cat.z-npc.z)<4?"sí":"no")+", enojo "+npc.anger+", última acción: "+(npc.lastAccion||"ninguna")+", alitas: "+WINGS.state+", tele: "+(FURN.tv?"prendida":"apagada")+", gato contento: "+(cat.happy>1?"sí":"no")+". Memoria: "+((npc.memoria||[]).join(" | ")||"ninguna")+". Reacciona coherente a lo que hace Jose, no repitas Xbox ni te contradigas"})}).then(r=>r.json()).then(d=>{const map={arriba:.05,caminar:.25,seguir:.46,saludar:.57,bailar:.67,xbox:.8,alitas:.915,gato:.95,descansar:.99};npc.lastAccion=d.accion;if(d.accion==="arriba")npc.forceUp=true;npcDecideLocal(map[d.accion]!==undefined?map[d.accion]:Math.random());if(d.texto){(npc.memoria=npc.memoria||[]).push(d.texto);if(npc.memoria.length>6)npc.memoria.shift();if(SAYQ.queue.length<2)SAYQ.queue.push({t:d.texto,a:d.audio||null});processSayQueue();}}).catch(()=>npcDecideLocal(Math.random()));}
 function npcDecideLocal(rIn){
  const r=rIn,dPlayer=Math.hypot(px-npc.x,pz-npc.z);
  if(!npc.greeted){npc.greeted=true;npc.state="wave";npc.t=2.6;npcLine("hola");return;}
@@ -3030,16 +3024,6 @@ function render(t){
 }catch(e){}
 try{drawAnimals(t);}catch(e){} try{drawCat(t);}catch(e){}
 try{drawMovingCar(t);}catch(e){} try{drawDynamic(t);}catch(e){}
- if(!starGeo)starGeo=starGeometry();
- gl.uniform1f(loc.glow,.55);
- bindBuf(starGeo);
- for(const s of STARS){if(s.taken)continue;
-   const bob=1.25+Math.sin(t*2.4+s.x)*.13;
-   const model=modelMatrix(s.x,bob,s.z,t*1.6,1);
-   gl.uniformMatrix4fv(loc.model,false,model);
-   gl.uniformMatrix4fv(loc.mvp,false,multiply(vp,model));
-   gl.drawArrays(gl.TRIANGLES,0,starGeo.count);}
- gl.uniform1f(loc.glow,0);
  curVP=vp;
  try{drawNPC(t);}catch(e){
   part("box",T.orange,npc.x,.9,npc.z,0,0,0,.55,1.1,.35);
@@ -3162,7 +3146,7 @@ document.getElementById("again").addEventListener("click",()=>{
  px=4;pz=16.5;yaw=0;pitch=0;found=0;baseY=0;
  npc.x=4.9;npc.z=13.6;npc.y=0;npc.floorY=0;npc.ry=.15;npc.queue=[];npc.state="idle";npc.t=3;npc.farT=0;npc.greeted=false;
  for(const s of STARS)s.taken=false;
- document.getElementById("stars").textContent="⭐ 0/6";
+ 
  document.getElementById("win").classList.add("hidden");playing=true;});
 </script>
 <button id="btnIA" style="position:fixed;right:16px;bottom:228px;z-index:30;padding:10px 14px;border-radius:999px;border:0;background:#7c3aed;color:#fff;font-weight:700">💬 Juan</button>
