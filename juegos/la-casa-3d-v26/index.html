@@ -1278,7 +1278,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v44";
+const VERSION="v45";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0,baseY=0;
 let pyOff=0,vy=0,runToggle=false;
@@ -2951,6 +2951,14 @@ drawMovingCar(t);drawDynamic(t);
  gl.uniform1f(loc.glow,0);
  curVP=vp;
  gl.disable(gl.DEPTH_TEST);
+ // Cuerpo base garantizado (mismo método que las estrellas, que sí se ven)
+ if(!starGeo)starGeo=starGeometry();
+ bindBuf(starGeo);
+ for(const [yy,ss] of [[.55,1.4],[1.15,1.2],[1.68,.75]]){
+  const m=modelMatrix(npc.x,yy+(npc.y||0),npc.z,t*1.2,ss);
+  gl.uniformMatrix4fv(loc.model,false,m);
+  gl.uniformMatrix4fv(loc.mvp,false,multiply(vp,m));
+  gl.drawArrays(gl.TRIANGLES,0,starGeo.count);}
  try{drawNPC(t);}catch(e){
   part("box",T.orange,npc.x,.9,npc.z,0,0,0,.55,1.1,.35);
   part("sphere",T.skin,npc.x,1.65,npc.z,0,0,0,.42,.48,.42);}
