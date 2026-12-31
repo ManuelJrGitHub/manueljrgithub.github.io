@@ -1285,7 +1285,7 @@ function modelMatrix(x,y,z,ry,s){
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 
 /* ===== Juego: jugador, controles, estrellas ===== */
-const VERSION="v86";
+const VERSION="v87";
 document.getElementById("ver").textContent="La Casa 3D · "+VERSION;
 let px=4,pz=16.5,yaw=0,pitch=0,playing=false,found=0,baseY=0;
 let pyOff=0,vy=0,runToggle=false;
@@ -3159,11 +3159,12 @@ document.getElementById("again").addEventListener("click",()=>{
 <div style="padding:10px;background:#7c3aed;font-weight:700;display:flex;justify-content:space-between"><span>💬 Juan IA</span><button id="cerrarChat" style="background:none;border:0;color:#fff;font-size:18px">✕</button></div>
 <div id="historial" style="flex:1;overflow-y:auto;padding:10px;font-size:14px;line-height:1.4"></div>
 <div style="display:flex;gap:6px;padding:8px"><input id="msgJuan" placeholder="Escríbele a Juan..." style="flex:1;padding:10px;border-radius:10px;border:0"><button id="enviarJuan" style="padding:10px 14px;border-radius:10px;border:0;background:#7c3aed;color:#fff;font-weight:700">Enviar</button></div></div>
-<button id="btnMic" style="position:fixed;right:16px;bottom:274px;z-index:30;padding:10px 14px;border-radius:999px;border:0;background:#0ea5e9;color:#fff;font-weight:700">🎤 Hablarle</button>
 <button id="btnIA" style="position:fixed;right:16px;bottom:228px;z-index:30;padding:10px 14px;border-radius:999px;border:0;background:#7c3aed;color:#fff;font-weight:700">💬 Hablar con Juan IA</button>
 <script>
 const chat=document.getElementById("chatJuan"),hist=document.getElementById("historial"),inp=document.getElementById("msgJuan");
-document.getElementById("btnIA").onclick=()=>{chat.style.display="flex";inp.focus();chat.style.bottom="auto";chat.style.top="10px";};
+document.getElementById("btnIA").onclick=async()=>{chat.style.display="flex";chat.style.bottom="auto";chat.style.top="10px";burbuja("Juan","pensando...");
+ try{const r=await fetch("https://manueljrgithubgithubio.vercel.app/api/juan",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mensaje:"Jose te acaba de picar el botón para hablar contigo. Dile algo corto y nuevo, sin repetir saludos, como hermano en su casa."})});const d=await r.json();hist.lastChild.innerHTML="<b>Juan:</b> "+d.texto;hist.scrollTop=hist.scrollHeight;if(d.audio&&window.playJuanVoice)window.playJuanVoice(d.audio);}catch(e){hist.lastChild.innerHTML="<b>Juan:</b> aquí ando, hermano.";}
+ inp.focus();};
 document.getElementById("cerrarChat").onclick=()=>{chat.style.display="none";chat.style.top="auto";chat.style.bottom="10px";};
 function burbuja(quien,txt){const d=document.createElement("div");d.style.margin="6px 0";d.style.textAlign=quien==="Jose"?"right":"left";d.innerHTML="<b>"+quien+":</b> "+txt;hist.appendChild(d);hist.scrollTop=hist.scrollHeight;}
 async function enviar(){const m=inp.value.trim();if(!m)return;inp.value="";if(window.ordenJuan)window.ordenJuan(m);burbuja("Jose",m);burbuja("Juan","pensando...");
@@ -3172,7 +3173,6 @@ async function enviar(){const m=inp.value.trim();if(!m)return;inp.value="";if(wi
  if(d.audio){window.playJuanVoice(d.audio);}
  }catch(e){hist.lastChild.innerHTML="<b>Juan:</b> no te oí, hermano, intenta otra vez.";}}
 document.getElementById("enviarJuan").onclick=enviar;
-document.getElementById("btnMic").onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert("Tu celular no deja usar micrófono aquí, bro");return;}const rec=new SR();rec.lang="es-MX";rec.interimResults=false;document.getElementById("btnMic").textContent="🎤 Escuchando...";rec.onresult=e=>{inp.value=e.results[0][0].transcript;chat.style.display="flex";chat.style.bottom="auto";chat.style.top="10px";enviar();};rec.onend=()=>document.getElementById("btnMic").textContent="🎤 Hablarle";rec.onerror=()=>document.getElementById("btnMic").textContent="🎤 Hablarle";rec.start();};
 inp.addEventListener("keydown",e=>{if(e.key==="Enter")enviar();e.stopPropagation();});
 </script>
 </body></html>
