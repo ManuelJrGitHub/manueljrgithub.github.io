@@ -104,8 +104,8 @@ details.ctrls summary{cursor:pointer;font-weight:900;color:#fff}
 
 /* ===== v12.1 HUD profesional: paneles en columna, iconos SVG uniformes ===== */
 #hudLeft{position:fixed;z-index:5;top:calc(env(safe-area-inset-top) + 10px);left:12px;display:flex;flex-direction:column;gap:8px;width:min(252px,44vw);pointer-events:none}
-#patienceBox{position:static;width:100%;background:linear-gradient(160deg,rgba(10,16,30,.82),rgba(6,10,20,.72));backdrop-filter:blur(6px);border:1px solid rgba(140,180,255,.35);border-radius:16px;padding:10px 12px 11px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
-#sysHud{position:static;width:100%;max-width:none;background:linear-gradient(160deg,rgba(10,16,30,.78),rgba(6,10,20,.68));backdrop-filter:blur(6px);border:1px solid rgba(255,209,102,.35);border-radius:14px;padding:8px 11px;font-size:11px;font-weight:700;line-height:1.55;color:#ffe9a8;box-shadow:0 8px 24px rgba(0,0,0,.4);white-space:pre-line}
+#patienceBox{position:static;width:100%;background:linear-gradient(160deg,rgba(10,16,30,.82),rgba(6,10,20,.72));border:1px solid rgba(140,180,255,.35);border-radius:16px;padding:10px 12px 11px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+#sysHud{position:static;width:100%;max-width:none;background:linear-gradient(160deg,rgba(10,16,30,.78),rgba(6,10,20,.68));border:1px solid rgba(255,209,102,.35);border-radius:14px;padding:8px 11px;font-size:11px;font-weight:700;line-height:1.55;color:#ffe9a8;box-shadow:0 8px 24px rgba(0,0,0,.4);white-space:pre-line}
 #patienceBox .lab{font-size:11px;letter-spacing:.14em;color:#dbeafe}
 #pbarWrap{height:10px;border-radius:6px}
 #pmark{height:16px}#pmark span{top:16px}
@@ -113,7 +113,7 @@ details.ctrls summary{cursor:pointer;font-weight:900;color:#fff}
 #hearts{display:flex;gap:3px;margin-top:7px}
 #hearts svg{width:19px;height:19px;filter:drop-shadow(0 1px 2px #000)}
 #hearts .off{opacity:.22;filter:grayscale(1)}
-.tbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:18px;border:1px solid rgba(160,195,255,.45);background:linear-gradient(160deg,rgba(18,28,52,.82),rgba(8,14,28,.78));backdrop-filter:blur(5px);box-shadow:0 6px 18px rgba(0,0,0,.4);font-size:11px;font-weight:800;letter-spacing:.02em}
+.tbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:18px;border:1px solid rgba(160,195,255,.45);background:linear-gradient(160deg,rgba(18,28,52,.82),rgba(8,14,28,.78));box-shadow:0 6px 18px rgba(0,0,0,.4);font-size:11px;font-weight:800;letter-spacing:.02em}
 .tbtn svg{width:23px;height:23px;flex:none}
 .tbtn.on{background:linear-gradient(160deg,rgba(24,140,84,.92),rgba(12,90,54,.9));border-color:#7be2ae}
 #btnDrop{flex-direction:row;gap:8px;font-size:15px;background:linear-gradient(160deg,rgba(22,150,60,.92),rgba(10,100,38,.9));border-color:#ffd166}
@@ -121,11 +121,11 @@ details.ctrls summary{cursor:pointer;font-weight:900;color:#fff}
 #btnDrop.dim{background:linear-gradient(160deg,rgba(18,28,52,.82),rgba(8,14,28,.78));border-color:rgba(160,195,255,.45)}
 #joy{background:radial-gradient(circle at 50% 50%,rgba(30,48,86,.35) 0 58%,rgba(10,16,30,.55) 60%);border:2px solid rgba(160,195,255,.45);box-shadow:0 8px 24px rgba(0,0,0,.45),inset 0 0 0 14px rgba(255,255,255,.04)}
 #joyKnob{background:radial-gradient(circle at 38% 32%,rgba(255,255,255,.85),rgba(150,180,230,.55));box-shadow:0 4px 12px rgba(0,0,0,.5)}
-.topbtn{display:flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid rgba(160,195,255,.5);background:linear-gradient(160deg,rgba(18,28,52,.85),rgba(8,14,28,.8));backdrop-filter:blur(5px);box-shadow:0 6px 18px rgba(0,0,0,.4);color:#fff}
+.topbtn{display:flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid rgba(160,195,255,.5);background:linear-gradient(160deg,rgba(18,28,52,.85),rgba(8,14,28,.8));box-shadow:0 6px 18px rgba(0,0,0,.4);color:#fff}
 .topbtn svg{width:22px;height:22px}
-#keyHints{left:12px;bottom:calc(env(safe-area-inset-bottom) + 162px);background:rgba(8,12,22,.72);backdrop-filter:blur(5px);border:1px solid rgba(140,180,255,.3);border-radius:12px}
+#keyHints{left:12px;bottom:calc(env(safe-area-inset-bottom) + 162px);background:rgba(8,12,22,.72);border:1px solid rgba(140,180,255,.3);border-radius:12px}
 @media (max-width:900px){#keyHints{display:none!important}}
-#subtitle{border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(5px);border-radius:14px}
+#subtitle{border:1px solid rgba(255,255,255,.22);border-radius:14px}
 #prompt{border-radius:14px;backdrop-filter:blur(5px)}
 @media (orientation:landscape) and (max-height:520px){
  #hudLeft{width:min(218px,38vw);gap:6px}
@@ -6093,7 +6093,7 @@ function updatePlayer(dt){
   player.stamWait-=dt;
   if(player.stamWait<=0)player.stamina=Math.min(100,player.stamina+24*dt);
  }
- $("stamina").style.width=player.stamina+"%";
+ const _st=Math.round(player.stamina);if(_st!==player._stShown){player._stShown=_st;$("stamina").style.width=_st+"%"} /* v12.12 menos escritura DOM por frame */
  const fx=Math.sin(player.yaw),fz=Math.cos(player.yaw);
  const rx=Math.cos(player.yaw),rz=-Math.sin(player.yaw);
  const mx=(fx*iz+rx*ix)*speed,mz=(fz*iz+rz*ix)*speed;
@@ -8098,8 +8098,8 @@ canvas.addEventListener("touchstart",e=>{
 },{passive:false});
 canvas.addEventListener("touchmove",e=>{
  for(const t of e.changedTouches)if(t.identifier===lookTouch&&lookLast){
-  player.yaw+=(t.clientX-lookLast.x)*0.005*G.sens;
-  player.pitch=clamp(player.pitch-(t.clientY-lookLast.y)*0.005*G.sens,-1.35,1.35);
+  player.yaw+=(t.clientX-lookLast.x)*0.0065*G.sens; /* v12.12 tacto ágil, directo sin suavizado */
+  player.pitch=clamp(player.pitch-(t.clientY-lookLast.y)*0.0065*G.sens,-1.35,1.35);
   lookLast={x:t.clientX,y:t.clientY};
  }
  e.preventDefault();
@@ -8107,15 +8107,16 @@ canvas.addEventListener("touchmove",e=>{
 const endTouch=e=>{for(const t of e.changedTouches)if(t.identifier===lookTouch){lookTouch=null;lookLast=null}};
 canvas.addEventListener("touchend",endTouch);canvas.addEventListener("touchcancel",endTouch);
 /* joystick */
-const joy=$("joy"),knob=$("joyKnob");let joyId=null;
+const joy=$("joy"),knob=$("joyKnob");let joyId=null,joyRect=null;
 function joyMove(t){
- const r=joy.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+ if(!joyRect)joyRect=joy.getBoundingClientRect(); /* v12.12 rect cacheado: respuesta inmediata */
+ const r=joyRect,cx=r.left+r.width/2,cy=r.top+r.height/2;
  let dx=(t.clientX-cx)/(r.width/2),dy=(t.clientY-cy)/(r.height/2);
  const m=Math.hypot(dx,dy);if(m>1){dx/=m;dy/=m}
- joyVec={x:dx,y:dy};
+ joyVec={x:dx*1.12,y:dy*1.12}; /* leve curva para que responda rápido al tacto */
  knob.style.transform=`translate(calc(-50% + ${dx*32}px),calc(-50% + ${dy*32}px))`;
 }
-joy.addEventListener("touchstart",e=>{setInputMode("touch");joyId=e.changedTouches[0].identifier;joyMove(e.changedTouches[0]);e.preventDefault()},{passive:false});
+joy.addEventListener("touchstart",e=>{setInputMode("touch");joyRect=joy.getBoundingClientRect();joyId=e.changedTouches[0].identifier;joyMove(e.changedTouches[0]);e.preventDefault()},{passive:false});
 joy.addEventListener("touchmove",e=>{for(const t of e.changedTouches)if(t.identifier===joyId)joyMove(t);e.preventDefault()},{passive:false});
 const joyEnd=e=>{for(const t of e.changedTouches)if(t.identifier===joyId){joyId=null;joyVec={x:0,y:0};knob.style.transform="translate(-50%,-50%)"}};
 joy.addEventListener("touchend",joyEnd);joy.addEventListener("touchcancel",joyEnd);
