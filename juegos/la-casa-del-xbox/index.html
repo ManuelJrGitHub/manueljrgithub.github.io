@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>La Casa del Xbox · v12</title>
+<title>La Casa del Xbox · v12.1</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 html,body{margin:0;height:100%;overflow:hidden;background:#05070d;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff}
@@ -87,7 +87,7 @@ details.ctrls summary{cursor:pointer;font-weight:900;color:#fff}
 .setrow input[type=range]{flex:1}
 .setrow select{background:#16233f;color:#fff;border:1px solid #446;border-radius:8px;padding:6px}
 .hidden{display:none!important}
-@media (orientation:portrait){body.pc #subtitle{left:50%;width:88vw}#subtitle{bottom:calc(env(safe-area-inset-bottom) + 348px);width:92vw;max-height:96px}#prompt{bottom:calc(env(safe-area-inset-bottom) + 452px);max-width:92vw}#controlToast{bottom:calc(env(safe-area-inset-bottom) + 512px)}}
+@media (orientation:portrait){body.pc #subtitle{left:50%;width:88vw}#subtitle{bottom:calc(env(safe-area-inset-bottom) + 300px);width:92vw;max-height:96px}#prompt{bottom:calc(env(safe-area-inset-bottom) + 404px);max-width:92vw}#controlToast{bottom:calc(env(safe-area-inset-bottom) + 464px)}#sysHud{max-height:13dvh;overflow:hidden}}
 @media (orientation:landscape) and (max-height:520px){
  #btns{right:10px;bottom:calc(env(safe-area-inset-bottom) + 10px);grid-template-columns:56px 56px;gap:6px}
  .tbtn{width:56px;height:46px;font-size:11px;border-radius:13px}
@@ -100,25 +100,60 @@ details.ctrls summary{cursor:pointer;font-weight:900;color:#fff}
  #patienceBox{width:min(215px,36vw)}
 }
 @media (max-height:480px){.card{padding:14px}.card p{font-size:13px}.ctrls{font-size:12px;line-height:1.45}.bigbtn{padding:11px;margin:7px 0}}
-@media (max-height:500px){#btnInviteDog{left:auto!important;right:12px;bottom:auto!important;top:64px}}
+@media (max-height:500px){#btnInviteDog svg{width:24px;height:24px;flex:none}#btnInviteDog{left:auto!important;right:12px;bottom:auto!important;top:64px}}
+
+/* ===== v12.1 HUD profesional: paneles en columna, iconos SVG uniformes ===== */
+#hudLeft{position:fixed;z-index:5;top:calc(env(safe-area-inset-top) + 10px);left:12px;display:flex;flex-direction:column;gap:8px;width:min(252px,44vw);pointer-events:none}
+#patienceBox{position:static;width:100%;background:linear-gradient(160deg,rgba(10,16,30,.82),rgba(6,10,20,.72));backdrop-filter:blur(6px);border:1px solid rgba(140,180,255,.35);border-radius:16px;padding:10px 12px 11px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+#sysHud{position:static;width:100%;max-width:none;background:linear-gradient(160deg,rgba(10,16,30,.78),rgba(6,10,20,.68));backdrop-filter:blur(6px);border:1px solid rgba(255,209,102,.35);border-radius:14px;padding:8px 11px;font-size:11px;font-weight:700;line-height:1.55;color:#ffe9a8;box-shadow:0 8px 24px rgba(0,0,0,.4);white-space:pre-line}
+#patienceBox .lab{font-size:11px;letter-spacing:.14em;color:#dbeafe}
+#pbarWrap{height:10px;border-radius:6px}
+#pmark{height:16px}#pmark span{top:16px}
+#pstate{margin-top:11px;font-size:11.5px}
+#hearts{display:flex;gap:3px;margin-top:7px}
+#hearts svg{width:19px;height:19px;filter:drop-shadow(0 1px 2px #000)}
+#hearts .off{opacity:.22;filter:grayscale(1)}
+.tbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:18px;border:1px solid rgba(160,195,255,.45);background:linear-gradient(160deg,rgba(18,28,52,.82),rgba(8,14,28,.78));backdrop-filter:blur(5px);box-shadow:0 6px 18px rgba(0,0,0,.4);font-size:11px;font-weight:800;letter-spacing:.02em}
+.tbtn svg{width:23px;height:23px;flex:none}
+.tbtn.on{background:linear-gradient(160deg,rgba(24,140,84,.92),rgba(12,90,54,.9));border-color:#7be2ae}
+#btnDrop{flex-direction:row;gap:8px;font-size:15px;background:linear-gradient(160deg,rgba(22,150,60,.92),rgba(10,100,38,.9));border-color:#ffd166}
+#btnDrop svg{width:24px;height:24px}
+#btnDrop.dim{background:linear-gradient(160deg,rgba(18,28,52,.82),rgba(8,14,28,.78));border-color:rgba(160,195,255,.45)}
+#joy{background:radial-gradient(circle at 50% 50%,rgba(30,48,86,.35) 0 58%,rgba(10,16,30,.55) 60%);border:2px solid rgba(160,195,255,.45);box-shadow:0 8px 24px rgba(0,0,0,.45),inset 0 0 0 14px rgba(255,255,255,.04)}
+#joyKnob{background:radial-gradient(circle at 38% 32%,rgba(255,255,255,.85),rgba(150,180,230,.55));box-shadow:0 4px 12px rgba(0,0,0,.5)}
+.topbtn{display:flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid rgba(160,195,255,.5);background:linear-gradient(160deg,rgba(18,28,52,.85),rgba(8,14,28,.8));backdrop-filter:blur(5px);box-shadow:0 6px 18px rgba(0,0,0,.4);color:#fff}
+.topbtn svg{width:22px;height:22px}
+#keyHints{left:12px;bottom:calc(env(safe-area-inset-bottom) + 162px);background:rgba(8,12,22,.72);backdrop-filter:blur(5px);border:1px solid rgba(140,180,255,.3);border-radius:12px}
+@media (max-width:900px){#keyHints{display:none!important}}
+#subtitle{border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(5px);border-radius:14px}
+#prompt{border-radius:14px;backdrop-filter:blur(5px)}
+@media (orientation:landscape) and (max-height:520px){
+ #hudLeft{width:min(218px,38vw);gap:6px}
+ #patienceBox{padding:7px 10px 8px;border-radius:14px}
+ #sysHud{font-size:10px;line-height:1.4;padding:6px 9px;max-height:18dvh;overflow:hidden}
+ #hearts svg{width:16px;height:16px}
+ .tbtn svg{width:19px;height:19px}
+ #keyHints{display:none!important}
+}
+@media (orientation:portrait) and (max-width:400px){#hudLeft{width:min(228px,58vw)}}
 </style></head><body>
 <canvas id="gl" tabindex="0" aria-label="La Casa del Xbox"></canvas>
-<div class="hud" id="patienceBox"><div class="lab"><span>PACIENCIA</span><span id="ppct">100%</span></div>
+<div id="hudLeft"><div class="hud" id="patienceBox"><div class="lab"><span>PACIENCIA</span><span id="ppct">100%</span></div>
 <div id="pbarWrap"><div id="pbar"></div><div id="pmark"><span>50%</span></div></div>
 <div id="pstate">Jugando Xbox tranquilo</div>
 <div id="duoHud" style="display:none;margin-top:6px;border-top:1px solid rgba(255,255,255,.18);padding-top:5px">
  <div class="lab"><span style="color:#ffd166">AMIGO</span><span id="ppct2">100%</span></div>
  <div style="height:8px;background:rgba(255,255,255,.15);border-radius:6px;overflow:hidden"><div id="pbar2" style="height:100%;width:100%;background:#2ecc71"></div></div>
  <div id="pstate2" style="font-size:11px;color:#ffe9b0">Jugando su Series X</div>
-</div><div id="staminaWrap"><div id="stamina"></div></div><div id="hearts" aria-label="Vida">❤️❤️❤️❤️❤️</div></div>
+</div><div id="staminaWrap"><div id="stamina"></div></div><div id="hearts" aria-label="Vida"><svg viewBox="0 0 24 24" fill="#ff3b57" stroke="#ffb3c0" stroke-width="1.4" aria-hidden="true"><path d="M12 20.5S3.5 15 3.5 9.3C3.5 6 6 3.8 8.8 3.8c1.4 0 2.6.7 3.2 1.7.6-1 1.8-1.7 3.2-1.7C18 3.8 20.5 6 20.5 9.3c0 5.7-8.5 11.2-8.5 11.2z"/></svg><svg viewBox="0 0 24 24" fill="#ff3b57" stroke="#ffb3c0" stroke-width="1.4" aria-hidden="true"><path d="M12 20.5S3.5 15 3.5 9.3C3.5 6 6 3.8 8.8 3.8c1.4 0 2.6.7 3.2 1.7.6-1 1.8-1.7 3.2-1.7C18 3.8 20.5 6 20.5 9.3c0 5.7-8.5 11.2-8.5 11.2z"/></svg><svg viewBox="0 0 24 24" fill="#ff3b57" stroke="#ffb3c0" stroke-width="1.4" aria-hidden="true"><path d="M12 20.5S3.5 15 3.5 9.3C3.5 6 6 3.8 8.8 3.8c1.4 0 2.6.7 3.2 1.7.6-1 1.8-1.7 3.2-1.7C18 3.8 20.5 6 20.5 9.3c0 5.7-8.5 11.2-8.5 11.2z"/></svg><svg viewBox="0 0 24 24" fill="#ff3b57" stroke="#ffb3c0" stroke-width="1.4" aria-hidden="true"><path d="M12 20.5S3.5 15 3.5 9.3C3.5 6 6 3.8 8.8 3.8c1.4 0 2.6.7 3.2 1.7.6-1 1.8-1.7 3.2-1.7C18 3.8 20.5 6 20.5 9.3c0 5.7-8.5 11.2-8.5 11.2z"/></svg><svg viewBox="0 0 24 24" fill="#ff3b57" stroke="#ffb3c0" stroke-width="1.4" aria-hidden="true"><path d="M12 20.5S3.5 15 3.5 9.3C3.5 6 6 3.8 8.8 3.8c1.4 0 2.6.7 3.2 1.7.6-1 1.8-1.7 3.2-1.7C18 3.8 20.5 6 20.5 9.3c0 5.7-8.5 11.2-8.5 11.2z"/></svg></div></div>
 <div id="dmgVignette"></div>
 <div class="hud" id="cross">·</div>
 <div class="hud" id="chargeWrap"><div id="charge"></div></div>
 <div class="hud" id="prompt"></div>
 <div class="hud" id="subtitle"></div>
-<div class="hud" id="sysHud">⚡ Luz: sí · 🎮 Xbox: sala</div>
+<div class="hud" id="sysHud">⚡ Luz: sí · 🎮 Xbox: sala</div></div>
 <div class="hud" id="holdWrap"><span id="holdLabel">Desconectando…</span><div id="holdBarWrap"><div id="holdBar"></div></div></div>
-<div class="hud" id="version">La Casa del Xbox · v12</div>
+<div class="hud" id="version">La Casa del Xbox · v12.1</div>
 <div class="hud" id="keyHints"></div>
 <div class="hud" id="controlToast"></div>
 <div id="lockPrompt" class="hidden"><div class="lockCard">
@@ -129,18 +164,18 @@ details.ctrls summary{cursor:pointer;font-weight:900;color:#fff}
 </div></div>
 <div id="joy"><div id="joyKnob"></div></div>
 <div id="btns">
-<button class="tbtn dim" id="btnDrop">⬇ Dejar</button>
-<button class="tbtn" id="btnInteract">E<br>Usar</button>
-<button class="tbtn" id="btnThrow">Aventar</button>
-<button class="tbtn" id="btnFlash">Linterna</button>
-<button class="tbtn" id="btnRun">Correr</button>
-<button class="tbtn" id="btnCrouch">Agachar</button>
-<button class="tbtn" id="btnJump">Saltar</button>
+<button class="tbtn dim" id="btnDrop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v10"/><path d="m7 9 5 5 5-5"/><path d="M4 19h16"/></svg><span>Dejar</span></button>
+<button class="tbtn" id="btnInteract"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11.5V6a1.5 1.5 0 0 1 3 0v4.5V4.8a1.5 1.5 0 0 1 3 0v5.7V6a1.5 1.5 0 0 1 3 0v6c0 4-2.5 7-6.5 7S6 16.5 4.8 13l-1-3.2c-.3-1 .8-1.8 1.7-1.2L7 9.8V7a1.5 1.5 0 0 1 2-.6z"/></svg><span>Usar</span></button>
+<button class="tbtn" id="btnThrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17" cy="6" r="3.2"/><path d="M14.5 8.5 5 18"/><path d="m3 15 3 3-3 3"/></svg><span>Aventar</span></button>
+<button class="tbtn" id="btnFlash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2h6l1 5H8z"/><path d="M9 7h6v3l-1.2 2v8a1.8 1.8 0 0 1-3.6 0v-8L9 10z"/><path d="M12 15.5v.01"/></svg><span>Linterna</span></button>
+<button class="tbtn" id="btnRun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 4a1.8 1.8 0 1 0 .01 0z"/><path d="m12.5 7-2.8 2.2L7 8.5"/><path d="m9.7 9.2 1.3 3.3L8 16l-2.5 4"/><path d="m11 12.5 3 .8 2 3.2"/><path d="m12.5 7 2.7 2 3.3.5"/></svg><span>Correr</span></button>
+<button class="tbtn" id="btnCrouch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v10"/><path d="m7 9 5 5 5-5"/><path d="M5 21h14"/></svg><span>Agachar</span></button>
+<button class="tbtn" id="btnJump"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V11"/><path d="m7 15 5-5 5 5"/><path d="M5 3h14"/></svg><span>Saltar</span></button>
 </div>
-<button id="btnInviteDog" style="display:none;position:fixed;z-index:8;left:12px;bottom:calc(env(safe-area-inset-bottom) + 190px);padding:16px 20px;border-radius:16px;border:2px solid #ffd166;background:rgba(20,60,20,.92);color:#fff;font-weight:900;font-size:18px">🐶 Invitar al perro</button>
-<button id="btnPhone" title="Teléfono (Y)" aria-label="Abrir teléfono">📱</button>
-<button id="btnFull" title="Pantalla completa">⛶</button>
-<button id="btnPause" title="Pausa">II</button>
+<button id="btnInviteDog" style="display:none;position:fixed;z-index:8;left:12px;bottom:calc(env(safe-area-inset-bottom) + 224px);padding:14px 18px;display:none;align-items:center;gap:8px;border-radius:16px;border:2px solid #ffd166;background:rgba(20,60,20,.92);color:#fff;font-weight:900;font-size:18px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="8" r="1.8"/><circle cx="12" cy="5.5" r="1.9"/><circle cx="17" cy="8" r="1.8"/><path d="M12 11c3.2 0 5.5 2.4 5.5 5 0 1.9-1.5 3-3.4 3-1.3 0-2.9-.6-4.2 0C8 19.6 6.5 18 6.5 16c0-2.6 2.3-5 5.5-5z"/></svg><span>Invitar al perro</span></button>
+<button class="topbtn" id="btnPhone" title="Teléfono (Y)" aria-label="Abrir teléfono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></button>
+<button class="topbtn" id="btnFull" title="Pantalla completa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+<button class="topbtn" id="btnPause" title="Pausa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg></button>
 
 <div id="phoneUI" class="hidden" role="dialog" aria-label="Teléfono">
  <h2>📱 Tu teléfono</h2>
@@ -167,7 +202,7 @@ details.ctrls summary{cursor:pointer;font-weight:900;color:#fff}
   <div class="scroll">
   <div style="font-size:44px">🎮</div>
   <h1>La Casa del Xbox</h1>
-  <p>Es de noche y él está clavado en su Xbox Series S con la mecha <b>cortísima</b>. Moléstalo: aviéntale cosas, tápale la tele, róbale el Xbox (mantén <b>Usar 3 s</b>), escóndelo o rómpelo con el martillo del <b>taller</b>, bájale el switch o córtale los cables con las pinzas. Si su <b>paciencia baja de 50%</b> te persigue por toda la casa: escóndete en un armario y distráelo con ruidos. Tienes <b>5 corazones ❤️</b>. <b>v12:</b> ahora <b>repara sus cosas de verdad</b>: si algo suyo se rompe (generador, Xbox, teles, tinaco, tuberías, boiler o <b>ventanas</b>) lo descubre, busca herramienta en el taller, lo repara y prueba que quedó, en orden de prioridad y sin quedarse parado. Puedes <b>romper las ventanas</b> aventando algo duro o con el martillo: entra más ruido de los vecinos y frío, quedan vidrios en el piso y él las tapa con tablas del taller. Ya <b>no se teletransporta de abajo para arriba</b>: sube y baja caminando escalón por escalón. El teléfono ya no trae reloj: el <b>despertador se agarra, se deja y se esconde donde sea</b> con alarma 15/30/60 s desde el objeto. <b>Mantén Usar</b> frente a una puerta cerrada para ponerle <b>seguro 🔒</b>: él la fuerza a golpes (6–10) y luego la repara. Y trae <b>muchísimos más diálogos</b> para casi nunca repetir. <b>Modo Dúo:</b> vive su amigo con cuarto nuevo y <b>Xbox Series X negra</b>, otra voz, paciencia propia y las mismas mañas: si rompes algo sin que te vean puede culpar a su amigo y se pelean (groserías, maldades, aventarse cosas y hasta romperse la consola). Regla espejo: lo que se le agregue a uno se le agrega al otro, con sus pleitos. Conserva v11/v10: reparaciones, ventanas, seguro, despertador, puertas solo cerradas, robo sigiloso, sótano recto, calle y vecinos. Si llegas a <b>0 corazones</b> despiertas encerrado en la jaula con 5 y la llave brillante adentro. De vez en cuando pasa un <b>perro por la calle</b>: si lo invitas (botón 🐶 / prompt con Usar) se mete a la casa, a veces hace popó/pipí (alguien limpia, cuidado resbalar) y ladra cada que ellos gritan a tope de enojo.</p>
+  <p>Es de noche y él está clavado en su Xbox Series S con la mecha <b>cortísima</b>. Moléstalo: aviéntale cosas, tápale la tele, róbale el Xbox (mantén <b>Usar 3 s</b>), escóndelo o rómpelo con el martillo del <b>taller</b>, bájale el switch o córtale los cables con las pinzas. Si su <b>paciencia baja de 50%</b> te persigue por toda la casa: escóndete en un armario y distráelo con ruidos. Tienes <b>5 corazones ❤️</b>. <b>v12.1:</b> HUD profesional nuevo con iconos claros y sin encimar (corazones, paciencia de ambos y estado en paneles limpios), y sin saltos al moverse entre pisos ni al forzar puertas. <b>v12:</b> ahora <b>repara sus cosas de verdad</b>: si algo suyo se rompe (generador, Xbox, teles, tinaco, tuberías, boiler o <b>ventanas</b>) lo descubre, busca herramienta en el taller, lo repara y prueba que quedó, en orden de prioridad y sin quedarse parado. Puedes <b>romper las ventanas</b> aventando algo duro o con el martillo: entra más ruido de los vecinos y frío, quedan vidrios en el piso y él las tapa con tablas del taller. Ya <b>no se teletransporta de abajo para arriba</b>: sube y baja caminando escalón por escalón. El teléfono ya no trae reloj: el <b>despertador se agarra, se deja y se esconde donde sea</b> con alarma 15/30/60 s desde el objeto. <b>Mantén Usar</b> frente a una puerta cerrada para ponerle <b>seguro 🔒</b>: él la fuerza a golpes (6–10) y luego la repara. Y trae <b>muchísimos más diálogos</b> para casi nunca repetir. <b>Modo Dúo:</b> vive su amigo con cuarto nuevo y <b>Xbox Series X negra</b>, otra voz, paciencia propia y las mismas mañas: si rompes algo sin que te vean puede culpar a su amigo y se pelean (groserías, maldades, aventarse cosas y hasta romperse la consola). Regla espejo: lo que se le agregue a uno se le agrega al otro, con sus pleitos. Conserva v11/v10: reparaciones, ventanas, seguro, despertador, puertas solo cerradas, robo sigiloso, sótano recto, calle y vecinos. Si llegas a <b>0 corazones</b> despiertas encerrado en la jaula con 5 y la llave brillante adentro. De vez en cuando pasa un <b>perro por la calle</b>: si lo invitas (botón 🐶 / prompt con Usar) se mete a la casa, a veces hace popó/pipí (alguien limpia, cuidado resbalar) y ladra cada que ellos gritan a tope de enojo.</p>
   <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick para moverte, arrastra la pantalla para mirar y botones grandes para todo. Mantén <b>Usar</b> 3 s junto al Xbox para desconectarlo sin que sepa si no te ve, y toca <b>⬇ Dejar</b> para soltarlo donde sea. Mantén <b>Aventar</b> para cargar el tiro. <b>Mantén Usar</b> frente a una puerta cerrada para ponerle <b>seguro 🔒</b> (él la fuerza a golpes) y frente al <b>despertador</b> para poner su alarma; el despertador se agarra, se deja donde sea y se esconde. Toca <b>📱</b> arriba para marcarle a él o a los vecinos. Con martillo, Usar golpea (también rompe ventanas); con pinzas, Usar abre cables (orden 1 rojo, 2 amarillo, 3 azul). Puedes salir por la puerta principal a la calle y banqueta, pero no entrar a las casas vecinas.</div>
   <details class="ctrls pcHelp"><summary>⌨️ <b>Controles PC — tecla para cada cosa</b></summary><div class="helpGrid">
     <span><b>WASD / flechas</b> moverse</span><span><b>Ratón</b> mirar (capturado)</span>
@@ -251,8 +286,8 @@ details.ctrls summary{cursor:pointer;font-weight:900;color:#fff}
  </div>
 </div>
 
-<script src="assets/texturas.js?v=12"></script>
-<script src="assets/sonidos.js?v=12"></script>
+<script src="assets/texturas.js?v=12.1"></script>
+<script src="assets/sonidos.js?v=12.1"></script>
 <script>
 "use strict";
 /* ============ LA CASA DEL XBOX v12 — motor WebGL ligero propio ============ */
@@ -1387,6 +1422,7 @@ function segPointDist(px,pz,x1,z1,x2,z2){
 /* ---------- colisión círculo vs AABB (v10: puertas solo cerradas) ---------- */
 function collideCircle(e,r){
  const eh=e.h||1.7;
+ const _ox=e.x,_oz=e.z; /* v12.1 anti-salto: la expulsión de un sólido es gradual */
  for(let iter=0;iter<3;iter++){
   for(const c of colliders){
    if(e.y>=c.y2-0.02||e.y+eh<=c.y1)continue;
@@ -1437,6 +1473,11 @@ function collideCircle(e,r){
   }
  }
  e.x=clamp(e.x,-6.35,17.35);e.z=clamp(e.z,-7.45,9.05); /* v10 calle/banqueta transitables */
+ /* v12.1: nunca más de 0.12 m de expulsión por llamada: si el centro quedó
+    dentro de un mueble/muro sale caminando en varios frames, no de un salto
+    de 0.55 m que se ve como teleport (bug reportado abajo->arriba) */
+ const _dx=e.x-_ox,_dz=e.z-_oz,_dd=Math.hypot(_dx,_dz);
+ if(_dd>0.12){e.x=_ox+_dx/_dd*0.12;e.z=_oz+_dz/_dd*0.12}
 }
 function pointBlocked(x,z,y,r,h){
  for(const c of colliders){
@@ -1473,7 +1514,7 @@ function penetrationDepth(x,z,y,r,h){
  return depth;
 }
 function moveEntityStepped(e,dx,dz,r){
- e.px=e.x;e.pz=e.z;
+ e.px=e.x;e.pz=e.z;const _y0=e.y; /* v12.1 subida gradual */
  const dist=Math.hypot(dx,dz);if(dist<1e-6)return 0;
  const steps=Math.max(1,Math.ceil(dist/0.045));
  const sx=dx/steps,sz=dz/steps;let moved=0;
@@ -1488,7 +1529,7 @@ function moveEntityStepped(e,dx,dz,r){
    const ok=curDepth>0.001
     ?penetrationDepth(nx,nz,ty,r*0.96,e.h)<=curDepth+0.002
     :!pointBlocked(nx,nz,ty,r*0.96,e.h);
-   if(ok&&ty>e.y)e.y=ty;
+   if(ok&&ty>e.y)e.y=Math.min(ty,_y0+0.06); /* v12.1 escalón por escalón, sin salto en y */
    return ok;
   };
   if(sx&&canGo(e.x+sx,e.z))e.x+=sx;
@@ -4983,7 +5024,7 @@ function updateFriend(dt){
   const a=npc2.activity||FRIEND_ACTS[0];
   if(npc2.actPhase==="go"){
    npc2.actT+=dt;
-   if(npc2.stateT>34){friendStartActivity();break}
+   if(npc2.stateT>90){friendStartActivity();break} /* v12.1 viaje entre pisos completo */
    if(friendGoTo(a.x,a.z,a.y,2.3,dt)||
       (dist2(npc2.x,npc2.z,a.x,a.z)<0.6&&Math.abs(npc2.y-a.y)<0.6)){
     npc2.actPhase="do";npc2.actT=0;speakFriend(a.line,2);updateDuoHud();
@@ -5189,7 +5230,7 @@ function shoutMain(){speak("grito",6);dogReactToShout()}
 function shoutFriend(){speakFriend("grito_amigo",6);dogReactToShout()}
 function inviteDog(){
  if(DOG.state!=="passing")return false;
- DOG.state="invited";DOG.tx=7.4;DOG.tz=1.6;DOG.ty=0;
+ DOG.state="invited";DOG.queue=[[DOG.x,-1.7],[7.4,-1.7],[7.4,0.4],[7.4,1.6]];DOG.tx=DOG.queue[0][0];DOG.tz=DOG.queue[0][1];DOG.ty=0; /* v12.1 ruta a la puerta */
  mainDoor.target=DOOR_OPEN;mainDoor.speed=DOOR_SPEED;sfxDoor(true);
  controlToast("🐶 ¡El perro se metió a la casa!");
  dogBark(2);
@@ -5214,7 +5255,7 @@ function updateDog(dt){
  if(!G.started||G.paused||G.caught)return;
  const btn=$("btnInviteDog");
  if(btn)btn.style.display=(DOG.state==="passing"&&
-  dist2(player.x,player.z,DOG.x,DOG.z)<8)?"block":"none";
+  dist2(player.x,player.z,DOG.x,DOG.z)<8)?"flex":"none";
  if(DOG.state==="away"){
   if(G.time>=DOG.nextAt){
    DOG.state="passing";DOG.dir=Math.random()<0.5?1:-1;
@@ -5243,10 +5284,12 @@ function updateDog(dt){
     if(r<0.16)makeMess("popo");       /* baja probabilidad */
     else if(r<0.34)makeMess("pipi");
    }
-   if(DOG.insideT>rnd(240,420)){DOG.state="leaving";DOG.tx=7.4;DOG.tz=-4.6;DOG.ty=0;
+   if(DOG.insideT>rnd(240,420)){DOG.state="leaving";DOG.queue=[[7.4,0.4],[7.4,-1.7],[7.4,-4.6]];DOG.tx=7.4;DOG.tz=0.4;DOG.ty=0;
     mainDoor.target=DOOR_OPEN;mainDoor.speed=DOOR_SPEED}
   }
-  const dx=DOG.tx-DOG.x,dz=DOG.tz-DOG.z,d=Math.hypot(dx,dz);
+  let dx=DOG.tx-DOG.x,dz=DOG.tz-DOG.z,d=Math.hypot(dx,dz);
+  if(d<=0.35&&DOG.queue&&DOG.queue.length>1){DOG.queue.shift();DOG.tx=DOG.queue[0][0];DOG.tz=DOG.queue[0][1];
+   dx=DOG.tx-DOG.x;dz=DOG.tz-DOG.z;d=Math.hypot(dx,dz)}
   if(d>0.35){
    const targetYaw=Math.atan2(dx,dz);
    DOG.yaw=angDiff(DOG.yaw+clamp(angDiff(targetYaw,DOG.yaw),-6*dt,6*dt),0);
@@ -5282,12 +5325,17 @@ function updateDog(dt){
   const dMain=dist2(npc.x,npc.z,m.x,m.z)+Math.abs(npc.y-m.y)*2;
   const dFriend=duoOn()?dist2(npc2.x,npc2.z,m.x,m.z)+Math.abs(npc2.y-m.y)*2:1e9;
   if(dFriend<dMain&&npc2.state!=="PERSIGUIENDO"&&(!npc2.task||npc2.state==="ACTIVIDAD")){
+   /* v12.1 limpiar interrumpe el juego: actividad pseudo en el tiradero */
+   if(!m.assigned){m.assigned="friend";npc2.activity={id:"limpiar",label:"Limpiando lo del perro",x:m.x,z:m.z,y:m.y,yaw:0,pose:"stand",line:"limpiar_amigo"};
+    npc2.actPhase="go";npc2.actT=0;npc2.actDur=30;npc2.state="ACTIVIDAD";npc2.stateT=0;npc2.path=[];npc2.repathTarget=null}
    if(friendTaskGo(m.x,m.z,m.y,2.5,dt)){
     npc2.gestureT=0.7;
     if(!m.cleanT)m.cleanT=G.time;
     if(G.time-m.cleanT>2.5){MESSES.splice(i,1);speakFriend("limpiar_amigo",4);updateSysHud()}
    }
   }else if(npc.state!=="PERSIGUIENDO"&&(!npc.task||npc.state==="ACTIVIDAD")){
+   if(!m.assigned){m.assigned="main";npc.activity={id:"limpiar",label:"Limpiando lo del perro",x:m.x,z:m.z,y:m.y,yaw:0,pose:"stand",line:"limpiar"};
+    npc.actPhase="go";npc.actT=0;npc.actDur=30;npc.state="ACTIVIDAD";npc.stateT=0;npc.path=[];npc.repathTarget=null;npc.sitBlend=0}
    if(taskGo(m.x,m.z,m.y,2.5,dt)){
     npc.gestureT=0.7;
     if(!m.cleanT)m.cleanT=G.time;
@@ -5840,7 +5888,7 @@ function updateProvocations(dt){
 let dmgFlash=0,heartBeatT=0;
 function updateHearts(){
  const el=$("hearts");if(!el)return;
- let h="";for(let i=0;i<5;i++)h+=i<player.hearts?"❤️":'<span class="off">❤️</span>';
+ let h="";for(let i=0;i<5;i++)h+=i<player.hearts?'<svg viewBox="0 0 24 24" fill="#ff3b57" stroke="#ffb3c0" stroke-width="1.4" aria-hidden="true"><path d="M12 20.5S3.5 15 3.5 9.3C3.5 6 6 3.8 8.8 3.8c1.4 0 2.6.7 3.2 1.7.6-1 1.8-1.7 3.2-1.7C18 3.8 20.5 6 20.5 9.3c0 5.7-8.5 11.2-8.5 11.2z"/></svg>':'<span class="off"><svg viewBox="0 0 24 24" fill="#ff3b57" stroke="#ffb3c0" stroke-width="1.4" aria-hidden="true"><path d="M12 20.5S3.5 15 3.5 9.3C3.5 6 6 3.8 8.8 3.8c1.4 0 2.6.7 3.2 1.7.6-1 1.8-1.7 3.2-1.7C18 3.8 20.5 6 20.5 9.3c0 5.7-8.5 11.2-8.5 11.2z"/></svg></span>';
  el.innerHTML=h;
 }
 function defeat(){
@@ -7960,7 +8008,7 @@ function updateDropBtn(){
  const b=$("btnDrop");if(!b)return;
  const carrying=player.heldXbox||player.heldXbox2||!!player.held;
  b.classList.toggle("dim",!carrying);
- b.textContent=player.heldXbox2?"⬇ Dejar Series X":player.heldXbox?"⬇ Dejar Xbox":player.held?"⬇ Dejar "+player.held.name:"⬇ Dejar";
+ const _sp=b.querySelector?b.querySelector("span"):null;if(_sp)_sp.textContent=player.heldXbox2?"Dejar Series X":player.heldXbox?"Dejar Xbox":player.held?"Dejar "+player.held.name:"Dejar";
 }
 bindBtn("btnDrop",()=>{if(isPlaying()&&(player.heldXbox||player.heldXbox2||player.held)){dropProp(false);controlToast("Dejado ahí")} });
 bindBtn("btnInteract",()=>{if(isPlaying())interactDown()},()=>interactUp());
@@ -8006,7 +8054,7 @@ function exitFullscreen(){
 }
 function toggleFullscreen(){if(isFullscreen())exitFullscreen();else enterFullscreen()}
 const onFsChange=()=>{
- resize();$("btnFull").textContent=isFullscreen()?"🗗":"⛶";
+ resize();$("btnFull").style.opacity=isFullscreen()?"0.75":"1";
  /* algunos navegadores rechazan capturar durante la transición a pantalla completa */
  if(isFullscreen()&&isPlaying()&&inputMode==="pc"&&lockWanted&&!pointerLocked&&!lockFallback)
   setTimeout(()=>{if(isPlaying()&&!pointerLocked)requestMouseLock()},60);
