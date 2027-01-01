@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>La Casa del Xbox · v9</title>
+<title>La Casa del Xbox · v9.1</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 html,body{margin:0;height:100%;overflow:hidden;background:#05070d;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff}
@@ -73,13 +73,14 @@ details.ctrls summary{cursor:pointer;font-weight:900;color:#fff}
 #btnPause{position:fixed;z-index:6;right:12px;top:calc(env(safe-area-inset-top) + 10px);width:46px;height:46px;border-radius:50%;border:2px solid rgba(255,255,255,.45);background:rgba(12,20,38,.66);color:#fff;font-weight:900;font-size:16px}
 #btnFull{position:fixed;z-index:6;right:66px;top:calc(env(safe-area-inset-top) + 10px);width:46px;height:46px;border-radius:50%;border:2px solid rgba(255,255,255,.45);background:rgba(12,20,38,.66);color:#fff;font-weight:900;font-size:18px}
 .overlay{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 35%,rgba(20,34,64,.88),rgba(3,5,10,.96));padding:16px}
-.card{max-width:560px;width:100%;max-height:94dvh;overflow:auto;background:rgba(8,12,22,.92);border:1px solid rgba(140,180,255,.35);border-radius:20px;padding:22px;text-align:center;box-shadow:0 18px 60px #000}
+.card{max-width:560px;width:100%;max-height:94dvh;overflow:auto;display:flex;flex-direction:column;background:rgba(8,12,22,.92);border:1px solid rgba(140,180,255,.35);border-radius:20px;padding:22px;text-align:center;box-shadow:0 18px 60px #000}
 .card h1{margin:2px 0 4px;font-size:clamp(26px,6vw,40px)}
 .card h2{margin:2px 0 10px;font-size:24px}
 .card p{color:#d7e4f7;line-height:1.45;font-size:15px}
 .bigbtn{display:block;width:100%;margin:10px 0;padding:15px;border:0;border-radius:14px;background:#107c10;color:#fff;font-size:18px;font-weight:900;cursor:pointer}
-#btnPlay{position:sticky;bottom:52px;z-index:2;box-shadow:0 8px 24px rgba(0,0,0,.55)}
-#btnFullMenu{position:sticky;bottom:0;z-index:2;box-shadow:0 8px 24px rgba(0,0,0,.55)}
+.card>*{flex:none}.card .scroll{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding-right:4px;scrollbar-width:thin;scrollbar-color:#ffd166 rgba(255,255,255,.12)}
+.card .scroll::-webkit-scrollbar{width:7px}.card .scroll::-webkit-scrollbar-thumb{background:#ffd166;border-radius:4px}.card .scroll::-webkit-scrollbar-track{background:rgba(255,255,255,.12);border-radius:4px}
+.scrollHint{font-size:12px;font-weight:800;color:#ffd166;margin:2px 0 0}
 .bigbtn.alt{background:#24365c}
 .ctrls{text-align:left;font-size:13.5px;color:#c9d8ef;line-height:1.65;background:rgba(255,255,255,.05);border-radius:12px;padding:10px 14px}
 .setrow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:10px 0;font-size:14px;font-weight:700;text-align:left}
@@ -111,7 +112,7 @@ details.ctrls summary{cursor:pointer;font-weight:900;color:#fff}
 <div class="hud" id="subtitle"></div>
 <div class="hud" id="sysHud">⚡ Luz: sí · 🎮 Xbox: sala</div>
 <div class="hud" id="holdWrap"><span id="holdLabel">Desconectando…</span><div id="holdBarWrap"><div id="holdBar"></div></div></div>
-<div class="hud" id="version">La Casa del Xbox · v9</div>
+<div class="hud" id="version">La Casa del Xbox · v9.1</div>
 <div class="hud" id="keyHints"></div>
 <div class="hud" id="controlToast"></div>
 <div id="lockPrompt" class="hidden"><div class="lockCard">
@@ -146,9 +147,10 @@ details.ctrls summary{cursor:pointer;font-weight:900;color:#fff}
 
 <div class="overlay" id="menu">
  <div class="card">
+  <div class="scroll">
   <div style="font-size:44px">🎮</div>
   <h1>La Casa del Xbox</h1>
-  <p>Es de noche. Él está clavado jugando en su Xbox Series S en la sala… y tiene la mecha <b>cortísima</b>. Moléstalo: aviéntale cosas, tápale la tele, encandílalo, róbale el Xbox manteniendo <b>Usar 3 segundos</b> para desconectarlo, escóndelo, rómpelo con el martillo del <b>taller</b>, bájale el switch de luz o córtale los cables con las pinzas… Él a veces se lleva el Xbox a su cuarto de arriba a jugar ahí. Si te persigue, escóndete en un armario. Pero si su <b>paciencia baja de 50%</b>, se levanta furioso y te persigue por toda la casa. Escóndete, ciérrale puertas, distráelo con ruidos y espera a que se calme. Tienes <b>5 corazones ❤️</b>: si te agarra pierdes 1 y te empuja, pero si te avienta algo duro (vaso, taza, llave inglesa…) pierdes <b>3</b> — esquívalo moviéndote o agachándote. Recuperas 1 corazón tras 45 s tranquilo o escondido sin daño, o comiendo algo del refrigerador de la cocina. También puedes <b>aventar el Xbox</b> manteniendo Aventar (se puede romper si pega fuerte); ⬇ Dejar lo suelta suave. <b>Nuevo en v9:</b> hay un <b>sótano</b> sucio con luz amarilla parpadeante bajo la oficina (trampilla al fondo): jaula, tinaco, boiler, tuberías y una caja de <b>pirotecnia</b> (chifladores con flecha verde y RBB). Si te quedas en <b>0 corazones</b>, despiertas <b>encerrado en la jaula del sótano con 5 corazones</b>: busca la <b>llave brillante tirada adentro</b>, agárrala y abre la jaula desde adentro. Él a veces se baña en bóxer; si le cierras el tinaco, le rompes una tubería o le desajustas el boiler, baja en toalla a revisar y reparar.</p>
+  <p>Es de noche y él está clavado en su Xbox Series S con la mecha <b>cortísima</b>. Moléstalo: aviéntale cosas, tápale la tele, róbale el Xbox (mantén <b>Usar 3 s</b>), escóndelo o rómpelo con el martillo del <b>taller</b>, bájale el switch o córtale los cables con las pinzas. Si su <b>paciencia baja de 50%</b> te persigue por toda la casa: escóndete en un armario y distráelo con ruidos. Tienes <b>5 corazones ❤️</b> (golpe −1, objeto duro aventado −3; recupera comiendo del refri). <b>v9.1:</b> las <b>puertas ya no tienen colisión</b> (las atraviesas sin atorarte, aunque él se sigue parando a abrirlas y una puerta cerrada sigue tapando la vista) y el <b>sótano ya tiene puerta visible con letrero en la galería norte</b>: bajas por una <b>escalera de escalones bajo la escalera principal</b> (jaula, tinaco, boiler, tuberías y caja de <b>pirotecnia</b> con chifladores y RBB). Si llegas a <b>0 corazones</b> despiertas encerrado en la jaula con 5 y la llave brillante adentro. Él a veces se baña en bóxer; si le cierras el tinaco o le rompes una tubería, baja en toalla a reparar.</p>
   <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick para moverte, arrastra la pantalla para mirar y botones grandes para todo. Mantén <b>Usar</b> 3 s junto al Xbox para desconectarlo y llevártelo, y toca <b>⬇ Dejar</b> para soltarlo donde sea (cualquier cuarto, armario, baño, taller). Mantén <b>Aventar</b> para cargar el tiro (también con el Xbox en manos); con un chiflador en mano aparece la <b>flecha verde</b>: gira con la vista o con <b>◀ ▶</b> y toca el botón grande <b>🚀 Lanzar</b>; con martillo en mano, Usar golpea; con pinzas, Usar abre el minijuego de cables (orden 1 rojo, 2 amarillo, 3 azul) y tocas <b>Cortar</b> en la línea. Tus 5 corazones están arriba a la izquierda; come del refri para recuperar 1.</div>
   <details class="ctrls pcHelp"><summary>⌨️ <b>Controles PC — tecla para cada cosa</b></summary><div class="helpGrid">
     <span><b>WASD / flechas</b> moverse</span><span><b>Ratón</b> mirar (capturado)</span>
@@ -162,9 +164,11 @@ details.ctrls summary{cursor:pointer;font-weight:900;color:#fff}
     <span><b>L / clic izquierdo</b> lanzar chiflador/RBB</span><span><b>Z/X o , .</b> girar flecha verde</span><span><b>Control</b> sticks mover/mirar</span><span><b>X usar · RB/RT aventar · A saltar</b></span>
     <span><b>Y linterna · LB correr</b></span><span><b>Start pausa · Back ayuda</b></span>
    </div></details>
+  <p style="font-size:12px;opacity:.7">v9.1 · Puertas sin colisión (solo la jaula de barrotes encierra), sótano con puerta y letrero en la galería norte y escalera real bajo la escalera principal, menú vertical con scroll y caja de pirotecnia bien marcada. Conserva v9: sótano con foco amarillo parpadeante, jaula de respawn, chifladores/RBB, tinaco/tuberías/boiler, alcantarilla y ducha en bóxer; y v8: 5 corazones, aventones duros, cables en orden, celular HDMI y sigilo.</p>
+  </div>
+  <div class="scrollHint">Desliza el texto para leer todo ↓</div>
   <button class="bigbtn" id="btnPlay">▶ Jugar (Enter)</button>
   <button class="bigbtn alt" id="btnFullMenu">⛶ Pantalla completa</button>
-  <p style="font-size:12px;opacity:.7">v9 · Sótano hermoso y sucio con foco amarillo que parpadea en patrón par/impar, jaula de respawn (0 corazones = despiertas encerrado con 5 y la llave brillante adentro), chifladores con flecha verde y botón Lanzar, RBB, tinaco con válvula que se rompe a golpes, tuberías que se agujeran donde quieras, boiler frío/caliente/apagado/roto, alcantarilla que drena sin inundar, y él bañándose en bóxer: si no hay agua o sale muy caliente/fría baja en toalla al sótano a revisar y reparar con herramienta. Arreglos: el golpe ya no te teletransporta a otro cuarto, sin luz/Xbox apagado todo se calla al instante, él ya no camina como menso contra paredes y las puertas no prensan a nadie. Conserva v8: 5 corazones, aventones duros, cables en orden, celular HDMI y sigilo. · v8 · Vida de 5 corazones (golpe −1, objeto duro aventado −3, recuperación escondido/comiendo), él te avienta vasos/tazas/llaves si te persigue, tú puedes aventar el Xbox y romperlo del golpe, sin ninguna tele sana ya no saca el celular, cables en orden 1 rojo 2 amarillo 3 azul con minijuego más fácil, y arreglo del bucle del switch/taller (ya no camina contra la pared ni se teletransporta). Conserva v7: texturas Poly Haven, sonidos Freesound, prioridad móvil con ⬇ Dejar, interferencia, celular HDMI y sigilo.</p>
  </div>
 </div>
 
@@ -226,11 +230,11 @@ details.ctrls summary{cursor:pointer;font-weight:900;color:#fff}
  </div>
 </div>
 
-<script src="assets/texturas.js?v=9"></script>
-<script src="assets/sonidos.js?v=9"></script>
+<script src="assets/texturas.js?v=9.1"></script>
+<script src="assets/sonidos.js?v=9.1"></script>
 <script>
 "use strict";
-/* ============ LA CASA DEL XBOX v9 — motor WebGL ligero propio ============ */
+/* ============ LA CASA DEL XBOX v9.1 — motor WebGL ligero propio ============ */
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t;
 const dist2=(x1,z1,x2,z2)=>{const dx=x2-x1,dz=z2-z1;return Math.hypot(dx,dz)};
@@ -633,14 +637,45 @@ function doorFrame(axis,fixed,center,yBase){
  }
 }
 
+/* letreros con letras en relieve (cajitas 3x5, sin imágenes planas) */
+const SIGN_FONT={S:["111","100","111","001","111"],O:["111","101","101","101","111"],
+ T:["111","010","010","010","010"],A:["010","101","111","101","101"],
+ N:["101","111","111","101","101"],P:["111","101","111","100","100"],
+ I:["111","010","010","010","111"],R:["111","101","111","110","101"],
+ E:["111","100","110","100","111"],C:["111","100","100","100","111"],
+ F:["111","100","110","100","100"],U:["101","101","101","101","111"],
+ G:["111","100","101","101","111"],">":["010","001","111","001","010"],
+ " ":["000","000","000","000","000"]};
+/* axis "x": letras en plano z=cz, dir=+1 se lee hacia +x (vista desde -z);
+   dir=-1 se lee hacia -x (vista desde +z). axis "z": plano x=cx, dir=-1 se lee hacia -z. */
+function signText(text,cx,cy,cz,axis,dir,px,col,emis){
+ const w=text.length*4*px-px;let off=-w/2;
+ for(const ch of text){
+  const base=ch==="Ó"?"O":ch,g=SIGN_FONT[base]||SIGN_FONT[" "];
+  for(let r=0;r<5;r++)for(let c=0;c<3;c++){
+   if(g[r][c]!=="1")continue;
+   const along=off+(c+0.5)*px,up=cy+(2-r)*px;
+   if(axis==="x")sBox(cx+dir*along,up,cz,px*0.86,px*0.86,0.022,col,MAT.flat,emis||0);
+   else sBox(cx,up,cz+dir*along,0.022,px*0.86,px*0.86,col,MAT.flat,emis||0);
+  }
+  if(ch==="Ó"){const along=off+1.5*px;
+   if(axis==="x")sBox(cx+dir*along,cy+3.1*px,cz,px*0.7,px*0.5,0.022,col,MAT.flat,emis||0);
+   else sBox(cx,cy+3.1*px,cz+dir*along,0.022,px*0.5,px*0.7,col,MAT.flat,emis||0);}
+  off+=4*px;
+ }
+ return w;
+}
+
 /* ================= CONSTRUCCIÓN DE LA CASA (10.6 x 9.4 m, 2 pisos, 2 escaleras) ================= */
 const WALL_EXT=0x9a8f7d, WALL_INT=0xb8ab94, WALL_ACC=0x7d8aa0;
 (function buildHouse(){
  /* pisos y losas */
- sBox(3.675,-0.1,4.7,10.55,0.2,9.4,0x8a7a63,MAT.concrete);              // cimentación PB oeste (hueco trampilla sótano)
- sBox(12.25,-0.1,4.7,4.7,0.2,9.4,0x8a7a63,MAT.concrete);                // cimentación este
- sBox(9.425,-0.1,2.575,0.95,0.2,5.15,0x8a7a63,MAT.concrete);            // cimentación franja trampilla sur
- sBox(9.425,-0.1,8.425,0.95,0.2,1.95,0x8a7a63,MAT.concrete);            // cimentación franja trampilla norte
+ sBox(2.975,-0.1,4.7,9.15,0.2,9.4,0x8a7a63,MAT.concrete);               // cimentación PB oeste (hasta la escalera)
+ sBox(12.25,-0.1,4.7,4.7,0.2,9.4,0x8a7a63,MAT.concrete);                // cimentación este (oficina ya sin trampilla)
+ sBox(8.25,-0.1,0.85,1.4,0.2,1.7,0x8a7a63,MAT.concrete);                // cimentación sur de la escalera (recibidor)
+ sBox(8.25,-0.1,8.24,1.4,0.2,2.32,0x8a7a63,MAT.concrete);               // cimentación bolsillo sótano + galería
+ sBox(9.425,-0.1,0.85,0.95,0.2,1.7,0x8a7a63,MAT.concrete);              // cimentación franja oficina sur
+ sBox(9.425,-0.1,6.675,0.95,0.2,5.45,0x8a7a63,MAT.concrete);            // cimentación franja oficina norte (trampilla tapada)
  sBox(3.775,2.8,4,7.55,0.2,8,0x9c8b72,MAT.ceiling);                // entrepiso (hueco escalera der.)
  sBox(8.225,2.8,7.54,1.35,0.2,0.92,0x9c8b72,MAT.ceiling); // descanso norte, sin duplicar
  sBox(-0.8,2.8,7.44,1.6,0.2,3.92,0x9c8b72,MAT.ceiling);            // descanso escalera izq. + galería oeste
@@ -651,7 +686,8 @@ const WALL_EXT=0x9a8f7d, WALL_INT=0xb8ab94, WALL_ACC=0x7d8aa0;
  sBox(13.2,2.82,2.3,3.0,0.24,4.9,0x4a4038,MAT.concrete);           // techo del taller (una planta)
  /* acabados de piso PB */
  sBox(2.8,0.015,2.4,5.2,0.03,4.4,0xa08b6d,MAT.woodfloor);
- sBox(7.1,0.015,2.4,3.4,0.03,4.4,0x9b968c,MAT.tile);
+ sBox(6.475,0.015,2.4,2.15,0.03,4.4,0x9b968c,MAT.tile);
+ sBox(8.175,0.015,1.4,1.25,0.03,2.4,0x9b968c,MAT.tile);                  // recibidor sur (sin tapar la escalera al sótano)
  sBox(2.76,0.015,6.27,5.16,0.03,3.1,0xb0a894,MAT.tile);
  sBox(6.28,0.015,6.86,1.64,0.03,1.92,0x8fa3ad,MAT.tile);
  sBox(6.45,0.015,5.22,2.1,0.03,1.24,0x9b968c,MAT.tile);
@@ -666,9 +702,8 @@ const WALL_EXT=0x9a8f7d, WALL_INT=0xb8ab94, WALL_ACC=0x7d8aa0;
  sBox(4.5,0.015,8.7,9,0.03,1.4,0xa08b6d,MAT.woodfloor);                 // galería norte PB
  sBox(-0.8,2.915,7.44,1.6,0.03,3.92,0xa8906f,MAT.wood);            // descanso izq. PA
  sBox(4.5,2.915,8.7,9,0.03,1.4,0xa8906f,MAT.woodfloor);                 // galería norte PA
- sBox(10.755,0.015,3.955,1.71,0.03,7.73,0xa08b6d,MAT.woodfloor);        // oficina PB este (hueco trampilla)
- sBox(9.445,0.015,2.62,0.91,0.03,5.06,0xa08b6d,MAT.woodfloor);          // oficina PB oeste sur
- sBox(9.445,0.015,7.635,0.91,0.03,0.37,0xa08b6d,MAT.woodfloor);         // oficina PB oeste norte
+ sBox(10.28,0.015,4.0,2.66,0.03,7.64,0xa08b6d,MAT.woodfloor);           // oficina PB completa (ya sin trampilla)
+ sBox(8.185,0.015,7.45,1.27,0.03,0.74,0xa08b6d,MAT.woodfloor);          // bolsillo puerta del sótano
  sBox(13.15,0.015,2.3,2.9,0.03,4.6,0x8f8a80,MAT.concrete);            // piso taller
  sBox(10.26,2.915,3.955,2.7,0.03,7.73,0xa8906f,MAT.woodfloor);        // visitas PA (sin tapar hueco escalera)
  sBox(8.2,2.915,1.3,1.42,0.03,2.6,0xa8906f,MAT.woodfloor);            // descanso sur PA
@@ -680,7 +715,8 @@ const WALL_EXT=0x9a8f7d, WALL_INT=0xb8ab94, WALL_ACC=0x7d8aa0;
   {a:9.8,b:11.0,y1:0.95,y2:2.2},{a:9.8,b:11.0,y1:3.8,y2:5.1}]);
  /* muro norte original = interior con puertas a la galería (por planta) */
  wall("x",7.91,-1.6,9,0,2.7,0.12,WALL_INT,[
-  {a:-1.35,b:-0.45,y1:0,y2:2.15},{a:3.95,b:4.85,y1:0,y2:2.15},{a:6.25,b:7.15,y1:0,y2:2.15}]);
+  {a:-1.35,b:-0.45,y1:0,y2:2.15},{a:3.95,b:4.85,y1:0,y2:2.15},{a:6.25,b:7.15,y1:0,y2:2.15},
+  {a:7.6,b:8.5,y1:0,y2:2.15}]);                                        // v9.1 puerta del sótano (galería norte)
  wall("x",7.91,-1.6,9,2.7,2.9,0.12,WALL_INT,[]);
  wall("x",7.91,0,9,2.9,5.6,0.12,WALL_INT,[
   {a:3.6,b:4.5,y1:2.9,y2:5.05},{a:7.15,b:8.05,y1:2.9,y2:5.05}]); // oeste abierto: descanso<->galería
@@ -721,6 +757,12 @@ const WALL_EXT=0x9a8f7d, WALL_INT=0xb8ab94, WALL_ACC=0x7d8aa0;
  windowUnit("z",-1.51,7.3,1.1,2.1,1.0);
  windowUnit("z",-1.51,7.3,3.8,5.0,1.0);
  doorFrame("x",7.91,-0.9,0);doorFrame("x",7.91,4.4,0);doorFrame("x",7.91,6.7,0);
+ doorFrame("x",7.91,8.05,0);                                            // marco puerta del sótano
+ /* letrero SÓTANO en relieve sobre la puerta + guía en la cocina */
+ sBox(8.05,2.36,7.83,1.16,0.34,0.045,0x5d422a,MAT.wood);
+ signText("SÓTANO",8.05,2.34,7.8,"x",-1,0.042,0xffd98a,0.55);
+ sBox(4.4,2.36,7.83,1.3,0.32,0.045,0x5d422a,MAT.wood);
+ signText("SÓTANO>",4.4,2.34,7.8,"x",1,0.04,0xffd98a,0.4);
  doorFrame("x",7.91,4.05,2.9);doorFrame("x",7.91,7.6,2.9);
  doorFrame("z",0.09,0.45,0);doorFrame("z",0.09,6.95,0);doorFrame("z",0.09,6.45,2.9);
  doorFrame("z",8.91,1.3,0);doorFrame("z",7.49,1.3,2.9);doorFrame("z",8.91,7.38,2.9);
@@ -757,8 +799,11 @@ const WALL_EXT=0x9a8f7d, WALL_INT=0xb8ab94, WALL_ACC=0x7d8aa0;
  doorFrame("x",4.49,1.0,2.9);doorFrame("x",4.49,3.95,2.9);doorFrame("x",4.16,6.3,2.9);doorFrame("z",4.54,5.4,2.9);
  /* escaleras: 16 escalones 0.18125 x 0.28, x 7.55-8.82, z 2.60-7.08 */
  for(let i=0;i<16;i++){const top=(i+1)*0.18125,z=2.6+i*0.28;
-  sBox(8.185,top/2,z+0.14,1.27,top,0.28,i%2?0x8a6f4d:0x94795a,MAT.wood);
+  /* v9.1 huella+contrahuella (ya no sólida): abajo va la escalera al sótano */
+  sBox(8.185,top-0.09,z+0.14,1.27,0.18,0.28,i%2?0x8a6f4d:0x94795a,MAT.wood);
   sBox(8.185,top-0.002,z+0.02,1.27,0.025,0.05,0x6e5638,MAT.wood);}
+ sBox(7.62,1.2,4.84,0.07,0.34,5.35,0x6e5638,MAT.wood,0,0,-Math.atan2(2.9,4.48)); // larguero oeste
+ sBox(8.75,1.2,4.84,0.07,0.34,5.35,0x6e5638,MAT.wood,0,0,-Math.atan2(2.9,4.48)); // larguero este
  /* barandal escalera + pasillo superior */
  const railCol=0x3a3f47;
  for(let i=0;i<=8;i++){const z=2.75+i*0.54,y=clamp((z-2.6)/4.48,0,1)*2.9;
@@ -946,7 +991,7 @@ const WALL_EXT=0x9a8f7d, WALL_INT=0xb8ab94, WALL_ACC=0x7d8aa0;
   sBox(11.05,0.72+i*0.55,4.75,0.3,0.32,0.06,0x6e3a4a,MAT.paper);
   sBox(11.05,0.72+i*0.55,5.05,0.3,0.32,0.06,0x3a5a6e,MAT.paper);
   sBox(11.05,0.72+i*0.55,5.45,0.3,0.32,0.06,0x3a6e4a,MAT.paper);}
- furn(10.75,0.24,7.32,1.7,0.48,0.85,0x44506e,MAT.fabric);                 // sofá oficina (pared norte, libera trampilla)
+ furn(10.75,0.24,7.32,1.7,0.48,0.85,0x44506e,MAT.fabric);                 // sofá oficina (pared norte)
  furn(10.75,0.21,6.5,0.95,0.42,0.65,0x5d422a,MAT.wood);                   // mesita
  sBox(10.45,0.04,4.6,1.9,0.02,2.6,0x3a4a6e,MAT.rug);
  furn(9.35,0.45,0.62,0.45,0.9,0.45,0x3a5a44,MAT.fabric);S.sphere(9.35,1.15,0.62,0.32,0x2e6e3e,MAT.fabric);
@@ -998,7 +1043,9 @@ const WALL_EXT=0x9a8f7d, WALL_INT=0xb8ab94, WALL_ACC=0x7d8aa0;
  /* generador en esquina sureste (dinámico: se dibuja en render) */
  furn(13.95,0.06,0.75,1.0,0.12,0.8,0x555a60,MAT.metal);                  // base generador
 
- /* ===== SÓTANO v9 (bajo oficina, trampilla x8.95-9.9 z5.15-7.45, piso -2.9) ===== */
+ /* ===== SÓTANO v9.1 (puerta en galería norte x7.6-8.5 z7.91, escalera de
+    escalones bajo la escalera principal x7.55-8.82 z2.6-7.08 descendiendo
+    al sur, descanso+pasillo z1.7-2.6, paso x8.95-9.9 z2.6-3.95, piso -2.9) ===== */
  (function buildBasement(){
   const conc=0x6e6a63,concD=0x55524c,wet=0x3d4442;
   sBox(11.66,-3.02,5.92,5.72,0.24,4.1,conc,MAT.concrete);              // piso sótano
@@ -1009,9 +1056,13 @@ const WALL_EXT=0x9a8f7d, WALL_INT=0xb8ab94, WALL_ACC=0x7d8aa0;
   /* muros perimetrales sucios con humedad abajo */
   const bw=(cx,cz,sx,sz)=>{sBox(cx,-1.55,cz,sx,2.7,sz,conc,MAT.concrete);
    sBox(cx,-2.55,cz,sx===0.18?0.2:sx,0.75,sz===0.18?0.2:sz,wet,MAT.concrete)};
-  bw(8.91,5.92,0.18,4.1);bw(14.41,5.92,0.18,4.1);bw(11.66,3.96,5.68,0.18);bw(11.66,7.88,5.68,0.18);
-  addCol(8.82,3.87,9.0,7.97,-2.9,-0.2);addCol(14.32,3.87,14.5,7.97,-2.9,-0.2);
-  addCol(8.82,3.87,14.5,4.05,-2.9,-0.2);addCol(8.82,7.79,14.5,7.97,-2.9,-0.2);
+  bw(8.91,5.92,0.18,4.1);bw(14.41,5.92,0.18,4.1);bw(11.66,7.88,5.68,0.18);
+  bw(12.2,3.96,4.6,0.18);                                               // muro sur con paso x8.95-9.9 (ancho del pasillo, sin labios)
+  sBox(9.425,-0.5,3.96,0.95,0.6,0.18,conc,MAT.concrete);                // dintel del paso
+  addCol(8.82,4.05,9.0,7.97,-2.9,-0.2);addCol(14.32,3.87,14.5,7.97,-2.9,-0.2);
+  addCol(9.9,3.87,14.5,4.05,-2.9,-0.2);
+  addCol(8.95,3.87,9.9,4.05,-0.8,-0.2);
+  addCol(8.82,7.79,14.5,7.97,-2.9,-0.2);
   /* escurrimientos de humedad en muros */
   for(const[wx,wz,ww,axis]of[[10.4,7.78,0.5,"x"],[12.6,7.78,0.35,"x"],[14.3,5.2,0.45,"z"],[9.02,6.4,0.4,"z"],[11.8,4.07,0.55,"x"]]){
    if(axis==="x")sBox(wx,-1.5,wz,ww,2.3,0.02,wet,MAT.concrete);
@@ -1021,30 +1072,47 @@ const WALL_EXT=0x9a8f7d, WALL_INT=0xb8ab94, WALL_ACC=0x7d8aa0;
   for(const bx of[10.2,11.66,13.1])sBox(bx,-0.32,5.92,0.16,0.24,3.9,0x4a4238,MAT.wood);
   S.cyl(12.0,-0.38,5.95,0.015,0.36,0x1c1c1c,MAT.flat,0,"y",6);
   S.cyl(12.0,-0.52,5.95,0.045,0.07,0x8a6a2a,MAT.metal,0,"y",10);
-  /* escalera empinada de la trampilla (desciende hacia el norte) */
-  for(let i=0;i<12;i++){const top=-0.24-i*0.2417,z=5.28+i*0.185;
-   sBox(9.425,top-0.05,z,0.9,0.1,0.21,i%2?0x6e5a44:0x7a6248,MAT.wood);}
-  sBox(8.97,-1.55,6.3,0.06,2.9,2.4,concD,MAT.concrete);                 // muro oeste escalera
-  addCol(8.9,5.1,9.02,7.5,-2.9,0);
-  /* muro este de la escalera con puerta al fondo (z6.95-7.85) */
-  sBox(9.92,-1.55,6.05,0.12,2.7,1.8,conc,MAT.concrete);
-  addCol(9.86,5.15,9.98,6.95,-2.9,-0.2);
-  sBox(9.92,-0.45,7.4,0.12,0.5,0.9,conc,MAT.concrete);                  // dintel puerta sótano
-  addCol(9.86,6.95,9.98,7.85,-0.7,-0.2);
-  /* barandal de la trampilla en oficina (este del hueco) */
-  for(let i=0;i<=4;i++){const z=5.25+i*0.52;
-   sBox(9.96,0.45,z,0.045,0.9,0.045,0x3a3f47,MAT.metal);}
-  sBox(9.96,0.92,6.3,0.055,0.055,2.35,0x6e5638,MAT.wood);
-  sBox(9.96,0.5,6.3,0.04,0.04,2.35,0x3a3f47,MAT.metal);
-  addCol(9.9,5.15,10.02,7.45,0,0.95);
-  doorFrame("x",5.12,9.425,0);                                          // marco trampilla
+  /* v9.1 escalera real al sótano: 16 escalones huella 0.28 contrahuella
+     0.18125 bajo la principal, desciende al sur (z7.08 -> z2.6, piso -2.9);
+     altura libre constante ~2.9 m bajo las huellas de arriba */
+  for(let i=0;i<16;i++){const top=-(i+1)*0.18125,zc=7.08-0.14-i*0.28;
+   sBox(8.185,top-0.09,zc,1.17,0.18,0.28,i%2?0x7a6248:0x84704f,MAT.wood);
+   sBox(8.185,top-0.002,zc-0.12,1.17,0.025,0.05,0x5d4a36,MAT.wood);}    // nariz del escalón
+  /* barandal de la escalera del sótano (muro este) */
+  for(let i=0;i<=5;i++){const z=6.85-i*0.82,y=-2.9*(7.08-z)/4.48;
+   sBox(8.68,y+0.45,z,0.045,0.9,0.045,0x3a3f47,MAT.metal);}
+  sBox(8.68,-0.53,4.84,0.055,0.055,5.0,0x6e5638,MAT.wood,0,0,-Math.atan2(2.9,4.48));
+  sBox(8.68,-0.95,4.84,0.04,0.04,5.0,0x3a3f47,MAT.metal,0,0,-Math.atan2(2.9,4.48));
+  /* muros del hueco de escalera + descanso + pasillo bajo recibidor/oficina */
+  sBox(7.49,-1.45,4.39,0.12,2.9,5.38,conc,MAT.concrete);                // oeste z1.7-7.08
+  addCol(7.43,1.7,7.55,7.08,-2.9,0);
+  sBox(8.885,-1.45,4.84,0.13,2.9,4.48,conc,MAT.concrete);               // este z2.6-7.08
+  addCol(8.82,2.6,8.95,7.08,-2.9,0);
+  sBox(8.725,-1.45,1.64,2.35,2.9,0.12,conc,MAT.concrete);               // sur del pasillo
+  addCol(7.55,1.58,9.9,1.7,-2.9,0);
+  sBox(9.96,-1.45,2.825,0.12,2.9,2.25,conc,MAT.concrete);               // este pasillo+paso
+  addCol(9.9,1.7,10.02,3.95,-2.9,0);
+  /* piso y techo del descanso/pasillo/paso */
+  sBox(8.725,-3.02,2.15,2.35,0.24,0.9,conc,MAT.concrete);
+  sBox(9.425,-3.02,3.275,0.95,0.24,1.35,conc,MAT.concrete);
+  sBox(8.725,-2.885,2.15,2.2,0.012,0.82,0x7a766c,MAT.concrete);
+  sBox(9.425,-2.885,3.275,0.85,0.012,1.25,0x7a766c,MAT.concrete);
+  sBox(8.725,-0.08,2.15,2.35,0.12,0.9,concD,MAT.concrete);              // techo pasillo
+  sBox(9.425,-0.08,3.275,0.95,0.12,1.35,concD,MAT.concrete);            // techo paso
+  /* foco pelado del pasillo (amarillo, como el del sótano) */
+  S.cyl(9.45,-0.2,2.15,0.012,0.12,0x1c1c1c,MAT.flat,0,"y",6);
+  S.sphere(9.45,-0.3,2.15,0.045,0xffd9a0,MAT.flat,0.9);
   /* alcantarilla: rejilla de drenaje al centro */
   sBox(11.9,-2.89,5.95,0.62,0.03,0.62,0x22262c,MAT.metal);
   for(let i=0;i<6;i++)sBox(11.68+i*0.09,-2.868,5.95,0.035,0.018,0.56,0x6a7078,MAT.metal);
+  /* letrero de la caja de pirotecnia (frente sur, se ve al entrar) */
+  sBox(10.45,-2.42,4.14,0.62,0.3,0.03,0xf2c230,MAT.paper);
+  signText("PIRO",10.45,-2.36,4.115,"x",1,0.032,0xb02020,0.25);
+  signText("TECNIA",10.45,-2.52,4.115,"x",1,0.026,0xb02020,0.25);
   /* cajas, barriles, estante sucio */
   furn(10.35,-2.55,6.35,0.62,0.7,0.62,0x8a6a4a,MAT.paper);
   furn(10.3,-1.95,6.3,0.5,0.5,0.5,0x7d6244,MAT.paper);
-  furn(10.45,-2.62,5.45,0.55,0.56,0.55,0x9a7d55,MAT.paper);
+  furn(9.4,-2.62,7.35,0.55,0.56,0.55,0x9a7d55,MAT.paper); /* v9.1 fuera de la ruta de entrada */
   furn(12.2,-2.6,4.45,0.7,0.6,0.6,0x8a6a4a,MAT.paper);
   furn(11.35,-2.68,4.4,0.5,0.44,0.5,0x6e5a44,MAT.paper);
   for(const[bx,bz,bc]of[[14.0,4.45,0x4a5a6e],[13.35,4.4,0x6e4a3a]]){
@@ -1101,17 +1169,18 @@ const staticMesh=S.build();
 
 /* ---------- suelo / escaleras ---------- */
 const BASE={x1:8.95,x2:14.35,z1:3.95,z2:7.85,floor:-2.9,
- hatch:{x1:8.95,x2:9.9,z1:5.15,z2:7.45}};
-function inHatch(x,z){const h=BASE.hatch;return x>h.x1&&x<h.x2&&z>h.z1&&z<h.z2}
-function hatchRamp(z){return clamp(-2.9+(7.45-z)/2.3*2.9,-2.9,0)}
+ stair:{x1:7.5,x2:8.87,z1:2.55,z2:7.12}};
+function basementRamp(z){return clamp(-2.9*(7.08-z)/4.48,-2.9,0)}
 function floorAt(x,z,refY){
- /* v9 sótano: rampa de trampilla y piso -2.9 */
- if(inHatch(x,z)&&refY<0.55){
-  if(typeof W9!=="undefined"&&!W9.hatchOpen&&refY>-0.55)return 0;
-  const r=hatchRamp(z);
-  if(r<=refY+0.55)return r;
+ /* v9.1 sótano: escalera bajo la principal (mismo x,z, pendientes opuestas:
+    manda la altura de referencia; arriba la principal, abajo la del sótano),
+    descanso/pasillo/paso y piso -2.9 */
+ if(x>BASE.stair.x1&&x<BASE.stair.x2&&z>BASE.stair.z1&&z<BASE.stair.z2){
+  const b=basementRamp(z);
+  if(refY<b+1.45)return b;
  }
- if(refY<-0.55&&x>BASE.x1-0.15&&x<BASE.x2+0.15&&z>BASE.z1-0.15&&z<BASE.z2+0.15)return BASE.floor;
+ if(refY<-0.55&&((x>BASE.x1-0.15&&x<BASE.x2+0.15&&z>BASE.z1-0.15&&z<BASE.z2+0.15)||
+   (x>7.5&&x<9.95&&z>1.6&&z<2.65)||(x>8.9&&x<9.95&&z>=2.6&&z<4.0)))return BASE.floor;
  let best=0;
  const inStairR=x>7.43&&x<8.9&&z>2.5&&z<7.15;                            // escalera derecha
  if(inStairR){const r=Math.min(2.9,clamp((z-2.6)/4.48,0,1)*2.9+0.09);if(r<=refY+0.42&&r>best)best=r}
@@ -1154,9 +1223,16 @@ makeDoor("oficina",8.91,0.87,0,1,1,0);       // abre a la oficina contra el sur
 makeDoor("visitas",7.49,0.87,0,1,1,2.9);    // abre a visitas contra el sur
 makeDoor("visitas",8.91,7.76,0,-1,-1,2.9,0.8); // puerta real a visitas desde descanso norte (v9)
 makeDoor("taller",11.61,0.67,0,1,1,0);       // abre al taller contra el sur
-const basementDoor=makeDoor("sótano",9.92,7.82,0,-1,-1,-2.9,0.85); // al fondo de la escalera, abre al sótano
+const basementDoor=makeDoor("sótano",7.62,7.91,1,0,1,0,0.86); // v9.1 galería norte, abre al bolsillo contra el muro oeste
 const cageDoor=makeDoor("jaula",12.95,7.52,0,-1,1,-2.9,0.82);     // barrotes, abre hacia adentro
 cageDoor.bars=true;cageDoor.seeThrough=true;cageDoor.locked=true;cageDoor.noNpcOpen=true;
+/* v9.1 (Jose): NINGUNA hoja de puerta tiene colisión física (ni armarios ni
+   la del sótano): se atraviesan abiertas/cerradas/abriéndose sin atorarse,
+   prensar, empujar ni teletransportar a jugador, NPC ni objetos aventados.
+   Se conserva animación, manija, sonido, prompts, que él se pare a abrirlas
+   y que una puerta cerrada tape la VISTA (losClear). ÚNICA EXCEPCIÓN: la
+   puerta de barrotes de la jaula (bars) SÍ encierra físicamente, porque es
+   la mecánica de respawn con la llave adentro. */
 const wardrobe={id:"recibidor",label:"armario del recibidor",x:5.85,z:0.43,yBase:0,frontX:5.85,frontZ:0.74,
  bounds:{x1:5.28,x2:6.42,z1:0.18,z2:0.78,y1:-0.5,y2:0.5},
  doors:[makeDoor("armario",5.27,0.74,1,0,-1,0,0.58),makeDoor("armario",6.43,0.74,-1,0,1,0,0.58)]};
@@ -1182,7 +1258,7 @@ function segPointDist(px,pz,x1,z1,x2,z2){
  let t=((px-x1)*dx+(pz-z1)*dz)/L2;t=clamp(t,0,1);
  return Math.hypot(px-(x1+dx*t),pz-(z1+dz*t));
 }
-/* ---------- colisión círculo vs AABB + puertas ---------- */
+/* ---------- colisión círculo vs AABB (puertas sin colisión v9.1, salvo jaula) ---------- */
 function collideCircle(e,r){
  const eh=e.h||1.7;
  for(let iter=0;iter<3;iter++){
@@ -1207,8 +1283,9 @@ function collideCircle(e,r){
    }
   }
   for(const d of doors){
+   if(!d.bars)continue; /* v9.1 sin colisión de puertas; solo la jaula encierra */
    if(e.y<d.yBase-0.5||e.y>d.yBase+1.6)continue;
-   if((e.isNPC&&d.angle>0.55)||d.angle>1.25)continue; // hoja bien abierta no bloquea el paso
+   if(d.angle>1.25)continue; // jaula bien abierta no bloquea el paso
    const l=doorLeaf(d);
    const dd=segPointDist(e.x,e.z,l.x1,l.z1,l.x2,l.z2);
    if(dd<r+0.012){
@@ -1235,13 +1312,14 @@ function collideCircle(e,r){
  }
  e.x=clamp(e.x,-1.25,14.25);e.z=clamp(e.z,0.35,9.05);
 }
-function pointBlocked(x,z,y,r){
+function pointBlocked(x,z,y,r,h){
  for(const c of colliders){
-  if(y>=c.y2-0.02||y+1.7<=c.y1)continue;
+  if(y>=c.y2-0.02||y+(h||1.7)<=c.y1)continue; /* v9.1 altura real: un objeto aventado pasa bajo el dintel */
   const nx=clamp(x,c.x1,c.x2),nz=clamp(z,c.z1,c.z2);
   if(Math.hypot(x-nx,z-nz)<r)return true;
  }
  for(const d of doors){
+  if(!d.bars)continue; /* v9.1: solo los barrotes de la jaula bloquean */
   if(y<d.yBase-0.5||y>d.yBase+1.6)continue;
   const l=doorLeaf(d);
   if(segPointDist(x,z,l.x1,l.z1,l.x2,l.z2)<r+0.03)return true;
@@ -1249,16 +1327,18 @@ function pointBlocked(x,z,y,r){
  return false;
 }
 /* v9: mover por pasos cortos con colisión por eje (desliza, nunca atraviesa
-   muros/pisos/puertas cerradas ni sale de la casa). Devuelve distancia real. */
-function penetrationDepth(x,z,y,r){
+   muros/pisos ni sale de la casa; las puertas se atraviesan desde v9.1).
+   Devuelve distancia real. */
+function penetrationDepth(x,z,y,r,h){
  let depth=0;
  for(const c of colliders){
-  if(y>=c.y2-0.02||y+1.7<=c.y1)continue;
+  if(y>=c.y2-0.02||y+(h||1.7)<=c.y1)continue;
   const nx=clamp(x,c.x1,c.x2),nz=clamp(z,c.z1,c.z2);
   const d=Math.hypot(x-nx,z-nz);
   if(d<r)depth=Math.max(depth,r-d);
  }
  for(const d of doors){
+  if(!d.bars)continue; /* v9.1: solo los barrotes de la jaula bloquean */
   if(y<d.yBase-0.5||y>d.yBase+1.6)continue;
   const l=doorLeaf(d);
   const dd=segPointDist(x,z,l.x1,l.z1,l.x2,l.z2);
@@ -1273,15 +1353,15 @@ function moveEntityStepped(e,dx,dz,r){
  const sx=dx/steps,sz=dz/steps;let moved=0;
  for(let i=0;i<steps;i++){
   const ox=e.x,oz=e.z;
-  const curDepth=penetrationDepth(e.x,e.z,e.y,r*0.96);
+  const curDepth=penetrationDepth(e.x,e.z,e.y,r*0.96,e.h);
   const canGo=(nx,nz)=>{
    /* step-up: el canto de una losa/escalón no bloquea si el piso destino
       está a ≤0.5 m arriba (descanso norte, rampas) */
    const fy=floorAt(nx,nz,e.y);
    const ty=(fy>e.y&&fy-e.y<=0.5)?fy:e.y;
    const ok=curDepth>0.001
-    ?penetrationDepth(nx,nz,ty,r*0.96)<=curDepth+0.002
-    :!pointBlocked(nx,nz,ty,r*0.96);
+    ?penetrationDepth(nx,nz,ty,r*0.96,e.h)<=curDepth+0.002
+    :!pointBlocked(nx,nz,ty,r*0.96,e.h);
    if(ok&&ty>e.y)e.y=ty;
    return ok;
   };
@@ -1332,11 +1412,16 @@ const NAV_EDGES=[[0,38],[1,3],[1,8],[1,38],[2,3],[2,4],[2,5],[2,39],[3,5],[3,8],
  [63,41],[41,42],[42,43],[43,44],[44,45],[45,62],[45,55],[62,25],[62,24],[63,0],[63,36],
  [46,47],[46,64],[64,11],[47,48],[48,49],[49,50],[50,51],[49,52],[52,12],[52,13],[50,53],[53,7],
  [54,6],[54,13],[54,9],[65,74],[74,75],[75,76],[75,77],[65,78],[78,66],[78,67],[55,56],[56,57],[57,58],[58,59],[57,60],[60,23],[60,22],[59,61],[61,19],[61,35],[37,65],[65,66],[67,68],[34,69],[69,70],[61,72],[71,72],[6,73]];
-NAV.push([9.45,4.72,0],[9.45,6.3,-1.45],[9.45,7.45,-2.9],[10.6,7.4,-2.9],
- [11.9,5.9,-2.9],[11.75,5.1,-2.9],[11.55,6.55,-2.9],[12.5,7.1,-2.9],[11.05,5.6,-2.9],[12.7,5.0,-2.9]);
-NAV_EDGES.push([67,79],[79,80],[80,81],[81,82],[82,85],[82,83],[83,84],[83,85],[83,86],[83,87],[84,87],[84,88],[85,86],[88,83]);
+/* v9.1 ruta al sótano: galería -> puerta -> bolsillo -> escalera bajo la
+   principal -> descanso -> pasillo -> paso -> sótano (nodos 79-92) */
+NAV.push([8.05,8.55,0],[8.18,7.5,0],[8.18,5.9,-0.76],[8.18,4.0,-1.99],
+ [8.18,2.15,-2.9],[9.45,2.15,-2.9],[9.45,3.35,-2.9],[9.5,4.95,-2.9],
+ [11.9,5.9,-2.9],[11.7,5.3,-2.9],[11.55,6.55,-2.9],[12.5,7.1,-2.9],
+ [11.0,6.15,-2.9],[12.7,5.0,-2.9]);
+NAV_EDGES.push([51,79],[79,80],[80,81],[81,82],[82,83],[83,84],[84,85],[85,86],
+ [86,88],[88,87],[87,91],[91,89],[87,89],[89,90],[88,92],[92,87]);
 NAV.push([7.85,7.58,2.9],[3.2,5.5,2.9]);
-NAV_EDGES.push([18,89],[89,19],[89,61],[22,90],[90,23],[90,30]);
+NAV_EDGES.push([18,93],[93,19],[93,61],[22,94],[94,23],[94,30]);
 const navAdj=NAV.map(()=>[]);
 for(const[a,b]of NAV_EDGES){navAdj[a].push(b);navAdj[b].push(a)}
 function nearestNode(x,z,y){
@@ -1437,7 +1522,7 @@ addProp("botella de plástico",6.6,3.78,0.45,0.08,0.25,0.08,"cyl",0x7ab8d8,MAT.g
 addProp("botella de plástico",-1.32,1.245,6.55,0.08,0.25,0.08,"cyl",0x9ad87a,MAT.glass,0.45,8,"plastico");
 addProp("caja de juego",6.78,3.735,0.62,0.135,0.17,0.02,"box",0x107c10,MAT.paper,0.5,6.5,"plastico");
 addProp("caja de juego",6.85,3.785,9.05,0.135,0.17,0.02,"box",0x5a2a8c,MAT.paper,0.5,6.5,"plastico");
-addProp("pelota",7.9,0.08,8.05,0.16,0.16,0.16,"sph",0xe87a2a,MAT.flat,0.3,6,"plastico");
+addProp("pelota",6.9,0.08,8.7,0.16,0.16,0.16,"sph",0xe87a2a,MAT.flat,0.3,6,"plastico");
 addProp("bote metálico",6.9,3.04,3.6,0.2,0.28,0.2,"cyl",0x9aa0a8,MAT.metal,1.2,14,"metal");
 addProp("lámpara portátil",5.95,3.78,0.35,0.12,0.26,0.12,"cyl",0x3a6e8c,MAT.metal,1.1,12,"metal");
 /* baño superior */
@@ -1831,7 +1916,6 @@ const npc={isNPC:true,x:SEAT.x,y:0,z:SEAT.z,yaw:-Math.PI/2,state:"JUGANDO_XBOX",
  throwCd:3,softCd:20,throwState:null,attackCd:0,chaseT:0,tired:false,rubT:0,tidyCd:8,glassCd:0,rescues:0,progX:SEAT.x,progZ:SEAT.z,progT:0,replans:0,phaseKey:"",phaseT:0,standT:0,standFrom:null,standTo:null};
 /* ================= v9: SÓTANO, AGUA, JAULA, PIROTECNIA, DUCHA ================= */
 const W9={
- hatchOpen:false,
  light:{val:1,timer:0,slots:[],slotI:0,slotT:0,micro:0},
  tinaco:{valveOpen:true,broken:false,hits:0,need:4,x:13.65,z:5.35},
  mainValveOpen:true,
@@ -1847,10 +1931,9 @@ const W9={
  puddleR:0,waterSfxT:0,leakSensorT:0,lastSabotage:null,
  particles:[],rockets:[],flashes:[]
 };
-const hatchCollider=addCol(8.95,5.15,9.9,7.45,-0.06,0.1); /* trampilla cerrada */
 addCol(10.12,4.18,10.78,4.82,-2.9,-2.3); /* caja de pirotecnia */
 function resetW9(){
- W9.hatchOpen=false;W9.tinaco.valveOpen=true;W9.tinaco.broken=false;W9.tinaco.hits=0;
+ W9.tinaco.valveOpen=true;W9.tinaco.broken=false;W9.tinaco.hits=0;
  W9.tinaco.need=3+Math.floor(Math.random()*3);
  W9.mainValveOpen=true;W9.boiler.dial=0.65;W9.boiler.broken=false;W9.boiler.hits=0;
  for(const p of W9.pipes){p.hits=0;p.leak=null;p.need=2+Math.floor(Math.random()*4)}
@@ -2343,8 +2426,6 @@ function cageMockTask(t,dt){
 }
 /* --- actualización del sótano/agua --- */
 function updateBasement(dt){
- hatchCollider.y1=W9.hatchOpen?-99:-0.06;
- hatchCollider.y2=W9.hatchOpen?-98:0.1;
  updateBasementLight(dt);
  updateFireworks(dt);
  updateParticles(dt);
@@ -2403,12 +2484,13 @@ function updateBasement(dt){
 }
 /* --- dibujo del sótano (dinámico) --- */
 function drawBasement(){
- /* trampilla: cerrada tapa el hueco; abierta se recarga al sur */
- if(W9.hatchOpen)drawBox(9.425,0.42,5.02,0.92,0.05,0.95,0x6e5638,MAT.wood,0,0,1.15);
- else{
-  drawBox(9.425,0.035,6.3,0.95,0.06,2.32,0x7a6248,MAT.wood);
-  for(let i=0;i<4;i++)drawBox(9.425,0.075,5.45+i*0.55,0.9,0.025,0.08,0x5d422a,MAT.wood);
-  drawCyl(9.425,0.1,7.25,0.09,0.03,0x9aa0a8,MAT.metal);
+ /* v9.1 luz amarilla del sótano asomando bajo la puerta de la galería */
+ if(basementDoor.angle<0.35){
+  const lv0=W9.light.val;
+  drawBox(8.05,0.025,7.91,0.8,0.03,0.05,0xffc478,MAT.flat,0.35+lv0*1.1);
+  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
+  drawBox(8.05,0.04,8.18,0.85,0.012,0.5,0xffc478,MAT.flat,0.5*lv0,0,0,0,0.16*lv0);
+  gl.depthMask(true);gl.disable(gl.BLEND);
  }
  /* foco amarillo parpadeante + resplandor */
  const lv=W9.light.val;
@@ -2452,14 +2534,19 @@ function drawBasement(){
    drawBox(mx+(i-1)*0.14,p.y,mz+(i-1)*0.05,0.035,0.13,0.035,0x14181e,MAT.flat,0,0.6+i*0.4);
   if(p.leak)drawBox(p.leak.x,p.leak.y,p.leak.z,0.07,0.07,0.07,0x0c1016,MAT.flat,0.2);
  }
- /* caja de pirotecnia con chifladores y RBB */
- drawBox(10.45,-2.6,4.5,0.66,0.6,0.64,0x7a5636,MAT.wood);
- drawBox(10.45,-2.28,4.5,0.7,0.05,0.68,0x8a6540,MAT.wood);
- drawBox(10.45,-2.45,4.16,0.5,0.22,0.02,0xe8d8a8,MAT.paper,0.15); /* letrero */
- for(let i=0;i<Math.min(6,W9.fireworks.chifladores);i++)
-  drawCyl(10.24+(i%3)*0.11,-2.12,4.38+Math.floor(i/3)*0.16,0.028,0.3,0xc0392b,MAT.paper,0.1,0,0.25);
- for(let i=0;i<Math.min(4,W9.fireworks.rbb);i++)
-  drawSph(10.58+(i%2)*0.12,-2.18,4.4+Math.floor(i/2)*0.16,0.045,0x8c2a3a,MAT.paper,0.15);
+ /* caja de pirotecnia v9.1: roja/naranja, dos compartimentos, letrero PIROTECNIA */
+ drawBox(10.45,-2.6,4.5,0.66,0.6,0.64,0xa83a22,MAT.wood);
+ drawBox(10.45,-2.6,4.5,0.7,0.1,0.68,0xd35400,MAT.wood);
+ drawBox(10.45,-2.28,4.78,0.7,0.05,0.3,0xd35400,MAT.wood,0,0,0.9);      /* tapa abierta recargada */
+ drawBox(10.45,-2.42,4.5,0.03,0.34,0.6,0x7a2a18,MAT.wood);             /* divisor */
+ for(let i=0;i<Math.min(6,W9.fireworks.chifladores);i++){              /* chifladores: tubos rojos punta verde */
+  const fx0=10.2+(i%3)*0.11,fz0=4.36+Math.floor(i/3)*0.2;
+  drawCyl(fx0,-2.14,fz0,0.032,0.34,0xe74c3c,MAT.paper,0.18,0,0.18);
+  drawCyl(fx0,-1.95,fz0-0.03,0.02,0.07,0x2eff5a,MAT.flat,0.7,0,0.18);}
+ for(let i=0;i<Math.min(4,W9.fireworks.rbb);i++){                      /* RBB: bolitas moradas con mecha */
+  const rx0=10.58+(i%2)*0.13,rz0=4.38+Math.floor(i/2)*0.2;
+  drawSph(rx0,-2.2,rz0,0.055,0x7d1f4d,MAT.paper,0.22);
+  drawCyl(rx0,-2.11,rz0,0.008,0.09,0xd8c9a0,MAT.flat,0.3,0,0.4);}
  /* llave brillante de la jaula */
  if(!W9.cageKey.taken){
   const bobY=W9.cageKey.y+Math.sin(G.time*3.2)*0.03;
@@ -3233,18 +3320,13 @@ function npcGoTo(x,z,y,speed,dt){
  const wp=npc.path[npc.pathI];
  const dx=wp.x-npc.x,dz=wp.z-npc.z,d=Math.hypot(dx,dz);
  if(d<0.22){npc.pathI++;return npc.pathI>=npc.path.length}
- // puerta cerrada en el camino: frenar y abrirla
- if(typeof W9!=="undefined"&&!W9.hatchOpen&&Math.abs(wp.y-npc.y)>0.8&&
-    ((npc.y>-0.5&&dist2(npc.x,npc.z,9.45,4.72)<1.7)||(npc.y<-2&&dist2(npc.x,npc.z,9.45,7.45)<1.7))){
-  if(!npc.hatchWait)npc.hatchWait=0.5;
-  npc.speed=0;npc.gestureT=Math.max(npc.gestureT,0.3);return false; /* se para a abrir la trampilla */
- }
+ // puerta cerrada en el camino: frenar y abrirla (incluida la del sótano)
  for(const door of doors){
   if(door.noNpcOpen)continue; /* jaula: no la abre, se burla desde fuera */
   if(door.angle>1.35||Math.abs(npc.y-door.yBase)>1.2)continue;
   if(door.wardrobe&&!(npc.sawHide&&door.wardrobeOwner&&
-    x>door.wardrobeOwner.bounds.x1&&x<door.wardrobeOwner.bounds.x2&&
-    z>door.wardrobeOwner.bounds.z1&&z<door.wardrobeOwner.bounds.z2))continue;
+    npc.x>door.wardrobeOwner.bounds.x1&&npc.x<door.wardrobeOwner.bounds.x2&&
+    npc.z>door.wardrobeOwner.bounds.z1&&npc.z<door.wardrobeOwner.bounds.z2))continue;
   const c=[door.cx,door.cz];
   const dc=dist2(npc.x,npc.z,c[0],c[1]);
   const nn0=[-door.dirz,door.dirx];
@@ -3469,11 +3551,6 @@ function updateNPC(dt){
   const nearSeat=dist2(npc.x,npc.z,SPOTS[G.playSpot].seat.x,SPOTS[G.playSpot].seat.z)<1.2;
   beginStand(nearSeat?st:{x:npc.x+Math.sin(npc.yaw)*0.85,z:npc.z+Math.cos(npc.yaw)*0.85,y:npc.y});
  }
- if(npc.hatchWait>0){npc.hatchWait-=dt;npc.speed=0;
-  if(npc.hatchWait<=0&&typeof W9!=="undefined"&&!W9.hatchOpen){
-   W9.hatchOpen=true;sfxDoor(false);noiseEvent(9.45,0,6.3,5,false);
-   if(Math.random()<0.5)speak("luz_sotano",2);
-  }}
  /* puerta que está abriendo */
  if(npc.doorWait>0){
   npc.doorWait-=dt;npc.speed=0;npc.gestureT=Math.max(npc.gestureT,0.25);
@@ -3759,7 +3836,7 @@ function updateNPC(dt){
  if(npc.speed>0.1)npc.walkPhase+=dt*npc.speed*2.6;
  sfxNpcSteps(dt);
  /* v9 anti-bucle por progreso real (desplazamiento + acercamiento al objetivo) */
- const tryingNav=npc.path.length&&npc.pathI<npc.path.length&&npc.doorWait<=0&&!npc.doorTarget&&!npc.hatchWait&&
+ const tryingNav=npc.path.length&&npc.pathI<npc.path.length&&npc.doorWait<=0&&!npc.doorTarget&&
   !["JUGANDO_XBOX","MOLESTIA_ADVERTENCIA","LEVANTANDOSE_FURIOSO","SACANDO_CELULAR","GUARDANDO_CELULAR"].includes(npc.state);
  if(tryingNav){
   const wp=npc.path[Math.min(npc.pathI,npc.path.length-1)];
@@ -4162,7 +4239,7 @@ function nearestInteract(){
   for(let i=1;i<steps;i++){const t=i/steps;
    if(d*(1-t)<0.32)break; // no contar el propio objeto/mueble destino
    const px=lerp(e.x,x,t),py=lerp(e.y,y,t),pz=lerp(e.z,z,t);
-   if(py<-0.05&&e.y>0.4&&!inHatch(px,pz))return false; /* losa PB tapa el sótano */
+   if(py<-0.05&&e.y>0.4)return false; /* losa PB tapa el sótano */
    if(py>2.95&&e.y<2.4)return false;                    /* entrepiso tapa la planta alta */
    if(py<2.75&&e.y>3.4)return false;
    for(const c of colliders){
@@ -4235,20 +4312,17 @@ function nearestInteract(){
    label:XBOX.broken?"Xbox ya destruido":"¡Martillar el Xbox!"}}
  }
  /* v9 sótano/agua/pirotecnia */
- d=aim(9.45,W9.hatchOpen?0.35:0.1,6.3,2.7,null,0.55);
- if(d>0&&d-1.3<bd){bd=d-1.3;best={kind:"hatch",
-  label:W9.hatchOpen?"Cerrar la trampilla del sótano":"Abrir la trampilla del sótano (bajo la oficina)"}}
  if(player.y<-1.2){
   if(!W9.cageKey.taken){
    d=aim(W9.cageKey.x,W9.cageKey.y,W9.cageKey.z,2.4,null,0.45);
    if(d>0&&d-2<bd){bd=d-2;best={kind:"cageKey",label:"Agarrar la llave brillante de la jaula 🗝️"}}
   }
-  d=aim(10.24,-2.15,4.5,2.4,null,0.9);
-  if(d>0&&d-1.2<bd){bd=d-1.2;best={kind:"firework",fw:"chiflador",
-   label:"Agarrar un chiflador ("+W9.fireworks.chifladores+" en la caja)"}}
-  d=aim(10.66,-2.15,4.5,2.4,null,0.9);
-  if(d>0&&d-1.2<bd){bd=d-1.2;best={kind:"firework",fw:"rbb",
-   label:"Agarrar un RBB tamaño dedo ("+W9.fireworks.rbb+" en la caja)"}}
+  d=aim(10.28,-2.08,4.42,2.6,null,0.7);
+  if(d>0&&d-1.4<bd){bd=d-1.4;best={kind:"firework",fw:"chiflador",
+   label:"🧨 Agarrar CHIFLADOR de la caja de pirotecnia (quedan "+W9.fireworks.chifladores+")"}}
+  d=aim(10.64,-2.14,4.42,2.6,null,0.7);
+  if(d>0&&d-1.4<bd){bd=d-1.4;best={kind:"firework",fw:"rbb",
+   label:"💥 Agarrar RBB tamaño dedo de la caja (quedan "+W9.fireworks.rbb+")"}}
   d=aim(13.0,-2.15,5.35,2.3,null,0.93);
   if(d>0&&d-1.2<bd){bd=d-1.2;best={kind:"tinacoValve",
    label:W9.tinaco.valveOpen?"Cerrar la válvula del tinaco":"Abrir la válvula del tinaco"}}
@@ -4290,6 +4364,7 @@ function nearestInteract(){
   d=aim(c[0],door.yBase+1.05,c[1],2.2,door);
   if(d>0&&d<bd){bd=d;best={kind:"door",door,
    label:door.locked?(player.hasCageKey?"Abrir la jaula con la llave 🗝️":"Jaula cerrada con llave (busca la llave brillante adentro)")
+    :door===basementDoor?(door.target>0.5?"Cerrar":"Abrir")+" puerta del SÓTANO (escalera bajo la escalera principal)"
     :(door.target>0.5?"Cerrar":"Abrir")+" puerta ("+door.name+")"}}
  }
  /* provocaciones nuevas */
@@ -4638,12 +4713,6 @@ function interact(){
   else sfxClick();
  }else if(it.kind==="hammerXbox"){
   hammerHit("xbox");
- }else if(it.kind==="hatch"){
-  W9.hatchOpen=!W9.hatchOpen;sfxDoor(false);
-  noiseEvent(9.45,0,6.3,5,false);
-  controlToast(W9.hatchOpen?"🕳️ Trampilla abierta: escalera al sótano":"Trampilla cerrada");
-  if(W9.hatchOpen&&Math.random()<0.6)speak("luz_sotano",2);
-  updateSysHud();
  }else if(it.kind==="cageKey"){
   W9.cageKey.taken=true;player.hasCageKey=true;sfxClick();
   playTone(1560,0.18,0.2,"sine",2090);
@@ -4703,6 +4772,9 @@ function interact(){
   else doorSlamCount=1;
   doorSlamT=G.time;door.lastToggle=G.time;
   noiseEvent(player.x,player.y,player.z,6,false);
+  if(door===basementDoor&&!closing){
+   controlToast("🕳️ Puerta del sótano: baja por la escalera bajo la escalera principal");
+   if(Math.random()<0.6)speak("luz_sotano",2);}
  }else if(it.kind==="doorbell"){
   if(G.time<(G.cd.doorbell||0)){sfxClick()}
   else{G.cd.doorbell=G.time+20;
@@ -4764,9 +4836,11 @@ function dropProp(throwIt,charge){
 }
 function updateDoors(dt){
  for(const d of doors){
-  /* empujar la hoja al pasar: si alguien toca una puerta a medio abrir
-     (que no se está cerrando), la hoja cede hacia donde la empujan */
-  if(!d.wardrobe&&d.angle>0.12&&d.angle<1.45&&Math.abs(d.target-d.angle)<0.001){
+  /* v9.1: la hoja NUNCA prensa, empuja ni detiene a nadie (sin colisión);
+     solo cede abriéndose si alguien toca una puerta a medio abrir que no
+     se está cerrando, y se mueve a su ritmo abriendo/cerrando. La jaula
+     de barrotes no cede: es la única que encierra. */
+  if(!d.wardrobe&&!d.bars&&d.angle>0.12&&d.angle<1.45&&Math.abs(d.target-d.angle)<0.001){
    const l0=doorLeaf(d);
    for(const e of[player,npc]){
     if(e.y<d.yBase-0.5||e.y>d.yBase+1.6)continue;
@@ -4776,41 +4850,13 @@ function updateDoors(dt){
      const press=(ee,r)=>ee.y>=d.yBase-0.5&&ee.y<=d.yBase+1.6&&
       segPointDist(ee.x,ee.z,lt.x1,lt.z1,lt.x2,lt.z2)<r+0.05&&
       segPointDist(ee.x,ee.z,lt.x1,lt.z1,lt.x2,lt.z2)<segPointDist(ee.x,ee.z,l0.x1,l0.z1,l0.x2,l0.z2)-0.001;
-     if(!press(player,0.26)&&!press(npc,0.2)){d.angle=testA;d.target=d.angle} // cede sin prensar a nadie
+     if(!press(player,0.26)&&!press(npc,0.2)){d.angle=testA;d.target=d.angle}
     }
    }
   }
   const diff=d.target-d.angle;
-  if(Math.abs(diff)>0.001){
-   let step=clamp(diff,-d.speed*dt,d.speed*dt);
-   /* anti-atoramiento: la hoja se detiene antes de prensar a alguien,
-      abriendo o cerrando; en cuanto la persona se aparta, sigue sola */
-   const test={...d,angle:d.angle+step};
-   const l=doorLeaf(test),cur=doorLeaf(d);
-   const blocked=(e,r)=>{
-    if(e.y<d.yBase-0.5||e.y>d.yBase+1.6)return false;
-    const next=segPointDist(e.x,e.z,l.x1,l.z1,l.x2,l.z2);
-    const now=segPointDist(e.x,e.z,cur.x1,cur.z1,cur.x2,cur.z2);
-    return next<r+0.06&&next<now-0.001;
-   };
-   let propBlock=false;
-   for(const pr of props){
-    if(pr.held||pr.npcHeld)continue;
-    if(pr.y<d.yBase-0.2||pr.y>d.yBase+2.0)continue;
-    const nd=segPointDist(pr.x,pr.z,l.x1,l.z1,l.x2,l.z2);
-    const cd=segPointDist(pr.x,pr.z,cur.x1,cur.z1,cur.x2,cur.z2);
-    if(nd<0.17&&nd<cd-0.001){
-     /* la hoja empuja el objeto despacio (sin teletransportarlo); si no puede, se detiene */
-     const px2=-l.dz,pz2=l.dx;
-     const side=((pr.x-l.x1)*px2+(pr.z-l.z1)*pz2)>=0?1:-1;
-     const tmp={x:pr.x,y:pr.y-pr.sy/2,z:pr.z,h:Math.max(pr.sy,0.1),px:pr.x,pz:pr.z};
-     const mv=moveEntityStepped(tmp,px2*side*0.55*dt,pz2*side*0.55*dt,Math.max(0.08,pr.r*0.7));
-     pr.x=tmp.x;pr.z=tmp.z;
-     if(mv<0.2*dt)propBlock=true;
-    }
-   }
-   if(!(blocked(player,0.26)||blocked(npc,0.2)||propBlock))d.angle+=step; /* v9: la hoja nunca prensa */
-  }
+  if(Math.abs(diff)>0.001)
+   d.angle+=clamp(diff,-d.speed*dt,d.speed*dt); /* sin anti-prensa: atraviesa a quien sea */
  }
 }
 function resetGame(){
@@ -4841,7 +4887,7 @@ function resetGame(){
  npc.throwState=null;npc.throwCd=3;npc.softCd=20;npc.attackCd=0;npc.chaseT=0;npc.tired=false;
  npc.rubT=0;npc.tidyCd=8;npc.glassCd=0;npc.replans=0;npc.phaseKey="";npc.phaseT=0;
  npc.progX=npc.x;npc.progZ=npc.z;npc.progT=0;
- npc.outfit="normal";npc.hatchWait=0;npc.standT=0;npc.standFrom=null;npc.standTo=null;npc.navStuckT=0;npc.cageMockT=0;
+ npc.outfit="normal";npc.standT=0;npc.standFrom=null;npc.standTo=null;npc.navStuckT=0;npc.cageMockT=0;
  npc.avoidSide=1;npc.doorPhase=0;npc.doorPhaseT=0;npc.doorStance=null;npc.rescues=0;
  G.showerTimer=undefined;
  resetW9();
@@ -5754,11 +5800,12 @@ function frame(now){
 }
 requestAnimationFrame(frame);
 updatePatienceHUD();updateSysHud();updateHearts();
-/* v9 entrada oculta de verificación: ?debug=sotano | ?debug=jaula (no afecta el juego normal) */
+/* entrada oculta de verificación: ?debug=sotano | ?debug=jaula | ?debug=entrada (no afecta el juego normal) */
 try{
  const dbg=new URLSearchParams(location.search).get("debug");
- if(dbg==="sotano"){player.x=11.9;player.y=-2.9;player.z=5.1;player.yaw=0.5;W9.hatchOpen=true}
- else if(dbg==="jaula"){player.x=13.65;player.y=-2.9;player.z=7.05;player.yaw=-Math.PI/2;W9.hatchOpen=true}
+ if(dbg==="sotano"){player.x=11.9;player.y=-2.9;player.z=5.1;player.yaw=0.5}
+ else if(dbg==="jaula"){player.x=13.65;player.y=-2.9;player.z=7.05;player.yaw=-Math.PI/2}
+ else if(dbg==="entrada"){player.x=8.05;player.y=0;player.z=8.6;player.yaw=Math.PI}
 }catch(e){}
 /* hooks de depuración para verificación (sin UI visible) */
 window.__game={
@@ -5833,7 +5880,7 @@ window.__game={
   phone:{state:PHONE.state,play:G.phonePlay,battery:Math.round(PHONE.battery)},
   glitch:{active:glitchActive(),spot:glitchSpot},
   floor:player.y<-1.5?"sotano":player.y>1.45?"arriba":"abajo",
-  basement:{hatchOpen:W9.hatchOpen,light:+W9.light.val.toFixed(2),
+  basement:{doorAngle:+basementDoor.angle.toFixed(2),light:+W9.light.val.toFixed(2),
    water:waterTemp(),boiler:boilerLabel(),tinacoBroken:W9.tinaco.broken,
    tinacoValve:W9.tinaco.valveOpen,mainValve:W9.mainValveOpen,
    leaks:activeLeaks().length,puddleR:+W9.puddleR.toFixed(2),
