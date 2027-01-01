@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>La Casa del Xbox · v6</title>
+<title>La Casa del Xbox · v6.1</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 html,body{margin:0;height:100%;overflow:hidden;background:#05070d;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff}
@@ -53,8 +53,11 @@ details.ctrls summary{cursor:pointer;font-weight:900;color:#fff}
 #wireMsg{min-height:20px;font-weight:900;color:#ffd166}
 #joy{position:fixed;z-index:6;left:16px;bottom:calc(env(safe-area-inset-bottom) + 34px);width:112px;height:112px;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:rgba(10,16,30,.4);touch-action:none}
 #joyKnob{position:absolute;left:50%;top:50%;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.35);transform:translate(-50%,-50%)}
-#btns{position:fixed;z-index:6;right:12px;bottom:calc(env(safe-area-inset-bottom) + 22px);display:grid;grid-template-columns:60px 60px;gap:8px}
-.tbtn{width:60px;height:56px;border-radius:16px;border:2px solid rgba(255,255,255,.45);background:rgba(12,20,38,.66);color:#fff;font-weight:800;font-size:12px;touch-action:none;padding:2px}
+#btns{position:fixed;z-index:6;right:12px;bottom:calc(env(safe-area-inset-bottom) + 18px);display:grid;grid-template-columns:60px 60px;gap:8px}
+.tbtn{width:60px;height:54px;border-radius:16px;border:2px solid rgba(255,255,255,.45);background:rgba(12,20,38,.66);color:#fff;font-weight:800;font-size:12px;touch-action:none;padding:2px}
+#btnDrop{grid-column:1/3;width:128px;height:58px;font-size:16px;background:rgba(16,124,16,.82);border-color:#ffd166}
+#btnDrop.dim{opacity:.38;background:rgba(12,20,38,.66);border-color:rgba(255,255,255,.45)}
+#btnWireCut{padding:18px;font-size:20px}
 .tbtn.on{background:rgba(46,139,87,.9)}
 .tbtn:active{transform:scale(.94)}
 #btnPause{position:fixed;z-index:6;right:12px;top:calc(env(safe-area-inset-top) + 10px);width:46px;height:46px;border-radius:50%;border:2px solid rgba(255,255,255,.45);background:rgba(12,20,38,.66);color:#fff;font-weight:900;font-size:16px}
@@ -73,7 +76,18 @@ details.ctrls summary{cursor:pointer;font-weight:900;color:#fff}
 .setrow input[type=range]{flex:1}
 .setrow select{background:#16233f;color:#fff;border:1px solid #446;border-radius:8px;padding:6px}
 .hidden{display:none!important}
-@media (orientation:portrait){body.pc #subtitle{left:50%;width:88vw}#subtitle{bottom:206px;width:88vw;max-height:112px}#prompt{bottom:334px}#controlToast{bottom:398px}}
+@media (orientation:portrait){body.pc #subtitle{left:50%;width:88vw}#subtitle{bottom:calc(env(safe-area-inset-bottom) + 326px);width:92vw;max-height:112px}#prompt{bottom:calc(env(safe-area-inset-bottom) + 452px);max-width:92vw}#controlToast{bottom:calc(env(safe-area-inset-bottom) + 512px)}}
+@media (orientation:landscape) and (max-height:520px){
+ #btns{right:10px;bottom:calc(env(safe-area-inset-bottom) + 10px);grid-template-columns:56px 56px;gap:6px}
+ .tbtn{width:56px;height:46px;font-size:11px;border-radius:13px}
+ #btnDrop{width:118px;height:50px;font-size:15px}
+ #joy{left:12px;bottom:calc(env(safe-area-inset-bottom) + 14px);width:98px;height:98px}
+ #subtitle{bottom:calc(env(safe-area-inset-bottom) + 10px);width:min(520px,50vw)}
+ #prompt{bottom:calc(env(safe-area-inset-bottom) + 122px);max-width:44vw;font-size:14px}
+ #controlToast{bottom:calc(env(safe-area-inset-bottom) + 176px);max-width:56vw}
+ #sysHud{top:calc(env(safe-area-inset-top) + 104px);font-size:10px}
+ #patienceBox{width:min(215px,36vw)}
+}
 @media (max-height:480px){.card{padding:14px}.card p{font-size:13px}.ctrls{font-size:12px;line-height:1.45}.bigbtn{padding:11px;margin:7px 0}}
 </style></head><body>
 <canvas id="gl" tabindex="0" aria-label="La Casa del Xbox"></canvas>
@@ -86,7 +100,7 @@ details.ctrls summary{cursor:pointer;font-weight:900;color:#fff}
 <div class="hud" id="subtitle"></div>
 <div class="hud" id="sysHud">⚡ Luz: sí · 🎮 Xbox: sala</div>
 <div class="hud" id="holdWrap"><span id="holdLabel">Desconectando…</span><div id="holdBarWrap"><div id="holdBar"></div></div></div>
-<div class="hud" id="version">La Casa del Xbox · v6</div>
+<div class="hud" id="version">La Casa del Xbox · v6.1</div>
 <div class="hud" id="keyHints"></div>
 <div class="hud" id="controlToast"></div>
 <div id="lockPrompt" class="hidden"><div class="lockCard">
@@ -97,6 +111,7 @@ details.ctrls summary{cursor:pointer;font-weight:900;color:#fff}
 </div></div>
 <div id="joy"><div id="joyKnob"></div></div>
 <div id="btns">
+<button class="tbtn dim" id="btnDrop">⬇ Dejar</button>
 <button class="tbtn" id="btnInteract">E<br>Usar</button>
 <button class="tbtn" id="btnThrow">Aventar</button>
 <button class="tbtn" id="btnFlash">Linterna</button>
@@ -121,7 +136,7 @@ details.ctrls summary{cursor:pointer;font-weight:900;color:#fff}
   <div style="font-size:44px">🎮</div>
   <h1>La Casa del Xbox</h1>
   <p>Es de noche. Él está clavado jugando en su Xbox Series S en la sala… y tiene la mecha <b>cortísima</b>. Moléstalo: aviéntale cosas, tápale la tele, encandílalo, róbale el Xbox manteniendo <b>Usar 3 segundos</b> para desconectarlo, escóndelo, rómpelo con el martillo del <b>taller</b>, bájale el switch de luz o córtale los cables con las pinzas… Él a veces se lleva el Xbox a su cuarto de arriba a jugar ahí. Si te persigue, escóndete en un armario. Pero si su <b>paciencia baja de 50%</b>, se levanta furioso y te persigue por toda la casa. Escóndete, ciérrale puertas, distráelo con ruidos y espera a que se calme.</p>
-  <div class="ctrls touchHelp">🕹️ <b>Celular:</b> joystick, arrastra para mirar, botones de acción. Mantén <b>Usar</b> 3 s junto al Xbox para desconectarlo y llevártelo; con martillo en mano, Usar golpea; con pinzas, Usar abre el minijuego de cables.</div>
+  <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick para moverte, arrastra la pantalla para mirar y botones grandes para todo. Mantén <b>Usar</b> 3 s junto al Xbox para desconectarlo y llevártelo, y toca <b>⬇ Dejar</b> para soltarlo donde sea (cualquier cuarto, armario, baño, taller). Mantén <b>Aventar</b> para cargar el tiro; con martillo en mano, Usar golpea; con pinzas, Usar abre el minijuego de cables y tocas <b>Cortar</b> en la línea.</div>
   <details class="ctrls pcHelp"><summary>⌨️ <b>Controles PC — tecla para cada cosa</b></summary><div class="helpGrid">
     <span><b>WASD / flechas</b> moverse</span><span><b>Ratón</b> mirar (capturado)</span>
     <span><b>E / clic izquierdo</b> usar/agarrar</span><span><b>Q/G / clic derecho</b> aventar (mantén: cargar)</span>
@@ -136,7 +151,7 @@ details.ctrls summary{cursor:pointer;font-weight:900;color:#fff}
    </div></details>
   <button class="bigbtn" id="btnPlay">▶ Jugar (Enter)</button>
   <button class="bigbtn alt" id="btnFullMenu">⛶ Pantalla completa</button>
-  <p style="font-size:12px;opacity:.7">v6 · Rómpelo conectado y la tele da interferencia con ruido fuertísimo y viene corriendo · Si le rompes la tele de su cuarto juega en su celular con cable HDMI a USB-C y siempre guarda cable y celular en su bolsa · Avéntale por detrás de lejos y no sabe quién fue · Texturas de pisos y paredes ya sin empalmes parpadeantes</p>
+  <p style="font-size:12px;opacity:.7">v6.1 · Controles prioridad móvil: botón Dejar para soltar el Xbox o cualquier objeto donde sea · v6: Rómpelo conectado y la tele da interferencia con ruido fuertísimo y viene corriendo · Si le rompes la tele de su cuarto juega en su celular con cable HDMI a USB-C y siempre guarda cable y celular en su bolsa · Avéntale por detrás de lejos y no sabe quién fue · Texturas de pisos y paredes ya sin empalmes parpadeantes</p>
  </div>
 </div>
 
@@ -159,7 +174,7 @@ details.ctrls summary{cursor:pointer;font-weight:900;color:#fff}
     <span><b>Control</b> sticks mover/mirar</span><span><b>X usar · RB/RT aventar · A saltar</b></span>
     <span><b>Y linterna · LB correr</b></span><span><b>Start pausa · Back ayuda</b></span>
    </div></details>
-  <div class="ctrls touchHelp">🕹️ Joystick + arrastrar para mirar; botones para cada acción.</div>
+  <div class="ctrls touchHelp">📱 Joystick + arrastrar para mirar; <b>Usar</b> (mantén 3 s = desconectar Xbox), <b>⬇ Dejar</b> suelta lo que lleves donde sea, <b>Aventar</b> mantén para cargar.</div>
   <button class="bigbtn" id="btnResume">Seguir jugando (Enter)</button>
   <div class="btnrow"><button class="bigbtn alt" id="btnHelpPause">Ayuda (H)</button><button class="bigbtn alt" id="btnMutePause">Silencio (M)</button></div>
   <button class="bigbtn alt" id="btnRestart">Reiniciar (R)</button>
@@ -193,14 +208,14 @@ details.ctrls summary{cursor:pointer;font-weight:900;color:#fff}
    </div>
    <p>Al jugar, el ratón queda capturado para mirar en primera persona. <b>Esc</b> lo suelta; haz clic para recapturarlo. Si el navegador no deja capturarlo, puedes arrastrar con el ratón y girar con ←/→.</p>
   </div>
-  <div class="ctrls touchHelp">🕹️ <b>Celular:</b> joystick para moverte, arrastra la pantalla para mirar y usa los botones de acción.</div>
+  <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick, arrastra para mirar, <b>Usar</b> para agarrar/abrir (mantén 3 s junto al Xbox para desconectarlo, 2 s para reconectarlo), <b>⬇ Dejar</b> para soltar el Xbox u objeto donde sea, <b>Aventar</b> mantén para cargar, Linterna/Correr/Agachar/Saltar y ⛶ pantalla completa.</div>
   <button class="bigbtn" id="btnCloseHelp">Cerrar ayuda (H)</button>
  </div>
 </div>
 
 <script>
 "use strict";
-/* ============ LA CASA DEL XBOX v6 — motor WebGL ligero propio ============ */
+/* ============ LA CASA DEL XBOX v6.1 — motor WebGL ligero propio ============ */
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t;
 const dist2=(x1,z1,x2,z2)=>{const dx=x2-x1,dz=z2-z1;return Math.hypot(dx,dz)};
@@ -2694,8 +2709,8 @@ function nearestInteract(){
   }
  }
  if(XBOX.state==="floor"&&!player.heldXbox){
-  d=aim(XBOX.x,XBOX.y,XBOX.z,2.2);
-  if(d>0&&d<bd){bd=d;best={kind:"xboxTake",
+  d=aim(XBOX.x,XBOX.y,XBOX.z,2.6,null,0.5);
+  if(d>0&&d-1.5<bd){bd=d-1.5;best={kind:"xboxTake",
    label:XBOX.broken?"Agarrar el Xbox roto":"Agarrar el Xbox"}}
  }
  d=aim(11.78,1.55,3.8,2.3);
@@ -2744,8 +2759,8 @@ function nearestInteract(){
    const score=(1-dot)*3+d*0.1; // manda la puntería, no solo la cercanía
    if(score<bd){bd=score;best={kind:"prop",prop:p,label:"Agarrar "+p.name}}}
  }
- if(player.heldXbox&&!best)best={kind:"heldXbox",label:"Llevas el Xbox · V para dejarlo donde sea"};
- if(player.held&&!best)best={kind:"held",label:"Aventar "+player.held.name+" (mantén para cargar)"};
+ if(player.heldXbox&&!best)best={kind:"heldXbox",label:inputMode==="touch"?"Llevas el Xbox · toca ⬇ Dejar para dejarlo donde sea":"Llevas el Xbox · V para dejarlo donde sea"};
+ if(player.held&&!best)best={kind:"held",label:inputMode==="touch"?"Toca Aventar (mantén para cargar) o ⬇ Dejar el "+player.held.name:"Aventar "+player.held.name+" (mantén para cargar)"};
  return best;
 }
 /* ---------- v5: desconectar/robar Xbox, martillo, pinzas, breaker ---------- */
@@ -2753,20 +2768,37 @@ let holdAction=null,hammerCd=0;
 const WIRE={active:false,target:null,idx:0,pos:0.5,dir:1,speed:0.85,targets:[],done:[]};
 function playerTakeXbox(){
  if(player.held)dropProp(false);
- XBOX.state="player";player.heldXbox=true;updateSysHud();
+ XBOX.state="player";player.heldXbox=true;updateSysHud();updateDropBtn();
  noiseEvent(player.x,player.y,player.z,5,false);
+}
+/* v6.1: sitio valido mas cercano para dejar algo donde sea (piso/mesa/armario/escalera) */
+function findDropSpot(r){
+ const e=playerEye();
+ const cand=[];
+ for(const rad of[0.55,0.85,1.15,0.35,1.45])
+  for(const da of[0,0.55,-0.55,1.1,-1.1,1.7,-1.7,3.14])
+   cand.push([player.x+Math.sin(player.yaw+da)*rad,player.z+Math.cos(player.yaw+da)*rad,rad,Math.abs(da)]);
+ cand.push([player.x,player.z,0,9]);
+ let best=null,bs=1e9;
+ for(const[x,z,rad,da]of cand){
+  if(x<-1.2||x>14.2||z<0.4||z>9.0)continue;
+  const top=surfaceAt(x,z,player.y+1.05);
+  if(top<player.y-0.7||top>player.y+1.05)continue;      /* ni al piso de abajo ni sobre la cabeza */
+  if(pointBlocked(x,z,top,r))continue;                  /* no dentro de muebles/paredes/puertas */
+  if(dist2(x,z,npc.x,npc.z)<0.45&&Math.abs(top-npc.y)<1.2)continue;
+  const los=losClear(e.x,e.y,e.z,x,top+0.12,z);
+  const score=rad+da*0.35+(los?0:2.5)+Math.abs(top-player.y)*0.4;
+  if(score<bs){bs=score;best={x,z,top}}
+ }
+ return best||{x:player.x,z:player.z,top:floorAt(player.x,player.z,player.y)};
 }
 function dropXboxPlayer(throwIt){
  if(!player.heldXbox)return;
  player.heldXbox=false;
- const fx=Math.sin(player.yaw),fz=Math.cos(player.yaw);
  XBOX.state="floor";
- XBOX.x=player.x+fx*(throwIt?1.1:0.55);XBOX.z=player.z+fz*(throwIt?1.1:0.55);
- XBOX.y=surfaceAt(XBOX.x,XBOX.z,player.y+1.2)+0.035;XBOX.yaw=player.yaw;
- const tmp={x:XBOX.x,y:XBOX.y-0.03,z:XBOX.z,h:0.1};collideCircle(tmp,0.16);
- XBOX.x=tmp.x;XBOX.z=tmp.z;
- XBOX.y=surfaceAt(XBOX.x,XBOX.z,player.y+1.2)+0.035;
- playNoise(0.1,900,0.12);updateSysHud();
+ const sp=findDropSpot(0.17);
+ XBOX.x=sp.x;XBOX.z=sp.z;XBOX.y=sp.top+0.035;XBOX.yaw=player.yaw;
+ playNoise(0.1,900,0.12);updateSysHud();updateDropBtn();
  if(inWardrobe()&&G.time>=(G.cd.xboxHide||0)){G.cd.xboxHide=G.time+45;provoke(6,"xbox_desaparecido",4)}
 }
 function hammerHit(target){
@@ -2887,8 +2919,12 @@ function updateHold(dt){
  const el=$("holdWrap");
  if(!holdAction){el.style.display="none";return}
  const it=nearestInteract();
- const ok=it&&it.kind===holdAction.kind&&(holdAction.kind!=="xboxHold"||it.spot===holdAction.spot);
- if(!ok||!isPlaying()){holdAction=null;el.style.display="none";return}
+ let ok=it&&it.kind===holdAction.kind&&(holdAction.kind!=="xboxHold"||it.spot===holdAction.spot);
+ if(!ok&&holdAction.spot){const sp=SPOTS[holdAction.spot];
+  ok=dist2(player.x,player.z,sp.xbox.x,sp.xbox.z)<2.7&&Math.abs(player.y-sp.xbox.y)<1.6}
+ if(!ok){holdAction.missT=(holdAction.missT||0)+dt;
+  if(holdAction.missT>0.5||!isPlaying()){holdAction=null;el.style.display="none"}return}
+ holdAction.missT=0;
  holdAction.t+=dt;
  el.style.display="block";
  $("holdLabel").textContent=holdAction.label+" "+Math.max(0,holdAction.dur-holdAction.t).toFixed(1)+" s";
@@ -2981,7 +3017,7 @@ function interact(){
   else{G.cd.sofa=G.time+15;G.sofaShakeUntil=G.time+1.2;
    playNoise(0.25,300,0.18);npc.gestureT=1;provoke(7,"sofa",4)}
  }else if(it.kind==="prop"){
-  const p=it.prop;p.held=true;p.rest=false;p.vx=p.vy=p.vz=0;player.held=p;
+  const p=it.prop;p.held=true;p.rest=false;p.vx=p.vy=p.vz=0;player.held=p;updateDropBtn();
   const e=playerEye();p.x=e.x+Math.sin(player.yaw)*0.55;p.z=e.z+Math.cos(player.yaw)*0.55;p.y=e.y-0.18;
   playNoise(0.06,1200,0.05);
   if(p.kind&&npc.seePlayer&&G.time>toolSuspicionCd){
@@ -3011,8 +3047,10 @@ function dropProp(throwIt,charge){
   p.thrown=2.5;p.spinV=rnd(-7,7);
   playNoise(0.12,700,0.07);
  }else{
-  p.vx=fx*1.5;p.vy=0.4;p.vz=fz*1.5;p.thrown=0.6;
+  const sp=findDropSpot(Math.max(0.1,p.r*0.8));
+  p.x=sp.x;p.z=sp.z;p.y=sp.top+p.sy/2;p.vx=p.vy=p.vz=0;p.spinV=0;p.thrown=0;p.rest=true;
  }
+ updateDropBtn();
 }
 function updateDoors(dt){
  for(const d of doors){
@@ -3397,7 +3435,8 @@ function adaptResolution(dtRaw){
 addEventListener("resize",resize);resize();
 
 /* ---------- entrada: PC (captura de ratón + teclas) / táctil / control ---------- */
-let inputMode=(window.matchMedia&&matchMedia("(pointer:fine)").matches)?"pc":"touch";
+const hasTouch=(navigator.maxTouchPoints>0)||(window.matchMedia&&matchMedia("(pointer:coarse)").matches);
+let inputMode=hasTouch?"touch":((window.matchMedia&&matchMedia("(pointer:fine)").matches)?"pc":"touch");
 let pointerLocked=false,lockWanted=false,lockLost=false,lockFallback=false,lockRejected=false;
 let suppressLockLost=false,helpOpen=false,muted=false,volumeBeforeMute=volume;
 let gamepadVec={x:0,y:0},gamepadRun=false,gamepadCrouch=false,gamepadConnected=false;
@@ -3419,6 +3458,7 @@ function updateKeyHints(){
  }
 }
 function setInputMode(mode){
+ if(hasTouch&&mode!=="touch")return; /* prioridad movil: con touch, los botones tactiles mandan */
  if(mode===inputMode)return;
  inputMode=mode;document.body.className=mode;updateKeyHints();
  if(mode==="touch"&&pointerLocked)releaseMouseLock();
@@ -3717,6 +3757,7 @@ function pollGamepad(dt){
   if(pressed(2))interactDown();
   if(!btn(2)&&gamepadPrev[2])interactUp();
   if(pressed(3))toggleFlash();
+  if(pressed(11))dropProp(false); /* R3: dejar donde sea */
   if(btn(5)||btn(7))startCharge("gamepad");
   else if(chargeSource==="gamepad")releaseCharge("gamepad");
  }
@@ -3770,6 +3811,13 @@ function bindBtn(id,down,up){
  el.addEventListener("mousedown",e=>{e.preventDefault();down&&down()});
  el.addEventListener("mouseup",e=>{e.preventDefault();up&&up()});
 }
+function updateDropBtn(){
+ const b=$("btnDrop");if(!b)return;
+ const carrying=player.heldXbox||!!player.held;
+ b.classList.toggle("dim",!carrying);
+ b.textContent=player.heldXbox?"⬇ Dejar Xbox":player.held?"⬇ Dejar":"⬇ Dejar";
+}
+bindBtn("btnDrop",()=>{if(isPlaying()&&(player.heldXbox||player.held)){dropProp(false);controlToast("Dejado ahí")} });
 bindBtn("btnInteract",()=>{if(isPlaying())interactDown()},()=>interactUp());
 bindBtn("btnThrow",()=>startCharge("touch"),
  ()=>releaseCharge("touch"));
@@ -3882,10 +3930,13 @@ function frame(now){
    const it=nearestInteract();const el=$("prompt");
    if(it){
     const prefix=inputMode==="pc"?(it.kind==="held"?"[Q / clic derecho] ":"[E / clic] ")
-     :inputMode==="gamepad"?(it.kind==="held"?"[RB/RT] ":"[X] "):"";
+     :inputMode==="gamepad"?(it.kind==="held"?"[RB/RT] ":"[X] ")
+     :(it.kind==="held"||it.kind==="heldXbox")?""
+     :(it.kind==="xboxHold"||it.kind==="xboxConnect")?"[Mantén Usar] ":"[Toca Usar] ";
     el.textContent=prefix+it.label;el.style.display="block";
    }
    else el.style.display="none";
+   updateDropBtn();
   }
   if(charging){
    const c=clamp((performance.now()-chargeStart)/900,0,1);
@@ -3935,7 +3986,7 @@ window.__game={
  XBOX,PWR,SPOTS,hammerProp,pliersProp,powerOn,canPlayAt,playSpotReady,
  moveXbox(dest){startTask("moveXbox",{dest:dest||(G.playSpot==="sala"?"cuarto":"sala"),phase:"goFront"})},
  stealXbox(){if(XBOX.state==="sala"||XBOX.state==="cuarto")playerTakeXbox()},
- dropXbox(){dropXboxPlayer(false)},
+ dropXbox(){dropXboxPlayer(false)},dropHeld(){dropProp(false)},findDropSpot,updateDropBtn,
  breakXbox(){XBOX.damage=3;XBOX.broken=true;updateSysHud()},
  breakXboxConnected(unseen){const spot=XBOX.state==="cuarto"?"cuarto":"sala";
   XBOX.damage=3;XBOX.broken=true;XBOX.smokeUntil=G.time+4;startInterference(spot,!!unseen)},
