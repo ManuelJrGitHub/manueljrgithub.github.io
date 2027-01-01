@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>La Casa del Xbox · v5</title>
+<title>La Casa del Xbox · v6</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 html,body{margin:0;height:100%;overflow:hidden;background:#05070d;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff}
@@ -11,7 +11,7 @@ body.touch #keyHints,body.touch .pcHelp{display:none!important}
 body.pc .touchHelp,body.gamepad .touchHelp{display:none!important}
 body.pc #subtitle{left:58%;width:min(560px,48vw)}
 #keyHints{left:10px;bottom:30px;z-index:6;max-width:min(238px,34vw);background:rgba(5,8,16,.58);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:6px 8px;font-size:11px;line-height:1.45;color:#dbeafe}
-#controlToast{left:50%;top:calc(env(safe-area-inset-top) + 92px);z-index:9;transform:translateX(-50%);background:rgba(5,8,16,.78);border:1px solid rgba(255,209,102,.55);border-radius:16px;padding:7px 13px;font-size:13px;font-weight:800;display:none;max-width:min(92vw,520px);text-align:center;line-height:1.35}
+#controlToast{left:50%;bottom:calc(env(safe-area-inset-bottom) + 200px);top:auto;z-index:9;transform:translateX(-50%);background:rgba(5,8,16,.78);border:1px solid rgba(255,209,102,.55);border-radius:16px;padding:7px 13px;font-size:13px;font-weight:800;display:none;max-width:min(92vw,520px);text-align:center;line-height:1.35}
 #lockPrompt{position:fixed;inset:0;z-index:9;display:flex;align-items:center;justify-content:center;background:rgba(2,4,10,.38);padding:16px}
 #lockPrompt .lockCard{max-width:420px;width:100%;background:rgba(8,12,22,.94);border:1px solid rgba(255,209,102,.55);border-radius:18px;padding:20px;text-align:center;box-shadow:0 18px 60px #000}
 #lockPrompt h2{margin:0 0 8px;font-size:24px}#lockPrompt p{color:#d7e4f7;line-height:1.45}
@@ -73,7 +73,7 @@ details.ctrls summary{cursor:pointer;font-weight:900;color:#fff}
 .setrow input[type=range]{flex:1}
 .setrow select{background:#16233f;color:#fff;border:1px solid #446;border-radius:8px;padding:6px}
 .hidden{display:none!important}
-@media (orientation:portrait){body.pc #subtitle{left:50%;width:88vw}#subtitle{bottom:206px;width:88vw;max-height:112px}#prompt{bottom:334px}}
+@media (orientation:portrait){body.pc #subtitle{left:50%;width:88vw}#subtitle{bottom:206px;width:88vw;max-height:112px}#prompt{bottom:334px}#controlToast{bottom:398px}}
 @media (max-height:480px){.card{padding:14px}.card p{font-size:13px}.ctrls{font-size:12px;line-height:1.45}.bigbtn{padding:11px;margin:7px 0}}
 </style></head><body>
 <canvas id="gl" tabindex="0" aria-label="La Casa del Xbox"></canvas>
@@ -86,7 +86,7 @@ details.ctrls summary{cursor:pointer;font-weight:900;color:#fff}
 <div class="hud" id="subtitle"></div>
 <div class="hud" id="sysHud">⚡ Luz: sí · 🎮 Xbox: sala</div>
 <div class="hud" id="holdWrap"><span id="holdLabel">Desconectando…</span><div id="holdBarWrap"><div id="holdBar"></div></div></div>
-<div class="hud" id="version">La Casa del Xbox · v5</div>
+<div class="hud" id="version">La Casa del Xbox · v6</div>
 <div class="hud" id="keyHints"></div>
 <div class="hud" id="controlToast"></div>
 <div id="lockPrompt" class="hidden"><div class="lockCard">
@@ -136,7 +136,7 @@ details.ctrls summary{cursor:pointer;font-weight:900;color:#fff}
    </div></details>
   <button class="bigbtn" id="btnPlay">▶ Jugar (Enter)</button>
   <button class="bigbtn alt" id="btnFullMenu">⛶ Pantalla completa</button>
-  <p style="font-size:12px;opacity:.7">v5 · Xbox movible y robable: él se lo lleva a su cuarto, tú desconéctalo en 3 s, escóndelo o rómpelo con el martillo · Taller nuevo con switch de luz, pinzas para cortar 3 cables y generador que él repara buscando herramientas · Diálogos nuevos para todo</p>
+  <p style="font-size:12px;opacity:.7">v6 · Rómpelo conectado y la tele da interferencia con ruido fuertísimo y viene corriendo · Si le rompes la tele de su cuarto juega en su celular con cable HDMI a USB-C y siempre guarda cable y celular en su bolsa · Avéntale por detrás de lejos y no sabe quién fue · Texturas de pisos y paredes ya sin empalmes parpadeantes</p>
  </div>
 </div>
 
@@ -200,7 +200,7 @@ details.ctrls summary{cursor:pointer;font-weight:900;color:#fff}
 
 <script>
 "use strict";
-/* ============ LA CASA DEL XBOX v5 — motor WebGL ligero propio ============ */
+/* ============ LA CASA DEL XBOX v6 — motor WebGL ligero propio ============ */
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t;
 const dist2=(x1,z1,x2,z2)=>{const dx=x2-x1,dz=z2-z1;return Math.hypot(dx,dz)};
@@ -240,7 +240,7 @@ const FS_PREC=(gl.getShaderPrecisionFormat&&gl.getShaderPrecisionFormat(gl.FRAGM
 const FS=`precision ${FS_PREC} float;
 varying vec3 vW;varying vec3 vN;varying vec3 vC;varying vec2 vME;varying vec3 vL;
 uniform vec3 uCam;uniform vec3 uColor;uniform float uMat;uniform float uEmis;uniform float uAlpha;
-uniform float uTime;uniform float uScreen;uniform vec3 uTVCol;uniform float uTVOn;uniform float uBroken;uniform float uLedOn;
+uniform float uTime;uniform float uScreen;uniform vec3 uTVCol;uniform float uTVOn;uniform float uBroken;uniform float uLedOn;uniform float uGlitch;
 uniform float uFlash;uniform vec3 uFlashDir;uniform vec3 uTVPos;uniform vec3 uLedPos;
 float hash(vec2 p){p=fract(p*vec2(0.1031,0.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
 float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);
@@ -263,6 +263,7 @@ void main(){
  else if(mat>8.5&&mat<9.5){base*=0.9+0.15*noise(uv*22.0);}                       /* papel */
  /* --- luz ambiental nocturna --- */
  vec3 col=base*vec3(0.10,0.13,0.21);
+ col+=base*vec3(0.05,0.055,0.07)*max(-N.y,0.0); /* rebote: losas por debajo no se ven negras */
  /* --- FUENTE 1: luna por ventanas --- */
  vec3 moonDir=normalize(vec3(0.35,0.62,0.55));
  float md=max(dot(N,moonDir),0.0);
@@ -296,9 +297,20 @@ void main(){
    col+=base*vec3(1.0,0.94,0.84)*max(dot(N,dirF),0.0)*att;
    col+=base*vec3(1.0,0.94,0.84)*0.16/(1.0+0.8*dF*dF); /* rebote cercano */
  }
- /* pantalla TV animada / rota */
+ /* pantalla TV animada / rota / interferencia por Xbox roto conectado */
  if(mat>5.5&&mat<6.5){
-   if(uBroken>0.5){
+   if(uGlitch>0.5&&uBroken<0.5){
+     vec2 uv=vec2(vL.z+0.5,vL.y+0.5);
+     float roll=fract(uv.y+uTime*0.85);
+     float bar=smoothstep(0.0,0.16,roll)*smoothstep(0.34,0.16,roll);
+     float st=hash(floor(vec2(uv.x*160.0,uv.y*120.0+floor(uTime*28.0)*37.0)));
+     float st2=hash(floor(vec2(uv.x*48.0+floor(uTime*17.0)*13.0,uv.y*36.0)));
+     vec3 gcol=vec3(st*0.85,st2*0.8,abs(st-st2)*1.1);
+     gcol+=vec3(0.25,0.05,0.35)*step(0.72,fract(uv.y*9.0+uTime*2.2));
+     gcol=mix(gcol,vec3(0.75,0.85,1.0),bar*0.75);
+     if(fract(uTime*7.0)>0.82)gcol*=0.25;
+     col=gcol*2.1;
+   }else if(uBroken>0.5){
      vec2 uv=vec2(vL.z+0.5,vL.y+0.5);
      vec2 dd=uv-vec2(0.62,0.58); dd.x*=1.7;
      float r=length(dd); float ang=atan(dd.y,dd.x);
@@ -332,7 +344,7 @@ const prog=gl.createProgram();
 gl.attachShader(prog,shader(gl.VERTEX_SHADER,VS));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,FS));
 gl.linkProgram(prog);gl.useProgram(prog);
 const A={p:gl.getAttribLocation(prog,"p"),n:gl.getAttribLocation(prog,"n"),c:gl.getAttribLocation(prog,"c"),me:gl.getAttribLocation(prog,"me")};
-const U={};["uMVP","uModel","uCam","uColor","uMat","uEmis","uAlpha","uTime","uScreen","uTVCol","uTVOn","uBroken","uLedOn","uFlash","uFlashDir","uTVPos","uLedPos"]
+const U={};["uMVP","uModel","uCam","uColor","uMat","uEmis","uAlpha","uTime","uScreen","uTVCol","uTVOn","uBroken","uLedOn","uGlitch","uFlash","uFlashDir","uTVPos","uLedPos"]
  .forEach(k=>U[k]=gl.getUniformLocation(prog,k));
 gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);
 
@@ -523,13 +535,13 @@ function curtains(axis,fixed,center,y1,y2,w,col){
 function doorFrame(axis,fixed,center,yBase){
  const col=0x6b4a2f,w=0.9,h=2.1;
  if(axis==="x"){
-  sBox(center-w/2-0.025,yBase+h/2,fixed,0.05,h,0.16,col,MAT.wood);
-  sBox(center+w/2+0.025,yBase+h/2,fixed,0.05,h,0.16,col,MAT.wood);
-  sBox(center,yBase+h+0.025,fixed,w+0.1,0.05,0.16,col,MAT.wood);
+  sBox(center-w/2-0.037,yBase+h/2,fixed,0.05,h,0.2,col,MAT.wood);
+  sBox(center+w/2+0.037,yBase+h/2,fixed,0.05,h,0.2,col,MAT.wood);
+  sBox(center,yBase+h+0.037,fixed,w+0.12,0.05,0.2,col,MAT.wood);
  }else{
-  sBox(fixed,yBase+h/2,center-w/2-0.025,0.16,h,0.05,col,MAT.wood);
-  sBox(fixed,yBase+h/2,center+w/2+0.025,0.16,h,0.05,col,MAT.wood);
-  sBox(fixed,yBase+h+0.025,center,0.16,0.05,w+0.1,col,MAT.wood);
+  sBox(fixed,yBase+h/2,center-w/2-0.037,0.2,h,0.05,col,MAT.wood);
+  sBox(fixed,yBase+h/2,center+w/2+0.037,0.2,h,0.05,col,MAT.wood);
+  sBox(fixed,yBase+h+0.037,center,0.2,0.05,w+0.12,col,MAT.wood);
  }
 }
 
@@ -538,7 +550,6 @@ const WALL_EXT=0x9a8f7d, WALL_INT=0xb8ab94, WALL_ACC=0x7d8aa0;
 (function buildHouse(){
  /* pisos y losas */
  sBox(6.5,-0.1,4.7,16.2,0.2,9.4,0x8a7a63,MAT.tile);                // cimentación PB (ala este + taller)
- sBox(13.15,-0.1,2.3,2.9,0.2,4.6,0x8a7a63,MAT.tile);
  sBox(3.775,2.8,4,7.55,0.2,8,0x9c8b72,MAT.plaster);                // entrepiso (hueco escalera der.)
  sBox(8.225,2.8,7.54,1.35,0.2,0.92,0x9c8b72,MAT.plaster); // descanso norte, sin duplicar
  sBox(-0.8,2.8,7.44,1.6,0.2,3.92,0x9c8b72,MAT.plaster);            // descanso escalera izq. + galería oeste
@@ -548,26 +559,26 @@ const WALL_EXT=0x9a8f7d, WALL_INT=0xb8ab94, WALL_ACC=0x7d8aa0;
  sBox(5.05,5.725,4.7,13.6,0.25,9.7,0x4a4038,MAT.plaster);          // azotea sellada
  sBox(13.15,2.82,2.3,3.1,0.24,4.9,0x4a4038,MAT.plaster);           // techo del taller (una planta)
  /* acabados de piso PB */
- sBox(2.8,0.006,2.4,5.2,0.012,4.4,0xa08b6d,MAT.wood);
- sBox(7.1,0.006,2.4,3.4,0.012,4.4,0x9b968c,MAT.tile);
- sBox(2.76,0.006,6.27,5.16,0.012,3.1,0xb0a894,MAT.tile);
- sBox(6.28,0.006,6.86,1.64,0.012,1.92,0x8fa3ad,MAT.tile);
- sBox(6.45,0.006,5.22,2.1,0.012,1.24,0x9b968c,MAT.tile);
+ sBox(2.8,0.015,2.4,5.2,0.03,4.4,0xa08b6d,MAT.wood);
+ sBox(7.1,0.015,2.4,3.4,0.03,4.4,0x9b968c,MAT.tile);
+ sBox(2.76,0.015,6.27,5.16,0.03,3.1,0xb0a894,MAT.tile);
+ sBox(6.28,0.015,6.86,1.64,0.03,1.92,0x8fa3ad,MAT.tile);
+ sBox(6.45,0.015,5.22,2.1,0.03,1.24,0x9b968c,MAT.tile);
  /* acabados PA */
- sBox(2.64,2.906,2.29,4.92,0.012,4.22,0xa8906f,MAT.wood);
- sBox(6.32,2.906,2.14,2.21,0.012,3.92,0x97866c,MAT.wood);
- sBox(6.32,2.906,5.99,2.44,0.012,3.66,0xa08b6d,MAT.wood); // sin encimar el acabado de recámara
- sBox(8.18,2.906,7.45,1.27,0.012,0.74,0xa08b6d,MAT.wood);
- sBox(3.24,2.906,6.2,2.48,0.012,3.24,0x93a8b5,MAT.tile);
- sBox(1.03,2.906,6.2,1.7,0.012,3.24,0xa9a294,MAT.tile);
- sBox(-0.8,0.006,4.7,1.6,0.012,9.4,0x9b968c,MAT.tile);              // ala oeste PB
- sBox(4.5,0.006,8.7,9,0.012,1.4,0xa08b6d,MAT.wood);                 // galería norte PB
- sBox(-0.8,2.906,7.44,1.6,0.012,3.92,0xa8906f,MAT.wood);            // descanso izq. PA
- sBox(4.5,2.906,8.7,9,0.012,1.4,0xa8906f,MAT.wood);                 // galería norte PA
- sBox(10.3,0.006,3.955,2.62,0.012,7.73,0xa08b6d,MAT.wood);         // oficina PB
- sBox(13.15,0.006,2.3,2.9,0.012,4.6,0x8f8a80,MAT.tile);            // piso taller
- sBox(10.26,2.906,3.955,2.7,0.012,7.73,0xa8906f,MAT.wood);        // visitas PA (sin tapar hueco escalera)
- sBox(8.2,2.906,1.3,1.42,0.012,2.6,0xa8906f,MAT.wood);            // descanso sur PA
+ sBox(2.64,2.915,2.29,4.92,0.03,4.22,0xa8906f,MAT.wood);
+ sBox(6.32,2.915,2.14,2.21,0.03,3.92,0x97866c,MAT.wood);
+ sBox(6.32,2.915,5.99,2.44,0.03,3.66,0xa08b6d,MAT.wood); // sin encimar el acabado de recámara
+ sBox(8.18,2.915,7.45,1.27,0.03,0.74,0xa08b6d,MAT.wood);
+ sBox(3.24,2.915,6.2,2.48,0.03,3.24,0x93a8b5,MAT.tile);
+ sBox(1.03,2.915,6.2,1.7,0.03,3.24,0xa9a294,MAT.tile);
+ sBox(-0.8,0.015,4.7,1.6,0.03,9.4,0x9b968c,MAT.tile);              // ala oeste PB
+ sBox(4.5,0.015,8.7,9,0.03,1.4,0xa08b6d,MAT.wood);                 // galería norte PB
+ sBox(-0.8,2.915,7.44,1.6,0.03,3.92,0xa8906f,MAT.wood);            // descanso izq. PA
+ sBox(4.5,2.915,8.7,9,0.03,1.4,0xa8906f,MAT.wood);                 // galería norte PA
+ sBox(10.3,0.015,3.955,2.62,0.03,7.73,0xa08b6d,MAT.wood);         // oficina PB
+ sBox(13.15,0.015,2.3,2.9,0.03,4.6,0x8f8a80,MAT.tile);            // piso taller
+ sBox(10.26,2.915,3.955,2.7,0.03,7.73,0xa8906f,MAT.wood);        // visitas PA (sin tapar hueco escalera)
+ sBox(8.2,2.915,1.3,1.42,0.03,2.6,0xa8906f,MAT.wood);            // descanso sur PA
  /* paredes exteriores (0.18) con ventanas */
  wall("x",0.09,-1.6,11.7,0,5.6,0.18,WALL_EXT,[
   {a:-1.25,b:-0.45,y1:1.0,y2:2.1},
@@ -685,7 +696,7 @@ const WALL_EXT=0x9a8f7d, WALL_INT=0xb8ab94, WALL_ACC=0x7d8aa0;
  sBox(3.45,0.5,1.95,0.62,0.14,0.78,0x4d5c80,MAT.fabric);sBox(3.45,0.5,2.85,0.62,0.14,0.78,0x4d5c80,MAT.fabric);
  addSurf(3.14,1.56,3.76,2.34,0.57);addSurf(3.14,2.46,3.76,3.24,0.57);
  furn(2.2,0.21,2.4,0.7,0.42,1.0,0x5d422a,MAT.wood);                     // mesita centro
- sBox(2.2,0.008,2.4,2.6,0.016,2.0,0x5e2f3a,MAT.rug);                    // alfombra
+ sBox(2.2,0.04,2.4,2.6,0.02,2.0,0x5e2f3a,MAT.rug);                    // alfombra
  furn(0.8,0.39,4.32,0.9,0.78,0.4,0x5d422a,MAT.wood);                    // repisa norte sala
  furn(4.62,0.85,0.55,0.3,1.7,0.3,0x2c2c30,MAT.metal);                   // lámpara pie apagada
  S.cyl(4.62,1.62,0.55,0.17,0.26,0xd8cdb4,MAT.fabric,0,"y",12);
@@ -823,13 +834,13 @@ const WALL_EXT=0x9a8f7d, WALL_INT=0xb8ab94, WALL_ACC=0x7d8aa0;
  S.sphere(8.5,1.15,8.85,0.34,0x2e6e3e,MAT.fabric);
  furn(-0.55,0.45,9.02,0.5,0.9,0.5,0x3a5a44,MAT.fabric);
  S.sphere(-0.55,1.15,9.02,0.34,0x2e6e3e,MAT.fabric);
- sBox(4.4,0.008,8.7,3.2,0.016,1.0,0x3a4a6e,MAT.rug);                     // alfombra galería PB
+ sBox(4.4,0.04,8.7,3.2,0.02,1.0,0x3a4a6e,MAT.rug);                     // alfombra galería PB
  sBox(5.55,1.7,7.84,1.1,0.75,0.04,0x7a4a2a,MAT.wood);sBox(5.55,1.7,7.81,0.98,0.63,0.02,0x4a3a5e,MAT.flat,0.08); // cuadro entre puertas
  furn(6.6,3.3,9.08,1.1,0.8,0.3,0x5d422a,MAT.wood);                       // consola galería PA
  furn(1.7,3.14,9.08,1.5,0.48,0.32,0x6e4450,MAT.fabric);                  // banca galería PA
  furn(8.5,3.35,8.85,0.5,0.9,0.5,0x3a5a44,MAT.fabric);
  S.sphere(8.5,4.05,8.85,0.34,0x2e6e3e,MAT.fabric);
- sBox(4.4,2.908,8.7,3.2,0.016,1.0,0x5e2f3a,MAT.rug);                     // alfombra galería PA
+ sBox(4.4,2.94,8.7,3.2,0.02,1.0,0x5e2f3a,MAT.rug);                     // alfombra galería PA
  sBox(6.6,4.6,7.84,0.9,0.7,0.04,0x7a4a2a,MAT.wood);sBox(6.6,4.6,7.81,0.78,0.58,0.02,0x2e5a4a,MAT.flat,0.08);
  /* ===== OFICINA / ESTUDIO PB (ala este, una puerta) ===== */
  furn(11.05,0.4,2.7,0.9,0.8,1.8,0x5d422a,MAT.wood);                      // escritorio
@@ -844,7 +855,7 @@ const WALL_EXT=0x9a8f7d, WALL_INT=0xb8ab94, WALL_ACC=0x7d8aa0;
   sBox(11.05,0.72+i*0.55,5.45,0.3,0.32,0.06,0x3a6e4a,MAT.paper);}
  furn(9.45,0.24,6.9,0.85,0.48,1.7,0x44506e,MAT.fabric);                  // sofá oficina
  furn(10.55,0.21,6.9,0.65,0.42,0.95,0x5d422a,MAT.wood);                  // mesita
- sBox(10.3,0.008,4.6,1.9,0.016,2.6,0x3a4a6e,MAT.rug);
+ sBox(10.3,0.04,4.6,1.9,0.02,2.6,0x3a4a6e,MAT.rug);
  furn(9.35,0.45,0.62,0.45,0.9,0.45,0x3a5a44,MAT.fabric);S.sphere(9.35,1.15,0.62,0.32,0x2e6e3e,MAT.fabric);
  sBox(10.35,1.75,7.82,1.05,0.72,0.04,0x7a4a2a,MAT.wood);sBox(10.35,1.75,7.79,0.92,0.6,0.02,0x2e4a6b,MAT.flat,0.08);
  /* ===== CUARTO DE VISITAS PA (ala este, una puerta desde bodega) ===== */
@@ -855,10 +866,10 @@ const WALL_EXT=0x9a8f7d, WALL_INT=0xb8ab94, WALL_ACC=0x7d8aa0;
  furn(11.15,3.33,4.35,0.75,0.86,1.25,0x6e4f30,MAT.wood);                 // cómoda
  furn(9.37,3.14,5.15,0.8,0.48,0.85,0x6e4450,MAT.fabric);                  // sillón visitas
  furn(10.6,3.11,5.15,0.6,0.42,0.7,0x5d422a,MAT.wood);
- sBox(10.3,2.908,4.15,1.9,0.016,2.4,0x5e2f3a,MAT.rug);
+ sBox(10.3,2.94,4.15,1.9,0.02,2.4,0x5e2f3a,MAT.rug);
  /* armario visitas (escondite) contra muro este */
  sBox(11.48,3.98,6.9,0.08,2.15,1.34,0x4a3420,MAT.wood);
- sBox(11.49,3.98,6.9,0.02,2.0,1.18,0x2e2013,MAT.wood);
+ sBox(11.43,3.98,6.9,0.03,2.0,1.18,0x2e2013,MAT.wood);
  sBox(11.25,3.98,6.2,0.66,2.15,0.08,0x6e4c2e,MAT.wood);
  sBox(11.25,3.98,7.6,0.66,2.15,0.08,0x6e4c2e,MAT.wood);
  sBox(11.25,5.01,6.9,0.72,0.1,1.4,0x7a5636,MAT.wood);
@@ -885,7 +896,7 @@ const WALL_EXT=0x9a8f7d, WALL_INT=0xb8ab94, WALL_ACC=0x7d8aa0;
  furn(12.05,0.3,3.95,0.55,0.6,0.55,0x7a6248,MAT.wood);                   // caja
  furn(12.05,0.85,3.95,0.45,0.5,0.45,0x8a6a4a,MAT.paper);
  furn(13.85,0.24,2.95,0.5,0.48,0.5,0x2e3440,MAT.fabric);                 // banco taller (fuera de ruta)
- sBox(13.0,0.008,2.3,2.2,0.016,2.6,0x3a3f47,MAT.rug);                    // tapete taller
+ sBox(13.0,0.04,2.3,2.2,0.02,2.6,0x3a3f47,MAT.rug);                    // tapete taller
  /* breaker/switch de luz en muro oeste del taller */
  sBox(11.72,1.55,3.8,0.1,0.62,0.44,0x3a3f47,MAT.metal);
  sBox(11.78,1.55,3.8,0.03,0.5,0.34,0x22262c,MAT.metal);
@@ -1315,6 +1326,16 @@ LINES.xbox_encontrado=["¡Ahí está mi Xbox, cabrón! ¿Quién lo dejó aquí?"
 LINES.generador_ok=["¡ARRANCÓ, CABRÓN! ¡Generador culero, te amo!","¡Luz, a huevo! Ahora sí, de vuelta a la partida.","Con generador y Xbox, que se chingue el apagón."];
 LINES.herramienta_encontrada=["¡Aquí estaba el martillo, cabrón!","Pinches pinzas, por fin aparecieron, a huevo.","Ya tengo herramienta, ahora sí a arreglar esta madre."];
 LINES.sin_herramientas=["Sin martillo ni pinzas no arreglo ni madres, cabrón.","Pinche noche: sin luz, sin herramientas y sin Xbox.","Me rindo tantito, pero esto no se queda así, eh."];
+LINES.interferencia=["¡¿QUÉ CHINGADOS ES ESE RUIDO, CABRÓN?! ¡MI XBOX!","¡NO MAMES, LA TELE ESTÁ TODA INTERFERIDA, A LA VERGA!","¡Ese pinche ruido me va a reventar los oídos, cabrón!","¡ALGUIEN ME DESMADRÓ EL XBOX CONECTADO, PINCHE ANIMAL!"];
+LINES.interferencia_corriendo=["¡VOY, CABRÓN, VOY! ¡QUÉ LE HICIERON A MI XBOX?!","¡AHORITA LLEGO, PINCHE RUIDO DE MIERDA!","¡NO TOQUEN MI XBOX, HIJOS DE SU MADRE, YA VOY!"];
+LINES.xbox_glitch=["¿Qué fue eso, güey? La imagen se cortó tantito...","Pinche señal, no me asustes, cabrón.","¿Eh? ¿Por qué parpadeó la tele, no mames?"];
+LINES.sacar_celular=["Ni modo, cabrón: celular y cable HDMI a USB-C, a huevo.","Tele rota, pero mi celular me salva la partida, pendejo.","Órale, cablecito, conéctate al Xbox y a jugar en chiquito.","Nadie me quita el vicio, ni rompiéndome la tele, cabrones."];
+LINES.jugar_celular=["En el celular se ve chiquito, pero se juega, a huevo.","Pinche pantallita, pero mi Xbox manda, cabrón.","Así, pegado al celular como morro, ni modo.","Que se chinguen, yo sigo en la partida aunque sea en miniatura."];
+LINES.guardar_celular=["Guardo mi cable y mi celular en la bolsa, como debe ser.","Cable a la bolsa, celular a la bolsa, nada tirado, cabrón.","Mi celular no se queda tirado, es mi tesoro de emergencia.","Ya, todo guardado. Ahora sí, a lo que sigue."];
+LINES.celular_bateria=["Sin luz, pero mi celular trae batería, a huevo.","El apagón no me gana, pinche celular aguantador.","Batería, no te me acabes ahorita, cabrón, por favor."];
+LINES.celular_sin_bateria=["¡Se acabó la pinche batería, no mames!","Celular muerto, Xbox sin tele... pinche noche culera.","Ni el celular me salvó, chingada madre."];
+LINES.confundido_detras=["¡AY, CABRÓN! ¿Quién fue? ¿De dónde salió eso?","¿Qué chingados? ¿Quién me aventó eso, güey?","¡No vi a nadie! ¿Fue un fantasma o qué vergas?","¿De dónde salió ese madrazo? ¡Sal, pinche cobarde!"];
+LINES.tele_rota_sin_saber=["¡MI TELE! ¿Quién chingados le aventó eso?!","No mames, la tele rota y ni vi quién fue, cabrón.","¿De dónde salió ese objeto? ¡Nadie se mueve, putos!","Pinche tele desmadrada y el culpable ni se ve, a la verga."];
 const voiceCache=new Map(); let speakingUntil=0,speakingPrio=0,speakStart=0,mouthLevel=0,currentVoiceSrc=null,voicePlayingUntil=0,pendingLine=null;
 function stopVoice(){if(currentVoiceSrc){try{currentVoiceSrc.stop()}catch(e){}currentVoiceSrc=null}
  speakingUntil=0;speakingPrio=0;voicePlayingUntil=0;pendingLine=null;const el=$("subtitle");if(el)el.style.display="none";clearTimeout(speak._t)}
@@ -1408,17 +1429,22 @@ const SPOTS={
  cuarto:{id:"cuarto",label:"su cuarto",seat:{x:3.95,z:2.65,y:2.9,yaw:Math.PI/2},stand:{x:3.3,z:2.65,y:2.9},
   front:{x:4.3,z:3.48,y:2.9},tv:{x:4.98,y:3.82,z:2.65},xbox:{x:4.82,y:3.475,z:2.28,yaw:0},screenX:4.94}};
 const XBOX={state:"sala",spot:"sala",x:0.44,y:0.585,z:1.72,yaw:0,damage:0,broken:false,smokeUntil:-9};
+/* v6: interferencia, celular HDMI-USB-C, sigilo */
+const PHONE={state:"bolsa",t:0,battery:100,play:false}; // bolsa|sacando|jugando|guardando
+let glitchSpot=null,glitchUntil=-9,glitchSfxT=0,stealthHits=[];
 const PWR={breakerOn:true,cablesCut:0,gen:"roto",genDamage:0,genTimer:0,genSmokeUntil:-9,sparkUntil:-9,sparkPos:null,genCooldown:0};
 function powerOn(){return (PWR.breakerOn&&PWR.cablesCut<3)||PWR.gen==="ok"}
 function tvBrokenAt(spot){return spot==="cuarto"?G.tv2Broken:G.tvBroken}
 function xboxAtSpot(spot){return XBOX.state===spot&&XBOX.spot===spot}
-function canPlayAt(spot){return xboxAtSpot(spot)&&!XBOX.broken&&!tvBrokenAt(spot)&&powerOn()}
+function phoneCanPlay(){return xboxAtSpot("cuarto")&&!XBOX.broken&&(powerOn()||PHONE.battery>1)}
+function canPlayAt(spot){if(spot==="cuarto"&&tvBrokenAt("cuarto"))return phoneCanPlay();
+ return xboxAtSpot(spot)&&!XBOX.broken&&!tvBrokenAt(spot)&&powerOn()}
 function playSpotReady(){return canPlayAt("sala")?"sala":canPlayAt("cuarto")?"cuarto":null}
 const G={
  started:false,paused:false,caught:false,time:0,
  patience:100,lastProvoke:-99,tvOn:true,xboxOn:true,tvBroken:false,tv2Broken:false,tvSparkUntil:-9,tv2SparkUntil:-9,playSpot:"sala",moveTimer:55,
  flash:false,quality:"medio",sens:1,
- radioOn:false,radioSince:-99,waterOn:false,sofaShakeUntil:-9,cd:{}
+ radioOn:false,radioSince:-99,waterOn:false,sofaShakeUntil:-9,cd:{},phonePlay:false
 };
 const player={x:7.4,y:0,z:1.1,yaw:-Math.PI/2+0.35,pitch:0,vy:0,crouch:false,runToggle:false,
  stamina:100,stamWait:0,held:null,heldXbox:false,bob:0,stepAcc:0,eyeH:1.62};
@@ -1428,13 +1454,22 @@ const npc={isNPC:true,x:SEAT.x,y:0,z:SEAT.z,yaw:-Math.PI/2,state:"JUGANDO_XBOX",
  stuckT:0,lastX:SEAT.x,lastZ:SEAT.z,seePlayer:false,repathT:0,gestureT:0,sitBlend:1,reactT:rnd(6,12),reactKind:0,
  activity:null,actIdx:0,actPhase:"go",actT:0,actDur:18,sawHide:false,furyFrom:null,furyTo:null,task:null,carry:null};
 let chargeStart=0,charging=false;
-function provoke(amount,cat,prio){
+function provoke(amount,cat,prio,opts){
  const before=G.patience;
  G.patience=clamp(G.patience-amount,0,100);
+ if(opts&&opts.floor52)G.patience=Math.max(G.patience,52);
  G.lastProvoke=G.time;
  if(cat)speak(cat,prio||3);
- if(before>=50&&G.patience<50)triggerFury();
+ if(!(opts&&opts.noFury)&&before>=50&&G.patience<50)triggerFury();
  updatePatienceHUD();
+}
+/* v6 sigilo: aventón por detrás, de lejos y sin que te vea = no sabe quién fue */
+function throwUnseen(p){return !!(p&&p.throwOrigin&&p.throwOrigin.unseen)}
+function stealthToast(){controlToast("🤫 No te vio: no sabe quién lo aventó")}
+function confusedInvestigate(x,y,z,cat,then){
+ if(npc.state==="PERSIGUIENDO"&&npc.seePlayer)return;
+ if(cat)speak(cat,4);
+ startTask("confused",{x,y,z,phase:"go",then:then||null});
 }
 const ACTIVITIES=[
  {id:"sofa",label:"Mirando la tele rota…",x:STAND.x,z:STAND.z,y:0,yaw:-Math.PI/2,pose:"sit",line:"act_sofa"},
@@ -1447,6 +1482,7 @@ function npcPose(){
  return npc.sitBlend>0.5?"sit":"stand";
 }
 function pickActivity(forceId){
+ if(phoneOut()||G.phonePlay){packPhoneThen(()=>pickActivity(forceId));return}
  if(npc.activity&&npc.activity.pose==="lie"&&npc.actPhase==="do"){npc.x=2.6;npc.z=2.2;npc.y=2.9}
  let idx;
  if(forceId){idx=ACTIVITIES.findIndex(a=>a.id===forceId);if(idx<0)idx=0;npc.actIdx=idx+1}
@@ -1467,6 +1503,7 @@ function calmTransition(){
  updatePatienceHUD();
 }
 function triggerFury(){
+ if(phoneOut()||G.phonePlay){packPhoneThen(()=>triggerFury());return}
  const gaming=npc.state==="JUGANDO_XBOX"||npc.state==="MOLESTIA_ADVERTENCIA";
  const pose=npcPose();
  npc.task=null;
@@ -1481,13 +1518,28 @@ function triggerFury(){
   npc.state="PERSIGUIENDO";npc.stateT=0;npc.path=[];speak("burst",5);
  }
 }
-function breakTV(which){
+function breakTV(which,opts){
  which=which||"sala";
  if(tvBrokenAt(which))return false;
  if(which==="cuarto"){G.tv2Broken=true;G.tv2SparkUntil=G.time+0.8}
  else{G.tvBroken=true;G.tvSparkUntil=G.time+0.8}
  if(G.playSpot===which)G.tvOn=false;
- sfxGlass();const tv=SPOTS[which].tv;noiseEvent(tv.x,tv.y,tv.z,14,true);
+ sfxGlass();const tv=SPOTS[which].tv;
+ if(opts&&opts.unseen){
+  /* rota de lejos por detrás: reacciona a la tele, pero no sabe quién fue */
+  stealthToast();
+  G.patience=clamp(G.patience-24,52,100);G.lastProvoke=G.time;
+  speak("tele_rota_sin_saber",5);
+  const gaming=(npc.state==="JUGANDO_XBOX"||npc.state==="MOLESTIA_ADVERTENCIA")&&G.playSpot===which;
+  if(gaming){
+   npc.furyFrom={x:npc.x,z:npc.z,y:npc.y};
+   const st=SPOTS[which].stand;npc.furyTo={x:st.x,z:st.z,y:st.y};
+   npc.state="LEVANTANDOSE_FURIOSO";npc.stateT=0;npc.afterFury="confusedTv:"+which;
+  }else confusedInvestigate(tv.x,tv.y,tv.z,null,"resolve");
+  updatePatienceHUD();updateSysHud();
+  return true;
+ }
+ noiseEvent(tv.x,tv.y,tv.z,14,true);
  G.patience=Math.min(G.patience,15);G.lastProvoke=G.time;
  speak("tvbroken",5);triggerFury();updatePatienceHUD();updateSysHud();
  return true;
@@ -1510,10 +1562,13 @@ function canSeePlayer(){
  if(npc.sitBlend>=0.5&&Math.abs(angDiff(angTo,npc.yaw))>1.35)return false;
  return losClear(h.x,h.y,h.z,e.x,e.y-0.35,e.z);
 }
-function noiseEvent(x,y,z,radius,fromThrow){
+function noiseEvent(x,y,z,radius,fromThrow,opts){
  const d=Math.hypot(x-npc.x,z-npc.z)+Math.abs(y-npc.y)*1.6;
  const heard=d<radius;
  if(!heard)return;
+ if(opts&&opts.unseen&&npc.state!=="PERSIGUIENDO"){
+  confusedInvestigate(x,y,z,"confundido_detras",null);return;
+ }
  if(npc.sitBlend>0.5){
   if(d<3.5&&fromThrow)provoke(clamp(4+radius*0.45,6,12),"warn",3);
   else if(radius>=9&&d>=3.5&&G.patience>=50){
@@ -1540,6 +1595,8 @@ function updateSysHud(){
  let t=(powerOn()?"⚡ Luz: sí":"⚡ Luz: NO")+" · 🎮 Xbox: "+xb;
  if(PWR.cablesCut>0)t+="\n🔌 Cables cortados: "+PWR.cablesCut+"/3";
  if(PWR.gen==="ok")t+="\n🔋 Generador: encendido";
+ if(G.phonePlay)t+="\n📱 Jugando en su celular"+(powerOn()?"":" (batería "+Math.ceil(PHONE.battery)+"%)");
+ if(glitchActive())t+="\n📺 ¡Interferencia en la tele!";
  if(npc.task&&npc.task.kind==="generator"&&PWR.genTimer>0)
   t+="\n⏱️ Generador: "+Math.ceil(PWR.genTimer)+" s";
  el.innerText=t;
@@ -1550,6 +1607,66 @@ function sfxHammer(){playTone(180,0.16,0.35,"triangle",70);playNoise(0.1,2600,0.
 function sparkAt(x,y,z,big){
  PWR.sparkUntil=G.time+(big?1.1:0.7);PWR.sparkPos={x,y,z};sfxSpark();
 }
+/* ---------- v6: celular HDMI-USB-C e interferencia ---------- */
+function phoneOut(){return PHONE.state==="jugando"||PHONE.state==="sacando"}
+function packPhoneThen(next){
+ /* SIEMPRE guarda cable y celular en su bolsa antes de cualquier otra cosa */
+ if(!phoneOut()&&!G.phonePlay){if(next)next();return}
+ if(npc.state==="GUARDANDO_CELULAR"){npc.packNext=next;return}
+ PHONE.state="guardando";PHONE.t=0;
+ npc.packNext=next||null;
+ npc.state="GUARDANDO_CELULAR";npc.stateT=0;npc.path=[];npc.gestureT=1.2;
+ speak("guardar_celular",3);updatePatienceHUD();updateSysHud();
+}
+function startPhonePlay(){
+ PHONE.state="sacando";PHONE.t=0;G.phonePlay=false;
+ npc.state="SACANDO_CELULAR";npc.stateT=0;npc.gestureT=1.4;
+ speak("sacar_celular",4);updatePatienceHUD();updateSysHud();
+}
+function glitchActive(){return G.time<glitchUntil&&glitchSpot&&xboxAtSpot(glitchSpot)&&(XBOX.broken||XBOX.damage>0)}
+function startInterference(spot,unseen){
+ glitchSpot=spot;glitchUntil=G.time+16;glitchSfxT=0;
+ const gaming=(npc.state==="JUGANDO_XBOX"||npc.state==="MOLESTIA_ADVERTENCIA")&&G.playSpot===spot;
+ if(unseen)stealthToast();
+ speak("interferencia",5);
+ if(gaming){
+  glitchUntil=G.time+3.4;
+  G.patience=Math.min(G.patience,15);G.lastProvoke=G.time;
+  /* el caso JUGANDO detecta Xbox roto, se levanta y resuelve (guarda celular si aplica) */
+ }else{
+  G.patience=Math.min(G.patience,30);G.lastProvoke=G.time;
+  if(npc.state!=="PERSIGUIENDO"&&npc.state!=="LEVANTANDOSE_FURIOSO"&&!G.caught){
+   speak("interferencia_corriendo",4);
+   startTask("interference",{spot,phase:"go",unseen:!!unseen});
+  }
+ }
+ updatePatienceHUD();updateSysHud();
+}
+function briefGlitch(spot){
+ if(XBOX.broken)return;
+ glitchSpot=spot;glitchUntil=G.time+1.15;glitchSfxT=0;
+ const gaming=(npc.state==="JUGANDO_XBOX"||npc.state==="MOLESTIA_ADVERTENCIA")&&G.playSpot===spot;
+ if(gaming)speak("xbox_glitch",3);
+}
+function updateGlitch(dt){
+ if(!glitchActive())return;
+ /* si ya está junto a la tele o te atrapó, la apaga */
+ const sp=SPOTS[glitchSpot];
+ if(G.caught||dist2(npc.x,npc.z,sp.tv.x,sp.tv.z)<1.6&&Math.abs(npc.y-sp.tv.y)<1.8){
+  glitchUntil=0;G.xboxOn=false;updateSysHud();return;
+ }
+ glitchSfxT-=dt;
+ if(glitchSfxT<=0){
+  glitchSfxT=0.14;
+  const tv=SPOTS[glitchSpot].tv;
+  const d=Math.hypot(player.x-tv.x,player.z-tv.z)+Math.abs(player.y-tv.y)*1.4;
+  const att=clamp(2.6/(1+d*0.55),0.12,1);
+  /* ruido de señal interferida MUY fuerte cerca, audible en la casa */
+  playNoise(0.17,6800,0.55*att,"highpass");
+  playNoise(0.15,2400,0.34*att,"bandpass");
+  playTone(rnd(900,2600),0.12,0.16*att,"sawtooth",rnd(300,700));
+ }
+}
 function setXboxSpot(spot){
  const s=SPOTS[spot];XBOX.state=spot;XBOX.spot=spot;
  XBOX.x=s.xbox.x;XBOX.y=s.xbox.y;XBOX.z=s.xbox.z;XBOX.yaw=s.xbox.yaw;
@@ -1557,6 +1674,7 @@ function setXboxSpot(spot){
 }
 function npcTakeXbox(){XBOX.state="npc";npc.carry="xbox";updateSysHud()}
 function startTask(kind,data){
+ if(phoneOut()||G.phonePlay){packPhoneThen(()=>startTask(kind,data));return}
  npc.task=Object.assign({kind,phase:"go",t:0,i:0,points:null},data||{});
  npc.state="TAREA";npc.stateT=0;npc.path=[];npc.repathTarget=null;npc.lookT=0;
  updatePatienceHUD();updateSysHud();
@@ -1603,6 +1721,7 @@ function preferredSpot(){
  return"sala";
 }
 function goPlay(spot){
+ if((phoneOut()||G.phonePlay)&&spot!=="cuarto"){packPhoneThen(()=>goPlay(spot));return}
  G.playSpot=spot;G.tvOn=true;G.xboxOn=true;
  npc.task=null;npc.state="REGRESANDO_AL_XBOX";npc.stateT=0;npc.path=[];npc.repathTarget=null;
  updatePatienceHUD();updateSysHud();
@@ -1625,6 +1744,7 @@ function resolvePlayProblem(reason){
   startTask("repairXbox",{phase:"goXbox"});updatePatienceHUD();return;
  }
  if(tvBrokenAt(XBOX.spot)){
+  if(XBOX.spot==="cuarto"&&phoneCanPlay()){goPlay("cuarto");return}
   const other=XBOX.spot==="sala"?"cuarto":"sala";
   if(!tvBrokenAt(other)){startTask("moveXbox",{dest:other,phase:"goFront"});return}
   startActivities();return;
@@ -1637,6 +1757,9 @@ function resolvePlayProblem(reason){
 }
 function onPowerLost(){
  updateSysHud();
+ if(G.phonePlay&&(npc.state==="JUGANDO_XBOX"||npc.state==="MOLESTIA_ADVERTENCIA")){
+  speak("celular_bateria",4);return; /* sigue jugando con batería */
+ }
  const gaming=npc.state==="JUGANDO_XBOX"||npc.state==="MOLESTIA_ADVERTENCIA";
  if(gaming){
   G.patience=clamp(G.patience-18,0,100);G.lastProvoke=G.time;
@@ -1661,7 +1784,7 @@ function investigate(x,y,z,cat){
 function updateTask(dt){
  const t=npc.task;if(!t){calmTransition();return}
  t.t+=dt;
- if(G.patience<50&&t.kind!=="findXbox"){npc.task=null;triggerFury();return}
+ if(G.patience<50&&!["findXbox","interference","confused"].includes(t.kind)){npc.task=null;triggerFury();return}
  const speed=npc.carry==="xbox"?2.15:2.35;
  switch(t.kind){
  case "moveXbox": {
@@ -1838,6 +1961,41 @@ function updateTask(dt){
   if(t.t>30){npc.task=null;calmTransition()}
   break;
  }
+ case "interference": {
+  const sp=SPOTS[t.spot];
+  if(t.phase==="go"){
+   if(taskGo(sp.front.x,sp.front.z,sp.front.y,3.6,dt)){t.phase="inspect";t.t=0}
+  }else{
+   faceTo(sp.tv.x,sp.tv.z,dt);npc.gestureT=0.5;
+   if(t.t>1.4){
+    glitchUntil=0;G.xboxOn=false;sfxClick();
+    speak("xbox_roto",5);
+    G.patience=Math.min(G.patience,15);G.lastProvoke=G.time;
+    npc.task=null;
+    const playerNear=dist2(player.x,player.z,npc.x,npc.z)<3.2&&Math.abs(player.y-npc.y)<1.6;
+    if(npc.seePlayer||playerNear||(player.held&&player.held.kind==="hammer"&&npc.seePlayer))triggerFury();
+    else startTask("repairXbox",{phase:"goXbox"});
+   }
+  }
+  if(t.t>40){glitchUntil=0;npc.task=null;calmTransition()}
+  break;
+ }
+ case "confused": {
+  if(t.phase==="go"){
+   if(taskGo(t.x,t.z,t.y,2.9,dt)){t.phase="look";t.t=0;
+    npc.yaw+=2.2; /* mira para el lado equivocado: no sabe de dónde salió */}
+  }else{
+   npc.yaw+=Math.sin(G.time*1.9)*dt*1.7;
+   if(t.t>2.8){
+    const then=t.then;npc.task=null;
+    if(then==="resolve")resolvePlayProblem();
+    else if(G.patience>=52)calmTransition();
+    else{npc.state="BUSCANDO";npc.stateT=0;npc.lookT=0.5}
+   }
+  }
+  if(t.t>30){npc.task=null;calmTransition()}
+  break;
+ }
  default: npc.task=null;calmTransition();
  }
 }
@@ -1975,12 +2133,23 @@ function updateNPC(dt){
    const seat=SPOTS[G.playSpot].seat;
    npc.x=lerp(npc.x,seat.x,dt*4);npc.z=lerp(npc.z,seat.z,dt*4);npc.y=seat.y;
    npc.yaw+=angDiff(seat.yaw,npc.yaw)*dt*3;
-   if(!powerOn()){onPowerLost();break}
-   if(!xboxAtSpot(G.playSpot)||XBOX.broken||tvBrokenAt(G.playSpot)){
+   if(G.phonePlay&&G.playSpot==="cuarto"){
+    if(XBOX.broken){ /* interferencia también en el celular */
+     if(glitchSpot!=="cuarto"||G.time>=glitchUntil)startInterference("cuarto",false);
+     packPhoneThen(()=>{G.patience=Math.min(G.patience,15);resolvePlayProblem()});
+     break;
+    }
+    if(!powerOn()){
+     PHONE.battery-=dt*(100/180);
+     if(PHONE.battery<=0){PHONE.battery=0;speak("celular_sin_bateria",4);
+      packPhoneThen(()=>resolvePlayProblem());break}
+    }else PHONE.battery=Math.min(100,PHONE.battery+dt*2);
+   }else if(!powerOn()){onPowerLost();break}
+   if(!xboxAtSpot(G.playSpot)||XBOX.broken||(tvBrokenAt(G.playSpot)&&!G.phonePlay)){
     npc.furyFrom={x:npc.x,z:npc.z,y:npc.y};
     const st2=SPOTS[G.playSpot].stand;npc.furyTo={x:st2.x,z:st2.z,y:st2.y};
     npc.state="LEVANTANDOSE_FURIOSO";npc.stateT=0;npc.afterFury="resolve";
-    if(XBOX.broken&&xboxAtSpot(G.playSpot))speak("xbox_reconectado_roto",5);
+    if(XBOX.broken&&xboxAtSpot(G.playSpot))speak(glitchActive()?"interferencia":"xbox_reconectado_roto",5);
     else if(tvBrokenAt(G.playSpot))speak("tvbroken",5);
     else speak("xbox_desaparecido",5);
     break;
@@ -1989,7 +2158,7 @@ function updateNPC(dt){
    if(G.moveTimer<=0&&G.patience>=70){
     G.moveTimer=rnd(70,130);
     const other=G.playSpot==="sala"?"cuarto":"sala";
-    if(!tvBrokenAt(other)&&dist2(player.x,player.z,npc.x,npc.z)>2.2){
+    if((!tvBrokenAt(other)||other==="cuarto")&&dist2(player.x,player.z,npc.x,npc.z)>2.2){
      speak(other==="cuarto"?"xbox_mover_cuarto":"xbox_regresar_sala",3);
      npc.furyFrom={x:npc.x,z:npc.z,y:npc.y};
      const st3=SPOTS[G.playSpot].stand;npc.furyTo={x:st3.x,z:st3.z,y:st3.y};
@@ -2018,6 +2187,11 @@ function updateNPC(dt){
    if(t>=1){
     if(npc.afterFury==="power"){npc.afterFury=null;startTask("power",{phase:"goBreaker"})}
     else if(npc.afterFury==="resolve"){npc.afterFury=null;resolvePlayProblem()}
+    else if(npc.afterFury&&npc.afterFury.indexOf("confusedTv:")===0){
+     const spot=npc.afterFury.slice(11);npc.afterFury=null;
+     const tv=SPOTS[spot].tv;
+     confusedInvestigate(tv.x,tv.y,tv.z,null,"resolve");
+    }
     else if(npc.afterFury&&npc.afterFury.indexOf("move:")===0){
      const dest=npc.afterFury.slice(5);npc.afterFury=null;
      startTask("moveXbox",{dest,phase:"goFront"});
@@ -2102,11 +2276,41 @@ function updateNPC(dt){
    }
    break;
   }
+  case "SACANDO_CELULAR": {
+   const seat=SPOTS.cuarto.seat;
+   npc.x=lerp(npc.x,seat.x,dt*4);npc.z=lerp(npc.z,seat.z,dt*4);npc.y=seat.y;
+   npc.yaw+=angDiff(seat.yaw,npc.yaw)*dt*3;npc.gestureT=0.6;
+   PHONE.t+=dt;
+   if(PHONE.t>2.2){
+    PHONE.state="jugando";G.phonePlay=true;G.moveTimer=Math.max(G.moveTimer,150);G.playSpot="cuarto";
+    npc.state="JUGANDO_XBOX";npc.stateT=0;npc.idleLineT=rnd(8,16);
+    speak("jugar_celular",3);updatePatienceHUD();updateSysHud();
+   }
+   break;
+  }
+  case "GUARDANDO_CELULAR": {
+   npc.gestureT=0.6;PHONE.t+=dt;
+   if(PHONE.t>1.7){
+    PHONE.state="bolsa";G.phonePlay=false;
+    const next=npc.packNext;npc.packNext=null;
+    updateSysHud();
+    if(next)next();else calmTransition();
+   }
+   break;
+  }
   case "TAREA": { updateTask(dt); break; }
   case "REGRESANDO_AL_XBOX": {
    if(G.patience<50){triggerFury();break}
    const spot=SPOTS[G.playSpot];
    if(!canPlayAt(G.playSpot)){resolvePlayProblem();break}
+   if(G.playSpot==="cuarto"&&tvBrokenAt("cuarto")){
+    if(!npc.path.length)npcRepath(spot.stand.x,spot.stand.z,spot.stand.y);
+    if(npc.doorWait<=0&&npcGoTo(spot.stand.x,spot.stand.z,spot.stand.y,2.3,dt)){
+     npc.x=spot.seat.x;npc.z=spot.seat.z;npc.y=spot.seat.y;npc.yaw=spot.seat.yaw;
+     startPhonePlay();
+    }
+    break;
+   }
    if(!G.tvOn||!G.xboxOn){
     if(!npc.path.length)npcRepath(spot.front.x,spot.front.z,spot.front.y);
     if(npc.doorWait<=0&&npcGoTo(spot.front.x,spot.front.z,spot.front.y,2.3,dt)){
@@ -2346,16 +2550,44 @@ function updateProps(dt){
      const speed=Math.hypot(p.vx,p.vy,p.vz);
      p.x=plane+(spotId==="sala"?0.01:-0.01);p.vx=(spotId==="sala"?1:-1)*Math.abs(p.vx)*0.35;
      p.vz*=0.5;p.thrown=0;
-     if(!tvBrokenAt(spotId)&&p.mass>=0.35&&speed>=5&&p.mass*speed>=2.4)breakTV(spotId);
-     else if(!tvBrokenAt(spotId)){sfxImpact("vidrio",speed);provoke(10,"warn",3)}
+     if(!tvBrokenAt(spotId)&&p.mass>=0.35&&speed>=5&&p.mass*speed>=2.4)breakTV(spotId,{unseen:throwUnseen(p)});
+     else if(!tvBrokenAt(spotId)){sfxImpact("vidrio",speed);
+      if(throwUnseen(p)){stealthToast();provoke(5,"confundido_detras",4,{noFury:true,floor52:true});
+       confusedInvestigate(sp.tv.x,sp.tv.y,sp.tv.z,null,null)}
+      else provoke(10,"warn",3)}
      else sfxImpact("vidrio",speed);
     }
    }
   }
-  /* martillo aventado contra Xbox/generador también daña */
-  if(p.thrown>0&&p.kind==="hammer"){
-   if(Math.hypot(p.x-XBOX.x,p.y-XBOX.y,p.z-XBOX.z)<0.42){p.thrown=0;hammerHit("xbox")}
-   else if(Math.hypot(p.x-13.95,p.y-0.55,p.z-0.75)<0.65){p.thrown=0;hammerHit("generator")}
+  /* objeto aventado contra el Xbox (conectado o no): pesado y rápido lo daña ahí mismo */
+  if(p.thrown>0&&XBOX.state!=="npc"&&XBOX.state!=="player"&&
+     Math.hypot(p.x-XBOX.x,p.y-XBOX.y,p.z-XBOX.z)<0.42){
+   const speed=Math.hypot(p.vx,p.vy,p.vz);
+   if(p.kind==="hammer"){p.thrown=0;hammerHit("xbox")}
+   else if(p.mass>=0.35&&speed>=5&&p.mass*speed>=2.4){
+    p.thrown=0;p.vx*=-0.3;p.vz*=-0.3;
+    const connected=XBOX.state==="sala"||XBOX.state==="cuarto";
+    const spot=connected?XBOX.spot:null,unseen=throwUnseen(p);
+    XBOX.damage++;sfxImpact(p.matSound,speed);
+    noiseEvent(XBOX.x,XBOX.y,XBOX.z,10,true);
+    if(XBOX.damage>=3&&!XBOX.broken){
+     XBOX.broken=true;XBOX.smokeUntil=G.time+4;sparkAt(XBOX.x,XBOX.y+0.08,XBOX.z,true);
+     if(connected&&(powerOn()||G.phonePlay))startInterference(spot,unseen);
+     else{G.patience=Math.min(G.patience,12);speak("xbox_roto",5);triggerFury()}
+    }else{
+     if(connected&&powerOn())briefGlitch(spot);
+     if(unseen){stealthToast();provoke(7,"confundido_detras",4,{noFury:true,floor52:true})}
+     else provoke(14,"xbox_roto",4);
+    }
+    updateSysHud();updatePatienceHUD();
+   }else{
+    sfxImpact(p.matSound,speed);p.thrown=0;p.vx*=-0.3;p.vz*=-0.3;
+    if(throwUnseen(p)){stealthToast();provoke(4,"confundido_detras",4,{noFury:true,floor52:true})}
+    else provoke(8,"warn",3);
+   }
+  }
+  if(p.thrown>0&&p.kind==="hammer"&&Math.hypot(p.x-13.95,p.y-0.55,p.z-0.75)<0.65){
+   p.thrown=0;hammerHit("generator");
   }
   const tmp={x:p.x,y:p.y-p.sy/2,z:p.z,h:Math.max(p.sy,0.1)};
   const ox=p.x,oz=p.z;collideCircle(tmp,Math.max(0.07,p.r*0.75));
@@ -2376,8 +2608,18 @@ function updateProps(dt){
     if(headshot)dmg+=10;
     npc.hitT=headshot?0.85:0.55;npc.hitHead=headshot;npc.gestureT=0.8;
     sfxImpact(p.matSound,speed);
-    provoke(dmg,headshot?"headshot":"hit",headshot?5:4);
-    if(npc.sitBlend<0.5&&npc.state!=="PERSIGUIENDO"&&G.patience<50)triggerFury();
+    if(throwUnseen(p)){
+     /* por detrás y de lejos: no sabe quién fue ni de dónde salió */
+     stealthToast();
+     stealthHits=stealthHits.filter(t=>G.time-t<60);stealthHits.push(G.time);
+     provoke(dmg*0.5,"confundido_detras",5,{noFury:true,floor52:true});
+     const wrongA=npc.yaw+2.4;
+     confusedInvestigate(npc.x+Math.sin(wrongA)*2.2,npc.y,npc.z+Math.cos(wrongA)*2.2,null,
+      stealthHits.length>=3?"resolve":null);
+    }else{
+     provoke(dmg,headshot?"headshot":"hit",headshot?5:4);
+     if(npc.sitBlend<0.5&&npc.state!=="PERSIGUIENDO"&&G.patience<50)triggerFury();
+    }
     p.vx*=-0.25;p.vz*=-0.25;p.vy=Math.abs(p.vy)*0.2;p.thrown=0;
    }
   }
@@ -2387,7 +2629,7 @@ function updateProps(dt){
    const impact=Math.abs(p.vy);
    if(impact>1.1){
     sfxImpact(p.matSound,impact+Math.hypot(p.vx,p.vz)*0.5);
-    if(p.thrown>0)noiseEvent(p.x,p.y,p.z,p.noise,true);
+    if(p.thrown>0)noiseEvent(p.x,p.y,p.z,p.noise,true,{unseen:throwUnseen(p)});
     p.vy=p.shape==="sph"?impact*0.62:impact*0.28;
     p.vx*=0.62;p.vz*=0.62;p.spinV*=0.5;
     if(p.vy<0.7)p.vy=0;
@@ -2531,13 +2773,20 @@ function hammerHit(target){
  if(G.time<hammerCd)return;hammerCd=G.time+0.55;
  sfxHammer();npc.gestureT=Math.max(npc.gestureT,0.2);
  if(target==="xbox"){
+  const connected=XBOX.state==="sala"||XBOX.state==="cuarto";
+  const spot=connected?XBOX.spot:null;
   XBOX.damage++;
   noiseEvent(XBOX.x,XBOX.y,XBOX.z,9,true);
   if(XBOX.damage>=3&&!XBOX.broken){
    XBOX.broken=true;XBOX.smokeUntil=G.time+4;sparkAt(XBOX.x,XBOX.y+0.08,XBOX.z,true);
-   G.patience=Math.min(G.patience,12);G.lastProvoke=G.time;
-   speak("xbox_roto",5);triggerFury();
-  }else provoke(14,"xbox_roto",4);
+   if(connected&&powerOn()&&!tvBrokenAt(spot))startInterference(spot,false);
+   else if(connected&&G.phonePlay)startInterference(spot,false);
+   else{G.patience=Math.min(G.patience,12);G.lastProvoke=G.time;
+    speak("xbox_roto",5);triggerFury()}
+  }else{
+   if(connected&&powerOn())briefGlitch(spot);
+   provoke(14,"xbox_roto",4);
+  }
  }else if(target==="generator"){
   PWR.genDamage++;
   noiseEvent(13.95,0.7,0.75,7,true);
@@ -2749,6 +2998,14 @@ function dropProp(throwIt,charge){
  p.held=false;player.held=null;p.rest=false;
  const fx=Math.sin(player.yaw)*Math.cos(player.pitch),fy=Math.sin(player.pitch),fz=Math.cos(player.yaw)*Math.cos(player.pitch);
  if(throwIt){
+  const h=npcHeadPos(),e=playerEye();
+  const dNpc=Math.hypot(player.x-npc.x,player.z-npc.z)+Math.abs(player.y-npc.y)*1.4;
+  const angToPlayer=Math.atan2(player.x-npc.x,player.z-npc.z);
+  const behind=Math.abs(angDiff(angToPlayer,npc.yaw))>1.75;
+  const los=losClear(h.x,h.y,h.z,e.x,e.y-0.35,e.z);
+  const seen=npc.seePlayer||canSeePlayer();
+  p.throwOrigin={x:player.x,y:player.y,z:player.z,t:G.time,dist:dNpc,
+   unseen:!seen&&dNpc>=4&&(behind||!los)&&!player.flash};
   const power=lerp(8.5,16.5,charge||0)/Math.sqrt(Math.max(p.mass,0.35));
   p.vx=fx*power;p.vy=fy*power+1.6;p.vz=fz*power;
   p.thrown=2.5;p.spinV=rnd(-7,7);
@@ -2793,6 +3050,8 @@ function resetGame(){
  XBOX.damage=0;XBOX.broken=false;XBOX.smokeUntil=-9;setXboxSpot("sala");
  PWR.breakerOn=true;PWR.cablesCut=0;PWR.gen="roto";PWR.genDamage=0;PWR.genTimer=0;
  PWR.genSmokeUntil=-9;PWR.sparkUntil=-9;PWR.genCooldown=0;holdAction=null;
+ PHONE.state="bolsa";PHONE.t=0;PHONE.battery=100;PHONE.play=false;G.phonePlay=false;
+ glitchSpot=null;glitchUntil=-9;stealthHits=[];npc.packNext=null;
  if(WIRE.active)closeWireGame();
  G.radioOn=false;G.waterOn=false;G.sofaShakeUntil=-9;G.cd={};
  player.x=7.4;player.y=0;player.z=1.1;player.yaw=-Math.PI/2+0.35;player.pitch=0;player.vy=0;
@@ -2893,6 +3152,7 @@ function drawNPC(){
   else if(npc.state==="PERSIGUIENDO"&&dist2(npc.x,npc.z,player.x,player.z)<2.2){shoulderPitch=-1.35;elbowBend=-0.25}
   else{shoulderPitch=swing;elbowBend=-0.35-Math.abs(swing)*0.4}
   if(npc.carry==="xbox"&&sit<=0.5){shoulderPitch=-0.95;elbowBend=-0.55}
+  if(PHONE.state!=="bolsa"){shoulderPitch=-0.78;elbowBend=-1.05}
   if(npc.gestureT>0&&side>0&&sit<=0.5&&npc.carry!=="xbox"){shoulderPitch=-1.5+gesture;elbowBend=-0.3}
   if(npc.hitT>0&&side>0){shoulderPitch=-1.9;elbowBend=-0.9}
   let m=mMul(base,mTrans(side*0.29,0.56,0.02));m=mMul(m,mRotX(shoulderPitch));m=mMul(m,mRotZ(side*0.13));
@@ -2919,6 +3179,30 @@ function drawNPC(){
  if(npc.carry==="xbox"){
   part(unitBox,0,0.32,0.42,0.3,0.09,0.28,0xf2f2f0,MAT.flat,-0.25);
   part(unitCyl,0,0.385,0.42,0.11,0.02,0.11,0x0c0c0e,MAT.flat);
+ }
+ /* bolsa en la cadera: ahí guarda siempre cable y celular */
+ part(unitBox,0.3,0.02,0.02,0.13,0.22,0.2,0x4a3420,MAT.fabric,0,0,0.1);
+ if(PHONE.state!=="bolsa"){
+  /* celular en las manos + cable HDMI a USB-C hacia el Xbox de su cuarto */
+  const lift=PHONE.state==="sacando"?clamp(PHONE.t/2.2,0,1):
+             PHONE.state==="guardando"?1-clamp(PHONE.t/1.7,0,1):1;
+  const py=lerp(0.05,0.42,lift),pz=lerp(0.18,0.44,lift);
+  part(unitBox,0,py,pz,0.17,0.1,0.018,0x14161c,MAT.metal,-0.45);
+  /* pantalla chica: juego o interferencia según estado */
+  const phoneGlitch=glitchActive()&&glitchSpot==="cuarto";
+  gl.uniform1f(U.uScreen,PHONE.state==="jugando"&&!phoneGlitch?1:0);
+  gl.uniform1f(U.uGlitch,phoneGlitch?1:0);
+  gl.uniform1f(U.uBroken,0);
+  part(unitBox,0,py+0.012,pz-0.012,0.15,0.085,0.006,0xffffff,MAT.screen,-0.45);
+  gl.uniform1f(U.uScreen,0);gl.uniform1f(U.uGlitch,0);
+  if(lift>0.45){ /* cable del celular hacia el Xbox (segmentos) */
+   for(let i=0;i<4;i++){
+    const tt=i/3;
+    part(unitBox,lerp(0.08,0.55,tt),lerp(py-0.03,0.18,tt)-Math.sin(tt*Math.PI)*0.09,
+     lerp(pz,0.62,tt),0.016,0.016,0.16,0x1c1e24,MAT.flat,-0.5+tt*0.4,0,0.5);
+   }
+   part(unitBox,0.58,0.17,0.64,0.035,0.025,0.06,0x9aa0a8,MAT.metal,-0.2); // conector USB-C/HDMI
+  }
  }
 }
 function drawDoors(){
@@ -3013,7 +3297,7 @@ function render(){
  camPos=[player.x,player.y+player.eyeH+bobY,player.z];
  const shake=G.caught?Math.sin(G.time*40)*0.02:0;
  const view=mView(camPos[0],camPos[1],camPos[2],player.yaw+shake,player.pitch);
- VP=mMul(mPersp(1.25,w/h,0.06,80),view);
+ VP=mMul(mPersp(1.25,w/h,0.12,45),view);
  // color dinámico TV
  const t=G.time;
  tvColor=[0.45+0.35*Math.sin(t*2.7),0.55+0.3*Math.sin(t*3.9+2),0.95];
@@ -3021,7 +3305,9 @@ function render(){
  gl.uniform3f(U.uCam,camPos[0],camPos[1],camPos[2]);
  gl.uniform1f(U.uTime,t);
  const activeSpot=playSpotReady()||G.playSpot;
- const screenOn=G.tvOn&&G.xboxOn&&powerOn()&&xboxAtSpot(activeSpot)&&!XBOX.broken&&!tvBrokenAt(activeSpot);
+ const glitching=glitchActive();
+ const screenOn=(G.tvOn&&G.xboxOn&&powerOn()&&xboxAtSpot(activeSpot)&&!XBOX.broken&&!tvBrokenAt(activeSpot))||glitching;
+ if(glitching)tvColor=[0.8+0.5*Math.sin(t*47),0.75,1.1];
  gl.uniform3f(U.uTVPos,SPOTS[activeSpot].tv.x,SPOTS[activeSpot].tv.y,SPOTS[activeSpot].tv.z);
  gl.uniform3f(U.uLedPos,XBOX.x,XBOX.y,XBOX.z);
  gl.uniform1f(U.uLedOn,G.xboxOn&&powerOn()&&!XBOX.broken&&(XBOX.state==="sala"||XBOX.state==="cuarto")?1:0);
@@ -3034,10 +3320,11 @@ function render(){
  for(const spotId of["sala","cuarto"]){
   const sp=SPOTS[spotId];
   gl.uniform1f(U.uBroken,tvBrokenAt(spotId)?1:0);
+  gl.uniform1f(U.uGlitch,glitching&&glitchSpot===spotId&&!tvBrokenAt(spotId)?1:0);
   gl.uniform1f(U.uScreen,G.tvOn&&G.xboxOn&&powerOn()&&xboxAtSpot(spotId)&&!XBOX.broken&&!tvBrokenAt(spotId)?1:0);
   drawBox(sp.screenX,sp.tv.y,sp.tv.z,0.02,0.6,1.04,0xffffff,MAT.screen,0);
  }
- gl.uniform1f(U.uBroken,0);gl.uniform1f(U.uScreen,0);
+ gl.uniform1f(U.uBroken,0);gl.uniform1f(U.uScreen,0);gl.uniform1f(U.uGlitch,0);
  /* Xbox dinámico */
  if(XBOX.state!=="npc"){
   let xx=XBOX.x,xy=XBOX.y,xz=XBOX.z,xyaw=XBOX.yaw;
@@ -3048,7 +3335,7 @@ function render(){
    XBOX.x=xx;XBOX.y=xy;XBOX.z=xz;
   }
   drawBox(xx,xy,xz,0.30,0.065,0.28,XBOX.broken?0x8a8a86:0xf2f2f0,MAT.flat,0,xyaw,XBOX.state==="floor"?0.12:0);
-  drawCyl(xx,xy+0.037,xz,0.055,0.008,0x0c0c0e,MAT.flat,0,xyaw);
+  drawCyl(xx,xy+0.037,xz,0.055,0.04,0x0c0c0e,MAT.flat,0,xyaw);
   const ledOn=G.xboxOn&&powerOn()&&!XBOX.broken&&(XBOX.state==="sala"||XBOX.state==="cuarto");
   drawBox(xx+Math.sin(xyaw)*0.16,xy,xz+Math.cos(xyaw)*0.16,0.05,0.03,0.012,
    ledOn?0xffffff:0x333333,MAT.flat,ledOn?1.6:0,xyaw);
@@ -3578,7 +3865,7 @@ function frame(now){
  fpsCount++;fpsT+=dt;if(fpsT>=1){fps=fpsCount;fpsCount=0;fpsT=0}
  if(WIRE.active&&G.started&&!G.paused&&!G.caught){
   G.time+=dt;updateWireGame(dt);updateNPC(dt);updatePatience(dt);
-  updateProps(dt);updateDoors(dt);updateAmbience(dt);
+  updateProps(dt);updateDoors(dt);updateAmbience(dt);updateGlitch(dt);
  }
  if(isPlaying()){
   G.time+=dt;
@@ -3589,6 +3876,7 @@ function frame(now){
   updateProps(dt);
   updateDoors(dt);
   updateAmbience(dt);
+  updateGlitch(dt);
   promptT-=dt;
   if(promptT<=0){promptT=0.12;
    const it=nearestInteract();const el=$("prompt");
@@ -3649,6 +3937,9 @@ window.__game={
  stealXbox(){if(XBOX.state==="sala"||XBOX.state==="cuarto")playerTakeXbox()},
  dropXbox(){dropXboxPlayer(false)},
  breakXbox(){XBOX.damage=3;XBOX.broken=true;updateSysHud()},
+ breakXboxConnected(unseen){const spot=XBOX.state==="cuarto"?"cuarto":"sala";
+  XBOX.damage=3;XBOX.broken=true;XBOX.smokeUntil=G.time+4;startInterference(spot,!!unseen)},
+ PHONE,glitchActive,startInterference,packPhoneThen,startPhonePlay,throwUnseen,
  setBreaker(on){if(PWR.breakerOn!==!!on)toggleBreaker()},
  cutCables(){PWR.cablesCut=3;updateSysHud();if(!powerOn())onPowerLost()},
  openWire:openWireGame,wireCut,closeWire:closeWireGame,wireState(){return{active:WIRE.active,pos:WIRE.pos,idx:WIRE.idx,targets:WIRE.targets.slice(),done:WIRE.done.slice()}},
@@ -3676,6 +3967,8 @@ window.__game={
    gen:PWR.gen,genDamage:PWR.genDamage,genTimer:Math.ceil(PWR.genTimer)},
   task:npc.task?{kind:npc.task.kind,phase:npc.task.phase}:null,carry:npc.carry,
   heldXbox:player.heldXbox,held:player.held?player.held.name:null,wire:WIRE.active,
+  phone:{state:PHONE.state,play:G.phonePlay,battery:Math.round(PHONE.battery)},
+  glitch:{active:glitchActive(),spot:glitchSpot},
   floor:player.y>1.45?"arriba":"abajo"}}
 };
 </script>
