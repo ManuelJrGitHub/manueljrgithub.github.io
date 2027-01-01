@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>La Casa del Xbox · v12.13</title>
+<title>La Casa del Xbox · v13</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 html,body{margin:0;height:100%;overflow:hidden;background:#05070d;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff}
@@ -138,7 +138,7 @@ details.ctrls summary{cursor:pointer;font-weight:900;color:#fff}
 @media (orientation:portrait) and (max-width:400px){#hudLeft{width:min(228px,58vw)}}
 </style></head><body>
 <canvas id="gl" tabindex="0" aria-label="La Casa del Xbox"></canvas>
-<div id="hudLeft"><div class="hud" id="patienceBox"><div class="lab"><span>PACIENCIA</span><span id="ppct">100%</span></div>
+<div id="hudLeft"><div class="hud" id="patienceBox"><div class="lab"><span>ORIGINAL</span><span id="ppct">100%</span></div>
 <div id="pbarWrap"><div id="pbar"></div><div id="pmark"><span>50%</span></div></div>
 <div id="pstate">Jugando Xbox tranquilo</div>
 <div id="duoHud" style="display:none;margin-top:6px;border-top:1px solid rgba(255,255,255,.18);padding-top:5px">
@@ -153,7 +153,7 @@ details.ctrls summary{cursor:pointer;font-weight:900;color:#fff}
 <div class="hud" id="subtitle"></div>
 <div class="hud" id="sysHud">⚡ Luz: sí · 🎮 Xbox: sala</div></div>
 <div class="hud" id="holdWrap"><span id="holdLabel">Desconectando…</span><div id="holdBarWrap"><div id="holdBar"></div></div></div>
-<div class="hud" id="version">La Casa del Xbox · v12.13</div>
+<div class="hud" id="version">La Casa del Xbox · v13</div>
 <div class="hud" id="keyHints"></div>
 <div class="hud" id="controlToast"></div>
 <div id="lockPrompt" class="hidden"><div class="lockCard">
@@ -181,7 +181,7 @@ details.ctrls summary{cursor:pointer;font-weight:900;color:#fff}
  <h2>📱 Tu teléfono</h2>
  <div id="phoneStatus">¿A quién le marcas?</div>
  <div id="phoneLog">Los vecinos traen la fiesta a todo volumen desde que empieza la partida.</div>
- <button class="bigbtn" id="btnCallNpc">📞 Marcarle a él</button>
+ <button class="bigbtn" id="btnCallNpc">📞 Marcarle a Original</button>
  <button class="bigbtn" id="btnCallFriend" style="display:none">📞 Marcarle al amigo</button>
  <button class="bigbtn" id="btnCallNeighbors">🎺 Marcarle a los vecinos</button>
  <button class="bigbtn alt" id="btnHangPhone">Colgar / cerrar (Y)</button>
@@ -202,7 +202,7 @@ details.ctrls summary{cursor:pointer;font-weight:900;color:#fff}
   <div class="scroll">
   <div style="font-size:44px">🎮</div>
   <h1>La Casa del Xbox</h1>
-  <p>Es de noche y él está clavado en su Xbox Series S con la mecha <b>cortísima</b>. Moléstalo: aviéntale cosas, tápale la tele, róbale el Xbox (mantén <b>Usar 3 s</b>), escóndelo o rómpelo con el martillo del <b>taller</b>, bájale el switch o córtale los cables con las pinzas. Si su <b>paciencia baja de 50%</b> te persigue por toda la casa: escóndete en un armario y distráelo con ruidos. Tienes <b>5 corazones ❤️</b>. <b>v12.13:</b> escalera principal completa (ya no hay pedazo invisible), al amigo le molesta lo mismo que al original, más diálogos con voz y voz del amigo más realista y humana. <b>v12.12:</b> un solo modo de gráficos HD, sin selector: ya no se ve pixelado. <b>v12.11:</b> más fps en celular, sobre todo en Dúo: resolución interna adaptativa más decidida y menos costo por píxel, mismas texturas y modelos. <b>v12.4:</b> ya no va en cámara lenta en Dúo: el tiempo del juego es el tiempo real aunque bajen los fps. <b>v12.3:</b> optimización profunda, sobre todo en modo Dúo (el amigo ya no traba: rutas, colisiones y dibujo mucho más baratos; mismas texturas, modelos y mecánicas). <b>v12.2:</b> optimización de rendimiento. <b>v12.1:</b> HUD profesional nuevo con iconos claros y sin encimar (corazones, paciencia de ambos y estado en paneles limpios), y sin saltos al moverse entre pisos ni al forzar puertas. <b>v12:</b> ahora <b>repara sus cosas de verdad</b>: si algo suyo se rompe (generador, Xbox, teles, tinaco, tuberías, boiler o <b>ventanas</b>) lo descubre, busca herramienta en el taller, lo repara y prueba que quedó, en orden de prioridad y sin quedarse parado. Puedes <b>romper las ventanas</b> aventando algo duro o con el martillo: entra más ruido de los vecinos y frío, quedan vidrios en el piso y él las tapa con tablas del taller. Ya <b>no se teletransporta de abajo para arriba</b>: sube y baja caminando escalón por escalón. El teléfono ya no trae reloj: el <b>despertador se agarra, se deja y se esconde donde sea</b> con alarma 15/30/60 s desde el objeto. <b>Mantén Usar</b> frente a una puerta cerrada para ponerle <b>seguro 🔒</b>: él la fuerza a golpes (6–10) y luego la repara. Y trae <b>muchísimos más diálogos</b> para casi nunca repetir. <b>Modo Dúo:</b> vive su amigo con cuarto nuevo y <b>Xbox Series X negra</b>, otra voz, paciencia propia y las mismas mañas: si rompes algo sin que te vean puede culpar a su amigo y se pelean (groserías, maldades, aventarse cosas y hasta romperse la consola). Regla espejo: lo que se le agregue a uno se le agrega al otro, con sus pleitos. Conserva v11/v10: reparaciones, ventanas, seguro, despertador, puertas solo cerradas, robo sigiloso, sótano recto, calle y vecinos. Si llegas a <b>0 corazones</b> despiertas encerrado en la jaula con 5 y la llave brillante adentro. De vez en cuando pasa un <b>perro por la calle</b>: si lo invitas (botón 🐶 / prompt con Usar) se mete a la casa, a veces hace popó/pipí (alguien limpia, cuidado resbalar) y ladra cada que ellos gritan a tope de enojo.</p>
+  <p>Es de noche y él está clavado en su Xbox Series S con la mecha <b>cortísima</b>. Moléstalo: aviéntale cosas, tápale la tele, róbale el Xbox (mantén <b>Usar 3 s</b>), escóndelo o rómpelo con el martillo del <b>taller</b>, bájale el switch o córtale los cables con las pinzas. Si su <b>paciencia baja de 50%</b> te persigue por toda la casa: escóndete en un armario y distráelo con ruidos. Tienes <b>5 corazones ❤️</b>. <b>v13:</b> ventana sin bucle al repararla (Original y amigo), animaciones mucho más humanas, ya no se atoran en la pared persiguiendo, amigo con ropa distinta y gorra, su JBL en su cuarto (le gusta la música y les marca a los vecinos que le suban; a <b>Original</b> le molesta y reclama), memoria alta de lo que hiciste y de lo que se hacen entre ellos, y muchos más diálogos estilo chavo, más groseros. <b>v12.13:</b> escalera principal completa (ya no hay pedazo invisible), al amigo le molesta lo mismo que al original, más diálogos con voz y voz del amigo más realista y humana. <b>v12.12:</b> un solo modo de gráficos HD, sin selector: ya no se ve pixelado. <b>v12.11:</b> más fps en celular, sobre todo en Dúo: resolución interna adaptativa más decidida y menos costo por píxel, mismas texturas y modelos. <b>v12.4:</b> ya no va en cámara lenta en Dúo: el tiempo del juego es el tiempo real aunque bajen los fps. <b>v12.3:</b> optimización profunda, sobre todo en modo Dúo (el amigo ya no traba: rutas, colisiones y dibujo mucho más baratos; mismas texturas, modelos y mecánicas). <b>v12.2:</b> optimización de rendimiento. <b>v12.1:</b> HUD profesional nuevo con iconos claros y sin encimar (corazones, paciencia de ambos y estado en paneles limpios), y sin saltos al moverse entre pisos ni al forzar puertas. <b>v12:</b> ahora <b>repara sus cosas de verdad</b>: si algo suyo se rompe (generador, Xbox, teles, tinaco, tuberías, boiler o <b>ventanas</b>) lo descubre, busca herramienta en el taller, lo repara y prueba que quedó, en orden de prioridad y sin quedarse parado. Puedes <b>romper las ventanas</b> aventando algo duro o con el martillo: entra más ruido de los vecinos y frío, quedan vidrios en el piso y él las tapa con tablas del taller. Ya <b>no se teletransporta de abajo para arriba</b>: sube y baja caminando escalón por escalón. El teléfono ya no trae reloj: el <b>despertador se agarra, se deja y se esconde donde sea</b> con alarma 15/30/60 s desde el objeto. <b>Mantén Usar</b> frente a una puerta cerrada para ponerle <b>seguro 🔒</b>: él la fuerza a golpes (6–10) y luego la repara. Y trae <b>muchísimos más diálogos</b> para casi nunca repetir. <b>Modo Dúo:</b> vive su amigo con cuarto nuevo y <b>Xbox Series X negra</b>, otra voz, paciencia propia y las mismas mañas: si rompes algo sin que te vean puede culpar a su amigo y se pelean (groserías, maldades, aventarse cosas y hasta romperse la consola). Regla espejo: lo que se le agregue a uno se le agrega al otro, con sus pleitos. Conserva v11/v10: reparaciones, ventanas, seguro, despertador, puertas solo cerradas, robo sigiloso, sótano recto, calle y vecinos. Si llegas a <b>0 corazones</b> despiertas encerrado en la jaula con 5 y la llave brillante adentro. De vez en cuando pasa un <b>perro por la calle</b>: si lo invitas (botón 🐶 / prompt con Usar) se mete a la casa, a veces hace popó/pipí (alguien limpia, cuidado resbalar) y ladra cada que ellos gritan a tope de enojo.</p>
   <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick para moverte, arrastra la pantalla para mirar y botones grandes para todo. Mantén <b>Usar</b> 3 s junto al Xbox para desconectarlo sin que sepa si no te ve, y toca <b>⬇ Dejar</b> para soltarlo donde sea. Mantén <b>Aventar</b> para cargar el tiro. <b>Mantén Usar</b> frente a una puerta cerrada para ponerle <b>seguro 🔒</b> (él la fuerza a golpes) y frente al <b>despertador</b> para poner su alarma; el despertador se agarra, se deja donde sea y se esconde. Toca <b>📱</b> arriba para marcarle a él o a los vecinos. Con martillo, Usar golpea (también rompe ventanas); con pinzas, Usar abre cables (orden 1 rojo, 2 amarillo, 3 azul). Puedes salir por la puerta principal a la calle y banqueta, pero no entrar a las casas vecinas.</div>
   <details class="ctrls pcHelp"><summary>⌨️ <b>Controles PC — tecla para cada cosa</b></summary><div class="helpGrid">
     <span><b>WASD / flechas</b> moverse</span><span><b>Ratón</b> mirar (capturado)</span>
@@ -2330,6 +2330,133 @@ LINES.escandalo_vecino=["¡Cállense, vecinos, que ni la fiesta hace tanto escá
 (LINES.amigo_linterna=LINES.amigo_linterna||[]).push("¡La linterna a la cara no, compa!","Me encandilaste todo, pinche menso.");
 (LINES.amigo_tele_tapada=LINES.amigo_tele_tapada||[]).push("¡Quítate de mi tele, no veo la partida!","A un lado, güey, tapas toda la pantalla.");
 (LINES.amigo_ruido=LINES.amigo_ruido||[]).push("¿Qué fue ese ruido, compa?","Algo se cayó por allá, voy a ver.","Ese golpe se oyó clarito, güey.","¿Quién anda haciendo escándalo, eh?");
+/* v13 muchos más diálogos: estilo chavo, más groseros, memoria y JBL */
+(LINES.memoria=LINES.memoria||[]).push(
+ "¡Todavía me acuerdo que {evento}, cabrón!{veces}",
+ "¡No se me olvida que {evento}, pinche menso!{veces}",
+ "¡Otra vez tú! La otra vez {evento}, ¿te acuerdas, culero?{veces}",
+ "¡Traigo la espina de que {evento}, no mames!{veces}",
+ "¡Eso ya me lo hiciste: {evento}, desgraciado!{veces}",
+ "¡Mi memoria no falla, güey: {evento}!{veces}",
+ "¡Nomás te veo y me acuerdo que {evento}, cabrón!{veces}",
+ "¡Ya sé cómo eres, pinche rata: {evento}!{veces}");
+(LINES.memoria_amigo=LINES.memoria_amigo||[]).push(
+ "¡Güey, todavía me acuerdo que {evento}, no mames!{veces}",
+ "¡No se me olvida, compa: {evento}, pinche culero!{veces}",
+ "¡Otra vez tú, cabrón! La otra vez {evento}.{veces}",
+ "¡Traigo coraje guardado: {evento}, desgraciado!{veces}",
+ "¡Mi memoria es de elefante, menso: {evento}!{veces}",
+ "¡Nomás te veo y me encabrono: {evento}!{veces}");
+(LINES.memoria_entre=LINES.memoria_entre||[]).push(
+ "¡Y todavía me acuerdo que {evento}, pinche roomie culero!{veces}",
+ "¡Eso no se olvida, cabrón: {evento}!{veces}",
+ "¡Traigo la cuenta pendiente: {evento}, desgraciado!{veces}",
+ "¡No creas que ya se me pasó que {evento}, menso!{veces}");
+(LINES.amigo_jbl_on=LINES.amigo_jbl_on||[]).push(
+ "¡Órale, a darle a la JBL, que se oiga hasta la esquina, cabrones!",
+ "¡Súbele, súbele! Mi bocina, mis reglas, güey.",
+ "¡A huevo, música pa' jugar como se debe, compa!",
+ "¡Que retumbe el cuarto, pinche silencio culero!",
+ "¡JBL prendida, modo fiesta activado, no mames!",
+ "¡Esto sí es vida: consola, música y a la verga todo!");
+(LINES.amigo_jbl_off=LINES.amigo_jbl_off||[]).push(
+ "Ya, le bajo tantito, no chilles, güey.",
+ "Órale, se acabó la música por hoy, ni modo.",
+ "Pinche silencio otra vez, qué aburrido, cabrón.");
+(LINES.amigo_jbl_defiende=LINES.amigo_jbl_defiende||[]).push(
+ "¡Es mi JBL, cabrón, yo le subo lo que quiera!",
+ "¡No te metas con mi música, pinche amargado culero!",
+ "¡Si no te gusta, ponte tapones, menso, no mames!",
+ "¡Mi cuarto, mi bocina, mi desmadre, güey!",
+ "¡Déjame en paz, Original, nomás es tantita música!",
+ "¡Tú y tu pinche Xbox en silencio, qué hueva, cabrón!");
+(LINES.amigo_jbl_enojo=LINES.amigo_jbl_enojo||[]).push(
+ "¡¿QUIÉN CHINGADOS ME APAGÓ LA JBL, CABRÓN?!",
+ "¡NO MAMES, ORIGINAL, MI MÚSICA, PINCHE CULERO!",
+ "¡TE PASASTE DE VERGA, GÜEY, ERA MI JBL!",
+ "¡AHORA VAS A VER, DESGRACIADO, ESO NO SE HACE!",
+ "¡ME APAGASTE LA FIESTA, PINCHE AMARGADO DE MIERDA!");
+(LINES.original_jbl_reclamo=LINES.original_jbl_reclamo||[]).push(
+ "¡BÁJALE A ESA PINCHE JBL, CABRÓN, NO OIGO MI JUEGO!",
+ "¡OTRA VEZ TU MUSIQUITA DE MIERDA, CULERO, APÁGALA!",
+ "¡ME TIENES HASTA LA MADRE CON ESA BOCINA, MENSO!",
+ "¡SI NO LE BAJAS VOY Y TE LA APAGO YO, DESGRACIADO!",
+ "¡PINCHE RUIDO CASTROSO, NO MAMES, YA ESTUVO!",
+ "¡TU JBL Y LOS VECINOS ME VAN A VOLVER LOCO, CABRÓN!");
+(LINES.original_jbl_leve=LINES.original_jbl_leve||[]).push(
+ "Órale, bájale tantito a tu JBL, güey, estoy jugando.",
+ "Esa musiquita bajita todavía se oye, cabrón, bájale.",
+ "No mames, otra vez tu bocina... tantito menos, ¿no?");
+(LINES.original_jbl_apaga=LINES.original_jbl_apaga||[]).push(
+ "¡YA, A LA VERGA TU JBL! ¡AHORA SÍ, SILENCIO, CABRÓN!",
+ "¡TE DIJE QUE LE BAJARAS, CULERO! ¡APAGADA Y A CHINGAR A SU MADRE!",
+ "¡SE ACABÓ TU FIESTITA, MENSO! ¡MI CASA, MIS REGLAS!");
+(LINES.amigo_marca_vecinos=LINES.amigo_marca_vecinos||[]).push(
+ "¡Vecinos, súbanle más, cabrones, que se oiga la fiesta!",
+ "¡Échenle volumen, compas, no sean culeros!",
+ "¡Que retumbe la cuadra, a huevo, súbanle!",
+ "¡Original, no chilles, la fiesta es vida, güey!");
+(LINES.original_vecinos_enojo=LINES.original_vecinos_enojo||[]).push(
+ "¡¿LES MARCASTE PARA QUE LE SUBAN, PINCHE CULERO?!",
+ "¡NO MAMES, CABRÓN, TÚ Y LOS VECINOS ME TRAEN LOCO!",
+ "¡TE VOY A APAGAR TU JBL Y LA FIESTA, DESGRACIADO!",
+ "¡ERES UN PINCHE TRAIDOR, GÜEY, EN VEZ DE AYUDARME!");
+(LINES.grito_grosero=LINES.grito_grosero||[]).push(
+ "¡CABRÓN, YA ME TIENES HASTA LA MADRE, NO MAMES!",
+ "¡PINCHE CULERO, TE VOY A PARTIR TU MADRE!",
+ "¡DESGRACIADO, ESO NO SE HACE, GÜEY!",
+ "¡A LA VERGA CONTIGO, MENSO DE MIERDA!",
+ "¡ME ENCABRONASTE, CABRÓN, AHORA AGUÁNTATE!");
+(LINES.grito_grosero_amigo=LINES.grito_grosero_amigo||[]).push(
+ "¡CABRÓN, YA TE PASASTE DE VERGA, NO MAMES!",
+ "¡PINCHE ORIGINAL CULERO, ESO NO SE HACE, GÜEY!",
+ "¡DESGRACIADO, ME TIENES HASTA LA MADRE!",
+ "¡A LA VERGA, MENSO, AHORA VAS A VER!",
+ "¡ME ENCABRONASTE, COMPITA, AGUÁNTATE EL PEDO!");
+(LINES.idle=LINES.idle||[]).push(
+ "Este pinche mapa ya me lo paso con los ojos cerrados, cabrón.",
+ "Nomás una partida más y a mimir, lo juro por mi Xbox.",
+ "¿Quién se chingó mis papas, eh? Confiesen, culeros.",
+ "Hoy ando fino, fino, nadie me para, a huevo.",
+ "Ese pinche control ya truena más que mis rodillas, güey.",
+ "Que no se vaya la luz, Diosito, te lo pido de rodillas.",
+ "Mi espalda ya pide tregua, pinche sillón culero.",
+ "Si gano esta, me compro unos tacos, a la verga la dieta.");
+(LINES.chase=LINES.chase||[]).push(
+ "¡VEN PARA ACÁ, PINCHE RATA, NO CORRAS, CULERO!",
+ "¡TE VOY A AGARRAR Y TE VA A CARGAR EL PAYASO, CABRÓN!",
+ "¡CORRE, CORRE, QUE TE ALCANZO, DESGRACIADO!",
+ "¡YA VALISTE VERGA, MENSO, VEN ACÁ!",
+ "¡NO TE ESCONDAS, PINCHE COBARDE, SAL DE AHÍ!");
+(LINES.warn=LINES.warn||[]).push(
+ "Órale, ya bájale a tu desmadre, güey, te estoy viendo.",
+ "Una más y te persigo por toda la casa, cabrón, neta.",
+ "No me pruebes la paciencia, pinche menso, ya va baja.",
+ "Te estoy dando chance, culero, aprovéchala.");
+(LINES.amigo_idle=LINES.amigo_idle||[]).push(
+ "Mi Series X y yo contra el mundo, a huevo, compa.",
+ "Nomás una partidita más y a mimir, lo juro, güey.",
+ "¿Quién se comió mi pizza, cabrones? Confiesen.",
+ "Hoy ando en modo bestia, nadie me gana, no mames.",
+ "Ese Original y su silencio, qué hueva, neta.",
+ "Si gano esta me pido una hamburguesa doble, a la verga.");
+(LINES.amigo_chase=LINES.amigo_chase||[]).push(
+ "¡VEN ACÁ, PINCHE RATA, TE VOY A AGARRAR, CABRÓN!",
+ "¡CORRE, CULERO, QUE TE ALCANZO Y TE PARTO TU MADRE!",
+ "¡YA VALISTE, MENSO, NO TE ESCONDAS!",
+ "¡SAL DE AHÍ, PINCHE COBARDE, DA LA CARA!");
+(LINES.amigo_warn=LINES.amigo_warn||[]).push(
+ "Órale, bájale a tu desmadre, güey, te estoy viendo.",
+ "Una más y te persigo, cabrón, neta que sí.",
+ "No me pruebes, pinche menso, ya ando encabronado.");
+(LINES.pelea_verbal=LINES.pelea_verbal||[]).push(
+ "¡ERES UN PINCHE ROOMIE CULERO, NO MAMES!",
+ "¡YA ME TIENES HASTA LA MADRE, CABRÓN!",
+ "¡CONTIGO NO SE PUEDE VIVIR, DESGRACIADO!");
+(LINES.pelea_verbal_amigo=LINES.pelea_verbal_amigo||[]).push(
+ "¡TÚ ERES EL PINCHE CULERO, ORIGINAL, NO MAMES!",
+ "¡YA CÁLLATE, CABRÓN, SIEMPRE TÚ Y TU XBOX!",
+ "¡CONTIGO NO SE PUEDE, PINCHE AMARGADO!");
 const voiceCache=new Map(); let speakingUntil=0,speakingPrio=0,speakStart=0,mouthLevel=0,currentVoiceSrc=null,voicePlayingUntil=0,pendingLine=null;
 function stopVoice(){if(currentVoiceSrc){try{currentVoiceSrc.stop()}catch(e){}currentVoiceSrc=null}
  speakingUntil=0;speakingPrio=0;voicePlayingUntil=0;pendingLine=null;const el=$("subtitle");if(el)el.style.display="none";clearTimeout(speak._t)}
@@ -2394,12 +2521,18 @@ function speak(cat,prio,opts){
   return null;
  }
  if(currentVoiceSrc){try{currentVoiceSrc.stop()}catch(e){}currentVoiceSrc=null} // interrumpir sin encimar
- const text=pickLine(cat);
+ let text=pickLine(cat);
+ if(text.indexOf("{evento}")>=0){
+  const who=opts&&opts.speaker==="Amigo"?"friend":cat.indexOf("entre")>=0?"between":"main";
+  const ml=memoryLine(who)||memoryLine("between")||memoryLine("main");
+  text=text.replace("{evento}",ml?ml.label:"me hiciste una jalada")
+           .replace("{veces}",ml?ml.veces:"");
+ }
  if((prio>=6||cat==="grito"||cat==="grito_amigo")&&typeof dogReactToShout==="function")
   dogReactToShout();
  const estDur=clamp(text.length/13.5,1.4,6);
  speakingUntil=now+estDur;speakingPrio=prio;speakStart=now;
- const prefix=opts&&opts.speaker?opts.speaker+": ":(G.mode==="duo"?"Él: ":"");
+ const prefix=opts&&opts.speaker?opts.speaker+": ":(G.mode==="duo"?"Original: ":""); /* v13 se llama Original */
  if(subtitlesOn){const el=$("subtitle");el.textContent=prefix+"«"+text+"»";el.style.display="block";
   el.style.color=(opts&&opts.color)||"#ffffff";
   clearTimeout(speak._t);speak._t=setTimeout(()=>{el.style.display="none"},estDur*1000+350)}
@@ -2990,6 +3123,7 @@ function S_pipeStub(x,y,z){drawCyl(x,y,z,0.045,0.22,0x7d858e,MAT.metal,0,0,0,Mat
 
 let chargeStart=0,charging=false;
 function provoke(amount,cat,prio,opts){
+ if(amount>=8&&cat&&typeof remember==="function")remember("main",cat.replace(/_hard|_fury/,""));
  const before=G.patience;
  G.patience=clamp(G.patience-amount,0,100);
  if(opts&&opts.floor52)G.patience=Math.max(G.patience,52);
@@ -3247,6 +3381,107 @@ function scheduleFiesta(){
   V10.music.step++;V10.music.nextStep+=spb;
  }
 }
+function ensureJblNodes(){
+ if(!AC||JBL.gain)return;
+ try{
+  JBL.filter=AC.createBiquadFilter();JBL.filter.type="lowpass";JBL.filter.frequency.value=5200;
+  JBL.gain=AC.createGain();JBL.gain.gain.value=0;
+  if(AC.createStereoPanner){JBL.pan=AC.createStereoPanner();
+   JBL.filter.connect(JBL.gain);JBL.gain.connect(JBL.pan);JBL.pan.connect(masterGain);
+  }else{JBL.filter.connect(JBL.gain);JBL.gain.connect(masterGain)}
+  JBL.nextStep=AC.currentTime+0.06;JBL.step=0;
+ }catch(e){}
+}
+function jblNote(freq,t,dur,type,gain,slide){
+ if(!freq||!AC||!JBL.filter)return;
+ const o=AC.createOscillator(),g=AC.createGain();
+ o.type=type;o.frequency.setValueAtTime(freq,t);
+ if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+dur);
+ g.gain.setValueAtTime(0.0001,t);
+ g.gain.exponentialRampToValueAtTime(gain,t+0.015);
+ g.gain.exponentialRampToValueAtTime(0.001,t+dur);
+ o.connect(g);g.connect(JBL.filter);o.start(t);o.stop(t+dur+0.03);
+}
+function scheduleJbl(){
+ if(!G.started||G.paused||G.caught||!duoOn())return;
+ const sp=spatialAudio(JBL.x,JBL.y,JBL.z);
+ let level=JBL.on?clamp(sp.gain*1.7,0.03,0.9)*JBL.vol:0;
+ if(performance.now()/1000<voicePlayingUntil)level*=0.5;
+ JBL.level=level;
+ if(!AC)return;
+ ensureJblNodes();if(!JBL.gain)return;
+ const tNow=AC.currentTime;
+ JBL.gain.gain.setTargetAtTime(level*0.42,tNow,0.12);
+ JBL.filter.frequency.setTargetAtTime(clamp(sp.cutoff,450,6400),tNow,0.15);
+ if(JBL.pan)JBL.pan.pan.setTargetAtTime(sp.pan,tNow,0.12);
+ if(!JBL.on||level<0.012){JBL.nextStep=Math.max(JBL.nextStep,tNow+0.05);return}
+ const spb=60/96/2; /* corcheas a 96 bpm, patrón original */
+ const bass=[55,0,0,55,0,0,65.4,0,49,0,0,49,0,0,73.4,0];
+ const lead=[440,0,523,0,659,0,523,440,392,0,494,0,587,0,494,392];
+ while(JBL.nextStep<tNow+0.22){
+  const i=JBL.step%16,t=JBL.nextStep;
+  if(i%4===0)jblNote(58,t,0.16,"sine",0.5,36);          /* bombo */
+  if(i===3||i===6||i===11||i===14)jblNote(190,t,0.07,"triangle",0.22,120); /* caja dembow */
+  if(bass[i])jblNote(bass[i],t,spb*0.95,"sawtooth",0.26);
+  if(lead[i])jblNote(lead[i],t,spb*0.9,"square",0.055);
+  JBL.step++;JBL.nextStep+=spb;
+ }
+}
+function setJbl(on,by){
+ if(JBL.on===!!on)return;
+ JBL.on=!!on;
+ if(JBL.on){JBL.until=G.time+rnd(55,130);speakFriend("amigo_jbl_on",4);
+  controlToast("🔊 El amigo prendió su JBL en su cuarto")}
+ else{speakFriend("amigo_jbl_off",4)}
+ updateSysHud();
+}
+function updateJbl(dt){
+ scheduleJbl();
+ if(!duoOn()||!G.started||G.paused||G.caught)return;
+ /* la prende cuando quiere, probabilidad algo baja */
+ if(!JBL.on&&G.time>=JBL.nextAt){
+  JBL.nextAt=G.time+rnd(80,200);
+  if(npc2.state==="JUGANDO"||npc2.state==="ACTIVIDAD")setJbl(true,"friend");
+ }
+ if(JBL.on&&G.time>=JBL.until){JBL.on=false;JBL.nextAt=G.time+rnd(70,180);updateSysHud()}
+ /* a Original le molesta: paciencia baja y reclama muy enojado */
+ if(JBL.on&&npc.z>-0.4){
+  if(G.patience>52){G.patience=Math.max(52,G.patience-dt*0.35);G.lastProvoke=G.time;updatePatienceHUD()} /* v13 la JBL sí le baja la paciencia */
+  JBL.reclamoT=(JBL.reclamoT||0)-dt;
+  if(JBL.reclamoT<=0){JBL.reclamoT=rnd(14,24);
+   /* orden: JBL bajita = queja leve; subirle/marcar vecinos = reclamo fuerte */
+   if(JBL.vol<0.55)speak("original_jbl_leve",4);
+   else{speak("original_jbl_reclamo",6);shoutGrosero("main")}
+   setTimeout(()=>{if(duoOn()&&JBL.on)speakFriend("amigo_jbl_defiende",5)},1700);
+   /* a veces va y se la apaga/baja; el amigo se enoja y lo recuerda */
+   if(Math.random()<0.4&&npc.state!=="PERSIGUIENDO"&&!npc.task){
+    setTimeout(()=>{if(!duoOn()||!JBL.on)return;
+     JBL.on=false;JBL.vol=Math.max(0.35,JBL.vol-0.25);
+     JBL.nextAt=G.time+rnd(35,80);
+     remember("between","jbl","main");
+     speak("original_jbl_apaga",6);shoutGrosero("main");
+     setTimeout(()=>{speakFriend("amigo_jbl_enojo",6);shoutGrosero("friend")},1600);
+     npc2.patience=Math.max(52,npc2.patience-9);updateDuoHud();updateSysHud();
+    },2600);
+   }
+  }
+ }
+ /* el amigo les marca a los vecinos que le suban (le gusta la fiesta) */
+ JBL.callCd-=dt;
+ if(JBL.callCd<=0){
+  JBL.callCd=rnd(90,190);
+  if(V10.neighbors.musicOn&&Math.random()<0.55){
+   V10.neighbors.boost=Math.min(1.2,V10.neighbors.boost+0.45);
+   V10.neighbors.volume=Math.min(1.35,V10.neighbors.volume+0.2);
+   speakFriend("amigo_marca_vecinos",5);
+   setTimeout(()=>speakNeighbor("vecino_burla",4),1700);
+   setTimeout(()=>{if(duoOn()){speak("original_vecinos_enojo",6);shoutGrosero("main")}},3400);
+   remember("between","vecinos","friend");
+   controlToast("🎺 El amigo les marcó a los vecinos: ¡que le suban!");
+   updateSysHud();
+  }
+ }
+}
 function neighborsCanInterrupt(){
  if(G.caught||npc.state==="PERSIGUIENDO"||npc.state==="LEVANTANDOSE_FURIOSO")return false;
  if(npc.task&&["shower","waterFix","generator","findXbox","neighbors","cageMock","repairTV","repairWindow","repairDoor","power"].includes(npc.task.kind))return false;
@@ -3262,6 +3497,7 @@ function startNeighborsTask(){
 function updateNeighbors(dt){
  const N=V10.neighbors;
  scheduleFiesta();
+ if(typeof updateJbl==="function")updateJbl(dt); /* v13 JBL del amigo */
  if(!G.started||G.paused||G.caught)return;
  if(N.boost>0)N.boost=Math.max(0,N.boost-dt*0.012);
  if(!N.musicOn){
@@ -3293,8 +3529,8 @@ function updateNeighbors(dt){
    (typeof windowNoiseMul==="function"?windowNoiseMul():1);
   /* paciencia baja poco a poco, sin bajar de 52 por la música sola */
   if(G.patience>52){G.patience=Math.max(52,G.patience-dt*0.10);updatePatienceHUD()}
-  /* v12.13 espejo: la música de los vecinos también le baja la paciencia al amigo */
-  if(duoOn()&&npc2.patience>52){npc2.patience=Math.max(52,npc2.patience-dt*0.10);updateDuoHud()}
+  /* v13: al amigo LE GUSTA la música de los vecinos, no le baja la paciencia;
+     a Original sí le molesta (arriba) y se enoja con el amigo por marcarles */
   N.annoyT-=dt;
   if(N.annoyT<=0){N.annoyT=rnd(17,28);
    if(npc.state==="JUGANDO_XBOX"||npc.state==="MOLESTIA_ADVERTENCIA"||npc.state==="ACTIVIDAD")
@@ -3510,7 +3746,7 @@ const SEARCH_POINTS=[[2.2,2.4,0],[4.6,2.4,0],[2.6,6.2,0],[6.4,2.6,0],[6.3,6.7,0]
 let sysHudT=0,toolSuspicionCd=0,xboxSeenCd=0;
 function updateSysHud(){
  const el=$("sysHud");if(!el)return;
- const xb=XBOX.broken?"roto 🔥":XBOX.state==="player"?"en tus manos 🤫":XBOX.state==="npc"?"lo carga él":
+ const xb=XBOX.broken?"roto 🔥":XBOX.state==="player"?"en tus manos 🤫":XBOX.state==="npc"?"lo carga Original":
   XBOX.state==="floor"?"tirado/escondido":XBOX.spot==="cuarto"?"su cuarto":"sala";
  let t=(powerOn()?"⚡ Luz: sí":"⚡ Luz: NO")+" · 🎮 Xbox: "+xb;
  if(PWR.cablesCut>0)t+="\n🔌 Cables cortados: "+PWR.cablesCut+"/3";
@@ -3527,7 +3763,7 @@ function updateSysHud(){
  }
  if(typeof V10!=="undefined"){
   t+=V10.neighbors.musicOn?"\n🎺 Vecinos: música a todo volumen":"\n🔇 Vecinos: callados por ahora";
-  if(V10.phone.call)t+="\n📱 En llamada con "+(V10.phone.call==="npc"?"él":"los vecinos");
+  if(V10.phone.call)t+="\n📱 En llamada con "+(V10.phone.call==="npc"?"Original":"los vecinos");
   if(V10.alarm.active)t+="\n⏰ Alarma en "+Math.ceil(V10.alarm.dur-V10.alarm.t)+" s";
   if(V10.alarm.ringing)t+="\n⏰ ¡ALARMA SONANDO!";
  }
@@ -3537,7 +3773,8 @@ function updateSysHud(){
  if(duoOn()){
   t+="\n👥 Amigo: "+(XBOX2.broken?"Series X rota 🔥":XBOX2.state==="player"?"Series X en tus manos 🤫":
    XBOX2.state==="floor"?"Series X tirada/escondida":"Series X en su cuarto")+
-   (BLAME.level>0?" · pelea nivel "+BLAME.level:"");
+   (BLAME.level>0?" · pelea nivel "+BLAME.level:"")+
+   (typeof JBL!=="undefined"&&JBL.on?"\n🔊 JBL del amigo: prendida":"");
  }
  if(typeof repairQueue==="function"){
   const q=repairQueue();
@@ -3818,6 +4055,8 @@ function repairQueue(){
 }
 function startRepair(item){
  if(!item||G.caught)return false;
+ if(item.id.indexOf("window:")===0&&typeof duoOn==="function"&&duoOn()&&
+    npc2.task&&npc2.task.kind==="repairWindow"&&npc2.task.win===+item.id.slice(7))return false; /* v13 ya la trae el amigo */
  if(npc.task&&["shower","neighbors","alarm","cageMock"].includes(npc.task.kind))return false;
  const id=item.id;
  if(id==="power"){
@@ -3972,13 +4211,31 @@ function windowCenter(w){
  return w.axis==="x"?{x:w.center,y:(w.y1+w.y2)/2,z:w.fixed}
                     :{x:w.fixed,y:(w.y1+w.y2)/2,z:w.center};
 }
-function windowInsidePoint(w){
- /* punto dentro de la casa frente a la ventana (para reparar sin salir) */
- const c=windowCenter(w);
- const inward=w.axis==="x"?(w.fixed<4?1:-1):(w.center<7.4?1:-1);
- /* eje x: muro z=fixed; dentro es z mayor si fachada sur, menor si norte */
- if(w.axis==="x")return{x:c.x,z:w.fixed+(w.fixed<4?0.85:-0.85),y:Math.floor(w.y1/2.9)*2.9};
- return{x:w.fixed+(w.fixed<7?0.85:-0.85),z:c.z,y:Math.floor(w.y1/2.9)*2.9};
+function windowInsidePoint(w,alt){
+ /* v13 CAUSA RAÍZ del bucle atrás/delante: el punto fijo a 0.85 m caía
+    dentro de muebles/muros o en hueco de escalera en varias ventanas
+    (ids 3,8,12,13,14,16,20,21,22 probados): la llegada nunca se cumplía
+    y el anti-atoramiento lo hacía oscilar para siempre. Ahora se busca
+    entre varios candidatos el primero libre, en el piso correcto y con
+    camino caminable a un nodo NAV; alt rota candidatos si uno falla. */
+ const c=windowCenter(w),y=Math.floor(w.y1/2.9)*2.9;
+ const inw=w.axis==="x"?(w.fixed<4?1:-1):(w.fixed<7?1:-1);
+ const cands=[];
+ for(const off of[0.8,1.1,1.45,0.62,1.8])
+  for(const lat of[0,-0.55,0.55,-1.05,1.05,-1.5,1.5])
+   cands.push(w.axis==="x"?{x:c.x+lat,z:w.fixed+inw*off,y}:{x:w.fixed+inw*off,z:c.z+lat,y});
+ let best=null,bs=1e9;
+ for(let i=0;i<cands.length;i++){
+  const q=cands[(i+(alt||0)*7)%cands.length];
+  if(pointBlocked(q.x,q.z,y,0.2))continue;
+  if(Math.abs(floorAt(q.x,q.z,y+0.42)-y)>0.45)continue;
+  const n=NAV[nearestNode(q.x,q.z,y)];
+  let score=Math.hypot(q.x-c.x,q.z-c.z);
+  if(!walkLOS(q.x,q.z,n[0],n[1],y))score+=8;
+  if(score<bs){bs=score;best=q}
+  if(bs<1.2)break;
+ }
+ return best||cands[0];
 }
 function breakWindow(w,opts){
  opts=opts||{};
@@ -4002,8 +4259,9 @@ function breakWindow(w,opts){
   triggerBlame("ventana",false,duoOn()&&npc2.seePlayer)}
  /* v12.13 espejo: romper ventana también enoja al amigo si la ve/oye */
  if(duoOn()&&(opts.seen||npc2.seePlayer))provoke2(16,"amigo_ventana",5);
- else if(duoOn()&&dist2(npc2.x,npc2.z,c.x,c.z)+Math.abs(npc2.y-c.y)*1.4<11)
-  speakFriend("amigo_ventana",5);
+ else if(duoOn()&&dist2(npc2.x,npc2.z,c.x,c.z)+Math.abs(npc2.y-c.y)*1.4<11){
+  w.friendKnown=true;speakFriend("amigo_ventana",5)}
+ if(duoOn()&&(opts.seen||npc2.seePlayer))w.friendKnown=true;
  updateSysHud();
  return true;
 }
@@ -4040,7 +4298,11 @@ function repairWindowTask(t,dt){
   if(fetchToolStep(t,dt,"hammer")==="done"){t.phase="goWindow";t.t=0;npc.path=[];npc.repathTarget=null;
    speak("ventana_reparar",3)}
  }else if(t.phase==="goWindow"){
-  if(taskGo(inside.x,inside.z,inside.y,2.6,dt)){t.phase="board";t.t=0}
+  const pt=windowInsidePoint(w,t.alt||0);
+  if(taskGo(pt.x,pt.z,pt.y,2.6,dt)){t.phase="board";t.t=0}
+  else if(t.t>22&&dist2(npc.x,npc.z,c.x,c.z)<2.3&&Math.abs(npc.y-inside.y)<1.2&&
+     losClear(npc.x,npc.y+1.4,npc.z,c.x,c.y,c.z)){t.phase="board";t.t=0} /* v13: tapa desde donde alcanzó */
+  else if(t.t>30){t.alt=(t.alt||0)+1;t.t=0;npc.path=[];npc.repathTarget=null} /* v13: otro punto, sin bucle */
  }else if(t.phase==="board"){
   faceTo(c.x,c.z,dt);npc.gestureT=0.65;
   if(Math.random()<dt*0.8)sfxHammer();
@@ -4478,10 +4740,10 @@ function npcMove(dx,dz,sp,dt){
  const d=Math.hypot(dx,dz)||1;
  const ux=dx/d,uz=dz/d;
  const moved=moveEntityStepped(npc,ux*sp*dt,uz*sp*dt,0.2);
- if(moved>=sp*dt*0.4||sp*dt<0.005)return moved;
+ if(moved>=sp*dt*0.55||sp*dt<0.005)return moved; /* v13 rodea antes de pegarse a la pared */
  const side=npc.avoidSide||1;
  let best=null,bs=-1e9;
- for(const deg of[45,-45,80,-80,115,-115,150,-150]){
+ for(const deg of[30,-30,55,-55,85,-85,115,-115,150,-150]){
   const a=deg*side*Math.PI/180,c=Math.cos(a),sn=Math.sin(a);
   const cx=ux*c-uz*sn,cz=ux*sn+uz*c;
   let clear=true;
@@ -4761,6 +5023,43 @@ const npc2={isNPC:true,friend:true,active:false,x:9.45,y:2.9,z:3.5,yaw:Math.PI/2
  doorWait:0,doorTarget:null,doorOpened:false,doorExit:null,doorPhase:0,doorPhaseT:0,
  outfit:"normal",coverEyes:0,rubT:0,glassCd:0,phonePlay:false,known:{},rescues:0};
 const BLAME={score:0,level:0,memory:[],pending:null,cd:0,decayT:0,lastEvent:""};
+/* v13 JBL del amigo en su cuarto: le gusta la música, la prende cuando
+   quiere con probabilidad algo baja; a Original le molesta y reclama */
+const JBL={x:11.15,y:3.62,z:2.35,on:false,vol:0.8,nextAt:rnd(70,170),until:0,
+ gain:null,filter:null,pan:null,nextStep:0,step:0,level:0,callCd:rnd(60,140)};
+/* v13 MEMORIA ALTA: recuerdan lo que les hiciste (provocaciones, robos,
+   roturas, culpas) y lo que se hacen entre ellos (maldades, romper
+   consola, apagar la JBL/música, pleitos). Afecta rencor/reconciliación
+   y lo mencionan en diálogos con {evento}. */
+const MEM={main:[],friend:[],between:[],counts:{},grudge:0,lastMention:0};
+const MEM_LABEL={ventana:"rompiste una ventana",ventana_rota:"rompiste una ventana",
+ amigo_ventana:"rompiste una ventana",xbox:"le robaste o rompiste el Xbox",
+ consola:"le rompiste la consola",tele:"le rompiste la tele",luz:"le cortaste la luz",
+ switch:"le bajaste el switch",control:"le escondiste el control",
+ pausa:"le pausaste el juego",seguro:"le cerraste la puerta con seguro",
+ alarma:"le pusiste la alarma",radio:"le prendiste la radio",agua:"le dejaste el agua abierta",
+ timbre:"tocaste el timbre a lo menso",sillon:"le moviste el sillón",
+ linterna:"le alumbraste la cara",jbl:"le apagaste la JBL",musica:"le apagaste la música",
+ vecinos:"les marcaste a los vecinos",perro:"metiste al perro",culpa:"lo culpaste de algo que no hizo",
+ maldad:"le hiciste una maldad",aventar:"le aventaste algo",telefono:"le marcaste y le colgaste",
+ puerta:"le diste un portazo",herramienta:"le escondiste la herramienta"};
+function remember(who,event,by){
+ const label=MEM_LABEL[event]||event;
+ const arr=who==="friend"?MEM.friend:who==="between"?MEM.between:MEM.main;
+ arr.push({event,label,by:by||"player",t:G.time});
+ if(arr.length>24)arr.shift();
+ MEM.counts[event]=(MEM.counts[event]||0)+1;
+ if(who==="between")MEM.grudge=clamp(MEM.grudge+1,0,10);
+ return label;
+}
+function lastMemory(who){const a=who==="friend"?MEM.friend:who==="between"?MEM.between:MEM.main;
+ return a.length?a[a.length-1]:null}
+function memoryLine(who){
+ const m=lastMemory(who);if(!m)return null;
+ const n=MEM.counts[m.event]||1;
+ const veces=n>1?" ¡Ya van "+n+" veces, cabrón!":"";
+ return {label:m.label,veces};
+}
 function duoOn(){return G.mode==="duo"&&npc2.active}
 function speakFriend(cat,prio){
  /* v12.13 voz del amigo más realista y humana: Luciano (masculina
@@ -4770,6 +5069,7 @@ function speakFriend(cat,prio){
   voice:"aura-2-luciano-es"});
 }
 function provoke2(amount,cat,prio){
+ if(amount>=8&&cat&&typeof remember==="function")remember("friend",cat.replace(/^amigo_/,""));
  npc2.patience=clamp(npc2.patience-amount,0,100);npc2.lastProvoke=G.time;
  if(cat)speakFriend(cat,prio||3);
  if(npc2.patience<50&&npc2.state!=="PERSIGUIENDO"&&npc2.state!=="TAREA"){
@@ -4869,7 +5169,7 @@ function friendGoTo(x,z,y,speed,dt){
  if(npc2.stuckT>1.1){
   const moved=Math.hypot(npc2.x-(npc2.stuckX??npc2.x),npc2.z-(npc2.stuckZ??npc2.z));
   npc2.stuckT=0;npc2.stuckX=npc2.x;npc2.stuckZ=npc2.z;
-  if(moved<0.06){
+  if(moved<0.22){ /* v13 también si avanza a trompicones contra la pared */
    npc2.path=[];npc2.repathTarget=null;npc2.doorTarget=null;npc2.doorOpened=false;
    const side=(npc2.stuckSide=(npc2.stuckSide||1)*-1);
    const px=-dz/d*side,pz=dx/d*side;
@@ -4882,13 +5182,39 @@ function friendGoTo(x,z,y,speed,dt){
  npc2.yaw=angDiff(npc2.yaw+clamp(angDiff(targetYaw,npc2.yaw),-7.3*dt,7.3*dt),0);
  const align=clamp(0.3+0.7*Math.cos(angDiff(targetYaw,npc2.yaw)),0.18,1);
  const sp=(d<0.85?Math.min(speed,1.6):speed)*align;
- moveEntityStepped(npc2,dx/d*sp*dt,dz/d*sp*dt,0.2);
+ friendMove(dx,dz,sp,dt); /* v13 rodea paredes/muebles como el Original */
  npc2.speed=sp;
  if(npc2.doorTarget&&dist2(npc2.x,npc2.z,npc2.doorTarget.cx,npc2.doorTarget.cz)>1.5){
   if(Math.random()<0.3)npc2.doorTarget.target=0;
   npc2.doorTarget=null;npc2.doorOpened=false;
  }
  return false;
+}
+function friendMove(dx,dz,sp,dt){
+ /* v13 espejo de npcMove: si el paso directo está bloqueado (pared,
+    mueble, esquina) rodea por el lado que sí avanza, recordando el lado;
+    antes el amigo se quedaba chocando contra la pared al perseguir */
+ const d=Math.hypot(dx,dz)||1,ux=dx/d,uz=dz/d;
+ const moved=moveEntityStepped(npc2,ux*sp*dt,uz*sp*dt,0.2);
+ if(moved>=sp*dt*0.55||sp*dt<0.005)return moved;
+ const side=npc2.avoidSide||1;
+ let best=null,bs=-1e9;
+ for(const deg of[30,-30,55,-55,85,-85,115,-115,150,-150]){
+  const a=deg*side*Math.PI/180,c=Math.cos(a),sn=Math.sin(a);
+  const cx=ux*c-uz*sn,cz=ux*sn+uz*c;
+  let clear=true;
+  for(let i=1;i<=4;i++){
+   if(penetrationDepth(npc2.x+cx*0.16*i,npc2.z+cz*0.16*i,npc2.y,0.2)>0.015){clear=false;break}
+  }
+  if(!clear)continue;
+  const score=(cx*ux+cz*uz)-Math.abs(deg)*0.0012;
+  if(score>bs){bs=score;best={cx,cz,deg}}
+ }
+ if(best){
+  npc2.avoidSide=best.deg>0?1:-1;
+  return moveEntityStepped(npc2,best.cx*sp*dt,best.cz*sp*dt,0.2);
+ }
+ return moved;
 }
 function friendTaskGo(x,z,y,speed,dt){
  const d=dist2(npc2.x,npc2.z,x,z);
@@ -4994,6 +5320,26 @@ function friendDropHammer(){
   hammerProp.vx=hammerProp.vy=hammerProp.vz=0;npc2.carry=null;
  }
 }
+function friendWindowBrain(){
+ /* v13: ventana rota conocida en su zona (cuarto/pasillo este arriba o
+    cerca de él) y que el Original no la traiga ya: la repara él */
+ if(npc2.patience<50||npc2.task)return false;
+ for(const w of WINDOWS){
+  if(w.state!=="broken")continue;
+  const c=windowCenter(w);
+  const near=dist2(npc2.x,npc2.z,c.x,c.z)+Math.abs(npc2.y-c.y)*1.4<11;
+  if(!w.friendKnown&&!near)continue;
+  const hisZone=c.y>1.45&&c.x>8.6;
+  const mainBusy=npc.state==="PERSIGUIENDO"||(npc.task&&npc.task.kind==="repairWindow");
+  if(!hisZone&&!mainBusy)continue;
+  if(npc.task&&npc.task.kind==="repairWindow"&&npc.task.win===w.id)continue;
+  w.friendKnown=true;
+  speakFriend("amigo_ventana",4);
+  friendStartTask("repairWindow",{win:w.id,phase:"fetchTool"});
+  return true;
+ }
+ return false;
+}
 function updateFriendTask(dt){
  const t=npc2.task;if(!t){friendCalm();return}
  t.t+=dt;
@@ -5062,6 +5408,35 @@ function updateFriendTask(dt){
    }
   }
   break}
+ case "repairWindow":{
+  /* v13 espejo: el amigo también tapa ventanas (las de su zona o si el
+     Original está ocupado/persiguiendo), con el mismo punto alcanzable */
+  const w=WINDOWS[t.win];
+  if(!w||w.state!=="broken"){npc2.task=null;friendCalm();break}
+  const inside=windowInsidePoint(w,t.alt||0),c=windowCenter(w);
+  if(t.phase==="fetchTool"){
+   if(friendFetchHammer(t,dt)==="done"){t.phase="goWindow";t.t=0;npc2.path=[];npc2.repathTarget=null;
+    speakFriend("amigo_ventana",3)}
+  }else if(t.phase==="goWindow"){
+   if(friendTaskGo(inside.x,inside.z,inside.y,2.6,dt)){t.phase="board";t.t=0}
+   else if(t.t>22&&dist2(npc2.x,npc2.z,c.x,c.z)<2.3&&Math.abs(npc2.y-inside.y)<1.2&&
+      losClear(npc2.x,npc2.y+1.4,npc2.z,c.x,c.y,c.z)){t.phase="board";t.t=0}
+   else if(t.t>30){t.alt=(t.alt||0)+1;t.t=0;npc2.path=[];npc2.repathTarget=null}
+  }else{
+   npc2.yaw+=angDiff(Math.atan2(c.x-npc2.x,c.z-npc2.z),npc2.yaw)*clamp(dt*6,0,1);
+   npc2.gestureT=0.65;npc2.speed=0;
+   if(Math.random()<dt*0.8)sfxHammer();
+   if(t.t>6.5){
+    w.state="boarded";w.known=true;w.friendKnown=false;
+    delete REPAIR.known["window:"+w.id];
+    for(let i=GLASS_SHARDS.length-1;i>=0;i--)
+     if(GLASS_SHARDS[i].win===w.id)GLASS_SHARDS.splice(i,1);
+    speakFriend("amigo_reparar",4);
+    controlToast("🪟 El amigo tapó la ventana con tablas del taller");
+    friendDropHammer();updateSysHud();npc2.task=null;friendCalm();
+   }
+  }
+  break}
  case "repairTV":{
   if(t.phase==="fetchTool"){
    if(friendFetchHammer(t,dt)==="done"){t.phase="repair";t.t=0;npc2.path=[];npc2.repathTarget=null}
@@ -5120,6 +5495,7 @@ function updateFriendTask(dt){
      XBOX.damage=3;XBOX.broken=true;XBOX.smokeUntil=G.time+4;
      sparkAt(XBOX.x,XBOX.y+0.08,XBOX.z,true);markKnown("xbox");
      speakFriend("romper_consola_otro",6);dogReactToShout();
+     remember("between","consola","friend");
      setTimeout(()=>speak("culpa_muy_fuerte",6),1600);
      BLAME.score=Math.max(0,BLAME.score-6);
      friendDropHammer();npc2.task=null;friendStartActivity("cama");
@@ -5167,6 +5543,7 @@ function updateFriend(dt){
   if(npc2.patience<50){npc2.state="PERSIGUIENDO";speakFriend("amigo_chase",5);break}
   if(XBOX2.state!=="room"||XBOX2.broken||(G.tvFriendBroken&&!npc2.phonePlay)||
      (!powerOn()&&!npc2.phonePlay)){friendPlayProblem();break}
+  if(friendWindowBrain())break; /* v13 ventana de su zona */
   npc2.idleT-=dt;
   if(npc2.idleT<=0){npc2.idleT=rnd(14,26);
    if(Math.random()<0.4)friendStartActivity();
@@ -5182,6 +5559,7 @@ function updateFriend(dt){
   break}
  case "ACTIVIDAD":{
   if(npc2.patience<50){npc2.state="PERSIGUIENDO";speakFriend("amigo_chase",5);break}
+  if(friendWindowBrain())break; /* v13 ventana de su zona */
   const a=npc2.activity||FRIEND_ACTS[0];
   if(npc2.actPhase==="go"){
    npc2.actT+=dt;
@@ -5237,7 +5615,7 @@ function updateFriend(dt){
  /* suelo continuo, sin teleport entre pisos */
  const ground=floorAt(npc2.x,npc2.z,npc2.y+0.42);
  npc2.y+=clamp(ground-npc2.y,-dt*2.6,dt*2.6);
- if(npc2.speed>0.1)npc2.walkPhase+=dt*npc2.speed*2.6;
+ if(npc2.speed>0.1)npc2.walkPhase+=dt*(1.1+npc2.speed*1.55) /* v13 zancada acorde a velocidad */;
  /* vidrios en su cuarto */
  if(npc2.glassCd>0)npc2.glassCd-=dt;
  else for(const gsh of GLASS_SHARDS){
@@ -5279,6 +5657,7 @@ function triggerBlame(event,seenByMain,seenByFriend){
  BLAME.level=blameLevel(BLAME.score);
  BLAME.lastEvent=event;
  BLAME.memory.push({event,t:G.time,level:BLAME.level});
+ remember("between","culpa","player"); /* v13 rencor entre ellos */
  if(BLAME.memory.length>12)BLAME.memory.shift();
  const cats=["","culpa_leve","culpa_mediano","culpa_fuerte","culpa_muy_fuerte"];
  speak(cats[BLAME.level],5);
@@ -5293,8 +5672,9 @@ function triggerBlame(event,seenByMain,seenByFriend){
 }
 function executeMischief(level,actor){
  const otherIsFriend=actor==="main";
+ remember("between",level>=4?"consola":level===3?"aventar":"maldad",actor); /* v13 lo recuerdan */
  const say=(cat,p)=>otherIsFriend?speak(cat,p||4):speakFriend(cat,p||4);
- if(level<=1){say("pelea_verbal",4);
+ if(level<=1){say("pelea_verbal",5);shoutGrosero(actor);
   setTimeout(()=>otherIsFriend?speakFriend("pelea_verbal_amigo",4):speak("pelea_verbal",4),1600);
   return "verbal";
  }
@@ -5333,14 +5713,19 @@ function executeMischief(level,actor){
    p.vx=rnd(-1,1);p.vy=1;p.vz=rnd(-1,1);
    to.hitT=0.7;to.gestureT=0.8;sfxImpact(p.matSound,7);
   }
-  say("aventar_entre_ellos",5);
+  say("aventar_entre_ellos",6);shoutGrosero(actor);
+  setTimeout(()=>shoutGrosero(otherIsFriend?"friend":"main"),1500);
   setTimeout(()=>otherIsFriend?speakFriend("aventar_entre_ellos_amigo",5):
    speak("aventar_entre_ellos",5),1500);
   if(otherIsFriend)npc2.patience=Math.max(52,npc2.patience-12);
   else G.patience=Math.max(52,G.patience-12);
   return "aventar";
  }
- /* muy fuerte: rompe la consola del otro */
+ /* muy fuerte: rompe la consola del otro = furia total, gritos,
+    persecución del afectado y venganza recordada */
+ shoutGrosero(actor);
+ setTimeout(()=>shoutGrosero(otherIsFriend?"friend":"main"),1400);
+ remember("between","consola",actor);
  if(otherIsFriend){
   if(!XBOX2.broken)startTask("breakFriendConsole",{phase:"fetchTool"});
  }else{
@@ -5357,7 +5742,7 @@ function updateBlame(dt){
    BLAME.score=Math.max(0,BLAME.score-1);
    const nl=blameLevel(BLAME.score);
    if(nl<BLAME.level){BLAME.level=nl;
-    if(nl===0){speak("reconciliacion",3);
+    if(nl===0){MEM.grudge=Math.max(0,MEM.grudge-3);speak("reconciliacion",3);
      setTimeout(()=>speakFriend("reconciliacion_amigo",3),1600)}
    }
    updateDuoHud();
@@ -5392,6 +5777,13 @@ function dogReactToShout(){
 }
 function shoutMain(){speak("grito",6);dogReactToShout()}
 function shoutFriend(){speakFriend("grito_amigo",6);dogReactToShout()}
+function shoutGrosero(who){
+ /* v13 orden de reacciones: maldad entre ellos = grito fuerte con voz,
+    groserías estilo chavo, perro ladra si está. Ambos sentidos. */
+ if(who==="friend"){npc2.gestureT=1.1;speakFriend("grito_grosero_amigo",6)}
+ else{npc.gestureT=1.1;speak("grito_grosero",6)}
+ dogReactToShout();
+}
 function inviteDog(){
  if(DOG.state!=="passing")return false;
  DOG.state="invited";DOG.queue=[[DOG.x,-1.7],[7.4,-1.7],[7.4,0.4],[7.4,1.6]];DOG.tx=DOG.queue[0][0];DOG.tz=DOG.queue[0][1];DOG.ty=0; /* v12.1 ruta a la puerta */
@@ -5739,7 +6131,13 @@ function updateNPC(dt){
   case "PERSIGUIENDO": {
    npc.repathT-=dt;
    if(npc.seePlayer){npc.loseT=0;
-    if(npc.repathT<=0&&!npc.doorTarget){npc.repathT=0.35;npcRepath(player.x,player.z,player.y)}
+    /* v13 rumbo por puertas: replanifica si el jugador se movió de zona
+       o cambió de piso, no solo por tiempo */
+    const zoneMoved=!npc.repathTarget||Math.hypot(npc.repathTarget.x-player.x,npc.repathTarget.z-player.z)>1.6||
+     Math.abs(npc.repathTarget.y-player.y)>0.7;
+    if((npc.repathT<=0||zoneMoved)&&!npc.doorTarget){npc.repathT=0.35;
+     if(zoneMoved){npc.path=[];npc.repathTarget=null}
+     npcRepath(player.x,player.z,player.y)}
    }else{
     npc.loseT+=dt;
     if(npc.repathT<=0&&npc.lastKnown&&!npc.doorTarget){npc.repathT=0.5;npcRepath(npc.lastKnown.x,npc.lastKnown.z,npc.lastKnown.y)}
@@ -5765,7 +6163,9 @@ function updateNPC(dt){
     npcGoTo(player.x,player.z,player.y,npc.tired?3.35:3.9,dt); /* cansado: baja velocidad leve */
    npc.chaseLineT-=dt;
    if(npc.chaseLineT<=0){npc.chaseLineT=rnd(5,9);
-    if(G.patience<22)shoutMain();else speak("chase",3)}
+    if(G.patience<22)shoutMain();
+    else if(lastMemory("main")&&Math.random()<0.45)speak("memoria",4); /* v13 te lo reclama */
+    else speak("chase",3)}
    const d=dist2(npc.x,npc.z,player.x,player.z);
    if(d<1.15&&Math.abs(npc.y-player.y)<1.2&&losClear(npc.x,npc.y+1.5,npc.z,player.x,player.y+1.2,player.z))
     catchPlayer();
@@ -5920,7 +6320,7 @@ function updateNPC(dt){
   /* v11: altura continua de escalera (máx ~2.6 m/s vertical): nunca salto de piso */
   npc.y+=clamp(ground-npc.y,-dt*2.6,dt*2.6);
  }
- if(npc.speed>0.1)npc.walkPhase+=dt*npc.speed*2.6;
+ if(npc.speed>0.1)npc.walkPhase+=dt*(1.1+npc.speed*1.55) /* v13 zancada acorde a velocidad */;
  sfxNpcSteps(dt);
  /* v9 anti-bucle por progreso real (desplazamiento + acercamiento al objetivo) */
  const tryingNav=npc.path.length&&npc.pathI<npc.path.length&&npc.doorWait<=0&&!npc.doorTarget&&
@@ -5933,7 +6333,7 @@ function updateNPC(dt){
   if(dTgt<npc.navBest-0.22){npc.navBest=dTgt;npc.navStuckT=0;npc.replans=0}
   else{
    npc.navStuckT=(npc.navStuckT||0)+dt;
-   if(npc.navStuckT>4.2){npc.navStuckT=0;npc.navBest=dTgt;npc.replans++;npcUnstick()}
+   if(npc.navStuckT>2.6){npc.navStuckT=0;npc.navBest=dTgt;npc.replans++;npcUnstick()} /* v13 desatasco antes */
   }
  }else{npc.navStuckT=0;npc.navTgtKey=""}
  if(npc.doorTarget||npc.doorWait>0){npc.progX=npc.x;npc.progZ=npc.z;npc.progT=0}
@@ -7253,6 +7653,8 @@ function resetGame(){
  PWR.genSmokeUntil=-9;PWR.sparkUntil=-9;PWR.genCooldown=0;holdAction=null;hammerCd=0;
  PHONE.state="bolsa";PHONE.t=0;PHONE.battery=100;PHONE.play=false;G.phonePlay=false;
  glitchSpot=null;glitchUntil=-9;stealthHits=[];npc.packNext=null;
+ if(typeof JBL!=="undefined"){JBL.on=false;JBL.vol=0.8;JBL.nextAt=G.time+rnd(70,170);JBL.callCd=rnd(60,140)}
+ if(typeof MEM!=="undefined"){MEM.main.length=0;MEM.friend.length=0;MEM.between.length=0;MEM.counts={};MEM.grudge=0}
  V10.neighbors.musicOn=true;V10.neighbors.volume=rnd(0.9,1.15);V10.neighbors.boost=0;
  V10.neighbors.anger=0;V10.neighbors.threshold=rnd(58,102);V10.neighbors.cycles=0;
  V10.neighbors.annoyT=rnd(12,22);V10.neighbors.headphones=Math.random()<0.45;
@@ -7316,10 +7718,19 @@ function drawNPC(who){
  const gaming=npc.state==="JUGANDO_XBOX"||npc.state==="MOLESTIA_ADVERTENCIA"||npc.state==="JUGANDO";
  const run=npc.speed>3.6,walk=npc.speed>0.2;
  const ph=npc.walkPhase;
- const bob=walk?Math.abs(Math.sin(ph))*0.045:Math.sin(G.time*1.6)*0.008;
+ /* v13 animación humana: rebote con doble apoyo, balanceo de cadera y
+    hombros en contrarrotación, respiración en idle, peso que se pasa
+    de un pie al otro; nada de deslizarse como robot */
+ const breathe=Math.sin(G.time*1.55+(npc.friend?2.1:0));
+ const bob=walk?Math.abs(Math.sin(ph))*(run?0.075:0.05)-0.012:breathe*0.01;
+ const hipSway=walk?Math.sin(ph)*0.035:Math.sin(G.time*0.55+(npc.friend?1.3:0))*0.012;
+ const hipRoll=walk?Math.sin(ph)*0.07:breathe*0.012;
+ const hipYaw=walk?Math.sin(ph)*0.10:0;
  const hipY=npc.y+(pose==="lie"?0.68:lerp(0.92,0.50,sit))+bob;
- const lean=lerp(run?0.22:walk?0.08:0.02,0.16,sit)+(npc.hitT>0?-0.18:0);
- let base=mMul(mTrans(npc.x,hipY,npc.z),mRotY(npc.yaw));
+ const lean=lerp(run?0.24:walk?0.09:0.025+breathe*0.012,0.16,sit)+(npc.hitT>0?-0.18:0);
+ const swayX=Math.cos(npc.yaw)*hipSway,swayZ=-Math.sin(npc.yaw)*hipSway;
+ let base=mMul(mTrans(npc.x+swayX,hipY,npc.z+swayZ),mRotY(npc.yaw+hipYaw));
+ base=mMul(base,mRotZ(hipRoll));
  if(pose==="lie")base=mMul(base,mRotX(1.42));
  const part=(mesh,ox,oy,oz,sx,sy,sz,color,mat,pitch,roll,yaw2,emis)=>{
   let m=mMul(base,mTrans(ox,oy,oz));
@@ -7329,18 +7740,34 @@ function drawNPC(who){
   m=mMul(m,mScale(sx,sy,sz));
   drawMesh(mesh,m,color,mat,emis||0);
  };
- const skin=0xb07a52,hair=0x17130f;
+ const skin=npc.friend?0x9a6844:0xb07a52,hair=npc.friend?0x241a12:0x17130f;
  const outfit=npc.outfit||"normal";
- const shirt=outfit==="normal"?(G.time<(npc.sweaterT||0)?0xc7a23a:(npc.friend?0x6e3a2e:0x2e3a52)):skin; /* bóxer/toalla: torso desnudo apropiado */
- const pants=outfit==="normal"?0x23262e:outfit==="boxer"?0x3a6e8c:0xf0ece2;
- // torso (playera) inclinado
- part(unitBox,0,0.34,0.02,0.46,0.62,0.26,shirt,MAT.fabric,lean);
+ /* v13 ropa que distingue: Original playera azul marino + pantalón oscuro
+    + tenis blancos; amigo playera verde azulado con franja amarilla +
+    jeans claros + tenis rojos + gorra al revés. Bóxer/toalla también
+    de otro color para cada uno */
+ const shirt=outfit==="normal"?(G.time<(npc.sweaterT||0)?0xc7a23a:(npc.friend?0x12836f:0x2e3a52)):skin;
+ const pants=outfit==="normal"?(npc.friend?0x5b7fa6:0x23262e)
+  :outfit==="boxer"?(npc.friend?0xb03a5e:0x3a6e8c):(npc.friend?0x9fd8d2:0xf0ece2);
+ const shoeCol=npc.friend?0xc23b2e:0xd8d8d8;
+ // torso (playera) inclinado, hombros contrarrotan contra la cadera
+ const chestYaw=walk?-Math.sin(ph)*0.13:Math.sin(G.time*0.5+(npc.friend?0.9:0))*0.03;
+ const chestScale=1+(walk?0:breathe*0.012);
+ part(unitBox,0,0.34,0.02,0.46*chestScale,0.62,0.26,shirt,MAT.fabric,lean,-hipRoll*0.7,chestYaw);
+ if(outfit==="normal"&&npc.friend) /* franja amarilla de su playera */
+  part(unitBox,0,0.42,0.145,0.47,0.09,0.02,0xf2c230,MAT.fabric,lean,-hipRoll*0.7,chestYaw);
+ if(outfit==="normal"&&!npc.friend) /* bolsillo del Original */
+  part(unitBox,-0.13,0.46,0.145,0.1,0.1,0.02,0x3d4c6e,MAT.fabric,lean,-hipRoll*0.7,chestYaw);
  part(unitBox,0,0.06,0,0.42,0.18,0.25,pants,MAT.fabric,lean*0.5); // cadera/pants
  // cabeza con gesto según paciencia
  const anger=(npc.friend?npc.patience:G.patience)<50?1:(npc.friend?npc.patience:G.patience)<75?0.55:0.12;
- const headPitch=lerp(0.05,0.12,sit)-(npc.gestureT>0.55&&npc.speed<0.3?0.38:0)+(pose==="wash"?0.45:pose==="look"?-0.08:0)+(npc.hitT>0&&npc.hitHead?-0.4:0)+Math.sin(G.time*0.9)*0.02;
- let hm=mMul(base,mTrans(0,0.78,0.06));
- hm=mMul(hm,mRotY(npc.headYaw));hm=mMul(hm,mRotX(headPitch+lean*0.6));
+ const shouting=npc.gestureT>0.55&&npc.speed<0.3;
+ const headPitch=lerp(0.05,0.12,sit)-(shouting?0.38:0)+(pose==="wash"?0.45:pose==="look"?-0.08:0)+(npc.hitT>0&&npc.hitHead?-0.4:0)+Math.sin(G.time*0.9)*0.02+(walk?Math.sin(ph*2)*0.025:0);
+ /* v13 mirada viva: en idle voltea de vez en cuando; caminando mira al frente con micro-movimientos */
+ const idleLook=(!walk&&sit<0.5)?Math.sin(G.time*0.37+(npc.friend?2.4:0))*0.28:0;
+ let hm=mMul(base,mTrans(0,0.78+(walk?Math.abs(Math.sin(ph))*0.015:breathe*0.006),0.06));
+ hm=mMul(hm,mRotY(npc.headYaw+idleLook+(walk?-Math.sin(ph)*0.05:0)));hm=mMul(hm,mRotX(headPitch+lean*0.6));
+ hm=mMul(hm,mRotZ(walk?Math.sin(ph)*0.035:0));
  const hpart=(mesh,ox,oy,oz,sx,sy,sz,color,mat,pitch,roll,emis)=>{
   let m=mMul(hm,mTrans(ox,oy,oz));
   if(pitch)m=mMul(m,mRotX(pitch));if(roll)m=mMul(m,mRotZ(roll));
@@ -7362,25 +7789,33 @@ function drawNPC(who){
  hpart(unitBox,0.06,0.095,0.14,0.09,0.018,0.015,hair,MAT.flat,0,-anger*0.55);
  hpart(unitSph,-0.14,0,0,0.04,0.07,0.05,skin,MAT.flat);                    // orejas
  hpart(unitSph,0.14,0,0,0.04,0.07,0.05,skin,MAT.flat);
+ if(npc.friend&&outfit==="normal"){ /* v13 gorra roja al revés del amigo */
+  hpart(unitSph,0,0.105,-0.01,0.30,0.16,0.31,0xc23b2e,MAT.fabric);
+  hpart(unitBox,0,0.07,-0.20,0.2,0.025,0.16,0xa52f24,MAT.fabric,0.18);
+ }
  // piernas
  for(const side of[-1,1]){
-  const swing=walk?Math.sin(ph+(side>0?Math.PI:0))*(run?0.85:0.55):0;
+  const lp=ph+(side>0?Math.PI:0);
+  const swing=walk?Math.sin(lp)*(run?0.9:0.58):(side>0?0.03:-0.03); /* idle: un pie tantito adelante */
   const thighPitch=lerp(swing,-1.45,sit);
-  const kneeBend=lerp(walk?Math.max(0,-Math.cos(ph+(side>0?Math.PI:0)))*0.7:0.04,1.42,sit);
+  /* v13 rodilla: se dobla al levantar la pierna y se estira al apoyar */
+  const kneeBend=lerp(walk?0.08+Math.max(0,Math.sin(lp-1.1))*(run?1.15:0.85):0.05,1.42,sit);
   // muslo (pivote cadera)
   let m=mMul(base,mTrans(side*0.13,-0.05,0));m=mMul(m,mRotX(thighPitch));
   drawMesh(unitBox,mMul(m,mMul(mTrans(0,-0.21,0),mScale(0.17,0.44,0.19))),outfit==="normal"?pants:skin,MAT.fabric);
   // espinilla (pivote rodilla)
   let m2=mMul(m,mTrans(0,-0.44,0));m2=mMul(m2,mRotX(kneeBend));
   drawMesh(unitBox,mMul(m2,mMul(mTrans(0,-0.2,0),mScale(0.14,0.42,0.15))),outfit==="normal"?pants:skin,MAT.fabric);
-  // tenis
-  drawMesh(unitBox,mMul(m2,mMul(mTrans(0,-0.44,0.05),mScale(0.13,0.09,0.29))),0xd8d8d8,MAT.fabric);
+  // tenis con punta que se despega del piso al caminar (sin deslizar)
+  const footPitch=walk?Math.sin(lp+0.7)*(run?0.55:0.38):0;
+  let mf=mMul(m2,mTrans(0,-0.44,0.02));mf=mMul(mf,mRotX(footPitch));
+  drawMesh(unitBox,mMul(mf,mMul(mTrans(0,-0.02,0.05),mScale(0.13,0.09,0.29))),shoeCol,MAT.fabric);
  }
  // brazos
  const cover=npc.coverEyes>0?1:0;
- const gesture=npc.gestureT>0?Math.sin(G.time*14)*0.5:0; /* golpear/forzar/reparar/gritar */
+ const gesture=npc.gestureT>0?Math.sin(G.time*11+(npc.friend?1.2:0))*0.5:0; /* golpear/forzar/reparar/gritar */
  for(const side of[-1,1]){
-  const swing=walk?Math.sin(ph+(side>0?0:Math.PI))*(run?0.95:0.6):0;
+  const swing=walk?Math.sin(ph+(side>0?0:Math.PI))*(run?1.0:0.62):Math.sin(G.time*1.55+side*0.4)*0.03;
   let shoulderPitch,elbowBend;
   if(pose==="eat"&&side>0){shoulderPitch=-0.55;elbowBend=-1.9+Math.sin(G.time*2.6)*0.55}
   else if(pose==="wash"){shoulderPitch=-0.85+Math.sin(G.time*5+side*2)*0.12;elbowBend=-0.55}
@@ -7390,15 +7825,20 @@ function drawNPC(who){
   else if(sit>0.5){shoulderPitch=-0.28+Math.sin(G.time*1.4+side)*0.05;elbowBend=-0.5}
   else if(cover&&side>0){shoulderPitch=-2.5;elbowBend=-0.5}
   else if(npc.state==="PERSIGUIENDO"&&dist2(npc.x,npc.z,player.x,player.z)<2.2){shoulderPitch=-1.35;elbowBend=-0.25}
-  else{shoulderPitch=swing;elbowBend=-0.35-Math.abs(swing)*0.4}
+  else{shoulderPitch=swing;elbowBend=walk?-0.3-Math.max(0,swing)*(run?0.85:0.55):-0.22+breathe*0.05}
   if(npc.carry==="xbox"&&sit<=0.5){shoulderPitch=-0.95;elbowBend=-0.55}
   if(PHONE.state!=="bolsa"){shoulderPitch=-0.78;elbowBend=-1.05}
-  if(npc.gestureT>0&&side>0&&sit<=0.5&&npc.carry!=="xbox"){shoulderPitch=-1.5+gesture;elbowBend=-0.3}
+  if(npc.gestureT>0&&sit<=0.5&&npc.carry!=="xbox"){
+   /* v13 grito/pleito/reparación con los dos brazos, no uno tieso */
+   if(side>0){shoulderPitch=-1.5+gesture;elbowBend=-0.3-Math.abs(gesture)*0.35}
+   else{shoulderPitch=-1.15-gesture*0.8;elbowBend=-0.55}
+  }
   if(npc.hitT>0&&side>0){shoulderPitch=-1.9;elbowBend=-0.9}
   if(npc.rubT>0&&side>0){shoulderPitch=-2.55+Math.sin(G.time*10)*0.18;elbowBend=-0.95} /* se frota */
   if(npc.throwState&&npc.throwState.phase==="aim"&&side>0){shoulderPitch=-2.45;elbowBend=-0.55} /* apuntando para aventar */
   if(npc.tired&&sit<=0.5){shoulderPitch+=0.25;elbowBend=-0.15}
-  let m=mMul(base,mTrans(side*0.29,0.56,0.02));m=mMul(m,mRotX(shoulderPitch));m=mMul(m,mRotZ(side*0.13));
+  let m=mMul(base,mTrans(side*0.29,0.56+(walk?Math.sin(ph+(side>0?0:Math.PI))*0.018:breathe*0.008),0.02));
+  m=mMul(m,mRotY(chestYaw));m=mMul(m,mRotX(shoulderPitch));m=mMul(m,mRotZ(side*(0.13+(walk?0.04:0))));
   drawMesh(unitBox,mMul(m,mMul(mTrans(0,-0.16,0),mScale(0.13,0.34,0.14))),shirt,MAT.fabric); // brazo
   let m2=mMul(m,mTrans(0,-0.34,0));m2=mMul(m2,mRotX(elbowBend));
   drawMesh(unitBox,mMul(m2,mMul(mTrans(0,-0.14,0),mScale(0.11,0.3,0.12))),skin,MAT.flat);     // antebrazo
@@ -7423,8 +7863,9 @@ function drawNPC(who){
   part(unitBox,0,0.32,0.42,0.3,0.09,0.28,0xf2f2f0,MAT.flat,-0.25);
   part(unitCyl,0,0.385,0.42,0.11,0.02,0.11,0x0c0c0e,MAT.flat);
  }
- if(outfit==="towel")part(unitBox,0,0.02,0,0.5,0.34,0.32,0xf0ece2,MAT.fabric,lean*0.5);
- if(outfit==="boxer")part(unitBox,0,0.02,0,0.46,0.24,0.29,0x3a6e8c,MAT.fabric,lean*0.5);
+ if(outfit==="towel")part(unitBox,0,0.02,0,0.5,0.34,0.32,pants,MAT.fabric,lean*0.5);
+ if(outfit==="boxer"){part(unitBox,0,0.02,0,0.46,0.24,0.29,pants,MAT.fabric,lean*0.5);
+  if(npc.friend)part(unitBox,0,0.1,0.15,0.47,0.05,0.02,0xf2c230,MAT.fabric,lean*0.5)} /* franja de su bóxer */
  /* bolsa en la cadera: ahí guarda siempre cable y celular */
  part(unitBox,0.3,0.02,0.02,0.13,0.22,0.2,0x4a3420,MAT.fabric,0,0,0.1);
  if(PHONE.state!=="bolsa"){
@@ -7775,6 +8216,16 @@ function render(){
   }else{
    drawBox(npc2.x+Math.sin(npc2.yaw)*0.42,npc2.y+0.95,npc2.z+Math.cos(npc2.yaw)*0.42,
     0.34,0.11,0.34,0x0c0c0e,MAT.flat,0,npc2.yaw);
+  }
+  /* v13 JBL del amigo sobre su mueble, con luz y bocina que late */
+  {
+   const pulse=JBL.on?1+Math.sin(G.time*9)*0.05:1;
+   drawBox(JBL.x,JBL.y,JBL.z,0.42,0.2,0.2,0x14161c,MAT.metal,0,0.25);
+   drawCyl(JBL.x-0.1,JBL.y,JBL.z+0.1,0.07*pulse,0.03,0x2c2f38,MAT.flat,JBL.on?0.25:0,0,Math.PI/2);
+   drawCyl(JBL.x+0.1,JBL.y,JBL.z+0.1,0.07*pulse,0.03,0x2c2f38,MAT.flat,JBL.on?0.25:0,0,Math.PI/2);
+   drawBox(JBL.x,JBL.y+0.085,JBL.z+0.08,0.3,0.018,0.012,JBL.on?0x2ee6a8:0x223528,MAT.flat,JBL.on?1.5:0,0.25);
+   if(JBL.on&&Math.sin(G.time*6)>0.4)
+    drawBox(JBL.x,JBL.y+0.22,JBL.z,0.05,0.05,0.012,0xf2c230,MAT.flat,0.9,G.time*2);
   }
   if(npc2.phonePlay&&npc2.state==="JUGANDO"){
    drawBox(npc2.x+Math.sin(npc2.yaw)*0.35,npc2.y+1.05,npc2.z+Math.cos(npc2.yaw)*0.35,
@@ -8448,6 +8899,7 @@ window.__game={
  brokenWindows,damageList,repairQueue,markKnown,startRepair,updateRepairBrain,
  toggleDoorSeguro,doorLockable,startDoorForce,cycleAlarm,pickLine,dialogueCount,LINES,
  npc2,XBOX2,BLAME,FRIEND_SPOT,friendDoor,duoOn,speakFriend,provoke2,triggerBlame,
+ JBL,setJbl,updateJbl,provoke,MEM,remember,lastMemory,memoryLine,friendWindowBrain,shoutGrosero,
  executeMischief,blameLevel,friendStartActivity,friendPlayProblem,friendCalm,callFriend,setMode,
  DOG,MESSES,inviteDog,friendStartTask,clampNpcStep,updateDog,dogBark,dogReactToShout,shoutMain,shoutFriend,makeMess,
  playerInCage,hitMetal,diagnoseWater,
