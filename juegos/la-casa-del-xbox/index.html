@@ -557,7 +557,7 @@ const WALL_EXT=0x9a8f7d, WALL_INT=0xb8ab94, WALL_ACC=0x7d8aa0;
  sBox(10.3,2.8,3.955,2.8,0.2,7.91,0x9c8b72,MAT.plaster);           // entrepiso ala este
  sBox(8.225,2.8,1.3,1.35,0.2,2.6,0x9c8b72,MAT.plaster);            // descanso sur PA, sin duplicar
  sBox(5.05,5.725,4.7,13.6,0.25,9.7,0x4a4038,MAT.plaster);          // azotea sellada
- sBox(13.15,2.82,2.3,3.1,0.24,4.9,0x4a4038,MAT.plaster);           // techo del taller (una planta)
+ sBox(13.2,2.82,2.3,3.0,0.24,4.9,0x4a4038,MAT.plaster);           // techo del taller (una planta)
  /* acabados de piso PB */
  sBox(2.8,0.015,2.4,5.2,0.03,4.4,0xa08b6d,MAT.wood);
  sBox(7.1,0.015,2.4,3.4,0.03,4.4,0x9b968c,MAT.tile);
@@ -665,7 +665,7 @@ const WALL_EXT=0x9a8f7d, WALL_INT=0xb8ab94, WALL_ACC=0x7d8aa0;
  /* escaleras: 16 escalones 0.18125 x 0.28, x 7.55-8.82, z 2.60-7.08 */
  for(let i=0;i<16;i++){const top=(i+1)*0.18125,z=2.6+i*0.28;
   sBox(8.185,top/2,z+0.14,1.27,top,0.28,i%2?0x8a6f4d:0x94795a,MAT.wood);
-  sBox(8.185,top-0.012,z+0.02,1.27,0.025,0.05,0x6e5638,MAT.wood);}
+  sBox(8.185,top-0.002,z+0.02,1.27,0.025,0.05,0x6e5638,MAT.wood);}
  /* barandal escalera + pasillo superior */
  const railCol=0x3a3f47;
  for(let i=0;i<=8;i++){const z=2.75+i*0.54,y=clamp((z-2.6)/4.48,0,1)*2.9;
@@ -742,7 +742,7 @@ const WALL_EXT=0x9a8f7d, WALL_INT=0xb8ab94, WALL_ACC=0x7d8aa0;
  furn(0.45,3.18,1.13,0.5,0.56,0.42,0x6e4f30,MAT.wood);                   // burós
  furn(3.35,3.18,3.27,0.5,0.56,0.42,0x6e4f30,MAT.wood);                  // buró (fuera de la ruta a lavado)
  furn(2.75,3.325,4.115,1.2,0.85,0.53,0x6e4f30,MAT.wood);                 // cómoda (fuera del barrido)
- for(let i=0;i<3;i++)sBox(2.75,3.08+i*0.26,3.84,1.05,0.2,0x5a3f26,MAT.wood);
+ for(let i=0;i<3;i++)sBox(2.75,3.08+i*0.26,3.83,1.05,0.2,0.03,0x5a3f26,MAT.wood); // frentes cajón cómoda
  /* tele de su cuarto (la otra tele) contra muro este + mueble + sillón */
  furn(4.82,3.15,2.65,0.45,0.5,1.35,0x4f3822,MAT.wood);
  furn(4.98,3.82,2.65,0.06,0.68,1.12,0x11131a,MAT.metal);
@@ -807,7 +807,7 @@ const WALL_EXT=0x9a8f7d, WALL_INT=0xb8ab94, WALL_ACC=0x7d8aa0;
  wall("x",5.48,-1.6,0,0,2.7,0.12,WALL_INT,[]);                            // despensa / bajo escalera izq.
  for(let i=0;i<16;i++){const top=(i+1)*0.18125,z=1.0+i*0.28;             // escalera izquierda
   sBox(-0.815,top/2,z+0.14,1.27,top,0.28,i%2?0x94795a:0x8a6f4d,MAT.wood);
-  sBox(-0.815,top-0.012,z+0.02,1.27,0.025,0.05,0x6e5638,MAT.wood);}
+  sBox(-0.815,top-0.002,z+0.02,1.27,0.025,0.05,0x6e5638,MAT.wood);}
  for(let i=0;i<=8;i++){const z=1.15+i*0.54,y=clamp((z-1.0)/4.48,0,1)*2.9; // barandal escalera izq.
   sBox(-0.18,y+0.48,z,0.05,0.96,0.05,railCol,MAT.metal);
   addCol(-0.23,z-0.04,-0.13,z+0.04,y,y+0.96);}
