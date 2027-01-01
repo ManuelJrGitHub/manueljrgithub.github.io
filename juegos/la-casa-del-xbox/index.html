@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>La Casa del Xbox · v6.1</title>
+<title>La Casa del Xbox · v7</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 html,body{margin:0;height:100%;overflow:hidden;background:#05070d;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff}
@@ -100,7 +100,7 @@ details.ctrls summary{cursor:pointer;font-weight:900;color:#fff}
 <div class="hud" id="subtitle"></div>
 <div class="hud" id="sysHud">⚡ Luz: sí · 🎮 Xbox: sala</div>
 <div class="hud" id="holdWrap"><span id="holdLabel">Desconectando…</span><div id="holdBarWrap"><div id="holdBar"></div></div></div>
-<div class="hud" id="version">La Casa del Xbox · v6.1</div>
+<div class="hud" id="version">La Casa del Xbox · v7</div>
 <div class="hud" id="keyHints"></div>
 <div class="hud" id="controlToast"></div>
 <div id="lockPrompt" class="hidden"><div class="lockCard">
@@ -151,7 +151,7 @@ details.ctrls summary{cursor:pointer;font-weight:900;color:#fff}
    </div></details>
   <button class="bigbtn" id="btnPlay">▶ Jugar (Enter)</button>
   <button class="bigbtn alt" id="btnFullMenu">⛶ Pantalla completa</button>
-  <p style="font-size:12px;opacity:.7">v6.1 · Controles prioridad móvil: botón Dejar para soltar el Xbox o cualquier objeto donde sea · v6: Rómpelo conectado y la tele da interferencia con ruido fuertísimo y viene corriendo · Si le rompes la tele de su cuarto juega en su celular con cable HDMI a USB-C y siempre guarda cable y celular en su bolsa · Avéntale por detrás de lejos y no sabe quién fue · Texturas de pisos y paredes ya sin empalmes parpadeantes</p>
+  <p style="font-size:12px;opacity:.7">v7 · Texturas reales de Poly Haven y sonidos reales de Freesound: pisos, paredes, loseta, tela y madera fotorrealistas, puertas que rechinan, pasos, vidrios, timbre, agua, radio y grillos de noche · Conserva v6.1: controles prioridad móvil con botón ⬇ Dejar, Xbox rompible conectado con interferencia, celular HDMI a USB-C, sigilo por detrás y taller con generador</p>
  </div>
 </div>
 
@@ -213,9 +213,11 @@ details.ctrls summary{cursor:pointer;font-weight:900;color:#fff}
  </div>
 </div>
 
+<script src="assets/texturas.js?v=7"></script>
+<script src="assets/sonidos.js?v=7"></script>
 <script>
 "use strict";
-/* ============ LA CASA DEL XBOX v6.1 — motor WebGL ligero propio ============ */
+/* ============ LA CASA DEL XBOX v7 — motor WebGL ligero propio ============ */
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t;
 const dist2=(x1,z1,x2,z2)=>{const dx=x2-x1,dz=z2-z1;return Math.hypot(dx,dz)};
@@ -257,6 +259,7 @@ varying vec3 vW;varying vec3 vN;varying vec3 vC;varying vec2 vME;varying vec3 vL
 uniform vec3 uCam;uniform vec3 uColor;uniform float uMat;uniform float uEmis;uniform float uAlpha;
 uniform float uTime;uniform float uScreen;uniform vec3 uTVCol;uniform float uTVOn;uniform float uBroken;uniform float uLedOn;uniform float uGlitch;
 uniform float uFlash;uniform vec3 uFlashDir;uniform vec3 uTVPos;uniform vec3 uLedPos;
+uniform sampler2D uTex;uniform float uTexOn;
 float hash(vec2 p){p=fract(p*vec2(0.1031,0.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
 float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);
  vec2 i0=mod(i,128.0),i1=mod(i+1.0,128.0);
@@ -276,6 +279,31 @@ void main(){
  else if(mat>4.5&&mat<5.5){base*=0.9+0.18*noise(vec2(uv.y*90.0,(uv.x+wc)*8.0));}  /* metal */
  else if(mat>7.5&&mat<8.5){vec2 t=abs(fract(uv*1.4)-0.5);base*=0.82+0.3*(1.0-smoothstep(0.1,0.5,max(t.x,t.y)));} /* alfombra */
  else if(mat>8.5&&mat<9.5){base*=0.9+0.15*noise(uv*22.0);}                       /* papel */
+ /* --- v7: texturas reales Poly Haven (atlas 4x4, UV por eje dominante) --- */
+ if(uTexOn>0.5){
+  float tile=-1.0;float sc=1.0;float tintMix=0.55;
+  if(mat>0.5&&mat<1.5){tile=0.0;sc=0.33;}            /* yeso interior */
+  else if(mat>1.5&&mat<2.5){tile=1.0;sc=0.7;}        /* madera muebles/puertas */
+  else if(mat>2.5&&mat<3.5){tile=2.0;sc=0.55;}       /* loseta */
+  else if(mat>3.5&&mat<4.5){tile=3.0;sc=1.4;tintMix=0.75;} /* tela sillón */
+  else if(mat>4.5&&mat<5.5){tile=4.0;sc=0.9;}        /* metal taller */
+  else if(mat>7.5&&mat<8.5){tile=5.0;sc=0.45;tintMix=0.7;} /* alfombra */
+  else if(mat>8.5&&mat<9.5){tile=6.0;sc=1.0;}        /* papel */
+  else if(mat>9.5&&mat<10.5){tile=7.0;sc=0.42;}      /* piso madera */
+  else if(mat>10.5&&mat<11.5){tile=8.0;sc=0.4;}      /* concreto */
+  else if(mat>11.5&&mat<12.5){tile=9.0;sc=0.3;}      /* fachada */
+  else if(mat>12.5&&mat<13.5){tile=10.0;sc=0.33;}    /* techo */
+  else if(mat>13.5&&mat<14.5){tile=11.0;sc=0.8;tintMix=0.75;} /* cama */
+  if(tile>=0.0){
+   vec2 f=fract(uv*sc);
+   vec2 cell=vec2(mod(tile,4.0),floor(tile/4.0));
+   vec2 tuv=vec2((cell.x+0.0625+0.875*f.x)/4.0,1.0-(cell.y+0.0625+0.875*f.y)/4.0);
+   vec3 tex=texture2D(uTex,tuv).rgb;
+   float mx=max(vC.r,max(vC.g,vC.b));
+   vec3 tint=mx>0.01?vC/mx:vec3(1.0);
+   base=tex*mix(vec3(1.0),tint,tintMix)*(0.55+0.45*mx)*uColor;
+  }
+ }
  /* --- luz ambiental nocturna --- */
  vec3 col=base*vec3(0.10,0.13,0.21);
  col+=base*vec3(0.05,0.055,0.07)*max(-N.y,0.0); /* rebote: losas por debajo no se ven negras */
@@ -359,12 +387,36 @@ const prog=gl.createProgram();
 gl.attachShader(prog,shader(gl.VERTEX_SHADER,VS));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,FS));
 gl.linkProgram(prog);gl.useProgram(prog);
 const A={p:gl.getAttribLocation(prog,"p"),n:gl.getAttribLocation(prog,"n"),c:gl.getAttribLocation(prog,"c"),me:gl.getAttribLocation(prog,"me")};
-const U={};["uMVP","uModel","uCam","uColor","uMat","uEmis","uAlpha","uTime","uScreen","uTVCol","uTVOn","uBroken","uLedOn","uGlitch","uFlash","uFlashDir","uTVPos","uLedPos"]
+const U={};["uMVP","uModel","uCam","uColor","uMat","uEmis","uAlpha","uTime","uScreen","uTVCol","uTVOn","uBroken","uLedOn","uGlitch","uFlash","uFlashDir","uTVPos","uLedPos","uTex","uTexOn"]
  .forEach(k=>U[k]=gl.getUniformLocation(prog,k));
 gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);
+/* v7: atlas de texturas reales; si falla, queda el procedural (nunca pantalla negra) */
+gl.uniform1i(U.uTex,0);gl.uniform1f(U.uTexOn,0);
+(function loadAtlas(){
+ try{
+  const src=window.CASA_ASSETS&&window.CASA_ASSETS.atlas;
+  if(!src)return;
+  const img=new Image();
+  img.onload=()=>{try{
+   const tex=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex);
+   gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img);
+   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+   gl.generateMipmap(gl.TEXTURE_2D);
+   const aniso=gl.getExtension("EXT_texture_filter_anisotropic");
+   if(aniso)gl.texParameteri(gl.TEXTURE_2D,aniso.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(4,gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+   gl.uniform1f(U.uTexOn,1);
+  }catch(e){}};
+  img.onerror=()=>{};
+  img.src=src;
+ }catch(e){}
+})();
 
 /* ---------- constructor de geometría ---------- */
-const MAT={flat:0,plaster:1,wood:2,tile:3,fabric:4,metal:5,screen:6,glass:7,rug:8,paper:9};
+const MAT={flat:0,plaster:1,wood:2,tile:3,fabric:4,metal:5,screen:6,glass:7,rug:8,paper:9,woodfloor:10,concrete:11,facade:12,ceiling:13,bed:14};
 const _hexCache=new Map();
 function hex(h){let c=_hexCache.get(h);if(!c){c=[((h>>16)&255)/255,((h>>8)&255)/255,(h&255)/255];_hexCache.set(h,c)}return c}
 class Builder{
@@ -502,8 +554,9 @@ function wall(axis,fixed,from,to,yBase,yTop,thick,col,holes){
  const seg=(a,b,y1,y2)=>{
   if(b-a<0.01||y2-y1<0.01)return;
   const mid=(a+b)/2,len=b-a,cy=(y1+y2)/2,hh=y2-y1;
-  if(axis==="x"){sBox(mid,cy,fixed,len,hh,thick,col,MAT.plaster);addCol(a,fixed-thick/2,b,fixed+thick/2,y1,y2)}
-  else{sBox(fixed,cy,mid,thick,hh,len,col,MAT.plaster);addCol(fixed-thick/2,a,fixed+thick/2,b,y1,y2)}
+  const wm=(typeof WALL_EXT!=="undefined"&&col===WALL_EXT)?MAT.facade:MAT.plaster;
+  if(axis==="x"){sBox(mid,cy,fixed,len,hh,thick,col,wm);addCol(a,fixed-thick/2,b,fixed+thick/2,y1,y2)}
+  else{sBox(fixed,cy,mid,thick,hh,len,col,wm);addCol(fixed-thick/2,a,fixed+thick/2,b,y1,y2)}
  };
  /* intervalos entre bordes de huecos: soporta ventanas apiladas PB+PA
     sin enterrar ninguna ni duplicar segmentos */
@@ -564,36 +617,36 @@ function doorFrame(axis,fixed,center,yBase){
 const WALL_EXT=0x9a8f7d, WALL_INT=0xb8ab94, WALL_ACC=0x7d8aa0;
 (function buildHouse(){
  /* pisos y losas */
- sBox(6.5,-0.1,4.7,16.2,0.2,9.4,0x8a7a63,MAT.tile);                // cimentación PB (ala este + taller)
- sBox(3.775,2.8,4,7.55,0.2,8,0x9c8b72,MAT.plaster);                // entrepiso (hueco escalera der.)
- sBox(8.225,2.8,7.54,1.35,0.2,0.92,0x9c8b72,MAT.plaster); // descanso norte, sin duplicar
- sBox(-0.8,2.8,7.44,1.6,0.2,3.92,0x9c8b72,MAT.plaster);            // descanso escalera izq. + galería oeste
- sBox(4.5,2.8,8.7,9,0.2,1.4,0x9c8b72,MAT.plaster);                 // galería norte PA
- sBox(10.3,2.8,3.955,2.8,0.2,7.91,0x9c8b72,MAT.plaster);           // entrepiso ala este
- sBox(8.225,2.8,1.3,1.35,0.2,2.6,0x9c8b72,MAT.plaster);            // descanso sur PA, sin duplicar
- sBox(5.05,5.725,4.7,13.6,0.25,9.7,0x4a4038,MAT.plaster);          // azotea sellada
- sBox(13.2,2.82,2.3,3.0,0.24,4.9,0x4a4038,MAT.plaster);           // techo del taller (una planta)
+ sBox(6.5,-0.1,4.7,16.2,0.2,9.4,0x8a7a63,MAT.concrete);                // cimentación PB (ala este + taller)
+ sBox(3.775,2.8,4,7.55,0.2,8,0x9c8b72,MAT.ceiling);                // entrepiso (hueco escalera der.)
+ sBox(8.225,2.8,7.54,1.35,0.2,0.92,0x9c8b72,MAT.ceiling); // descanso norte, sin duplicar
+ sBox(-0.8,2.8,7.44,1.6,0.2,3.92,0x9c8b72,MAT.ceiling);            // descanso escalera izq. + galería oeste
+ sBox(4.5,2.8,8.7,9,0.2,1.4,0x9c8b72,MAT.ceiling);                 // galería norte PA
+ sBox(10.3,2.8,3.955,2.8,0.2,7.91,0x9c8b72,MAT.ceiling);           // entrepiso ala este
+ sBox(8.225,2.8,1.3,1.35,0.2,2.6,0x9c8b72,MAT.ceiling);            // descanso sur PA, sin duplicar
+ sBox(5.05,5.725,4.7,13.6,0.25,9.7,0x4a4038,MAT.concrete);          // azotea sellada
+ sBox(13.2,2.82,2.3,3.0,0.24,4.9,0x4a4038,MAT.concrete);           // techo del taller (una planta)
  /* acabados de piso PB */
- sBox(2.8,0.015,2.4,5.2,0.03,4.4,0xa08b6d,MAT.wood);
+ sBox(2.8,0.015,2.4,5.2,0.03,4.4,0xa08b6d,MAT.woodfloor);
  sBox(7.1,0.015,2.4,3.4,0.03,4.4,0x9b968c,MAT.tile);
  sBox(2.76,0.015,6.27,5.16,0.03,3.1,0xb0a894,MAT.tile);
  sBox(6.28,0.015,6.86,1.64,0.03,1.92,0x8fa3ad,MAT.tile);
  sBox(6.45,0.015,5.22,2.1,0.03,1.24,0x9b968c,MAT.tile);
  /* acabados PA */
- sBox(2.64,2.915,2.29,4.92,0.03,4.22,0xa8906f,MAT.wood);
- sBox(6.32,2.915,2.14,2.21,0.03,3.92,0x97866c,MAT.wood);
- sBox(6.32,2.915,5.99,2.44,0.03,3.66,0xa08b6d,MAT.wood); // sin encimar el acabado de recámara
- sBox(8.18,2.915,7.45,1.27,0.03,0.74,0xa08b6d,MAT.wood);
+ sBox(2.64,2.915,2.29,4.92,0.03,4.22,0xa8906f,MAT.woodfloor);
+ sBox(6.32,2.915,2.14,2.21,0.03,3.92,0x97866c,MAT.woodfloor);
+ sBox(6.32,2.915,5.99,2.44,0.03,3.66,0xa08b6d,MAT.woodfloor); // sin encimar el acabado de recámara
+ sBox(8.18,2.915,7.45,1.27,0.03,0.74,0xa08b6d,MAT.woodfloor);
  sBox(3.24,2.915,6.2,2.48,0.03,3.24,0x93a8b5,MAT.tile);
  sBox(1.03,2.915,6.2,1.7,0.03,3.24,0xa9a294,MAT.tile);
  sBox(-0.8,0.015,4.7,1.6,0.03,9.4,0x9b968c,MAT.tile);              // ala oeste PB
- sBox(4.5,0.015,8.7,9,0.03,1.4,0xa08b6d,MAT.wood);                 // galería norte PB
+ sBox(4.5,0.015,8.7,9,0.03,1.4,0xa08b6d,MAT.woodfloor);                 // galería norte PB
  sBox(-0.8,2.915,7.44,1.6,0.03,3.92,0xa8906f,MAT.wood);            // descanso izq. PA
- sBox(4.5,2.915,8.7,9,0.03,1.4,0xa8906f,MAT.wood);                 // galería norte PA
- sBox(10.3,0.015,3.955,2.62,0.03,7.73,0xa08b6d,MAT.wood);         // oficina PB
- sBox(13.15,0.015,2.3,2.9,0.03,4.6,0x8f8a80,MAT.tile);            // piso taller
- sBox(10.26,2.915,3.955,2.7,0.03,7.73,0xa8906f,MAT.wood);        // visitas PA (sin tapar hueco escalera)
- sBox(8.2,2.915,1.3,1.42,0.03,2.6,0xa8906f,MAT.wood);            // descanso sur PA
+ sBox(4.5,2.915,8.7,9,0.03,1.4,0xa8906f,MAT.woodfloor);                 // galería norte PA
+ sBox(10.3,0.015,3.955,2.62,0.03,7.73,0xa08b6d,MAT.woodfloor);         // oficina PB
+ sBox(13.15,0.015,2.3,2.9,0.03,4.6,0x8f8a80,MAT.concrete);            // piso taller
+ sBox(10.26,2.915,3.955,2.7,0.03,7.73,0xa8906f,MAT.woodfloor);        // visitas PA (sin tapar hueco escalera)
+ sBox(8.2,2.915,1.3,1.42,0.03,2.6,0xa8906f,MAT.woodfloor);            // descanso sur PA
  /* paredes exteriores (0.18) con ventanas */
  wall("x",0.09,-1.6,11.7,0,5.6,0.18,WALL_EXT,[
   {a:-1.25,b:-0.45,y1:1.0,y2:2.1},
@@ -750,9 +803,9 @@ const WALL_EXT=0x9a8f7d, WALL_INT=0xb8ab94, WALL_ACC=0x7d8aa0;
  furn(6.1,3.3,7.6,0.95,0.8,0.35,0x5d422a,MAT.wood);                      // mesita consola
  sBox(5.2,4.5,7.8,0.7,0.9,0.04,0x7a4a2a,MAT.wood);sBox(5.2,4.5,7.77,0.58,0.78,0.02,0x3a5a4a,MAT.flat,0.08);
  /* ===== RECÁMARA PRINCIPAL ===== */
- furn(1.225,3.175,2.2,2.05,0.55,1.6,0x8a97b8,MAT.fabric);               // cama
+ furn(1.225,3.175,2.2,2.05,0.55,1.6,0x8a97b8,MAT.bed);               // cama
  furn(0.3,3.475,2.2,0.14,1.15,1.66,0x5d422a,MAT.wood);                   // cabecera
- sBox(1.55,3.48,2.2,1.3,0.1,1.56,0x54648c,MAT.fabric);                  // cobija
+ sBox(1.55,3.48,2.2,1.3,0.1,1.56,0x54648c,MAT.bed);                  // cobija
  sBox(0.75,3.5,2.2,0.8,0.08,1.5,0xd9d4c8,MAT.fabric);
  furn(0.45,3.18,1.13,0.5,0.56,0.42,0x6e4f30,MAT.wood);                   // burós
  furn(3.35,3.18,3.27,0.5,0.56,0.42,0x6e4f30,MAT.wood);                  // buró (fuera de la ruta a lavado)
@@ -874,7 +927,7 @@ const WALL_EXT=0x9a8f7d, WALL_INT=0xb8ab94, WALL_ACC=0x7d8aa0;
  furn(9.35,0.45,0.62,0.45,0.9,0.45,0x3a5a44,MAT.fabric);S.sphere(9.35,1.15,0.62,0.32,0x2e6e3e,MAT.fabric);
  sBox(10.35,1.75,7.82,1.05,0.72,0.04,0x7a4a2a,MAT.wood);sBox(10.35,1.75,7.79,0.92,0.6,0.02,0x2e4a6b,MAT.flat,0.08);
  /* ===== CUARTO DE VISITAS PA (ala este, una puerta desde bodega) ===== */
- furn(10.15,3.18,2.2,1.65,0.55,2.05,0x97a8c8,MAT.fabric);                // cama visitas
+ furn(10.15,3.18,2.2,1.65,0.55,2.05,0x97a8c8,MAT.bed);                // cama visitas
  furn(10.15,3.48,1.12,1.7,1.15,0.14,0x5d422a,MAT.wood);
  sBox(10.15,3.5,2.55,1.58,0.1,1.25,0x5e7a6e,MAT.fabric);
  furn(9.05,3.18,1.25,0.48,0.56,0.42,0x6e4f30,MAT.wood);                  // buró
@@ -1216,6 +1269,57 @@ addProp("caja de tornillos",13.85,1.02,4.15,0.2,0.12,0.16,"box",0x7d8a9a,MAT.met
 /* ---------- audio sintetizado + voz TTS existente ---------- */
 let AC=null,masterGain=null,noiseBuf=null,voiceGain=null,voiceFilter=null,voicePanner=null,voiceAnalyser=null;
 let volume=0.85, subtitlesOn=true;
+/* v7: sonidos reales Freesound CC0 decodificados; respaldo procedural si falta alguno */
+const sfxBufs={}, sfxLoops={}; let sfxDecoded=false;
+function decodeSfx(){
+ if(!AC||sfxDecoded)return; sfxDecoded=true;
+ try{
+  const all=(window.CASA_ASSETS&&window.CASA_ASSETS.sfx)||{};
+  for(const name in all){
+   try{
+    const bin=atob(all[name].split(",")[1]),bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    AC.decodeAudioData(bytes.buffer).then(buf=>{sfxBufs[name]=buf}).catch(()=>{});
+   }catch(e){}
+  }
+ }catch(e){}
+}
+function playSfx(name,opts){
+ opts=opts||{};
+ if(!AC||!sfxBufs[name])return null;
+ try{
+  const src=AC.createBufferSource();src.buffer=sfxBufs[name];
+  src.playbackRate.value=(opts.rate||1)*(0.94+Math.random()*0.12);
+  const g=AC.createGain();
+  let vol=opts.vol===undefined?0.7:opts.vol;
+  /* ducking: no tapar la voz Deepgram */
+  if(typeof voicePlayingUntil!=="undefined"&&performance.now()/1000<voicePlayingUntil)vol*=0.45;
+  g.gain.value=vol;
+  let out=g;
+  if(opts.x!==undefined&&AC.createPanner){
+   const pan=AC.createPanner();pan.panningModel="HRTF";pan.distanceModel="inverse";
+   pan.refDistance=2.2;pan.rolloffFactor=0.9;pan.maxDistance=24;
+   if(pan.positionX){pan.positionX.value=opts.x;pan.positionY.value=opts.y||0;pan.positionZ.value=opts.z}
+   else pan.setPosition(opts.x,opts.y||0,opts.z);
+   g.connect(pan);out=pan;
+  }
+  out.connect(masterGain);
+  if(opts.loop){src.loop=true}
+  src.connect(g);src.start();
+  return src;
+ }catch(e){return null}
+}
+function setLoop(name,on,opts){
+ if(on&&!sfxLoops[name]){const src=playSfx(name,Object.assign({},opts,{loop:true}));if(src)sfxLoops[name]=src}
+ else if(!on&&sfxLoops[name]){try{sfxLoops[name].stop()}catch(e){}delete sfxLoops[name]}
+}
+function stepSurface(x,z,y){
+ if(y>1.5)return (z>4.4&&x<4.6)?"loseta":"madera";
+ if(x>11.6)return "concreto";
+ if(z>4.6&&x>4.4)return "loseta";
+ if(x<0)return "loseta";
+ return "madera";
+}
 function initAudio(){
  if(AC)return;
  try{
@@ -1233,6 +1337,7 @@ function initAudio(){
    voicePanner.refDistance=3;voicePanner.rolloffFactor=0.6;voicePanner.maxDistance=22;
    voiceFilter.connect(voiceAnalyser);voiceAnalyser.connect(voiceGain);voiceGain.connect(voicePanner);voicePanner.connect(masterGain);
   }else{voiceFilter.connect(voiceAnalyser);voiceAnalyser.connect(voiceGain);voiceGain.connect(masterGain)}
+  decodeSfx();
  }catch(e){AC=null}
 }
 function resumeAudio(){if(AC&&AC.state==="suspended"){try{const r=AC.resume();if(r&&r.catch)r.catch(()=>{})}catch(e){}}}
@@ -1253,18 +1358,38 @@ function playTone(freq,dur,gain,type,slideTo){
  const g=AC.createGain();g.gain.setValueAtTime(gain,t);g.gain.exponentialRampToValueAtTime(0.001,t+dur);
  o.connect(g);g.connect(masterGain);o.start(t);o.stop(t+dur+0.02);
 }
-function sfxStep(run,crouch){playNoise(0.09,crouch?500:900,crouch?0.015:run?0.09:0.045)}
-function sfxDoor(slam){playTone(slam?90:140,slam?0.25:0.18,slam?0.35:0.12,"triangle",60);playNoise(0.15,slam?700:1600,slam?0.2:0.05)}
+function sfxStep(run,crouch){
+ const surf=stepSurface(player.x,player.z,player.y);
+ const name=surf==="loseta"||surf==="concreto"?"pasos_loseta":"pasos_madera";
+ if(playSfx(name,{vol:crouch?0.12:run?0.55:0.32}))return;
+ playNoise(0.09,crouch?500:900,crouch?0.015:run?0.09:0.045);
+}
+let npcStepAcc=0;
+function sfxNpcSteps(dt){
+ if(npc.speed<0.4)return;
+ npcStepAcc+=npc.speed*dt;
+ if(npcStepAcc>2.1){npcStepAcc=0;
+  const surf=stepSurface(npc.x,npc.z,npc.y);
+  playSfx(surf==="madera"?"pasos_madera":"pasos_loseta",
+   {vol:npc.speed>3.4?0.8:0.5,x:npc.x,y:npc.y+0.2,z:npc.z});
+ }
+}
+function sfxDoor(slam){
+ if(playSfx(slam?"puerta_cierra":"puerta_abre",{vol:slam?0.85:0.6}))return;
+ playTone(slam?90:140,slam?0.25:0.18,slam?0.35:0.12,"triangle",60);playNoise(0.15,slam?700:1600,slam?0.2:0.05);
+}
 function sfxClick(){playTone(2200,0.03,0.12,"square");setTimeout(()=>playTone(1600,0.03,0.1,"square"),35)}
 function sfxImpact(matSound,vel){
  const v=clamp(vel/9,0.15,1);
+ const realName=matSound==="metal"?"metal":(matSound==="ceramica"||matSound==="vidrio")?"ceramica":"golpe";
+ if(playSfx(realName,{vol:0.35+0.6*v}))return;
  if(matSound==="metal"){playTone(rnd(1400,2100),0.5,0.22*v,"triangle",700);playNoise(0.2,4200,0.16*v,"highpass")}
  else if(matSound==="ceramica"||matSound==="vidrio"){playTone(rnd(2600,3600),0.3,0.16*v,"sine",1800);playNoise(0.12,6000,0.12*v,"highpass")}
  else if(matSound==="tela"){playNoise(0.12,420,0.14*v)}
  else if(matSound==="madera"){playTone(220,0.14,0.2*v,"triangle",110);playNoise(0.08,900,0.1*v)}
  else{playNoise(0.1,1500,0.13*v);playTone(420,0.08,0.08*v,"triangle",200)}
 }
-function sfxGlass(){playNoise(0.35,5200,0.3,"highpass");playTone(2400,0.25,0.16,"sine",900);
+function sfxGlass(){if(playSfx("vidrio",{vol:0.9}))return;playNoise(0.35,5200,0.3,"highpass");playTone(2400,0.25,0.16,"sine",900);
  playTone(3400,0.18,0.1,"triangle",1400);setTimeout(()=>playNoise(0.2,6500,0.14,"highpass"),90)}
 function sfxHeartbeat(){playTone(58,0.16,0.32,"sine",40);setTimeout(()=>playTone(52,0.13,0.22,"sine",38),190)}
 
@@ -1616,9 +1741,9 @@ function updateSysHud(){
   t+="\n⏱️ Generador: "+Math.ceil(PWR.genTimer)+" s";
  el.innerText=t;
 }
-function sfxSpark(){playNoise(0.28,7000,0.32,"highpass");playTone(2800,0.2,0.16,"square",500);
+function sfxSpark(){if(playSfx("chispa",{vol:0.85}))return;playNoise(0.28,7000,0.32,"highpass");playTone(2800,0.2,0.16,"square",500);
  setTimeout(()=>playNoise(0.18,6000,0.2,"highpass"),80)}
-function sfxHammer(){playTone(180,0.16,0.35,"triangle",70);playNoise(0.1,2600,0.22,"highpass")}
+function sfxHammer(){if(playSfx("martillo",{vol:0.8}))return;playTone(180,0.16,0.35,"triangle",70);playNoise(0.1,2600,0.22,"highpass")}
 function sparkAt(x,y,z,big){
  PWR.sparkUntil=G.time+(big?1.1:0.7);PWR.sparkPos={x,y,z};sfxSpark();
 }
@@ -2280,6 +2405,8 @@ function updateNPC(dt){
      if(a.id==="sofa"){npc.x=SEAT.x;npc.z=SEAT.z;npc.y=0}
      if(a.pose==="lie"){npc.x=a.x;npc.z=a.z;npc.y=a.y}
      if(a.id==="cama"){npc.x=1.35;npc.z=2.2;npc.y=2.9}
+     if(a.id==="sofa")playSfx("sillon",{vol:0.7,x:npc.x,y:npc.y+0.5,z:npc.z});
+     if(a.id==="cama")playSfx("cama",{vol:0.7,x:npc.x,y:npc.y+0.5,z:npc.z});
      speak(a.line,2);updatePatienceHUD();
     }
    }else{
@@ -2349,6 +2476,7 @@ function updateNPC(dt){
  const ground=floorAt(npc.x,npc.z,npc.y+0.42);
  npc.y=lerp(npc.y,ground,clamp(dt*10,0,1));
  if(npc.speed>0.1)npc.walkPhase+=dt*npc.speed*2.6;
+ sfxNpcSteps(dt);
  /* anti-atoramiento */
  if(npc.speed>0&&npc.doorWait<=0){
   if(dist2(npc.x,npc.z,npc.lastX,npc.lastZ)<0.02)npc.stuckT+=dt;else npc.stuckT=0;
@@ -2419,10 +2547,12 @@ function updatePatienceHUD(){
 let tvBlockLineT=0,flashLineT=0,provTickT=0;
 let radioSfxT=0,waterSfxT=0;
 function updateProvocations(dt){
+ setLoop("radio",!!(G.radioOn&&powerOn()),{vol:0.35,x:10.3,y:1,z:3.35});
+ setLoop("agua",!!G.waterOn,{vol:0.4,x:1.8,y:1,z:7.45});
  if(G.radioOn){
   provoke(1.1*dt,null,0);
   radioSfxT-=dt;
-  if(radioSfxT<=0){radioSfxT=0.42;playTone(rnd(300,900),0.16,0.07,"square",rnd(200,600));playNoise(0.1,2400,0.03,"bandpass")}
+  if(radioSfxT<=0){radioSfxT=0.42;if(!sfxBufs.radio){playTone(rnd(300,900),0.16,0.07,"square",rnd(200,600));playNoise(0.1,2400,0.03,"bandpass")}}
   const seated=npc.state==="JUGANDO_XBOX"||npc.state==="MOLESTIA_ADVERTENCIA";
   if(seated&&G.time-G.radioSince>5&&G.patience<88){
    npc.radioTask=true;npc.state="DISTRAIDO_INVESTIGANDO";npc.stateT=0;npc.lookT=0;
@@ -2432,7 +2562,7 @@ function updateProvocations(dt){
  if(G.waterOn){
   provoke(0.45*dt,null,0);
   waterSfxT-=dt;
-  if(waterSfxT<=0){waterSfxT=0.5;playNoise(0.45,3200,0.05,"highpass")}
+  if(waterSfxT<=0){waterSfxT=0.5;if(!sfxBufs.agua)playNoise(0.45,3200,0.05,"highpass")}
  }
  if(playerHidden())return;
  provTickT-=dt;if(provTickT>0)return;provTickT=0.12;
@@ -3002,7 +3132,7 @@ function interact(){
  }else if(it.kind==="doorbell"){
   if(G.time<(G.cd.doorbell||0)){sfxClick()}
   else{G.cd.doorbell=G.time+20;
-   playTone(880,0.35,0.22,"sine");setTimeout(()=>playTone(660,0.45,0.22,"sine"),220);
+   if(!playSfx("timbre",{vol:0.85})){playTone(880,0.35,0.22,"sine");setTimeout(()=>playTone(660,0.45,0.22,"sine"),220)}
    npc.gestureT=1;provoke(6,"doorbell",4)}
  }else if(it.kind==="radio"){
   if(G.time<(G.cd.radio||0)){sfxClick()}
@@ -3015,7 +3145,7 @@ function interact(){
  }else if(it.kind==="sofa"){
   if(G.time<(G.cd.sofa||0)){sfxClick()}
   else{G.cd.sofa=G.time+15;G.sofaShakeUntil=G.time+1.2;
-   playNoise(0.25,300,0.18);npc.gestureT=1;provoke(7,"sofa",4)}
+   if(!playSfx("sillon",{vol:0.8}))playNoise(0.25,300,0.18);npc.gestureT=1;provoke(7,"sofa",4)}
  }else if(it.kind==="prop"){
   const p=it.prop;p.held=true;p.rest=false;p.vx=p.vy=p.vz=0;player.held=p;updateDropBtn();
   const e=playerEye();p.x=e.x+Math.sin(player.yaw)*0.55;p.z=e.z+Math.cos(player.yaw)*0.55;p.y=e.y-0.18;
@@ -3887,9 +4017,10 @@ document.body.className=inputMode;
 updateKeyHints();
 /* ---------- ambiente nocturno ---------- */
 function updateAmbience(dt){
+ setLoop("grillos",!!(AC&&G.started&&!G.paused),{vol:0.16});
  cricketT-=dt;
  if(cricketT<=0){cricketT=rnd(1.2,3.2);
-  if(AC)for(let i=0;i<3;i++)setTimeout(()=>playTone(4200,0.05,0.012,"sine"),i*110);}
+  if(AC&&!sfxBufs.grillos)for(let i=0;i<3;i++)setTimeout(()=>playTone(4200,0.05,0.012,"sine"),i*110);}
  tvSfxT-=dt;
  if(tvSfxT<=0){tvSfxT=rnd(0.4,1.1);
   if(AC&&G.tvOn&&G.xboxOn&&powerOn()&&xboxAtSpot(G.playSpot)&&!tvBrokenAt(G.playSpot)){
