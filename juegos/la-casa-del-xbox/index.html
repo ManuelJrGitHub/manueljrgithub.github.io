@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>La Casa del Xbox · v12.9</title>
+<title>La Casa del Xbox · v12.10</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 html,body{margin:0;height:100%;overflow:hidden;background:#05070d;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff}
-#gl{position:fixed;inset:0;width:100dvw;height:100dvh;display:block;touch-action:none;outline:none}
+#gl{position:fixed;inset:0;width:100dvw;height:100dvh;display:block;touch-action:none;outline:none;z-index:0;background:#05070d}
 body.touch #keyHints,body.touch .pcHelp{display:none!important}
 body.pc .touchHelp,body.gamepad .touchHelp{display:none!important}
 body.pc #subtitle{left:58%;width:min(560px,48vw)}
@@ -153,7 +153,7 @@ details.ctrls summary{cursor:pointer;font-weight:900;color:#fff}
 <div class="hud" id="subtitle"></div>
 <div class="hud" id="sysHud">⚡ Luz: sí · 🎮 Xbox: sala</div></div>
 <div class="hud" id="holdWrap"><span id="holdLabel">Desconectando…</span><div id="holdBarWrap"><div id="holdBar"></div></div></div>
-<div class="hud" id="version">La Casa del Xbox · v12.9</div>
+<div class="hud" id="version">La Casa del Xbox · v12.10</div>
 <div class="hud" id="keyHints"></div>
 <div class="hud" id="controlToast"></div>
 <div id="lockPrompt" class="hidden"><div class="lockCard">
@@ -202,7 +202,7 @@ details.ctrls summary{cursor:pointer;font-weight:900;color:#fff}
   <div class="scroll">
   <div style="font-size:44px">🎮</div>
   <h1>La Casa del Xbox</h1>
-  <p>Es de noche y él está clavado en su Xbox Series S con la mecha <b>cortísima</b>. Moléstalo: aviéntale cosas, tápale la tele, róbale el Xbox (mantén <b>Usar 3 s</b>), escóndelo o rómpelo con el martillo del <b>taller</b>, bájale el switch o córtale los cables con las pinzas. Si su <b>paciencia baja de 50%</b> te persigue por toda la casa: escóndete en un armario y distráelo con ruidos. Tienes <b>5 corazones ❤️</b>. <b>v12.9:</b> arreglo seguro de la escena negra: en celular vuelve la configuración de canvas que sí se veía (sin antialias pesado, resolución interna moderada, con red de seguridad si la GPU se satura), conservando HUD sin difuminar y optimizaciones de lógica. El HD se recupera paso a paso con verificación. <b>v12.5:</b> más fps en celular. <b>v12.4:</b> ya no va en cámara lenta en Dúo: el tiempo del juego es el tiempo real aunque bajen los fps. <b>v12.3:</b> optimización profunda, sobre todo en modo Dúo (el amigo ya no traba: rutas, colisiones y dibujo mucho más baratos; mismas texturas, modelos y mecánicas). <b>v12.2:</b> optimización de rendimiento. <b>v12.1:</b> HUD profesional nuevo con iconos claros y sin encimar (corazones, paciencia de ambos y estado en paneles limpios), y sin saltos al moverse entre pisos ni al forzar puertas. <b>v12:</b> ahora <b>repara sus cosas de verdad</b>: si algo suyo se rompe (generador, Xbox, teles, tinaco, tuberías, boiler o <b>ventanas</b>) lo descubre, busca herramienta en el taller, lo repara y prueba que quedó, en orden de prioridad y sin quedarse parado. Puedes <b>romper las ventanas</b> aventando algo duro o con el martillo: entra más ruido de los vecinos y frío, quedan vidrios en el piso y él las tapa con tablas del taller. Ya <b>no se teletransporta de abajo para arriba</b>: sube y baja caminando escalón por escalón. El teléfono ya no trae reloj: el <b>despertador se agarra, se deja y se esconde donde sea</b> con alarma 15/30/60 s desde el objeto. <b>Mantén Usar</b> frente a una puerta cerrada para ponerle <b>seguro 🔒</b>: él la fuerza a golpes (6–10) y luego la repara. Y trae <b>muchísimos más diálogos</b> para casi nunca repetir. <b>Modo Dúo:</b> vive su amigo con cuarto nuevo y <b>Xbox Series X negra</b>, otra voz, paciencia propia y las mismas mañas: si rompes algo sin que te vean puede culpar a su amigo y se pelean (groserías, maldades, aventarse cosas y hasta romperse la consola). Regla espejo: lo que se le agregue a uno se le agrega al otro, con sus pleitos. Conserva v11/v10: reparaciones, ventanas, seguro, despertador, puertas solo cerradas, robo sigiloso, sótano recto, calle y vecinos. Si llegas a <b>0 corazones</b> despiertas encerrado en la jaula con 5 y la llave brillante adentro. De vez en cuando pasa un <b>perro por la calle</b>: si lo invitas (botón 🐶 / prompt con Usar) se mete a la casa, a veces hace popó/pipí (alguien limpia, cuidado resbalar) y ladra cada que ellos gritan a tope de enojo.</p>
+  <p>Es de noche y él está clavado en su Xbox Series S con la mecha <b>cortísima</b>. Moléstalo: aviéntale cosas, tápale la tele, róbale el Xbox (mantén <b>Usar 3 s</b>), escóndelo o rómpelo con el martillo del <b>taller</b>, bájale el switch o córtale los cables con las pinzas. Si su <b>paciencia baja de 50%</b> te persigue por toda la casa: escóndete en un armario y distráelo con ruidos. Tienes <b>5 corazones ❤️</b>. <b>v12.10:</b> arreglo de presentación en celular: el juego sí renderizaba pero la imagen no se actualizaba en pantalla (negra/congelada); ahora el canvas fuerza su presentación cada frame y su tamaño ya no cambia a cada rato. <b>v12.9:</b> arreglo seguro de la escena negra: en celular vuelve la configuración de canvas que sí se veía (sin antialias pesado, resolución interna moderada, con red de seguridad si la GPU se satura), conservando HUD sin difuminar y optimizaciones de lógica. El HD se recupera paso a paso con verificación. <b>v12.5:</b> más fps en celular. <b>v12.4:</b> ya no va en cámara lenta en Dúo: el tiempo del juego es el tiempo real aunque bajen los fps. <b>v12.3:</b> optimización profunda, sobre todo en modo Dúo (el amigo ya no traba: rutas, colisiones y dibujo mucho más baratos; mismas texturas, modelos y mecánicas). <b>v12.2:</b> optimización de rendimiento. <b>v12.1:</b> HUD profesional nuevo con iconos claros y sin encimar (corazones, paciencia de ambos y estado en paneles limpios), y sin saltos al moverse entre pisos ni al forzar puertas. <b>v12:</b> ahora <b>repara sus cosas de verdad</b>: si algo suyo se rompe (generador, Xbox, teles, tinaco, tuberías, boiler o <b>ventanas</b>) lo descubre, busca herramienta en el taller, lo repara y prueba que quedó, en orden de prioridad y sin quedarse parado. Puedes <b>romper las ventanas</b> aventando algo duro o con el martillo: entra más ruido de los vecinos y frío, quedan vidrios en el piso y él las tapa con tablas del taller. Ya <b>no se teletransporta de abajo para arriba</b>: sube y baja caminando escalón por escalón. El teléfono ya no trae reloj: el <b>despertador se agarra, se deja y se esconde donde sea</b> con alarma 15/30/60 s desde el objeto. <b>Mantén Usar</b> frente a una puerta cerrada para ponerle <b>seguro 🔒</b>: él la fuerza a golpes (6–10) y luego la repara. Y trae <b>muchísimos más diálogos</b> para casi nunca repetir. <b>Modo Dúo:</b> vive su amigo con cuarto nuevo y <b>Xbox Series X negra</b>, otra voz, paciencia propia y las mismas mañas: si rompes algo sin que te vean puede culpar a su amigo y se pelean (groserías, maldades, aventarse cosas y hasta romperse la consola). Regla espejo: lo que se le agregue a uno se le agrega al otro, con sus pleitos. Conserva v11/v10: reparaciones, ventanas, seguro, despertador, puertas solo cerradas, robo sigiloso, sótano recto, calle y vecinos. Si llegas a <b>0 corazones</b> despiertas encerrado en la jaula con 5 y la llave brillante adentro. De vez en cuando pasa un <b>perro por la calle</b>: si lo invitas (botón 🐶 / prompt con Usar) se mete a la casa, a veces hace popó/pipí (alguien limpia, cuidado resbalar) y ladra cada que ellos gritan a tope de enojo.</p>
   <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick para moverte, arrastra la pantalla para mirar y botones grandes para todo. Mantén <b>Usar</b> 3 s junto al Xbox para desconectarlo sin que sepa si no te ve, y toca <b>⬇ Dejar</b> para soltarlo donde sea. Mantén <b>Aventar</b> para cargar el tiro. <b>Mantén Usar</b> frente a una puerta cerrada para ponerle <b>seguro 🔒</b> (él la fuerza a golpes) y frente al <b>despertador</b> para poner su alarma; el despertador se agarra, se deja donde sea y se esconde. Toca <b>📱</b> arriba para marcarle a él o a los vecinos. Con martillo, Usar golpea (también rompe ventanas); con pinzas, Usar abre cables (orden 1 rojo, 2 amarillo, 3 azul). Puedes salir por la puerta principal a la calle y banqueta, pero no entrar a las casas vecinas.</div>
   <details class="ctrls pcHelp"><summary>⌨️ <b>Controles PC — tecla para cada cosa</b></summary><div class="helpGrid">
     <span><b>WASD / flechas</b> moverse</span><span><b>Ratón</b> mirar (capturado)</span>
@@ -334,7 +334,7 @@ function mViewInto(m,ex,ey,ez,yaw,pitch){
 
 /* ---------- WebGL ---------- */
 const IS_COARSE=(navigator.maxTouchPoints>0)||(window.matchMedia&&matchMedia("(pointer:coarse)").matches);
-const canvas=$("gl"), gl=canvas.getContext("webgl",{antialias:!IS_COARSE,alpha:false,stencil:false,depth:true,preserveDrawingBuffer:false,powerPreference:"high-performance"}); /* v12.9: sin MSAA en móvil (canvas enorme+MSAA dejaba escena negra en GPU móvil); en PC se queda */
+const canvas=$("gl"), gl=canvas.getContext("webgl",IS_COARSE?{alpha:false,depth:true,stencil:false,antialias:false,preserveDrawingBuffer:true,powerPreference:"default",desynchronized:false,failIfMajorPerformanceCaveat:false}:{antialias:true,alpha:false,stencil:false,depth:true,preserveDrawingBuffer:false,powerPreference:"high-performance"}); /* v12.10: en móvil (Mali) preserveDrawingBuffer fuerza copia/presentación por frame: la escena renderizaba pero el canvas no se actualizaba (negro/congelado al reiniciar) */
 if(!gl){document.body.innerHTML="<p style='padding:30px'>Tu navegador no soporta WebGL.</p>";throw new Error("no webgl")}
 const VS=`attribute vec3 p;attribute vec3 n;attribute vec3 c;attribute vec2 me;
 uniform mat4 uMVP;uniform mat4 uModel;
@@ -487,7 +487,8 @@ void main(){
  col=col/(col+0.72)*1.32; /* tonemap suave tipo ACES */
  gl_FragColor=vec4(col,uAlpha);
 }`;
-function glNote(msg){console.error("[CasaXbox GL]",msg);const v=$("version");if(v)v.textContent="La Casa del Xbox · v12.9 · "+msg}
+function gpuDiag(){try{const ext=gl.getExtension("WEBGL_debug_renderer_info");const r=ext?String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)):"GPU";return r.replace(/ANGLE \(|,.*$/g,"").slice(0,28)+" · "+canvas.width+"×"+canvas.height+" · preserve "+(IS_COARSE?"on":"off")}catch(e){return canvas.width+"×"+canvas.height}}
+function glNote(msg){console.error("[CasaXbox GL]",msg);const v=$("version");if(v)v.textContent="La Casa del Xbox · v12.10 · "+msg}
 function shader(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);
  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){glNote("shader no compiló");console.error(gl.getShaderInfoLog(s))}return s}
 function buildProg(fsSrc){const pr=gl.createProgram();
@@ -7748,7 +7749,7 @@ function render(){
    sostenido baja se reduce el factor en pasos y se recupera si sobra (histéresis) */
 let dynScale=IS_COARSE?0.85:1,dynCool=0,dynAcc=0,dynFrames=0,dynGood=0,glFallback=false; /* v12.9 arranque ligero en móvil como v12.5 */
 function qualityCeil(){const d=devicePixelRatio||1;if(IS_COARSE)return G.quality==="bajo"?0.85:G.quality==="alto"?Math.min(d,1.35):Math.min(d,1.15);return G.quality==="bajo"?1:G.quality==="alto"?Math.min(d,2):Math.min(d,1.6)} /* v12.9 techo móvil seguro como v12.5 (medio 1.15); HD se recupera paso a paso verificando */
-function markFallback(){if(glFallback)return;glFallback=true;const v=$("version");if(v)v.textContent="La Casa del Xbox · v12.9 · modo seguro GPU"}
+function markFallback(){if(glFallback)return;glFallback=true;const v=$("version");if(v)v.textContent="La Casa del Xbox · v12.10 · modo seguro GPU · "+gpuDiag()}
 function resize(){
  let q=qualityCeil()*dynScale;
  if(IS_COARSE){const px=innerWidth*innerHeight*q*q,MAXPX=1000000;if(px>MAXPX){q*=Math.sqrt(MAXPX/px);markFallback()}} /* v12.9 tope de píxeles en móvil: canvas enorme puede perder el contexto y verse negro */
@@ -7761,16 +7762,16 @@ function adaptResolution(dtRaw){
  if(dtRaw<=0||dtRaw>0.25)return;               /* ignora pausas/tab oculta */
  if(dynCool>0){dynCool-=dtRaw;return}           /* no medir justo tras redimensionar */
  dynAcc+=dtRaw;dynFrames++;
- if(dynAcc<0.35)return;                          /* v12.3 ventana ~0.5 s: reacciona antes */
+ if(dynAcc<0.5)return;                           /* v12.10 ventana 0.5 s */
  const fpsAvg=dynFrames/dynAcc;dynAcc=0;dynFrames=0;
  const minDyn=IS_COARSE?Math.max(0.35,0.42/qualityCeil()):Math.min(1,Math.max(0.45,1.0/qualityCeil())); /* v12.9 piso móvil bajo: bajar antes que perder contexto */
- if(fpsAvg<24&&dynScale>minDyn+0.001){
-  dynScale=Math.max(minDyn,dynScale*0.85);dynGood=0;dynCool=0.4;resize();
- }else if(fpsAvg>45&&dynScale<0.999){
-  if(++dynGood>=4){dynScale=Math.min(1,dynScale*1.06);dynGood=0;dynCool=0.5;resize()}
+ if(fpsAvg<22&&dynScale>minDyn+0.001){
+  dynScale=Math.max(minDyn,Math.round(dynScale*0.85*20)/20);dynGood=0;dynCool=2.5;resize(); /* v12.10 pasos discretos, mín. 2.5 s entre redimensiones: redimensionar seguido rompe la presentación en Mali */
+ }else if(fpsAvg>50&&dynScale<0.999){
+  if(++dynGood>=6){dynScale=Math.min(1,Math.round(dynScale*1.06*20)/20);dynGood=0;dynCool=2.5;resize()}
  }else dynGood=0;
 }
-addEventListener("resize",()=>{resize();_menuDirty=true});resize();
+addEventListener("resize",()=>{resize();_menuDirty=true});resize();if(IS_COARSE){const v=$("version");if(v&&!glFallback)v.textContent="La Casa del Xbox · v12.10 · "+gpuDiag()}
 
 /* ---------- entrada: PC (captura de ratón + teclas) / táctil / control ---------- */
 const hasTouch=(navigator.maxTouchPoints>0)||(window.matchMedia&&matchMedia("(pointer:coarse)").matches);
