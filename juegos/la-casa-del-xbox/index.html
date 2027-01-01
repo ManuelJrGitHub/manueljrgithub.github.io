@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>La Casa del Xbox · v13.1</title>
+<title>La Casa del Xbox · v13.2</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 html,body{margin:0;height:100%;overflow:hidden;background:#05070d;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff}
@@ -136,6 +136,54 @@ details.ctrls summary{cursor:pointer;font-weight:900;color:#fff}
  #keyHints{display:none!important}
 }
 @media (orientation:portrait) and (max-width:400px){#hudLeft{width:min(228px,58vw)}}
+
+/* ===== v13.2 HUD minimizado + hotbar inventario 5 + iconos nuevos ===== */
+#hudLeft{width:min(198px,42vw);gap:6px;top:calc(env(safe-area-inset-top) + 8px);left:8px}
+#patienceBox{padding:6px 9px 7px;border-radius:13px}
+#patienceBox .lab{font-size:10px}
+#pbarWrap{height:8px;margin-top:3px}#pmark{height:13px}#pmark span{display:none}
+#pstate{margin-top:5px;font-size:10px;min-height:11px}
+#duoHud{margin-top:4px!important;padding-top:4px!important}
+#pstate2{font-size:10px!important}
+#staminaWrap{height:3px;margin-top:2px}
+#hearts{margin-top:4px;gap:2px}#hearts svg{width:14px;height:14px}
+#sysHud{font-size:9.5px;line-height:1.38;padding:5px 8px;border-radius:11px;max-height:16dvh;overflow:hidden}
+#btns{right:8px;bottom:calc(env(safe-area-inset-bottom) + 10px);grid-template-columns:52px 52px;gap:6px}
+.tbtn{width:52px;height:46px;border-radius:14px;font-size:10px}
+.tbtn svg{width:20px;height:20px}
+#btnDrop{width:110px;height:48px;font-size:13px}
+#joy{left:10px;bottom:calc(env(safe-area-inset-bottom) + 16px);width:92px;height:92px}
+#joyKnob{width:40px;height:40px}
+#btnPhone{right:104px;top:calc(env(safe-area-inset-top) + 8px);width:40px;height:40px}
+#btnFull{right:56px;top:calc(env(safe-area-inset-top) + 8px);width:40px;height:40px}
+#btnPause{right:8px;top:calc(env(safe-area-inset-top) + 8px);width:40px;height:40px}
+.topbtn svg{width:19px;height:19px}
+#hotbar{position:fixed;z-index:7;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 8px);display:flex;gap:5px;padding:5px;border-radius:15px;background:rgba(6,10,20,.66);border:1px solid rgba(160,195,255,.4);box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.hslot{width:47px;height:47px;border-radius:11px;border:2px solid rgba(255,255,255,.28);background:rgba(18,28,52,.72);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:1px;touch-action:none;position:relative}
+.hslot .ic{font-size:21px;line-height:1.05}
+.hslot .nm{font-size:7.5px;font-weight:800;max-width:44px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#cfe3ff}
+.hslot .num{position:absolute;top:1px;left:4px;font-size:8px;font-weight:900;color:#ffd166}
+.hslot.sel{border-color:#ffd166;background:rgba(90,70,10,.82);box-shadow:0 0 0 2px rgba(255,209,102,.35),0 4px 14px rgba(0,0,0,.5)}
+.hslot:active{transform:scale(.93)}
+body.pc #subtitle{bottom:calc(env(safe-area-inset-bottom) + 68px)}
+@media (orientation:portrait){
+ #hotbar{bottom:calc(env(safe-area-inset-bottom) + 218px)}
+ #btnInviteDog{left:auto!important;right:8px;bottom:auto!important;top:56px;padding:10px 12px!important;font-size:14px!important}
+ #subtitle{bottom:calc(env(safe-area-inset-bottom) + 300px)}
+ #prompt{bottom:calc(env(safe-area-inset-bottom) + 404px)}
+}
+@media (orientation:landscape) and (max-height:520px){
+ #hudLeft{width:min(184px,34vw)}
+ #btns{grid-template-columns:50px 50px;gap:5px;bottom:calc(env(safe-area-inset-bottom) + 8px)}
+ .tbtn{width:50px;height:42px}.tbtn svg{width:18px;height:18px}
+ #btnDrop{width:105px;height:44px}
+ #joy{width:86px;height:86px;bottom:calc(env(safe-area-inset-bottom) + 10px)}
+ #hotbar{bottom:calc(env(safe-area-inset-bottom) + 6px);padding:4px;gap:4px}
+ .hslot{width:43px;height:43px}.hslot .ic{font-size:19px}
+ #subtitle{bottom:calc(env(safe-area-inset-bottom) + 62px);width:min(480px,46vw)}
+ #prompt{bottom:calc(env(safe-area-inset-bottom) + 118px)}
+ #sysHud{max-height:14dvh}
+}
 </style></head><body>
 <canvas id="gl" tabindex="0" aria-label="La Casa del Xbox"></canvas>
 <div id="hudLeft"><div class="hud" id="patienceBox"><div class="lab"><span>ORIGINAL</span><span id="ppct">100%</span></div>
@@ -153,7 +201,7 @@ details.ctrls summary{cursor:pointer;font-weight:900;color:#fff}
 <div class="hud" id="subtitle"></div>
 <div class="hud" id="sysHud">⚡ Luz: sí · 🎮 Xbox: sala</div></div>
 <div class="hud" id="holdWrap"><span id="holdLabel">Desconectando…</span><div id="holdBarWrap"><div id="holdBar"></div></div></div>
-<div class="hud" id="version">La Casa del Xbox · v13.1</div>
+<div class="hud" id="version">La Casa del Xbox · v13.2</div>
 <div class="hud" id="keyHints"></div>
 <div class="hud" id="controlToast"></div>
 <div id="lockPrompt" class="hidden"><div class="lockCard">
@@ -162,20 +210,21 @@ details.ctrls summary{cursor:pointer;font-weight:900;color:#fff}
  <button class="bigbtn" id="btnCaptureMouse">Capturar ratón</button>
  <button class="bigbtn alt" id="btnNoCapture">Jugar sin capturar (arrastrar + flechas)</button>
 </div></div>
+<div id="hotbar" aria-label="Inventario rápido de 5 espacios"></div>
 <div id="joy"><div id="joyKnob"></div></div>
 <div id="btns">
-<button class="tbtn dim" id="btnDrop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v10"/><path d="m7 9 5 5 5-5"/><path d="M4 19h16"/></svg><span>Dejar</span></button>
-<button class="tbtn" id="btnInteract"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11.5V6a1.5 1.5 0 0 1 3 0v4.5V4.8a1.5 1.5 0 0 1 3 0v5.7V6a1.5 1.5 0 0 1 3 0v6c0 4-2.5 7-6.5 7S6 16.5 4.8 13l-1-3.2c-.3-1 .8-1.8 1.7-1.2L7 9.8V7a1.5 1.5 0 0 1 2-.6z"/></svg><span>Usar</span></button>
-<button class="tbtn" id="btnThrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17" cy="6" r="3.2"/><path d="M14.5 8.5 5 18"/><path d="m3 15 3 3-3 3"/></svg><span>Aventar</span></button>
-<button class="tbtn" id="btnFlash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2h6l1 5H8z"/><path d="M9 7h6v3l-1.2 2v8a1.8 1.8 0 0 1-3.6 0v-8L9 10z"/><path d="M12 15.5v.01"/></svg><span>Linterna</span></button>
-<button class="tbtn" id="btnRun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 4a1.8 1.8 0 1 0 .01 0z"/><path d="m12.5 7-2.8 2.2L7 8.5"/><path d="m9.7 9.2 1.3 3.3L8 16l-2.5 4"/><path d="m11 12.5 3 .8 2 3.2"/><path d="m12.5 7 2.7 2 3.3.5"/></svg><span>Correr</span></button>
-<button class="tbtn" id="btnCrouch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v10"/><path d="m7 9 5 5 5-5"/><path d="M5 21h14"/></svg><span>Agachar</span></button>
-<button class="tbtn" id="btnJump"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V11"/><path d="m7 15 5-5 5 5"/><path d="M5 3h14"/></svg><span>Saltar</span></button>
+<button class="tbtn dim" id="btnDrop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13h4l2 3h4l2-3h4v6a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M12 3v8"/><path d="m8.5 7.5 3.5 3.5 3.5-3.5"/></svg><span>Dejar</span></button>
+<button class="tbtn" id="btnInteract"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 13 8-7.5 1.5L8 20z"/><circle cx="18.5" cy="18.5" r="2.6"/><path d="M18.5 17v1.6l1.1.8"/></svg><span>Usar</span></button>
+<button class="tbtn" id="btnThrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><path d="M4 20c1-6 5-10 11-12" stroke-dasharray="3 3"/><path d="M3 20h6"/></svg><span>Aventar</span></button>
+<button class="tbtn" id="btnFlash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 5 13.5h5L9.5 22 19 10h-5.5z"/></svg><span>Linterna</span></button>
+<button class="tbtn" id="btnRun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9a2.5 2.5 0 1 0-2.4-3.2"/><path d="M2 12.5h13a2.5 2.5 0 1 1-2.4 3.2"/><path d="M4 17h6"/></svg><span>Correr</span></button>
+<button class="tbtn" id="btnCrouch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><path d="m12 7-3 4 3 2 1 6"/><path d="m9 11-3.5 1.5M12 13l3.5 2 1 4.5"/><path d="M4 21.5h16"/></svg><span>Agachar</span></button>
+<button class="tbtn" id="btnJump"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V6"/><path d="m6 11 6-6 6 6"/><path d="M4 21.5h16" stroke-dasharray="3 3"/></svg><span>Saltar</span></button>
 </div>
 <button id="btnInviteDog" style="display:none;position:fixed;z-index:8;left:12px;bottom:calc(env(safe-area-inset-bottom) + 224px);padding:14px 18px;display:none;align-items:center;gap:8px;border-radius:16px;border:2px solid #ffd166;background:rgba(20,60,20,.92);color:#fff;font-weight:900;font-size:18px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="8" r="1.8"/><circle cx="12" cy="5.5" r="1.9"/><circle cx="17" cy="8" r="1.8"/><path d="M12 11c3.2 0 5.5 2.4 5.5 5 0 1.9-1.5 3-3.4 3-1.3 0-2.9-.6-4.2 0C8 19.6 6.5 18 6.5 16c0-2.6 2.3-5 5.5-5z"/></svg><span>Invitar al perro</span></button>
-<button class="topbtn" id="btnPhone" title="Teléfono (Y)" aria-label="Abrir teléfono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></button>
-<button class="topbtn" id="btnFull" title="Pantalla completa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
-<button class="topbtn" id="btnPause" title="Pausa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg></button>
+<button class="topbtn" id="btnPhone" title="Teléfono (Y)" aria-label="Abrir teléfono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h4l1.5 5L9 10a13 13 0 0 0 5 5l2-2.5 5 1.5v4a2 2 0 0 1-2.2 2A17 17 0 0 1 4 5.2 2 2 0 0 1 6 3z"/></svg></button>
+<button class="topbtn" id="btnFull" title="Pantalla completa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/><circle cx="12" cy="12" r="2.4"/></svg></button>
+<button class="topbtn" id="btnPause" title="Pausa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1.4"/><rect x="14" y="4" width="4" height="16" rx="1.4"/></svg></button>
 
 <div id="phoneUI" class="hidden" role="dialog" aria-label="Teléfono">
  <h2>📱 Tu teléfono</h2>
@@ -202,7 +251,7 @@ details.ctrls summary{cursor:pointer;font-weight:900;color:#fff}
   <div class="scroll">
   <div style="font-size:44px">🎮</div>
   <h1>La Casa del Xbox</h1>
-  <p>Es de noche y él está clavado en su Xbox Series S con la mecha <b>cortísima</b>. Moléstalo: aviéntale cosas, tápale la tele, róbale el Xbox (mantén <b>Usar 3 s</b>), escóndelo o rómpelo con el martillo del <b>taller</b>, bájale el switch o córtale los cables con las pinzas. Si su <b>paciencia baja de 50%</b> te persigue por toda la casa: escóndete en un armario y distráelo con ruidos. Tienes <b>5 corazones ❤️</b>. <b>v13.1:</b> ventana rota lejana no se repara de inmediato (solo si le molesta cerca o ya pasó un rato) y cama del amigo contra la pared con paso libre. <b>v13:</b> ventana sin bucle al repararla (Original y amigo), animaciones mucho más humanas, ya no se atoran en la pared persiguiendo, amigo con ropa distinta y gorra, su JBL en su cuarto (le gusta la música y les marca a los vecinos que le suban; a <b>Original</b> le molesta y reclama), memoria alta de lo que hiciste y de lo que se hacen entre ellos, y muchos más diálogos estilo chavo, más groseros. <b>v12.13:</b> escalera principal completa (ya no hay pedazo invisible), al amigo le molesta lo mismo que al original, más diálogos con voz y voz del amigo más realista y humana. <b>v12.12:</b> un solo modo de gráficos HD, sin selector: ya no se ve pixelado. <b>v12.11:</b> más fps en celular, sobre todo en Dúo: resolución interna adaptativa más decidida y menos costo por píxel, mismas texturas y modelos. <b>v12.4:</b> ya no va en cámara lenta en Dúo: el tiempo del juego es el tiempo real aunque bajen los fps. <b>v12.3:</b> optimización profunda, sobre todo en modo Dúo (el amigo ya no traba: rutas, colisiones y dibujo mucho más baratos; mismas texturas, modelos y mecánicas). <b>v12.2:</b> optimización de rendimiento. <b>v12.1:</b> HUD profesional nuevo con iconos claros y sin encimar (corazones, paciencia de ambos y estado en paneles limpios), y sin saltos al moverse entre pisos ni al forzar puertas. <b>v12:</b> ahora <b>repara sus cosas de verdad</b>: si algo suyo se rompe (generador, Xbox, teles, tinaco, tuberías, boiler o <b>ventanas</b>) lo descubre, busca herramienta en el taller, lo repara y prueba que quedó, en orden de prioridad y sin quedarse parado. Puedes <b>romper las ventanas</b> aventando algo duro o con el martillo: entra más ruido de los vecinos y frío, quedan vidrios en el piso y él las tapa con tablas del taller. Ya <b>no se teletransporta de abajo para arriba</b>: sube y baja caminando escalón por escalón. El teléfono ya no trae reloj: el <b>despertador se agarra, se deja y se esconde donde sea</b> con alarma 15/30/60 s desde el objeto. <b>Mantén Usar</b> frente a una puerta cerrada para ponerle <b>seguro 🔒</b>: él la fuerza a golpes (6–10) y luego la repara. Y trae <b>muchísimos más diálogos</b> para casi nunca repetir. <b>Modo Dúo:</b> vive su amigo con cuarto nuevo y <b>Xbox Series X negra</b>, otra voz, paciencia propia y las mismas mañas: si rompes algo sin que te vean puede culpar a su amigo y se pelean (groserías, maldades, aventarse cosas y hasta romperse la consola). Regla espejo: lo que se le agregue a uno se le agrega al otro, con sus pleitos. Conserva v11/v10: reparaciones, ventanas, seguro, despertador, puertas solo cerradas, robo sigiloso, sótano recto, calle y vecinos. Si llegas a <b>0 corazones</b> despiertas encerrado en la jaula con 5 y la llave brillante adentro. De vez en cuando pasa un <b>perro por la calle</b>: si lo invitas (botón 🐶 / prompt con Usar) se mete a la casa, a veces hace popó/pipí (alguien limpia, cuidado resbalar) y ladra cada que ellos gritan a tope de enojo.</p>
+  <p>Es de noche y él está clavado en su Xbox Series S con la mecha <b>cortísima</b>. Moléstalo: aviéntale cosas, tápale la tele, róbale el Xbox (mantén <b>Usar 3 s</b>), escóndelo o rómpelo con el martillo del <b>taller</b>, bájale el switch o córtale los cables con las pinzas. Si su <b>paciencia baja de 50%</b> te persigue por toda la casa: escóndete en un armario y distráelo con ruidos. Tienes <b>5 corazones ❤️</b>. <b>v13.2:</b> inventario rápido tipo Minecraft de <b>5 espacios</b> abajo (toca un espacio o teclas <b>1–5</b>; agarrar guarda si hay lugar, soltar/aventar desde el seleccionado; Xbox y cosas grandes se llevan en manos), HUD minimizado con iconos nuevos, mejores físicas y animaciones, cortar los cables = apagón real y a poner el único generador (sin ir al switch), puerta con seguro busca otra entrada antes de forzar, tele del amigo rompible igual que la del Original y paso libre en cuarto del amigo y cocina. <b>v13.1:</b> ventana rota lejana no se repara de inmediato (solo si le molesta cerca o ya pasó un rato) y cama del amigo contra la pared con paso libre. <b>v13:</b> ventana sin bucle al repararla (Original y amigo), animaciones mucho más humanas, ya no se atoran en la pared persiguiendo, amigo con ropa distinta y gorra, su JBL en su cuarto (le gusta la música y les marca a los vecinos que le suban; a <b>Original</b> le molesta y reclama), memoria alta de lo que hiciste y de lo que se hacen entre ellos, y muchos más diálogos estilo chavo, más groseros. <b>v12.13:</b> escalera principal completa (ya no hay pedazo invisible), al amigo le molesta lo mismo que al original, más diálogos con voz y voz del amigo más realista y humana. <b>v12.12:</b> un solo modo de gráficos HD, sin selector: ya no se ve pixelado. <b>v12.11:</b> más fps en celular, sobre todo en Dúo: resolución interna adaptativa más decidida y menos costo por píxel, mismas texturas y modelos. <b>v12.4:</b> ya no va en cámara lenta en Dúo: el tiempo del juego es el tiempo real aunque bajen los fps. <b>v12.3:</b> optimización profunda, sobre todo en modo Dúo (el amigo ya no traba: rutas, colisiones y dibujo mucho más baratos; mismas texturas, modelos y mecánicas). <b>v12.2:</b> optimización de rendimiento. <b>v12.1:</b> HUD profesional nuevo con iconos claros y sin encimar (corazones, paciencia de ambos y estado en paneles limpios), y sin saltos al moverse entre pisos ni al forzar puertas. <b>v12:</b> ahora <b>repara sus cosas de verdad</b>: si algo suyo se rompe (generador, Xbox, teles, tinaco, tuberías, boiler o <b>ventanas</b>) lo descubre, busca herramienta en el taller, lo repara y prueba que quedó, en orden de prioridad y sin quedarse parado. Puedes <b>romper las ventanas</b> aventando algo duro o con el martillo: entra más ruido de los vecinos y frío, quedan vidrios en el piso y él las tapa con tablas del taller. Ya <b>no se teletransporta de abajo para arriba</b>: sube y baja caminando escalón por escalón. El teléfono ya no trae reloj: el <b>despertador se agarra, se deja y se esconde donde sea</b> con alarma 15/30/60 s desde el objeto. <b>Mantén Usar</b> frente a una puerta cerrada para ponerle <b>seguro 🔒</b>: él la fuerza a golpes (6–10) y luego la repara. Y trae <b>muchísimos más diálogos</b> para casi nunca repetir. <b>Modo Dúo:</b> vive su amigo con cuarto nuevo y <b>Xbox Series X negra</b>, otra voz, paciencia propia y las mismas mañas: si rompes algo sin que te vean puede culpar a su amigo y se pelean (groserías, maldades, aventarse cosas y hasta romperse la consola). Regla espejo: lo que se le agregue a uno se le agrega al otro, con sus pleitos. Conserva v11/v10: reparaciones, ventanas, seguro, despertador, puertas solo cerradas, robo sigiloso, sótano recto, calle y vecinos. Si llegas a <b>0 corazones</b> despiertas encerrado en la jaula con 5 y la llave brillante adentro. De vez en cuando pasa un <b>perro por la calle</b>: si lo invitas (botón 🐶 / prompt con Usar) se mete a la casa, a veces hace popó/pipí (alguien limpia, cuidado resbalar) y ladra cada que ellos gritan a tope de enojo.</p>
   <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick para moverte, arrastra la pantalla para mirar y botones grandes para todo. Mantén <b>Usar</b> 3 s junto al Xbox para desconectarlo sin que sepa si no te ve, y toca <b>⬇ Dejar</b> para soltarlo donde sea. Mantén <b>Aventar</b> para cargar el tiro. <b>Mantén Usar</b> frente a una puerta cerrada para ponerle <b>seguro 🔒</b> (él la fuerza a golpes) y frente al <b>despertador</b> para poner su alarma; el despertador se agarra, se deja donde sea y se esconde. Toca <b>📱</b> arriba para marcarle a él o a los vecinos. Con martillo, Usar golpea (también rompe ventanas); con pinzas, Usar abre cables (orden 1 rojo, 2 amarillo, 3 azul). Puedes salir por la puerta principal a la calle y banqueta, pero no entrar a las casas vecinas.</div>
   <details class="ctrls pcHelp"><summary>⌨️ <b>Controles PC — tecla para cada cosa</b></summary><div class="helpGrid">
     <span><b>WASD / flechas</b> moverse</span><span><b>Ratón</b> mirar (capturado)</span>
@@ -344,7 +393,7 @@ const FS=`precision ${FS_PREC} float;
 varying vec3 vW;varying vec3 vN;varying vec3 vC;varying vec2 vME;varying vec3 vL;
 uniform vec3 uCam;uniform vec3 uColor;uniform float uMat;uniform float uEmis;uniform float uAlpha;
 uniform float uTime;uniform float uScreen;uniform vec3 uTVCol;uniform float uTVOn;uniform float uBroken;uniform float uLedOn;uniform float uGlitch;
-uniform float uFlash;uniform vec3 uFlashDir;uniform vec3 uTVPos;uniform vec3 uLedPos;uniform float uBaseLight;
+uniform float uFlash;uniform vec3 uFlashDir;uniform vec3 uTVPos;uniform vec3 uLedPos;uniform float uBaseLight;uniform float uPower;
 uniform sampler2D uTex;uniform float uTexOn;
 float hash(vec2 p){p=fract(p*vec2(0.1031,0.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
 float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);
@@ -413,6 +462,9 @@ void main(){
  {vec3 _d=vW-vec3(-1.2,4.4,7.3);float _x=dot(_d,_d)*0.22;win+=1.0/(1.0+_x+0.5*_x*_x);}
  col+=base*vec3(0.38,0.48,0.72)*md*win*1.15;
  col+=base*vec3(0.10,0.14,0.24)*win*0.55;
+ /* v13.2 apagón real: sin energía la casa se oscurece (calle no) */
+ {float _house=step(0.0,vW.z)*step(vW.z,9.4)*step(-1.7,vW.x)*step(vW.x,14.6);
+  col*=mix(1.0,mix(0.30,1.0,uPower),_house);}
  /* --- FUENTE 2: TV + LED Xbox --- */
  vec3 tvP=uTVPos; vec3 toTV=tvP-vW; float dTV=length(toTV);
  float tvAtt=uTVOn/(1.0+0.32*dTV*dTV);
@@ -492,7 +544,7 @@ const prog=gl.createProgram();
 gl.attachShader(prog,shader(gl.VERTEX_SHADER,VS));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,FS));
 gl.linkProgram(prog);gl.useProgram(prog);
 const A={p:gl.getAttribLocation(prog,"p"),n:gl.getAttribLocation(prog,"n"),c:gl.getAttribLocation(prog,"c"),me:gl.getAttribLocation(prog,"me")};
-const U={};["uMVP","uModel","uCam","uColor","uMat","uEmis","uAlpha","uTime","uScreen","uTVCol","uTVOn","uBroken","uLedOn","uGlitch","uFlash","uFlashDir","uTVPos","uLedPos","uTex","uTexOn","uBaseLight"]
+const U={};["uMVP","uModel","uCam","uColor","uMat","uEmis","uAlpha","uTime","uScreen","uTVCol","uTVOn","uBroken","uLedOn","uGlitch","uFlash","uFlashDir","uTVPos","uLedPos","uTex","uTexOn","uBaseLight","uPower"]
  .forEach(k=>U[k]=gl.getUniformLocation(prog,k));
 gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);
 /* v7: atlas de texturas reales; si falla, queda el procedural (nunca pantalla negra) */
@@ -1020,8 +1072,8 @@ const WALL_EXT=0x9a8f7d, WALL_INT=0xb8ab94, WALL_ACC=0x7d8aa0;
  furn(0.95,1.10,7.45,0.5,0.34,0.36,0x22262c,MAT.metal);                 // microondas
  sBox(0.95,1.10,7.26,0.26,0.24,0.02,0x10151c,MAT.glass,0.15);
  furn(0.38,1.95,5.9,0.36,0.8,1.2,0x8a7558,MAT.wood);                    // alacenas
- furn(3.0,0.375,5.7,1.2,0.75,0.8,0x6e4f30,MAT.wood);                    // mesa comedor
- for(const[cx,cz,ry]of[[2.55,4.98,0],[3.45,4.98,0],[3.0,6.42,Math.PI]]){
+ furn(2.2,0.375,5.05,1.2,0.75,0.8,0x6e4f30,MAT.wood);                    // v13.2 mesa comedor contra muro sur, centro y puertas libres
+ for(const[cx,cz,ry]of[[1.9,5.72,Math.PI],[2.5,5.72,Math.PI],[2.2,4.98,0]]){ /* v13.2 sillas pegadas a la mesa sur, sin tapar paso */
   furn(cx,0.23,cz,0.45,0.46,0.45,0x7a5a38,MAT.wood);
   const off=rotYv(0,-0.2,ry);sBox(cx+off[0],0.68,cz+off[1],0.45,0.5,0.05,0x7a5a38,MAT.wood,0,ry);
  }
@@ -1160,9 +1212,9 @@ const WALL_EXT=0x9a8f7d, WALL_INT=0xb8ab94, WALL_ACC=0x7d8aa0;
  furn(9.35,0.45,0.62,0.45,0.9,0.45,0x3a5a44,MAT.fabric);S.sphere(9.35,1.15,0.62,0.32,0x2e6e3e,MAT.fabric);
  sBox(10.35,1.75,7.82,1.05,0.72,0.04,0x7a4a2a,MAT.wood);sBox(10.35,1.75,7.79,0.92,0.6,0.02,0x2e4a6b,MAT.flat,0.08);
  /* ===== CUARTO DE VISITAS PA (ala este, una puerta desde bodega) ===== */
- furn(9.75,3.18,1.15,1.65,0.55,2.05,0x97a8c8,MAT.bed);                // v13.1 cama del amigo contra pared oeste/sur, paso libre al este
- furn(9.75,3.48,0.32,1.7,1.15,0.14,0x5d422a,MAT.wood);
- sBox(9.75,3.5,1.5,1.58,0.1,1.25,0x5e7a6e,MAT.fabric);
+ furn(9.45,3.18,1.15,1.05,0.55,2.05,0x97a8c8,MAT.bed);                // v13.2 cama del amigo pegada a pared oeste, paso ancho al este
+ furn(9.45,3.48,0.32,1.1,1.15,0.14,0x5d422a,MAT.wood);
+ sBox(9.45,3.5,1.5,0.98,0.1,1.25,0x5e7a6e,MAT.fabric);
  furn(9.05,3.18,1.25,0.48,0.56,0.42,0x6e4f30,MAT.wood);                  // buró
  furn(11.15,3.33,4.35,0.75,0.86,1.25,0x6e4f30,MAT.wood);                 // cómoda
  furn(9.37,3.14,5.15,0.8,0.48,0.85,0x6e4450,MAT.fabric);                  // sillón visitas
@@ -1185,8 +1237,8 @@ const WALL_EXT=0x9a8f7d, WALL_INT=0xb8ab94, WALL_ACC=0x7d8aa0;
  doorFrame("x",4.16,10.25,2.9);
  furn(11.32,3.18,3.4,0.5,0.56,1.5,0x2e2a33,MAT.wood);                    // mueble TV amigo
  furn(11.42,3.82,3.4,0.06,0.68,1.12,0x11131a,MAT.metal);                 // TV amigo (marco)
- furn(9.45,3.14,3.5,0.85,0.48,0.85,0x3a5a6e,MAT.fabric);                 // sillón amigo
- sBox(9.12,3.55,3.5,0.18,0.75,0.85,0x2e4a5e,MAT.fabric);
+ furn(9.35,3.14,3.5,0.85,0.48,0.85,0x3a5a6e,MAT.fabric);                 // v13.2 sillón amigo contra pared oeste
+ sBox(9.02,3.55,3.5,0.18,0.75,0.85,0x2e4a5e,MAT.fabric);
  furn(9.2,3.18,2.5,0.5,0.56,0.45,0x6e4f30,MAT.wood);                    // buró amigo (pared oeste, fuera del paso)
  sBox(10.65,2.94,2.4,1.5,0.02,1.8,0x2e4a6e,MAT.rug);
  sBox(10.25,4.85,4.09,1.1,0.3,0.04,0x5d422a,MAT.wood);
@@ -1661,7 +1713,7 @@ function losClear(x1,y1,z1,x2,y2,z2){
 /* ---------- navegación (grafo de nodos por cuartos, 2 pisos) ---------- */
 const NAV=[
  [2.2,1.15,0],[2.2,3.65,0],[4.8,2.4,0],[4.8,4.0,0],[6.4,1.6,0],[6.4,3.9,0],[6.28,5.15,0],[6.28,6.7,0],
- [4.4,3.85,0],[4.4,5.5,0],[1.7,5.05,0],[1.7,6.75,0],[4.65,6.9,0],[4.65,5.6,0],
+ [4.4,3.85,0],[4.4,5.5,0],[1.25,5.9,0],[1.7,6.75,0],[4.65,6.9,0],[4.65,5.6,0] /* v13.2 cocina: mesa al sur, paso libre */,
  [8.18,2.15,0],[8.18,2.95,0.23],[8.18,4.84,1.45],[8.18,6.85,2.75],[8.18,7.45,2.9],
  [6.9,7.35,2.9],[6.0,6.1,2.9],[5.25,5.4,2.9],[3.75,5.4,2.9],[3.35,6.2,2.9],
  [1.15,5.15,2.9],[1.0,6.3,2.9],[0.8,3.2,2.9],[2.3,3.55,2.9],[2.95,1.95,2.9],[4.45,3.75,2.9],[3.95,5.4,2.9],
@@ -1670,7 +1722,7 @@ const NAV=[
  [-0.7,8.55,0],[2.2,8.55,0],[4.4,8.55,0],[6.7,8.55,0],[7.9,8.55,0],[4.4,7.25,0],[6.7,7.25,0],[5.15,5.15,0],
  [-0.85,8.55,2.9],[1.6,8.55,2.9],[4.05,8.55,2.9],[6.2,8.55,2.9],[7.6,8.55,2.9],[3.7,7.55,2.9],[7.6,7.35,2.9],
  [0.55,6.45,2.9],[0.55,0.55,0],[0.55,6.9,0],
- [8.55,1.3,0],[10.3,1.3,0],[9.55,4.0,0],[10.45,5.85,0],
+ [8.55,1.3,0],[10.3,1.1,0],[9.55,4.0,0],[10.45,5.85,0],
  [8.2,1.3,2.9],[8.6,2.2,2.9],[10.5,4.2,2.9],[10.5,6.2,2.9],[6.3,6.65,0],
  [12.45,1.1,0],[13.1,2.35,0],[12.55,3.25,0],[13.75,1.65,0],[9.6,1.35,0]
 ];
@@ -1680,7 +1732,7 @@ const NAV_EDGES=[[0,38],[1,3],[1,8],[1,38],[2,3],[2,4],[2,5],[2,39],[3,5],[3,8],
  [30,35],[32,33],[33,34],[0,36],[32,35],[21,22],[22,30],[30,40],[22,29],[21,30],
  [63,41],[41,42],[42,43],[43,44],[44,45],[45,62],[45,55],[62,25],[62,24],[63,0],[63,36],
  [46,47],[46,64],[64,11],[47,48],[48,49],[49,50],[50,51],[49,52],[52,12],[52,13],[50,53],[53,7],
- [54,6],[54,13],[54,9],[65,74],[74,75],[75,76],[75,77],[65,78],[78,66],[78,67],[55,56],[56,57],[57,58],[58,59],[57,60],[60,23],[60,22],[59,61],[61,19],[61,35],[37,65],[65,66],[67,68],[69,70],[71,72],[6,73]];
+ [54,6],[54,13],[54,9],[65,66],[66,74],[74,75] /* v13.2 oficina->taller por el centro del vano */,[75,76],[75,77],[65,78],[78,66],[78,67],[55,56],[56,57],[57,58],[58,59],[57,60],[60,23],[60,22],[59,61],[61,19],[61,35],[37,65],[65,66],[67,68],[69,70],[71,72],[6,73]];
 /* v9.1 ruta al sótano: galería -> puerta -> bolsillo -> escalera bajo la
    principal -> descanso -> pasillo -> paso -> sótano (nodos 79-92) */
 NAV.push([8.05,8.55,0],[8.18,7.5,0],[8.18,5.9,-0.76],[8.18,4.0,-1.99],
@@ -1700,7 +1752,7 @@ NAV_EDGES.push([37,95],[14,95],[95,96],[96,97],[97,98],[98,99],[99,100],
 NAV.push([7.0,1.3,2.9],[8.55,7.45,2.9]);
 NAV_EDGES.push([34,106],[106,69],[106,71],[61,107],[93,107],[107,72]); /* v12: 68 era oficina PB, no visitas */
 /* v12 cuarto del amigo: puerta partición + interior (108-110) */
-NAV.push([10.25,4.16,2.9],[10.25,3.3,2.9],[11.0,1.35,2.9],[11.05,2.25,2.9]); /* v13.1 paso al este de la cama */
+NAV.push([10.25,4.16,2.9],[10.45,3.3,2.9],[10.55,1.35,2.9],[10.55,2.25,2.9]); /* v13.2 paso ancho al este de la cama */
 NAV_EDGES.push([71,108],[108,109],[109,111],[111,110]);
 const navAdj=NAV.map(()=>[]);
 for(const[a,b]of NAV_EDGES){navAdj[a].push(b);navAdj[b].push(a)}
@@ -1727,7 +1779,21 @@ function nearestNode(x,z,y){
  return bi;
 }
 const _fpDist=new Float64Array(NAV.length),_fpPrev=new Int32Array(NAV.length),_fpDone=new Uint8Array(NAV.length);
-function findPath(sx,sz,sy,tx,tz,ty){
+function segCrossDoor(x1,z1,x2,z2,y){
+ /* v13.2 ¿el segmento cruza el vano de una puerta con seguro cerrada? */
+ for(const d of doors){
+  if(!d.seguro||d.angle>=0.35||d.wardrobe||d.bars||d.noEnter)continue;
+  if(Math.abs(y-d.yBase)>1.2)continue;
+  const ax=d.hx,az=d.hz,bx=d.hx+d.dirx*d.len,bz=d.hz+d.dirz*d.len;
+  const den=(x2-x1)*(bz-az)-(z2-z1)*(bx-ax);
+  if(Math.abs(den)<1e-9)continue;
+  const t=((ax-x1)*(bz-az)-(az-z1)*(bx-ax))/den;
+  const u=((ax-x1)*(z2-z1)-(az-z1)*(x2-x1))/den;
+  if(t>-0.02&&t<1.02&&u>-0.05&&u<1.05)return d; /* v13.2 también aristas que nacen en el vano */
+ }
+ return null;
+}
+function findPath(sx,sz,sy,tx,tz,ty,avoidLocked){
  const s=nearestNode(sx,sz,sy),t=nearestNode(tx,tz,ty);
  const dist=_fpDist,prev=_fpPrev,done=_fpDone;
  dist.fill(1e9);prev.fill(-1);done.fill(0);
@@ -1738,9 +1804,11 @@ function findPath(sx,sz,sy,tx,tz,ty){
   if(u<0||u===t)break;done[u]=true;
   const ns=navAdj[u],ws=navW[u];
   for(let k=0;k<ns.length;k++){const v=ns[k];
+   if(avoidLocked&&segCrossDoor(NAV[u][0],NAV[u][1],NAV[v][0],NAV[v][1],NAV[u][2]))continue; /* v13.2 ruta sin puertas con seguro */
    if(dist[u]+ws[k]<dist[v]){dist[v]=dist[u]+ws[k];prev[v]=u}
   }
  }
+ if(avoidLocked&&(dist[t]>=1e8||segCrossDoor(NAV[t][0],NAV[t][1],tx,tz,ty)))return null; /* v13.2 sin ruta alterna */
  const path=[];let cur=t;
  while(cur>=0){path.unshift({x:NAV[cur][0],z:NAV[cur][1],y:NAV[cur][2]});if(cur===s)break;cur=prev[cur]}
  if(pointBlocked(tx,tz,ty,0.3)){const n=NAV[t];path.push({x:n[0],z:n[1],y:n[2]})}
@@ -1783,15 +1851,15 @@ addProp("cenicero",0.45,0.538,2.98,0.11,0.035,0.11,"cyl",0x8a8f96,MAT.metal,0.7,
 /* cocina */
 addProp("sartén",0.52,0.945,5.88,0.26,0.05,0.26,"cyl",0x2c2f34,MAT.metal,1.6,15,"metal");
 addProp("plato",1.25,0.945,7.45,0.24,0.025,0.24,"cyl",0xe8e2d4,MAT.flat,0.65,10,"ceramica");
-addProp("plato",2.9,0.763,5.55,0.24,0.025,0.24,"cyl",0xd8e4ea,MAT.flat,0.65,10,"ceramica");
+addProp("plato",2.1,0.763,4.9,0.24,0.025,0.24,"cyl",0xd8e4ea,MAT.flat,0.65,10,"ceramica");
 addProp("taza",1.32,0.98,7.45,0.085,0.1,0.085,"cyl",0x3a7a5c,MAT.flat,0.6,9,"ceramica");
 addProp("botella de salsa",2.55,1.04,7.45,0.065,0.22,0.065,"cyl",0xb03a2a,MAT.glass,0.7,10,"vidrio");
 addProp("lata de chiles",0.62,0.985,6.2,0.08,0.11,0.08,"cyl",0x8c6a2a,MAT.metal,0.75,9.5,"metal");
 addProp("caja de cereal",2.35,1.075,7.45,0.2,0.29,0.07,"box",0xe8a33a,MAT.paper,0.4,5,"plastico");
 addProp("rollo de servitoallas",2.85,1.045,7.45,0.12,0.23,0.12,"cyl",0xf0ece2,MAT.paper,0.3,3.5,"tela");
-addProp("botella de agua",3.25,0.878,5.9,0.08,0.25,0.08,"cyl",0x7ab8d8,MAT.glass,0.6,8,"plastico");
-addProp("salero",2.72,0.8,5.95,0.05,0.1,0.05,"cyl",0xe8e8e8,MAT.glass,0.45,8,"vidrio");
-addProp("manzana",3.05,0.79,5.42,0.08,0.08,0.08,"sph",0xc0392b,MAT.flat,0.3,4,"tela");
+addProp("botella de agua",2.45,0.878,5.25,0.08,0.25,0.08,"cyl",0x7ab8d8,MAT.glass,0.6,8,"plastico");
+addProp("salero",1.92,0.8,5.3,0.05,0.1,0.05,"cyl",0xe8e8e8,MAT.glass,0.45,8,"vidrio");
+addProp("manzana",2.25,0.79,4.77,0.08,0.08,0.08,"sph",0xc0392b,MAT.flat,0.3,4,"tela");
 /* medio baño */
 addProp("papel higiénico",6.85,2.02,6.35,0.11,0.1,0.11,"cyl",0xf4f1e8,MAT.paper,0.2,3,"tela");
 addProp("papel higiénico",7.05,2.02,6.35,0.11,0.1,0.11,"cyl",0xf4f1e8,MAT.paper,0.2,3,"tela");
@@ -1836,7 +1904,7 @@ addProp("libro",11.3,0.885,1.95,0.16,0.035,0.23,"box",0x7a3a2a,MAT.paper,0.8,8,"
 addProp("taza",10.85,0.91,2.15,0.085,0.1,0.085,"cyl",0x2a6e8c,MAT.flat,0.6,9,"ceramica");
 addProp("teclado",10.95,0.885,2.72,0.16,0.03,0.45,"box",0x22262c,MAT.flat,0.7,7,"plastico");
 addProp("trofeo",11.2,0.99,3.58,0.14,0.26,0.14,"cyl",0xc9a227,MAT.metal,1.1,12,"metal");
-addProp("almohada",9.75,3.625,0.55,0.62,0.15,0.4,"box",0xe4ded2,MAT.fabric,0.35,3,"tela");
+addProp("almohada",9.45,3.625,0.55,0.62,0.15,0.4,"box",0xe4ded2,MAT.fabric,0.35,3,"tela");
 addProp("libro",9.05,3.485,1.25,0.16,0.035,0.23,"box",0x3a6e4a,MAT.paper,0.8,8,"madera");
 addProp("despertador",11.15,3.85,4.0,0.12,0.16,0.06,"box",0x2a6e8c,MAT.metal,1.2,12,"metal");
 addProp("peluche",9.55,3.53,5.15,0.28,0.3,0.24,"sph",0xb87a9a,MAT.fabric,0.4,4,"tela");
@@ -2457,6 +2525,24 @@ LINES.escandalo_vecino=["¡Cállense, vecinos, que ni la fiesta hace tanto escá
  "¡TÚ ERES EL PINCHE CULERO, ORIGINAL, NO MAMES!",
  "¡YA CÁLLATE, CABRÓN, SIEMPRE TÚ Y TU XBOX!",
  "¡CONTIGO NO SE PUEDE, PINCHE AMARGADO!");
+
+/* v13.2 diálogos nuevos por mecánica */
+LINES.cables_apagon=["¡NO MAMES, CORTARON LOS CABLES! ¡APAGÓN TOTAL, CABRÓN!","¡Los tres cables, pinche rata! ¡Nos dejaron sin luz, güey!","¡Eso no fue el switch, desgraciado, fueron los cables!","¡Sin luz por tu culpa, cabrón! ¡A poner el generador ya!","¡Cables cortados y casa oscura, qué pinche coraje!","¡Ni la tele ni el Xbox, todo apagado, no mames!"];
+LINES.generador_urgente=["¡CÓRRELE AL GENERADOR, CABRÓN, QUE NO HAY LUZ!","¡Yo lo pongo, güey, nomás hay uno y urge!","¡Al taller en chinga, pinche generador, arranca!","¡Muévete, desgraciado, que quiero jugar ya!","¡Generador o nada, cabrón, no hay otra!","¡En chinga con el generador, que la partida me espera!"];
+LINES.generador_quiero_usarlo=["¡Yo quiero usar el generador, güey, déjamelo a mí!","¡Ese generador también es mío, cabrón, no te lo adueñes!","¡Si no lo pones tú, lo pongo yo, pero ya!","¡Nomás hay uno, pinche egoísta, turnémonos!","¡Yo lo prendo, tú nomás estorbas, menso!","¡Quítate, yo sé prender esa madre más rápido!"];
+LINES.generador_ayuda=["¡Échale, cabrón, yo te ayudo con las pinzas!","¡Córrele, güey, yo te paso el martillo!","¡Entre los dos sale, pinche generador culero!","¡Tú dale, yo te alumbro, desgraciado!"];
+LINES.amigo_cables_apagon=["¡CORTARON LOS CABLES, GÜEY! ¡TODO OSCURO, NO MAMES!","¡Mi Series X se apagó, pinche rata desgraciada!","¡Eso no es el switch, cabrón, cortaron todo!","¡Sin luz ni JBL ni nada, qué coraje, compa!","¡Apagón total por un pinche castroso!","¡Ni mi tele prende, güey, esto fue a propósito!"];
+LINES.amigo_generador_urgente=["¡CÓRRELE AL GENERADOR, ORIGINAL, QUE URGE, CABRÓN!","¡Yo lo pongo, güey, nomás hay uno y lo necesito ya!","¡Al taller en chinga, pinche apagón de mierda!","¡Muévete, desgraciado, quiero mi Series X ya!","¡Generador o a oscuras, cabrón, tú decides!","¡Préndelo ya, compa, que me da un coraje!"];
+LINES.amigo_generador_quiero_usarlo=["¡Yo quiero usar el generador, güey, también es mío!","¡Déjamelo a mí, cabrón, yo lo prendo más rápido!","¡Nomás hay uno, pinche egoísta, no te lo quedes!","¡Si tardas, lo pongo yo, desgraciado!","¡Mi cuarto también necesita luz, menso!","¡Quítate tantito, yo le sé a esa madre!"];
+LINES.amigo_generador_ayuda=["¡Échale, compa, yo te ayudo y sale en chinga!","¡Yo te paso la herramienta, tú dale, cabrón!","¡Entre los dos prendemos esta madre, güey!","¡Córrele, yo te cubro, pinche apagón!"];
+LINES.puerta_alterna=["¡Seguro, cabrón! Mejor entro por la otra puerta, menso.","¡No voy a tumbarla si hay otro camino, desgraciado!","¡Por el otro lado, güey, no me vas a encerrar!","¡Pinche seguro, pero conozco mi casa, cabrón!","¡Rodeo tantito y entro igual, pinche castroso!","¡Otra puerta y listo, no necesito forzar nada!"];
+LINES.puerta_alterna_cerrada=["¡También cerrada, cabrón! Ahora sí, a golpes, desgraciado.","¡No mames, las dos con seguro! ¡A forzar, güey!","¡Me encerraste por todos lados, pinche rata! ¡Tumbo esta!","¡Sin otro camino, cabrón, esta puerta va a valer verga!"];
+LINES.amigo_puerta_alterna=["¡Seguro, güey! Entro por la otra puerta, no hay pedo.","¡No la tumbo si hay otro camino, compa, tantito rodeo.","¡Conozco la casa, cabrón, por el otro lado entro.","¡Pinche seguro, pero no me encierras, desgraciado!","¡Rodeo y ya, menso, no necesito golpear nada!","¡Otra entrada y listo, pinche castroso!"];
+LINES.amigo_puerta_alterna_cerrada=["¡También cerrada, cabrón! Ahora sí la tumbo a golpes.","¡Las dos con seguro, no mames! ¡A forzar, güey!","¡Sin otro camino, desgraciado, esta puerta valió!","¡Me encerraron por todos lados, pinche rata!"];
+LINES.amigo_tele_martillo=["¡MI TELE, CABRÓN! ¡LA ESTRELLASTE A MARTILLAZOS!","¡Pinche animal, mi pantalla, no mames!","¡Eso costó un dineral, desgraciado!","¡Te vi con el martillo, rata, ven acá!"];
+LINES.amigo_interferencia=["¿Qué madres es esa interferencia, güey? ¡Mi Series X!","¡La imagen se está cortando, cabrón, no me asustes!","¡Pinche señal culera, algo le hicieron a mi consola!","¡No mames, puro ruido en mi tele, desgraciado!"];
+LINES.amigo_celular_hdmi=["Ni modo, compa: celular y cable HDMI a USB-C, a jugar en chiquito.","Tele rota, pero mi celular me salva, pinche castroso.","Órale, cablecito, conéctate a la Series X, güey.","Nadie me quita el vicio, ni rompiéndome la tele, cabrón."];
+LINES.tele_amigo_rota_original=["¡Le rompieron la tele al compa, no mames!","¡Esa tele también costó, pinche rata!","¡Ya ni al amigo respetan, desgraciados!"];
 const voiceCache=new Map(); let speakingUntil=0,speakingPrio=0,speakStart=0,mouthLevel=0,currentVoiceSrc=null,voicePlayingUntil=0,pendingLine=null;
 function stopVoice(){if(currentVoiceSrc){try{currentVoiceSrc.stop()}catch(e){}currentVoiceSrc=null}
  speakingUntil=0;speakingPrio=0;voicePlayingUntil=0;pendingLine=null;const el=$("subtitle");if(el)el.style.display="none";clearTimeout(speak._t)}
@@ -2590,7 +2676,7 @@ const XBOX={state:"sala",spot:"sala",x:0.44,y:0.585,z:1.72,yaw:0,damage:0,broken
 /* v6: interferencia, celular HDMI-USB-C, sigilo */
 const PHONE={state:"bolsa",t:0,battery:100,play:false}; // bolsa|sacando|jugando|guardando
 let glitchSpot=null,glitchUntil=-9,glitchSfxT=0,stealthHits=[];const puddles=[];
-const PWR={breakerOn:true,cablesCut:0,gen:"roto",genDamage:0,genTimer:0,genSmokeUntil:-9,sparkUntil:-9,sparkPos:null,genCooldown:0};
+const PWR={breakerOn:true,cablesCut:0,gen:"roto",genDamage:0,genTimer:0,genSmokeUntil:-9,sparkUntil:-9,sparkPos:null,genCooldown:0,genClaim:null}; /* v13.2 un solo generador: lo reclama uno */
 function powerOn(){return (PWR.breakerOn&&PWR.cablesCut<3)||PWR.gen==="ok"}
 function tvBrokenAt(spot){return spot==="cuarto"?G.tv2Broken:G.tvBroken}
 function xboxAtSpot(spot){return XBOX.state===spot&&XBOX.spot===spot}
@@ -2614,7 +2700,7 @@ const G={
  started:false,paused:false,caught:false,time:0,
  patience:100,lastProvoke:-99,tvOn:true,xboxOn:true,tvBroken:false,tv2Broken:false,tvSparkUntil:-9,tv2SparkUntil:-9,playSpot:"sala",moveTimer:55,
  flash:false,quality:"alto",sens:1,
- radioOn:false,radioSince:-99,waterOn:false,sofaShakeUntil:-9,cd:{},phonePlay:false,mode:"solo",tvFriendBroken:false
+ radioOn:false,radioSince:-99,waterOn:false,sofaShakeUntil:-9,cd:{},phonePlay:false,mode:"solo",tvFriendBroken:false,tvFriendSparkUntil:-9,glitchFriendUntil:-9
 };
 const player={x:7.4,y:0,z:1.1,yaw:-Math.PI/2+0.35,pitch:0,vy:0,crouch:false,runToggle:false,
  stamina:100,stamWait:0,held:null,heldXbox:false,heldXbox2:false,bob:0,stepAcc:0,eyeH:1.62,
@@ -3158,7 +3244,7 @@ function confusedInvestigate(x,y,z,cat,then){
 }
 const ACTIVITIES=[
  {id:"sofa",label:"Mirando la tele rota…",x:STAND.x,z:STAND.z,y:0,yaw:-Math.PI/2,pose:"sit",line:"act_sofa"},
- {id:"cocina",label:"En la cocina comiendo",x:3.55,z:6.6,y:0,yaw:0.25,pose:"eat",line:"act_cocina"},
+ {id:"cocina",label:"En la cocina comiendo",x:2.2,z:5.95,y:0,yaw:Math.PI,pose:"eat",line:"act_cocina"}, /* v13.2 junto a la mesa sur */
  {id:"ventana",label:"Mirando por la ventana",x:2.7,z:0.9,y:0,yaw:Math.PI,pose:"look",line:"act_ventana"},
  {id:"bano",label:"En el baño lavándose",x:2.9,z:5.6,y:2.9,yaw:-Math.PI/2,pose:"wash",line:"act_bano"},
  {id:"ducha",label:"Bañándose en bóxer 🚿",x:2.61,z:7.22,y:2.9,yaw:Math.PI,pose:"shower",line:"ducha_disfruta"},
@@ -3259,6 +3345,33 @@ function breakTV(which,opts){
  G.patience=Math.min(G.patience,15);G.lastProvoke=G.time;
  speak("tvbroken",5);triggerFury();updatePatienceHUD();updateSysHud();
  return true;
+}
+function breakFriendTV(unseen,byHammer){
+ /* v13.2 tele del amigo rompible igual que la del Original */
+ if(!duoOn()||G.tvFriendBroken)return false;
+ G.tvFriendBroken=true;G.tvFriendSparkUntil=G.time+0.8;G.glitchFriendUntil=0;
+ sfxGlass();noiseEvent(FRIEND_SPOT.tv.x,FRIEND_SPOT.tv.y,FRIEND_SPOT.tv.z,14,true);
+ remember("friend","tele");updateSysHud();
+ if(npc2.seePlayer||byHammer&&npc2.seePlayer){
+  npc2.patience=Math.min(npc2.patience,15);
+  speakFriend(byHammer?"amigo_tele_martillo":"amigo_tele_rota",5);
+  npc2.state="PERSIGUIENDO";npc2.task=null;npc2.phonePlay=false;
+ }else{
+  speakFriend("amigo_tele_rota",5);
+  if(Math.random()<0.6)speak("tele_amigo_rota_original",4);
+  triggerBlame("tele",false,false);
+  if(unseen)stealthToast();
+  friendPlayProblem();
+ }
+ return true;
+}
+function startFriendInterference(){
+ /* v13.2 Series X rota conectada: interferencia en su tele y viene a ver */
+ if(!duoOn()||G.tvFriendBroken||!powerOn())return;
+ G.glitchFriendUntil=G.time+16;
+ speakFriend("amigo_interferencia",5);
+ npc2.patience=Math.min(npc2.patience,30);
+ friendStartTask("interference",{phase:"go"});
 }
 function npcHeadPos(){
  const seated=npc.sitBlend>0.5;
@@ -3748,21 +3861,21 @@ function updateSysHud(){
  const el=$("sysHud");if(!el)return;
  const xb=XBOX.broken?"roto 🔥":XBOX.state==="player"?"en tus manos 🤫":XBOX.state==="npc"?"lo carga Original":
   XBOX.state==="floor"?"tirado/escondido":XBOX.spot==="cuarto"?"su cuarto":"sala";
- let t=(powerOn()?"⚡ Luz: sí":"⚡ Luz: NO")+" · 🎮 Xbox: "+xb;
- if(PWR.cablesCut>0)t+="\n🔌 Cables cortados: "+PWR.cablesCut+"/3";
- if(PWR.gen==="ok")t+="\n🔋 Generador: encendido";
+ let t=(powerOn()?"⚡ Luz sí":"⚡ SIN LUZ")+" · 🎮 "+xb;
+ if(PWR.cablesCut>0)t+=" · 🔌 "+PWR.cablesCut+"/3";
+ if(PWR.gen==="ok")t+=" · 🔋 Gen. on";
  if(G.phonePlay)t+="\n📱 Jugando en su celular"+(powerOn()?"":" (batería "+Math.ceil(PHONE.battery)+"%)");
  if(glitchActive())t+="\n📺 ¡Interferencia en la tele!";
  if(typeof W9!=="undefined"){
   const wt=waterTemp();
-  t+="\n🚿 Agua: "+(wt==="sin"?"SIN AGUA 💧":wt==="muy_caliente"?"¡muy caliente!":wt==="fria"?"fría":"caliente")+
-     " · Boiler: "+boilerLabel();
+  if(wt!=="caliente"||boilerLabel()!=="caliente")
+   t+="\n🚿 "+(wt==="sin"?"SIN AGUA":wt==="muy_caliente"?"¡muy caliente!":wt)+" · Boiler "+boilerLabel();
   if(W9.tinaco.broken)t+="\n🛢️ Tinaco roto chorreando";
   if(W9.pipes.some(pp=>pp.leak))t+="\n💦 Tubería agujerada";
   if(player.hasCageKey)t+="\n🗝️ Llave de la jaula en mano";
  }
  if(typeof V10!=="undefined"){
-  t+=V10.neighbors.musicOn?"\n🎺 Vecinos: música a todo volumen":"\n🔇 Vecinos: callados por ahora";
+  if(V10.neighbors.musicOn)t+="\n🎺 Vecinos a todo volumen";
   if(V10.phone.call)t+="\n📱 En llamada con "+(V10.phone.call==="npc"?"Original":"los vecinos");
   if(V10.alarm.active)t+="\n⏰ Alarma en "+Math.ceil(V10.alarm.dur-V10.alarm.t)+" s";
   if(V10.alarm.ringing)t+="\n⏰ ¡ALARMA SONANDO!";
@@ -3962,7 +4075,7 @@ function resolvePlayProblem(reason){
  }
  if(!powerOn()){
   speak(reason==="jugando"?"sin_luz_jugando":"sin_luz_queriendo_jugar",5);
-  startTask("power",{phase:"goBreaker"});return;
+  startPowerFixOriginal();return;
  }
  startActivities();
 }
@@ -3986,6 +4099,29 @@ function onPowerLost(){
   npc.state="LEVANTANDOSE_FURIOSO";npc.stateT=0;npc.afterFury="power";
   updatePatienceHUD();
  }
+}
+function startPowerFixOriginal(){
+ /* v13.2 cables cortados: directo al generador, NUNCA al switch.
+    El switch solo se revisa/sube cuando el problema es el switch. */
+ if(PWR.cablesCut>=3){
+  if(PWR.genClaim==="friend"){speak("generador_quiero_usarlo",5);
+   if(Math.random()<0.6)speak("generador_ayuda",4);return}
+  PWR.genClaim="original";speak("cables_apagon",5);
+  if(duoOn())speakFriend("amigo_generador_urgente",4);
+  startTask("generator",{phase:"goTaller"});PWR.genTimer=90;return;
+ }
+ startTask("power",{phase:"goBreaker"});
+}
+function startPowerFixFriend(){
+ if(PWR.cablesCut>=3){
+  if(PWR.genClaim==="original"){speakFriend("amigo_generador_quiero_usarlo",5);
+   if(Math.random()<0.6)speakFriend("amigo_generador_ayuda",4);
+   friendStartActivity();return}
+  PWR.genClaim="friend";speakFriend("amigo_cables_apagon",5);
+  speak("generador_urgente",4);
+  friendStartTask("generator",{phase:"fetchHammer"});return;
+ }
+ friendStartTask("power",{phase:"goBreaker"});
 }
 function onPowerRestored(){
  updateSysHud();
@@ -4072,8 +4208,8 @@ function startRepair(item){
  const id=item.id;
  if(id==="power"){
   if(PWR.genCooldown&&G.time<PWR.genCooldown&&PWR.cablesCut>=3)return false;
-  speak("sin_luz_queriendo_jugar",4);
-  startTask("power",{phase:"goBreaker"});return true;
+  if(PWR.cablesCut<3)speak("sin_luz_queriendo_jugar",4);
+  startPowerFixOriginal();return true;
  }
  if(id==="xbox"){speak("xbox_roto",4);startTask("repairXbox",{phase:"goXbox"});return true}
  if(id.indexOf("tv:")===0){speak("tele_reparar",4);
@@ -4467,7 +4603,7 @@ function updateTask(dt){
    if(t.t>1.8){npc.carry=null;setXboxSpot(t.dest);sfxClick();
     if(XBOX.broken){speak("xbox_reconectado_roto",5);G.patience=Math.min(G.patience,30);
      startTask("repairXbox",{phase:"goXbox"})}
-    else if(!powerOn()){speak("sin_luz_queriendo_jugar",4);startTask("power",{phase:"goBreaker"})}
+    else if(!powerOn()){startPowerFixOriginal()}
     else{speak(t.dest==="cuarto"?"xbox_jugar_arriba":"idle",3);goPlay(t.dest)}}
   }
   break;
@@ -4503,7 +4639,7 @@ function updateTask(dt){
   }else if(t.phase==="inspect"){
    faceTo(11.72,3.8,dt);npc.gestureT=0.4;
    if(t.t>1.6){
-    if(PWR.cablesCut>=3){speak("chispa_cables",5);startTask("generator",{phase:"goTaller"});PWR.genTimer=90}
+    if(PWR.cablesCut>=3){PWR.genClaim="original";speak("cables_apagon",5);startTask("generator",{phase:"goTaller"});PWR.genTimer=90}
     else if(!PWR.breakerOn){PWR.breakerOn=true;sfxClick();updateSysHud();
      speak("revisar_breaker",3);resolvePlayProblem()}
     else if(PWR.gen!=="ok"){startTask("generator",{phase:"goTaller"});PWR.genTimer=90}
@@ -4513,11 +4649,12 @@ function updateTask(dt){
   break;
  }
  case "generator": {
+  PWR.genClaim="original";
   if(PWR.genTimer>0)PWR.genTimer-=dt;
   updateSysHud();
-  if(PWR.gen==="ok"){PWR.genTimer=0;resolvePlayProblem();break}
+  if(PWR.gen==="ok"){PWR.genTimer=0;PWR.genClaim=null;resolvePlayProblem();break}
   if(PWR.genTimer<=0){
-   speak("sin_herramientas",4);npc.task=null;PWR.genCooldown=G.time+45;
+   speak("sin_herramientas",4);npc.task=null;PWR.genClaim=null;PWR.genCooldown=G.time+45;
    markKnown("power"); /* v11: al vencer el cooldown, el cerebro reintenta */
    if(npc.carry)npcDropCarry(npc.x,npc.y+0.15,npc.z);
    startActivities();break;
@@ -4563,7 +4700,7 @@ function updateTask(dt){
     faceTo(13.95,0.75,dt);npc.gestureT=0.5;
     if(Math.random()<dt*0.7)sfxHammer();
     if(t.t>7){
-     PWR.gen="ok";PWR.genDamage=0;PWR.genTimer=0;
+     PWR.gen="ok";PWR.genDamage=0;PWR.genTimer=0;PWR.genClaim=null;
      npcDropCarry(12.55,1.0,4.05);npc.carry=null;
      /* deja ambas herramientas en la mesa */
      hammerProp.npcHeld=false;hammerProp.x=12.55;hammerProp.y=1.0;hammerProp.z=4.05;hammerProp.rest=true;
@@ -4845,7 +4982,16 @@ function npcGoTo(x,z,y,speed,dt){
   if(door===npc.doorTarget&&door.target>=DOOR_OPEN&&door.angle>0.8){
    /* ya está cruzando por la salida calculada */
   }else if(crossing&&dc<1.12&&door.seguro&&door.angle<0.35&&dist2(wp.x,wp.z,c[0],c[1])>0.12){
-   /* v11: puerta con seguro: no la abre normal ni la atraviesa, la fuerza */
+   /* v13.2 primero busca otra puerta que lleve ahí; solo fuerza si
+      la alterna también está cerrada con seguro / no hay ruta */
+   const tgt=npc.repathTarget||npc.path[npc.path.length-1];
+   const alt=tgt&&findPath(npc.x,npc.z,npc.y,tgt.x,tgt.z,tgt.y,true);
+   if(alt&&alt.length){
+    if(G.time-(npc.altDoorSayAt||0)>12){npc.altDoorSayAt=G.time;speak("puerta_alterna",5)}
+    npc.path=alt;npc.pathI=0;npc.doorTarget=null;npc.doorOpened=false;
+    npc.doorExit=null;npc.doorPhase=0;npc.speed=0;return false;
+   }
+   speak("puerta_alterna_cerrada",5);
    startDoorForce(door);npc.speed=0;return false;
   }else if(crossing&&dc<1.12&&door.angle<=0.9&&dist2(wp.x,wp.z,c[0],c[1])>0.12){
    /* v8: antes exigía wp a >0.4 del centro; el nodo de oficina está a 0.36 y
@@ -5024,7 +5170,7 @@ function npcThrowUpdate(dt){
    a su cuarto nuevo y su Series X negra. Voz distinta y humana:
    Luciano (masculina mexicana) a ritmo natural + subtítulo
    "Amigo:" en amarillo; una sola voz a la vez entre los dos (cola speak). */
-const FRIEND_SPOT={seat:{x:9.45,z:3.5,y:2.9,yaw:Math.PI/2},stand:{x:9.95,z:3.5,y:2.9},
+const FRIEND_SPOT={seat:{x:9.35,z:3.5,y:2.9,yaw:Math.PI/2},stand:{x:10.05,z:3.5,y:2.9},
  front:{x:10.75,z:3.4,y:2.9},tv:{x:11.42,y:3.82,z:3.4},xbox:{x:11.25,y:3.52,z:2.95,yaw:0},screenX:11.38};
 const XBOX2={state:"room",spot:"amigo",x:11.25,y:3.52,z:2.95,yaw:0,damage:0,broken:false,
  smokeUntil:-9,vx:0,vy:0,vz:0,thrown:0,spin:0,spinV:0,thrownByPlayer:false,seenThrown:false};
@@ -5162,7 +5308,14 @@ function friendGoTo(x,z,y,speed,dt){
   const wpSide=(wp.x-door.cx)*nn[0]+(wp.z-door.cz)*nn[1];
   if(!(side*wpSide<0||Math.abs(wpSide)<0.25))continue;
   if(door.seguro&&door.angle<0.35){
-   if(!npc2.doorForce){
+   /* v13.2 primero otra puerta; solo fuerza si no hay ruta alterna */
+   const alt=findPath(npc2.x,npc2.z,npc2.y,x,z,y,true);
+   if(alt&&alt.length){
+    if(G.time-(npc2.altDoorSayAt||0)>12){npc2.altDoorSayAt=G.time;speakFriend("amigo_puerta_alterna",5)}
+    npc2.path=alt;npc2.pathI=0;npc2.doorTarget=null;npc2.doorOpened=false;
+    npc2.speed=0;return false;
+   }
+   if(!npc2.doorForce){speakFriend("amigo_puerta_alterna_cerrada",5);
     npc2.doorForce={door,hits:0,need:6+Math.floor(Math.random()*5),
      nextAt:G.time+0.55,interval:rnd(0.9,1.3)};
     speakFriend("amigo_puerta_seguro",5);
@@ -5258,17 +5411,17 @@ function friendPlayProblem(){
  }
  if(G.tvFriendBroken){
   /* celular HDMI en su cuarto si hay luz/batería; si no, repara su tele */
-  if(powerOn()&&Math.random()<0.55){npc2.phonePlay=true;speakFriend("amigo_tele_rota",4);
-   npc2.state="JUGANDO";npc2.task=null;return}
+  if(powerOn()&&XBOX2.state==="room"&&!XBOX2.broken){npc2.phonePlay=true;
+   speakFriend("amigo_celular_hdmi",4);npc2.state="JUGANDO";npc2.task=null;return}
   speakFriend("amigo_tele_rota",4);
   friendStartTask("repairTV",{phase:"fetchTool"});return;
  }
  if(!powerOn()){
-  speakFriend("amigo_sin_luz",4);
-  /* si el principal no está en eso, el amigo revisa el switch */
-  if(!(npc.task&&["power","generator"].includes(npc.task.kind)))
-   friendStartTask("power",{phase:"goBreaker"});
-  else friendStartActivity();
+  /* v13.2 cables: generador único; switch solo si es el switch */
+  if(PWR.cablesCut>=3)startPowerFixFriend();
+  else if(!(npc.task&&["power","generator"].includes(npc.task.kind))){
+   speakFriend("amigo_sin_luz",4);friendStartTask("power",{phase:"goBreaker"});
+  }else{speakFriend("amigo_sin_luz",4);friendStartActivity()}
   return;
  }
  npc2.state="REGRESANDO";npc2.task=null;npc2.path=[];npc2.repathTarget=null;
@@ -5276,8 +5429,8 @@ function friendPlayProblem(){
 const FRIEND_ACTS=[
  {id:"cocina",label:"Comiendo en la cocina",x:1.7,z:6.75,y:0,yaw:Math.PI,pose:"eat",line:"amigo_idle"},
  {id:"bano",label:"En el baño",x:3.35,z:6.2,y:2.9,yaw:Math.PI,pose:"wash",line:"amigo_bano"},
- {id:"cama",label:"Durmiendo en su cuarto",x:10.9,z:1.15,bedX:9.75,bedZ:1.15,y:2.9,yaw:0,pose:"lie",line:"amigo_dormir"} /* v13.1 llega por el paso y se acuesta */,
- {id:"ventana",label:"Mirando por su ventana",x:11.0,z:0.85,y:2.9,yaw:Math.PI,pose:"look",line:"amigo_vecinos"},
+ {id:"cama",label:"Durmiendo en su cuarto",x:10.55,z:1.15,bedX:9.45,bedZ:1.15,y:2.9,yaw:0,pose:"lie",line:"amigo_dormir"} /* v13.1 llega por el paso y se acuesta */,
+ {id:"ventana",label:"Mirando por su ventana",x:10.6,z:0.85,y:2.9,yaw:Math.PI,pose:"look",line:"amigo_vecinos"},
  {id:"oficina",label:"En la oficina",x:10.75,z:6.5,y:0,yaw:0,pose:"sit",line:"amigo_idle"},
  {id:"sala",label:"En la sala",x:4.8,z:2.4,y:0,yaw:-Math.PI/2,pose:"stand",line:"amigo_idle"}];
 let friendActIdx=0;
@@ -5292,10 +5445,10 @@ function friendCalm(){
  if(XBOX2.broken||XBOX2.state!=="room"||G.tvFriendBroken||!powerOn()){friendPlayProblem();return}
  npc2.state="REGRESANDO";npc2.path=[];npc2.repathTarget=null;updateDuoHud();
 }
-function friendFetchHammer(t,dt){
- const p=hammerProp;
- if(p.npcHeld&&npc.carry==="hammer")return"wait"; /* lo trae el principal: espera */
- if(npc2.carry==="hammer")return"done";
+function friendFetchHammer(t,dt,kind){
+ kind=kind||"hammer";const p=toolProp(kind);
+ if(p.npcHeld&&npc.carry===kind)return"wait"; /* lo trae el principal: espera */
+ if(npc2.carry===kind||(kind==="pliers"&&t.gotPliers))return"done";
  if(p.held){
   if(npc2.seePlayer&&G.time>(t.toolAngerAt||0)){t.toolAngerAt=G.time+14;
    speakFriend("amigo_warn",5);npc2.patience=Math.min(npc2.patience,40)}
@@ -5303,7 +5456,7 @@ function friendFetchHammer(t,dt){
  }
  if(friendTaskGo(13.1,3.35,0,2.6,dt)){
   if(dist2(npc2.x,npc2.z,p.x,p.z)<1.7&&Math.abs(npc2.y-p.y)<1.8){
-   p.npcHeld=true;p.held=false;p.rest=false;npc2.carry="hammer";
+   p.npcHeld=true;p.held=false;p.rest=false;npc2.carry=kind;if(kind==="pliers")t.gotPliers=true;
    speakFriend("amigo_reparar",3);npc2.path=[];npc2.repathTarget=null;return"done";
   }
   if(!t.search){t.search=true;t.points=SEARCH_POINTS.slice();t.i=0;t.t=0;
@@ -5313,7 +5466,7 @@ function friendFetchHammer(t,dt){
   const d=Math.hypot(p.x-npc2.x,p.z-npc2.z)+Math.abs(p.y-(npc2.y+1))*1.2;
   if(d<4.5&&losClear(npc2.x,npc2.y+1.55,npc2.z,p.x,p.y,p.z)){
    if(friendTaskGo(p.x,p.z,Math.max(-2.9,p.y-0.9),2.7,dt)||dist2(npc2.x,npc2.z,p.x,p.z)<1.0){
-    p.npcHeld=true;p.rest=false;npc2.carry="hammer";t.search=false;
+    p.npcHeld=true;p.rest=false;npc2.carry=kind;if(kind==="pliers")t.gotPliers=true;t.search=false;
     npc2.path=[];npc2.repathTarget=null;return"done";
    }
    return"searching";
@@ -5326,7 +5479,7 @@ function friendFetchHammer(t,dt){
  return"searching";
 }
 function friendDropHammer(){
- if(npc2.carry==="hammer"){
+ if(npc2.carry==="hammer"||(hammerProp.npcHeld&&npc.carry!=="hammer")){ /* v13.2 también tras cargar pinzas */
   hammerProp.npcHeld=false;hammerProp.rest=true;
   hammerProp.x=12.55;hammerProp.y=1.0;hammerProp.z=4.05;
   hammerProp.vx=hammerProp.vy=hammerProp.vz=0;npc2.carry=null;
@@ -5469,9 +5622,44 @@ function updateFriendTask(dt){
    npc2.gestureT=0.5;npc2.speed=0;
    if(t.t>1.6){
     if(!PWR.breakerOn){PWR.breakerOn=true;sfxClick();updateSysHud();friendCalm()}
-    else{ /* cables: el principal pone generador; amigo se queja y espera */
-     speakFriend("amigo_sin_luz",4);npc2.task=null;friendStartActivity();
-    }
+    else if(PWR.cablesCut>=3){startPowerFixFriend()}
+    else{friendCalm()}
+   }
+  }
+  break}
+ case "interference":{
+  if(t.phase==="go"){
+   if(friendTaskGo(FRIEND_SPOT.front.x,FRIEND_SPOT.front.z,2.9,3.4,dt)){t.phase="inspect";t.t=0}
+  }else{
+   npc2.yaw+=angDiff(Math.atan2(FRIEND_SPOT.tv.x-npc2.x,FRIEND_SPOT.tv.z-npc2.z),npc2.yaw)*clamp(dt*6,0,1);
+   npc2.gestureT=0.6;npc2.speed=0;
+   if(t.t>1.6){G.glitchFriendUntil=0;sfxClick();speakFriend("amigo_consola_rota",5);
+    friendStartTask("repairConsole",{phase:"goConsole"})}
+  }
+  if(t.t>40){G.glitchFriendUntil=0;npc2.task=null;friendCalm()}
+  break}
+ case "generator":{
+  /* v13.2 el amigo también pone EL generador (uno solo, reclamado) */
+  PWR.genClaim="friend";
+  if(PWR.gen==="ok"){PWR.genClaim=null;friendCalm();break}
+  if(t.phase==="fetchHammer"){
+   if(friendFetchHammer(t,dt)==="done"){t.phase="fetchPliers";t.t=0;t.search=false;npc2.path=[];npc2.repathTarget=null}
+  }else if(t.phase==="fetchPliers"){
+   if(friendFetchHammer(t,dt,"pliers")==="done"){t.phase="goGen";t.t=0;npc2.path=[];npc2.repathTarget=null;
+    speakFriend("amigo_generador_urgente",4)}
+  }else if(t.phase==="goGen"){
+   if(friendTaskGo(13.35,1.55,0,2.7,dt)){t.phase="repair";t.t=0}
+  }else{
+   npc2.yaw+=angDiff(Math.atan2(13.95-npc2.x,0.75-npc2.z),npc2.yaw)*clamp(dt*6,0,1);
+   npc2.gestureT=0.65;npc2.speed=0;
+   if(Math.random()<dt*0.7)sfxHammer();
+   if(t.t>7){
+    PWR.gen="ok";PWR.genDamage=0;PWR.genTimer=0;PWR.genClaim=null;
+    friendDropHammer();
+    pliersProp.npcHeld=false;pliersProp.rest=true;pliersProp.x=13.55;pliersProp.y=0.99;pliersProp.z=4.1;
+    if(npc2.carry==="pliers")npc2.carry=null;
+    sparkAt(13.95,0.7,0.75,false);speakFriend("amigo_generador_ayuda",4);
+    speak("generador_ok",4);updateSysHud();onPowerRestored();friendCalm();
    }
   }
   break}
@@ -5628,7 +5816,7 @@ function updateFriend(dt){
  /* suelo continuo, sin teleport entre pisos */
  const ground=floorAt(npc2.x,npc2.z,npc2.y+0.42);
  npc2.y+=clamp(ground-npc2.y,-dt*2.6,dt*2.6);
- if(npc2.speed>0.1)npc2.walkPhase+=dt*(1.1+npc2.speed*1.55) /* v13 zancada acorde a velocidad */;
+ if(npc2.speed>0.1)npc2.walkPhase+=dt*(1.1+npc2.speed*1.55);npc2.lean=lerp(npc2.lean||0,clamp(npc2.speed*0.035,0,0.16),clamp(dt*5,0,1));
  /* vidrios en su cuarto */
  if(npc2.glassCd>0)npc2.glassCd-=dt;
  else for(const gsh of GLASS_SHARDS){
@@ -6126,7 +6314,7 @@ function updateNPC(dt){
    npc.x=lerp(ff.x,ft.x,t);npc.z=lerp(ff.z,ft.z,t);npc.y=lerp(ff.y||0,ft.y||0,t);
    npc.yaw+=angDiff(Math.atan2(player.x-npc.x,player.z-npc.z),npc.yaw)*dt*5;
    if(t>=1){
-    if(npc.afterFury==="power"){npc.afterFury=null;startTask("power",{phase:"goBreaker"})}
+    if(npc.afterFury==="power"){npc.afterFury=null;startPowerFixOriginal()}
     else if(npc.afterFury==="resolve"){npc.afterFury=null;resolvePlayProblem()}
     else if(npc.afterFury&&npc.afterFury.indexOf("confusedTv:")===0){
      const spot=npc.afterFury.slice(11);npc.afterFury=null;
@@ -6333,7 +6521,7 @@ function updateNPC(dt){
   /* v11: altura continua de escalera (máx ~2.6 m/s vertical): nunca salto de piso */
   npc.y+=clamp(ground-npc.y,-dt*2.6,dt*2.6);
  }
- if(npc.speed>0.1)npc.walkPhase+=dt*(1.1+npc.speed*1.55) /* v13 zancada acorde a velocidad */;
+ if(npc.speed>0.1)npc.walkPhase+=dt*(1.1+npc.speed*1.55) /* v13 zancada */;npc.lean=lerp(npc.lean||0,clamp(npc.speed*0.035,0,0.16),clamp(dt*5,0,1)); /* v13.2 peso/anticipación */
  sfxNpcSteps(dt);
  /* v9 anti-bucle por progreso real (desplazamiento + acercamiento al objetivo) */
  const tryingNav=npc.path.length&&npc.pathI<npc.path.length&&npc.doorWait<=0&&!npc.doorTarget&&
@@ -6629,7 +6817,19 @@ function updateProps(dt){
    if(dist2(p.x,p.z,tx,tz)>1.35)dropProp(false);
    continue;
   }
-  if(p.rest)continue;
+  if(p.rest){
+   /* v13.2 empuje con peso: al caminar contra algo tirado se desliza
+      según su masa (ligero sale fácil, pesado casi ni se mueve) */
+   if(G.started&&!p.inv&&Math.abs(p.y-(player.y+p.sy/2))<1.1){
+    const dx=p.x-player.x,dz=p.z-player.z,d=Math.hypot(dx,dz);
+    if(d>0.01&&d<0.42+p.r&&(keys.KeyW||keys.KeyA||keys.KeyS||keys.KeyD||joyVec.x||joyVec.y)){
+     const push=clamp(1.6/Math.max(p.mass,0.25),0.25,2.2);
+     p.vx=dx/d*push;p.vz=dz/d*push;p.vy=0;p.rest=false;p.thrown=0;
+     if(p.mass<1.2)playNoise(0.05,500,0.03);
+    }
+   }
+   continue;
+  }
   if(p.thrown>0)p.thrown-=dt;
   if(p.npcThrown&&p.thrown>0&&G.started&&!G.caught){
    const cy=player.y+(player.crouchNow?0.55:0.95);
@@ -6644,14 +6844,15 @@ function updateProps(dt){
    }
   }
   if(p.thrown<=0)p.npcThrown=false;
-  p.vy-=9.8*dt;
+  p.vy-=9.8*dt;p.vx*=Math.max(0,1-0.12*dt);p.vz*=Math.max(0,1-0.12*dt); /* v13.2 aire */
   const pvx=p.x,pvy=p.y,pvz=p.z;
   /* v9 barrido: ningún objeto atraviesa un muro aunque vaya rápido */
   const mvx=p.vx*dt,mvz=p.vz*dt;
   const sweep={x:p.x,y:p.y-p.sy/2,z:p.z,h:Math.max(p.sy,0.1),px:p.x,pz:p.z};
   moveEntityStepped(sweep,mvx,mvz,Math.max(0.07,p.r*0.75));
-  if(Math.abs(sweep.x-pvx)<Math.abs(mvx)*0.4&&Math.abs(p.vx)>1)p.vx*=-0.42;
-  if(Math.abs(sweep.z-pvz)<Math.abs(mvz)*0.4&&Math.abs(p.vz)>1)p.vz*=-0.42;
+  const wallRest=p.soft?0.08:p.hard?0.45:0.3; /* v13.2 rebote según material */
+  if(Math.abs(sweep.x-pvx)<Math.abs(mvx)*0.4&&Math.abs(p.vx)>1){p.vx*=-wallRest;p.spinV*=-0.6}
+  if(Math.abs(sweep.z-pvz)<Math.abs(mvz)*0.4&&Math.abs(p.vz)>1){p.vz*=-wallRest;p.spinV*=-0.6}
   p.x=sweep.x;p.z=sweep.z;p.y+=p.vy*dt;
   p.spin+=p.spinV*dt;
   /* golpe contra cualquiera de las dos teles */
@@ -6736,7 +6937,8 @@ function updateProps(dt){
     if(XBOX2.damage>=3&&!XBOX2.broken){
      XBOX2.broken=true;XBOX2.smokeUntil=G.time+4;
      sparkAt(XBOX2.x,XBOX2.y+0.08,XBOX2.z,true);
-     if(npc2.seePlayer){npc2.patience=Math.min(npc2.patience,12);
+     if(XBOX2.state==="room"&&powerOn()&&!G.tvFriendBroken)startFriendInterference();
+     else if(npc2.seePlayer){npc2.patience=Math.min(npc2.patience,12);
       speakFriend("amigo_consola_rota",5);npc2.state="PERSIGUIENDO";npc2.task=null}
      else{speakFriend("amigo_consola_rota",5);
       triggerBlame("consola",false,false);friendPlayProblem()}
@@ -6744,16 +6946,21 @@ function updateProps(dt){
     updateSysHud();
    }
   }
-  if(duoOn()&&p.thrown>0&&Math.abs(p.x-FRIEND_SPOT.screenX)<0.3&&
-     Math.abs(p.y-FRIEND_SPOT.tv.y)<0.36&&Math.abs(p.z-FRIEND_SPOT.tv.z)<0.58){
-   const speed=Math.hypot(p.vx,p.vy,p.vz);
-   if(!G.tvFriendBroken&&p.mass>=0.35&&speed>=5&&p.mass*speed>=2.4){
-    G.tvFriendBroken=true;sfxGlass();p.thrown=0;p.vx*=-0.3;
-    if(npc2.seePlayer){npc2.patience=Math.min(npc2.patience,15);
-     speakFriend("amigo_tele_rota",5);npc2.state="PERSIGUIENDO";npc2.task=null}
-    else{speakFriend("amigo_tele_rota",5);triggerBlame("tele",false,false);
-     friendPlayProblem()}
-    updateSysHud();
+  if(duoOn()&&p.thrown>0){
+   /* v13.2 barrido contra el plano de su pantalla, igual que las otras teles */
+   const plane=FRIEND_SPOT.screenX-Math.max(0.07,p.r*0.75);
+   if(pvx<plane&&p.x>=plane){
+    const tt=clamp((plane-pvx)/Math.max(Math.abs(p.x-pvx),1e-6),0,1);
+    const hy=lerp(pvy,p.y,tt),hz=lerp(pvz,p.z,tt);
+    if(Math.abs(hy-FRIEND_SPOT.tv.y)<0.36&&Math.abs(hz-FRIEND_SPOT.tv.z)<0.58){
+     const speed=Math.hypot(p.vx,p.vy,p.vz);
+     p.x=plane-0.01;p.vx=-Math.abs(p.vx)*0.35;p.vz*=0.5;p.thrown=0;
+     if(p.kind==="hammer")breakFriendTV(false,true);
+     else if(!G.tvFriendBroken&&p.mass>=0.35&&speed>=5&&p.mass*speed>=2.4)
+      breakFriendTV(throwUnseen(p),false);
+     else if(!G.tvFriendBroken){sfxImpact("vidrio",speed);provoke2(10,"amigo_warn",3)}
+     else sfxImpact("vidrio",speed);
+    }
    }
   }
   if(p.thrown>0&&p.kind==="hammer"&&Math.hypot(p.x-13.95,p.y-0.55,p.z-0.75)<0.65){
@@ -6766,8 +6973,8 @@ function updateProps(dt){
    if(spdBefore>5.5){sfxImpact(p.matSound,spdBefore);breakProp(p,spdBefore);
     if(p.hasWater&&spdBefore>4)spillWater(p)}
   }
-  if(Math.abs(tmp.x-ox)>0.001)p.vx*=-0.42;
-  if(Math.abs(tmp.z-oz)>0.001)p.vz*=-0.42;
+  if(Math.abs(tmp.x-ox)>0.001)p.vx*=-(p.soft?0.08:p.hard?0.45:0.3);
+  if(Math.abs(tmp.z-oz)>0.001)p.vz*=-(p.soft?0.08:p.hard?0.45:0.3);
   p.x=tmp.x;p.z=tmp.z;
   // golpe al hombre
   if(p.thrown>0&&G.time-p.lastHit>0.25){
@@ -6819,12 +7026,18 @@ function updateProps(dt){
     breakProp(p,Math.hypot(p.vx,impact,p.vz));
     if(p.hasWater&&impact>2.2)spillWater(p); /* vaso con agua se derrama */
     if(p.thrown>0)noiseEvent(p.x,p.y,p.z,p.noise,true,{unseen:throwUnseen(p)});
-    p.vy=p.shape==="sph"?impact*0.62:impact*0.28;
-    p.vx*=0.62;p.vz*=0.62;p.spinV*=0.5;
+    /* v13.2 duro rebota, blando casi no, esfera rebota y rueda */
+    p.vy=impact*(p.shape==="sph"?0.62:p.soft?0.06:p.hard?0.38:0.22);
+    const fr=p.shape==="sph"?0.88:p.soft?0.45:0.68;
+    p.vx*=fr;p.vz*=fr;p.spinV*=0.5;
+    if(p.shape==="sph")p.spinV=Math.hypot(p.vx,p.vz)/Math.max(p.r,0.05)*0.6;
     if(p.vy<0.7)p.vy=0;
    }else{
-    p.vy=0;p.vx*=0.8;p.vz*=0.8;
-    if(Math.hypot(p.vx,p.vz)<0.12){p.vx=0;p.vz=0;p.rest=true;p.thrown=0}
+    p.vy=0;
+    const roll=p.shape==="sph"?Math.pow(0.35,dt):Math.pow(0.02,dt); /* rodadura vs fricción */
+    p.vx*=roll;p.vz*=roll;
+    if(p.shape==="sph")p.spin+=Math.hypot(p.vx,p.vz)*dt/Math.max(p.r,0.05);
+    if(Math.hypot(p.vx,p.vz)<(p.shape==="sph"?0.06:0.12)){p.vx=0;p.vz=0;p.rest=true;p.thrown=0;p.spinV=0}
    }
   }
  }
@@ -6901,6 +7114,11 @@ function nearestInteract(){
    d=aim(FRIEND_SPOT.xbox.x,FRIEND_SPOT.xbox.y,FRIEND_SPOT.xbox.z,2.2);
    if(d>0&&d-1<bd){bd=d-1;best={kind:"xbox2Connect",
     label:XBOX2.broken?"Mantén Usar para conectarle la Series X destruida":"Mantén Usar para conectar la Series X aquí"}}
+  }
+  if(player.held&&player.held.kind==="hammer"&&!G.tvFriendBroken){
+   d=aim(FRIEND_SPOT.tv.x,FRIEND_SPOT.tv.y,FRIEND_SPOT.tv.z,2.3);
+   if(d>0&&d-2.2<bd){bd=d-2.2;best={kind:"hammerTvFriend",
+    label:"¡Martillar la tele del amigo!"}}
   }
   if(XBOX2.state==="floor"&&!player.heldXbox2){
    d=aim(XBOX2.x,XBOX2.y,XBOX2.z,2.6,null,0.5);
@@ -7016,8 +7234,8 @@ function nearestInteract(){
   d=aim(sp.x,sp.y,sp.z,2.3);
   if(d>0&&d-1.2<bd){bd=d-1.2;best=sp} // especiales mandan sobre objetos cercanos
  }
- if(!player.held&&!player.heldXbox&&!player.heldXbox2)for(const p of props){
-  if(p.held||p.npcHeld||p.broken)continue;
+ if(!player.heldXbox&&!player.heldXbox2)for(const p of props){ /* v13.2 agarrar guarda en inventario */
+  if(p.held||p.inv||p.npcHeld||p.broken)continue;
   d=aim(p.x,p.y,p.z,2.3,null,0.74);
   if(d>0){const dx=p.x-e.x,dy=p.y-e.y,dz=p.z-e.z;
    const dot=(dx*fx+dy*fy+dz*fz)/Math.max(d,0.001);
@@ -7220,7 +7438,8 @@ function hammerHit(target){
   if(XBOX2.damage>=3&&!XBOX2.broken){
    XBOX2.broken=true;XBOX2.smokeUntil=G.time+4;
    sparkAt(XBOX2.x,XBOX2.y+0.08,XBOX2.z,true);
-   if(npc2.seePlayer){npc2.patience=Math.min(npc2.patience,12);
+   if(XBOX2.state==="room"&&powerOn()&&!G.tvFriendBroken)startFriendInterference();
+   else if(npc2.seePlayer){npc2.patience=Math.min(npc2.patience,12);
     speakFriend("amigo_consola_rota",5);npc2.state="PERSIGUIENDO";npc2.task=null}
    else{speakFriend("amigo_consola_rota",5);triggerBlame("consola",false,false);
     friendPlayProblem()}
@@ -7450,8 +7669,8 @@ function interactUp(){
   noiseEvent(player.x,player.y,player.z,6,false);
  }else if(h.kind==="doorSeguro"&&h.door.seguro){
   sfxClick();controlToast("🔒 Con seguro: mantén Usar para quitarlo");
- }else if(h.kind==="alarmCycle"&&h.prop&&!h.prop.held&&!player.held&&!player.heldXbox){
-  const p=h.prop;p.held=true;p.rest=false;p.vx=p.vy=p.vz=0;player.held=p;updateDropBtn();
+ }else if(h.kind==="alarmCycle"&&h.prop&&!h.prop.held&&!player.heldXbox){
+  const p=h.prop;if(!invPickup(p))return;
   controlToast("⏰ Despertador agarrado: mantén Usar = alarma · ⬇ Dejar donde sea");
  }
 }
@@ -7480,6 +7699,8 @@ function interact(){
   if(G.tvFriendBroken){sfxClick();speakFriend("amigo_tele_rota",3)}
   else if(!powerOn()){sfxClick();controlToast("No hay luz")}
   else{sfxClick();provoke2(12,"amigo_warn",4)}
+ }else if(it.kind==="hammerTvFriend"){
+  if(G.time>=hammerCd){hammerCd=G.time+0.55;sfxHammer();breakFriendTV(false,true)}
  }else if(it.kind==="hammerXbox2"){
   hammerHit("xbox2");
  }else if(it.kind==="xboxTake"){
@@ -7590,7 +7811,8 @@ function interact(){
   else{player.eatCdUntil=G.time+60;healPlayer(1,"comiste en la cocina");
    playNoise(0.15,900,0.1);noiseEvent(player.x,player.y,player.z,4,false)}
  }else if(it.kind==="prop"){
-  const p=it.prop;p.held=true;p.rest=false;p.vx=p.vy=p.vz=0;player.held=p;updateDropBtn();
+  const p=it.prop;
+  if(!invPickup(p))return; /* v13.2 lleno: no guarda */
   const e=playerEye();p.x=e.x+Math.sin(player.yaw)*0.55;p.z=e.z+Math.cos(player.yaw)*0.55;p.y=e.y-0.18;
   playNoise(0.06,1200,0.05);
   if(p.kind&&npc.seePlayer&&G.time>toolSuspicionCd){
@@ -7605,7 +7827,7 @@ function dropProp(throwIt,charge){
  const p=player.held;if(!p)return;
  if(p.name==="control remoto"&&inWardrobe()&&G.time>=(G.cd.controlHide||0)){
   G.cd.controlHide=G.time+45;provoke(6,"control",4);if(duoOn())provoke2(6,"amigo_control",4)}
- p.held=false;player.held=null;p.rest=false;
+ p.held=false;p.bigHands=false;player.held=null;p.rest=false;invRemove(p); /* v13.2 sale del espacio */
  const fx=Math.sin(player.yaw)*Math.cos(player.pitch),fy=Math.sin(player.pitch),fz=Math.cos(player.yaw)*Math.cos(player.pitch);
  if(throwIt){
   const h=npcHeadPos(),e=playerEye();
@@ -7662,7 +7884,7 @@ function resetGame(){
  G.flash=false;G.caught=false;G.lastProvoke=-99;G.playSpot="sala";G.moveTimer=55;
  XBOX.damage=0;XBOX.broken=false;XBOX.smokeUntil=-9;XBOX.thrown=0;XBOX.vx=XBOX.vy=XBOX.vz=0;XBOX.thrownByPlayer=false;XBOX.seenThrown=false;setXboxSpot("sala");
  player.hearts=5;player.invulnUntil=-9;player.lastDamageT=-99;player.calmT=0;player.eatCdUntil=-9;dmgFlash=0;puddles.length=0;
- PWR.breakerOn=true;PWR.cablesCut=0;PWR.gen="roto";PWR.genDamage=0;PWR.genTimer=0;
+ PWR.breakerOn=true;PWR.cablesCut=0;PWR.gen="roto";PWR.genDamage=0;PWR.genTimer=0;PWR.genClaim=null;
  PWR.genSmokeUntil=-9;PWR.sparkUntil=-9;PWR.genCooldown=0;holdAction=null;hammerCd=0;
  PHONE.state="bolsa";PHONE.t=0;PHONE.battery=100;PHONE.play=false;G.phonePlay=false;
  glitchSpot=null;glitchUntil=-9;stealthHits=[];npc.packNext=null;
@@ -7680,7 +7902,7 @@ function resetGame(){
  if(WIRE.active)closeWireGame();
  G.radioOn=false;G.waterOn=false;G.sofaShakeUntil=-9;G.cd={};
  player.x=7.4;player.y=0;player.z=1.1;player.yaw=-Math.PI/2+0.35;player.pitch=0;player.vy=0;
- player.stamina=100;player.held=null;player.heldXbox=false;player.crouch=false;player.runToggle=false;
+ player.stamina=100;player.held=null;INV.slots=[null,null,null,null,null];INV.sel=0;for(const p of props){p.inv=false;p.bigHands=false}updateHotbar();player.heldXbox=false;player.crouch=false;player.runToggle=false;
  npc.x=SEAT.x;npc.y=0;npc.z=SEAT.z;npc.yaw=-Math.PI/2;npc.state="JUGANDO_XBOX";npc.path=[];
  npc.sitBlend=1;npc.hitT=0;npc.doorWait=0;npc.doorTarget=null;npc.doorOpened=false;npc.radioTask=false;npc.idleLineT=3.5;
  npc.activity=null;npc.actIdx=0;npc.actPhase="go";npc.sawHide=false;npc.furyFrom=null;npc.furyTo=null;npc.task=null;npc.carry=null;npc.afterFury=null;
@@ -7696,7 +7918,7 @@ function resetGame(){
  npc2.doorWait=0;npc2.phonePlay=false;npc2.idleT=14;npc2.activity=null;
  XBOX2.state="room";XBOX2.x=FRIEND_SPOT.xbox.x;XBOX2.y=FRIEND_SPOT.xbox.y;
  XBOX2.z=FRIEND_SPOT.xbox.z;XBOX2.damage=0;XBOX2.broken=false;XBOX2.thrown=0;
- G.tvFriendBroken=false;player.heldXbox2=false;
+ G.tvFriendBroken=false;G.glitchFriendUntil=-9;G.tvFriendSparkUntil=-9;player.heldXbox2=false;
  BLAME.score=0;BLAME.level=0;BLAME.memory=[];BLAME.pending=null;BLAME.cd=0;
  DOG.state="away";DOG.nextAt=rnd(150,330);MESSES.length=0;
  updateDuoHud();
@@ -7718,7 +7940,7 @@ function resetGame(){
  stopVoice();
  $("caughtMenu").classList.add("hidden");
  $("btnFlash").classList.remove("on");$("btnRun").classList.remove("on");$("btnCrouch").classList.remove("on");
- updatePatienceHUD();updateSysHud();updateHearts();
+ updatePatienceHUD();updateSysHud();updateHearts();updateHotbar();
 }
 
 /* ---------- dibujo del hombre (modelo articulado propio) ---------- */
@@ -7740,7 +7962,7 @@ function drawNPC(who){
  const hipRoll=walk?Math.sin(ph)*0.07:breathe*0.012;
  const hipYaw=walk?Math.sin(ph)*0.10:0;
  const hipY=npc.y+(pose==="lie"?0.68:lerp(0.92,0.50,sit))+bob;
- const lean=lerp(run?0.24:walk?0.09:0.025+breathe*0.012,0.16,sit)+(npc.hitT>0?-0.18:0);
+ const lean=lerp(run?0.24:walk?0.09:0.025+breathe*0.012,0.16,sit)+(npc.hitT>0?-0.18:0)+(npc.lean||0)*0.45; /* v13.2 peso al arrancar/frenar */
  const swayX=Math.cos(npc.yaw)*hipSway,swayZ=-Math.sin(npc.yaw)*hipSway;
  let base=mMul(mTrans(npc.x+swayX,hipY,npc.z+swayZ),mRotY(npc.yaw+hipYaw));
  base=mMul(base,mRotZ(hipRoll));
@@ -8147,7 +8369,7 @@ function render(){
  gl.uniform3f(U.uTVCol,tvColor[0],tvColor[1],tvColor[2]);
  gl.uniform1f(U.uTVOn,screenOn?1:0);
  gl.uniform1f(U.uFlash,G.flash?1:0);
- gl.uniform1f(U.uBaseLight,W9.light.val);
+ gl.uniform1f(U.uBaseLight,W9.light.val);gl.uniform1f(U.uPower,powerOn()?1:0); /* v13.2 apagón visible */
  gl.uniform3f(U.uFlashDir,Math.sin(player.yaw)*Math.cos(player.pitch),Math.sin(player.pitch),Math.cos(player.yaw)*Math.cos(player.pitch));
  for(const ch of staticChunks)if(_visBox(ch))drawMesh(ch,_IDENT,0xffffff,0,0,1); /* v12.3 */
  // pantallas de las dos teles (uniformes por pantalla)
@@ -8206,6 +8428,7 @@ function render(){
   drawNPC(npc2);
   /* tele del amigo */
   gl.uniform1f(U.uBroken,G.tvFriendBroken?1:0);
+  gl.uniform1f(U.uGlitch,G.time<G.glitchFriendUntil&&powerOn()&&!G.tvFriendBroken?1:0); /* v13.2 interferencia amigo */
   gl.uniform1f(U.uScreen,powerOn()&&XBOX2.state==="room"&&!XBOX2.broken&&!G.tvFriendBroken?1:0);
   drawBox(FRIEND_SPOT.screenX,FRIEND_SPOT.tv.y,FRIEND_SPOT.tv.z,0.02,0.6,1.04,0xffffff,MAT.screen,0);
   gl.uniform1f(U.uBroken,0);gl.uniform1f(U.uScreen,0);
@@ -8458,7 +8681,7 @@ addEventListener("keydown",e=>{
  const inSetting=tag==="SELECT"||tag==="INPUT";
  const gameKeys=["Space","ArrowUp","ArrowDown","ArrowLeft","ArrowRight","KeyW","KeyA","KeyS","KeyD",
   "KeyE","KeyQ","KeyG","KeyF","KeyV","KeyP","KeyH","KeyM","KeyR","KeyT","KeyY","Digit1","Digit2","Digit3",
-  "BracketLeft","BracketRight","Minus","Equal","Enter"];
+  "BracketLeft","BracketRight","Minus","Equal","Enter","Digit4","Digit5"];
  if(gameKeys.includes(e.code)&&!(inSetting&&["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space","Enter"].includes(e.code)))
   e.preventDefault();
  if(e.repeat)return;
@@ -8497,6 +8720,7 @@ addEventListener("keydown",e=>{
   return;
  }
  if(!isPlaying())return;
+ if(/^Digit[1-5]$/.test(e.code))selectSlot(+e.code.slice(5)-1); /* v13.2 inventario 1-5 */
  if(e.code==="KeyF")toggleFlash();
  if(e.code==="KeyE")interactDown();
  if(e.code==="KeyQ")startCharge("keyQ");
@@ -8669,6 +8893,83 @@ function bindBtn(id,down,up){
  el.addEventListener("mouseup",e=>{e.preventDefault();up&&up()});
 }
 let _dropSpan=null;
+
+/* ===== v13.2 inventario rápido tipo Minecraft: 5 espacios =====
+   Cosas chicas (herramientas, vaso, control…) se guardan; Xbox/Series X
+   y objetos grandes (>0.62 m o >4 kg) NO caben: se llevan en manos. */
+const INV={slots:[null,null,null,null,null],sel:0};
+const PROP_ICON={hammer:"🔨",pliers:"✂️","control remoto":"🎮",vaso:"🥤",taza:"☕",lata:"🥫",
+ plato:"🍽️","botella de agua":"🍾",botella:"🍾",manzana:"🍎",salero:"🧂",despertador:"⏰",
+ almohada:"🛏️",libro:"📕","llave inglesa":"🔧",llave:"🗝️",cuchara:"🥄",tenedor:"🍴",
+ cuchillo:"🔪",sartén:"🍳",olla:"🍲",pelota:"⚽",juguete:"🧸",zapato:"👟",gorra:"🧢",
+ radio:"📻",celular:"📱",linterna:"🔦",vela:"🕯️",caja:"📦",papel:"🧻",toalla:"🏖️"};
+function propIcon(p){return PROP_ICON[p.kind]||PROP_ICON[p.name]||"📦"}
+function invFits(p){return Math.max(p.sx,p.sz)<=0.62&&p.sy<=0.62&&p.mass<=4}
+function invCount(){return INV.slots.filter(Boolean).length}
+function updateHotbar(){
+ const bar=$("hotbar");if(!bar||typeof document.createElement!=="function")return;
+ if(!bar.children.length){
+  for(let i=0;i<5;i++){
+   const b=document.createElement("button");b.className="hslot";
+   b.innerHTML='<span class="num">'+(i+1)+'</span><span class="ic"></span><span class="nm"></span>';
+   b.addEventListener("pointerdown",e=>{e.preventDefault();selectSlot(i)});
+   bar.appendChild(b);
+  }
+ }
+ for(let i=0;i<5;i++){
+  const b=bar.children[i],p=INV.slots[i];
+  b.classList.toggle("sel",i===INV.sel);
+  const ic=b.children[1],nm=b.children[2];
+  const icon=p?propIcon(p):"",name=p?p.name:"";
+  if(ic.textContent!==icon)ic.textContent=icon;
+  if(nm.textContent!==name)nm.textContent=name;
+  b.title=p?(i+1)+": "+p.name:"Espacio "+(i+1)+" vacío";
+ }
+}
+function equipSelected(){
+ const p=INV.slots[INV.sel];
+ if(player.held&&player.held!==p&&!player.held.bigHands){
+  player.held.held=false;player.held.inv=true;
+ }
+ player.held=p||null;
+ if(p){p.held=true;p.inv=false;p.rest=false;p.vx=p.vy=p.vz=0;
+  const e=playerEye();p.x=e.x+Math.sin(player.yaw)*0.55;
+  p.z=e.z+Math.cos(player.yaw)*0.55;p.y=e.y-0.18}
+ updateHotbar();updateDropBtn();
+}
+function selectSlot(i){
+ if(i<0||i>4)return;
+ if(player.held&&player.held.bigHands){
+  controlToast("🙌 Llevas algo grande en manos: déjalo primero");return;
+ }
+ if(player.heldXbox||player.heldXbox2){
+  controlToast("🎮 La consola va en manos: déjala primero");return;
+ }
+ INV.sel=i;equipSelected();
+ const p=INV.slots[i];
+ if(p)controlToast(propIcon(p)+" "+p.name);
+}
+function invPickup(p){
+ if(player.heldXbox||player.heldXbox2)return false;
+ if(!invFits(p)){
+  /* grande: en manos como siempre, lo guardado se queda guardado */
+  if(player.held&&!player.held.bigHands){player.held.held=false;player.held.inv=true}
+  p.bigHands=true;p.held=true;p.rest=false;p.vx=p.vy=p.vz=0;
+  player.held=p;updateHotbar();updateDropBtn();return true;
+ }
+ const i=INV.slots.indexOf(null);
+ if(i<0){controlToast("🎒 Inventario lleno (5/5): suelta algo primero");sfxClick();return false}
+ INV.slots[i]=p;INV.sel=i;p.inv=false;
+ equipSelected();
+ controlToast(propIcon(p)+" Guardado: "+p.name+" ("+invCount()+"/5)");
+ return true;
+}
+function invRemove(p){
+ const i=INV.slots.indexOf(p);
+ if(i>=0)INV.slots[i]=null;
+ if(p)p.inv=false;
+ updateHotbar();
+}
 function updateDropBtn(){
  const b=$("btnDrop");if(!b)return;
  const carrying=player.heldXbox||player.heldXbox2||!!player.held;
@@ -8911,7 +9212,7 @@ window.__game={
  WINDOWS,REPAIR,GLASS_SHARDS,breakWindow,toggleWindow,openWindows,windowCenter,windowInsidePoint,windowNoiseMul,
  brokenWindows,damageList,repairQueue,markKnown,startRepair,updateRepairBrain,
  toggleDoorSeguro,doorLockable,startDoorForce,cycleAlarm,pickLine,dialogueCount,LINES,
- npc2,XBOX2,BLAME,FRIEND_SPOT,friendDoor,duoOn,speakFriend,provoke2,triggerBlame,
+ npc2,XBOX2,BLAME,FRIEND_SPOT,friendDoor,duoOn,speakFriend,provoke2,triggerBlame,breakFriendTV,startFriendInterference,segCrossDoor,INV,invPickup,selectSlot,invFits,invCount,updateHotbar,moveEntityStepped,penetrationDepth,collideCircle,floorAt,dropProp,startPowerFixOriginal,startPowerFixFriend,PWR,powerOn,
  JBL,setJbl,updateJbl,provoke,MEM,remember,lastMemory,memoryLine,friendWindowBrain,shoutGrosero,
  executeMischief,blameLevel,friendStartActivity,friendPlayProblem,friendCalm,callFriend,setMode,
  DOG,MESSES,inviteDog,friendStartTask,clampNpcStep,updateDog,dogBark,dogReactToShout,shoutMain,shoutFriend,makeMess,
