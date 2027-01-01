@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>La Casa del Xbox · v4.1</title>
+<title>La Casa del Xbox · v5</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 html,body{margin:0;height:100%;overflow:hidden;background:#05070d;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff}
@@ -36,6 +36,21 @@ details.ctrls summary{cursor:pointer;font-weight:900;color:#fff}
 #prompt{left:50%;bottom:calc(env(safe-area-inset-bottom) + 148px);z-index:7;transform:translateX(-50%);background:rgba(5,8,16,.72);border:1px solid rgba(255,209,102,.6);border-radius:12px;padding:8px 14px;font-weight:800;font-size:15px;text-align:center;max-width:86vw;display:none}
 #subtitle{left:50%;bottom:calc(env(safe-area-inset-bottom) + 14px);transform:translateX(-50%);width:min(620px,58vw);max-height:126px;overflow:visible;text-align:center;font-size:clamp(14px,2.2vw,16px);font-weight:700;line-height:1.3;background:rgba(0,0,0,.55);border-radius:10px;padding:7px 12px;display:none}
 #version{left:10px;bottom:calc(env(safe-area-inset-bottom) + 6px);font-size:11px;opacity:.55;font-weight:700}
+#sysHud{top:calc(env(safe-area-inset-top) + 118px);left:12px;z-index:5;background:rgba(5,8,16,.58);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:5px 9px;font-size:11px;font-weight:800;line-height:1.5;color:#ffe9a8;max-width:min(270px,52vw)}
+#holdWrap{left:50%;top:calc(50% + 42px);transform:translateX(-50%);width:170px;display:none;text-align:center;font-size:12px;font-weight:900}
+#holdBarWrap{height:10px;background:rgba(255,255,255,.18);border-radius:5px;overflow:hidden;margin-top:3px}
+#holdBar{height:100%;width:0;background:#2ecc71}
+#wireGame{position:fixed;inset:0;z-index:11;display:flex;align-items:center;justify-content:center;background:rgba(2,4,10,.55);padding:14px}
+#wireGame .wireCard{width:min(430px,94vw);max-height:94dvh;overflow:auto;background:rgba(8,12,22,.96);border:1px solid rgba(255,209,102,.65);border-radius:18px;padding:16px;text-align:center;box-shadow:0 18px 60px #000}
+#wireGame h2{margin:2px 0 4px;font-size:22px}#wireGame p{color:#d7e4f7;font-size:13.5px;line-height:1.4;margin:4px 0 10px}
+.wireRow{display:flex;align-items:center;gap:10px;margin:9px 0;font-weight:900;font-size:13px}
+.wireTrack{position:relative;flex:1;height:26px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);border-radius:8px;overflow:hidden}
+.wireCable{position:absolute;left:0;right:0;top:11px;height:5px;border-radius:3px}
+.wireTarget{position:absolute;top:0;bottom:0;width:4px;background:#fff;box-shadow:0 0 8px #ffd166;transform:translateX(-2px)}
+.wireZone{position:absolute;top:0;bottom:0;background:rgba(46,204,113,.35)}
+.wirePliers{position:absolute;top:1px;font-size:20px;transform:translateX(-50%);filter:drop-shadow(0 1px 2px #000)}
+.wireRow.done{opacity:.45}.wireRow.active .wireTrack{border-color:#ffd166}
+#wireMsg{min-height:20px;font-weight:900;color:#ffd166}
 #joy{position:fixed;z-index:6;left:16px;bottom:calc(env(safe-area-inset-bottom) + 34px);width:112px;height:112px;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:rgba(10,16,30,.4);touch-action:none}
 #joyKnob{position:absolute;left:50%;top:50%;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.35);transform:translate(-50%,-50%)}
 #btns{position:fixed;z-index:6;right:12px;bottom:calc(env(safe-area-inset-bottom) + 22px);display:grid;grid-template-columns:60px 60px;gap:8px}
@@ -69,7 +84,9 @@ details.ctrls summary{cursor:pointer;font-weight:900;color:#fff}
 <div class="hud" id="chargeWrap"><div id="charge"></div></div>
 <div class="hud" id="prompt"></div>
 <div class="hud" id="subtitle"></div>
-<div class="hud" id="version">La Casa del Xbox · v4.1</div>
+<div class="hud" id="sysHud">⚡ Luz: sí · 🎮 Xbox: sala</div>
+<div class="hud" id="holdWrap"><span id="holdLabel">Desconectando…</span><div id="holdBarWrap"><div id="holdBar"></div></div></div>
+<div class="hud" id="version">La Casa del Xbox · v5</div>
 <div class="hud" id="keyHints"></div>
 <div class="hud" id="controlToast"></div>
 <div id="lockPrompt" class="hidden"><div class="lockCard">
@@ -90,18 +107,27 @@ details.ctrls summary{cursor:pointer;font-weight:900;color:#fff}
 <button id="btnFull" title="Pantalla completa">⛶</button>
 <button id="btnPause" title="Pausa">II</button>
 
+<div id="wireGame" class="hidden"><div class="wireCard">
+ <h2>✂️ Pinzas de electricidad</h2>
+ <p id="wireHelp">Las pinzas se mueven solas. Corta justo en la <b>línea blanca</b> (zona verde): si fallas, salta la chispa y él viene a ver qué pasó.</p>
+ <div id="wireRows"></div>
+ <div id="wireMsg"></div>
+ <button class="bigbtn" id="btnWireCut">✂️ Cortar (E / Espacio)</button>
+ <button class="bigbtn alt" id="btnWireCancel">Cancelar (Esc)</button>
+</div></div>
+
 <div class="overlay" id="menu">
  <div class="card">
   <div style="font-size:44px">🎮</div>
   <h1>La Casa del Xbox</h1>
-  <p>Es de noche. Él está clavado jugando en su Xbox Series S en la sala… y tiene la mecha <b>cortísima</b>. Moléstalo: aviéntale cosas, tápale la tele, encandílalo con la linterna, apágale el Xbox… o aviéntale algo a la tele a ver qué pasa. Si te persigue, escóndete en el armario del recibidor. Pero si su <b>paciencia baja de 50%</b>, se levanta furioso y te persigue por toda la casa. Escóndete, ciérrale puertas, distráelo con ruidos y espera a que se calme.</p>
-  <div class="ctrls touchHelp">🕹️ <b>Celular:</b> joystick para moverte, arrastra la pantalla para mirar, botones para usar/aventar/linterna/correr/agacharte/saltar.</div>
+  <p>Es de noche. Él está clavado jugando en su Xbox Series S en la sala… y tiene la mecha <b>cortísima</b>. Moléstalo: aviéntale cosas, tápale la tele, encandílalo, róbale el Xbox manteniendo <b>Usar 3 segundos</b> para desconectarlo, escóndelo, rómpelo con el martillo del <b>taller</b>, bájale el switch de luz o córtale los cables con las pinzas… Él a veces se lleva el Xbox a su cuarto de arriba a jugar ahí. Si te persigue, escóndete en un armario. Pero si su <b>paciencia baja de 50%</b>, se levanta furioso y te persigue por toda la casa. Escóndete, ciérrale puertas, distráelo con ruidos y espera a que se calme.</p>
+  <div class="ctrls touchHelp">🕹️ <b>Celular:</b> joystick, arrastra para mirar, botones de acción. Mantén <b>Usar</b> 3 s junto al Xbox para desconectarlo y llevártelo; con martillo en mano, Usar golpea; con pinzas, Usar abre el minijuego de cables.</div>
   <details class="ctrls pcHelp"><summary>⌨️ <b>Controles PC — tecla para cada cosa</b></summary><div class="helpGrid">
     <span><b>WASD / flechas</b> moverse</span><span><b>Ratón</b> mirar (capturado)</span>
     <span><b>E / clic izquierdo</b> usar/agarrar</span><span><b>Q/G / clic derecho</b> aventar (mantén: cargar)</span>
     <span><b>Shift</b> correr</span><span><b>C o Ctrl</b> agacharse</span>
     <span><b>Espacio</b> saltar</span><span><b>F</b> linterna</span>
-    <span><b>V</b> soltar objeto</span><span><b>Rueda / [ ]</b> sensibilidad</span>
+    <span><b>V</b> soltar/dejar objeto o Xbox</span><span><b>E mantenido 3 s</b> desconectar Xbox</span><span><b>Martillo+ E</b> golpear Xbox/generador</span><span><b>Pinzas+ E</b> cortar cables</span><span><b>Rueda / [ ]</b> sensibilidad</span>
     <span><b>P</b> pausa · <b>Esc</b> soltar ratón</span><span><b>H</b> ayuda</span>
     <span><b>M</b> silencio · <b>+/-</b> volumen</span><span><b>T</b> subtítulos</span>
     <span><b>1/2/3</b> gráficos</span><span><b>Enter</b> confirmar · <b>R</b> reintentar</span>
@@ -110,7 +136,7 @@ details.ctrls summary{cursor:pointer;font-weight:900;color:#fff}
    </div></details>
   <button class="bigbtn" id="btnPlay">▶ Jugar (Enter)</button>
   <button class="bigbtn alt" id="btnFullMenu">⛶ Pantalla completa</button>
-  <p style="font-size:12px;opacity:.7">v4.1 · Auditoría minuciosa: escaleras, pisos, puertas, voz y controles corregidos · Controles PC con captura de ratón y teclas para todo · Puertas rápidas sin atorarte · Oficina y visitas nuevos · 3 armarios · Más formas de molestarlo y más diálogos · Tele rompible</p>
+  <p style="font-size:12px;opacity:.7">v5 · Xbox movible y robable: él se lo lleva a su cuarto, tú desconéctalo en 3 s, escóndelo o rómpelo con el martillo · Taller nuevo con switch de luz, pinzas para cortar 3 cables y generador que él repara buscando herramientas · Diálogos nuevos para todo</p>
  </div>
 </div>
 
@@ -126,7 +152,7 @@ details.ctrls summary{cursor:pointer;font-weight:900;color:#fff}
     <span><b>E / clic izquierdo</b> usar/agarrar</span><span><b>Q/G / clic derecho</b> aventar (mantén: cargar)</span>
     <span><b>Shift</b> correr</span><span><b>C o Ctrl</b> agacharse</span>
     <span><b>Espacio</b> saltar</span><span><b>F</b> linterna</span>
-    <span><b>V</b> soltar objeto</span><span><b>Rueda / [ ]</b> sensibilidad</span>
+    <span><b>V</b> soltar/dejar objeto o Xbox</span><span><b>E mantenido 3 s</b> desconectar Xbox</span><span><b>Martillo+ E</b> golpear Xbox/generador</span><span><b>Pinzas+ E</b> cortar cables</span><span><b>Rueda / [ ]</b> sensibilidad</span>
     <span><b>P</b> pausa · <b>Esc</b> soltar ratón</span><span><b>H</b> ayuda</span>
     <span><b>M</b> silencio · <b>+/-</b> volumen</span><span><b>T</b> subtítulos</span>
     <span><b>1/2/3</b> gráficos</span><span><b>Enter</b> confirmar · <b>R</b> reintentar</span>
@@ -158,7 +184,7 @@ details.ctrls summary{cursor:pointer;font-weight:900;color:#fff}
     <span><b>E / clic izquierdo</b> usar/agarrar</span><span><b>Q/G / clic derecho</b> aventar (mantén: cargar)</span>
     <span><b>Shift</b> correr</span><span><b>C o Ctrl</b> agacharse</span>
     <span><b>Espacio</b> saltar</span><span><b>F</b> linterna</span>
-    <span><b>V</b> soltar objeto</span><span><b>Rueda / [ ]</b> sensibilidad</span>
+    <span><b>V</b> soltar/dejar objeto o Xbox</span><span><b>E mantenido 3 s</b> desconectar Xbox</span><span><b>Martillo+ E</b> golpear Xbox/generador</span><span><b>Pinzas+ E</b> cortar cables</span><span><b>Rueda / [ ]</b> sensibilidad</span>
     <span><b>P</b> pausa · <b>Esc</b> soltar ratón</span><span><b>H</b> ayuda</span>
     <span><b>M</b> silencio · <b>+/-</b> volumen</span><span><b>T</b> subtítulos</span>
     <span><b>1/2/3</b> gráficos</span><span><b>Enter</b> confirmar · <b>R</b> reintentar</span>
@@ -174,7 +200,7 @@ details.ctrls summary{cursor:pointer;font-weight:900;color:#fff}
 
 <script>
 "use strict";
-/* ============ LA CASA DEL XBOX v4.1 — motor WebGL ligero propio ============ */
+/* ============ LA CASA DEL XBOX v5 — motor WebGL ligero propio ============ */
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t;
 const dist2=(x1,z1,x2,z2)=>{const dx=x2-x1,dz=z2-z1;return Math.hypot(dx,dz)};
@@ -215,7 +241,7 @@ const FS=`precision ${FS_PREC} float;
 varying vec3 vW;varying vec3 vN;varying vec3 vC;varying vec2 vME;varying vec3 vL;
 uniform vec3 uCam;uniform vec3 uColor;uniform float uMat;uniform float uEmis;uniform float uAlpha;
 uniform float uTime;uniform float uScreen;uniform vec3 uTVCol;uniform float uTVOn;uniform float uBroken;uniform float uLedOn;
-uniform float uFlash;uniform vec3 uFlashDir;
+uniform float uFlash;uniform vec3 uFlashDir;uniform vec3 uTVPos;uniform vec3 uLedPos;
 float hash(vec2 p){p=fract(p*vec2(0.1031,0.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
 float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);
  vec2 i0=mod(i,128.0),i1=mod(i+1.0,128.0);
@@ -256,10 +282,10 @@ void main(){
  col+=base*vec3(0.38,0.48,0.72)*md*win*1.15;
  col+=base*vec3(0.10,0.14,0.24)*win*0.55;
  /* --- FUENTE 2: TV + LED Xbox --- */
- vec3 tvP=vec3(0.85,1.0,2.4); vec3 toTV=tvP-vW; float dTV=length(toTV);
+ vec3 tvP=uTVPos; vec3 toTV=tvP-vW; float dTV=length(toTV);
  float tvAtt=uTVOn/(1.0+0.32*dTV*dTV);
  col+=base*uTVCol*max(dot(N,toTV/max(dTV,0.001)),0.0)*tvAtt*1.5;
- vec3 ledP=vec3(0.62,0.60,1.72); float dL=distance(vW,ledP);
+ vec3 ledP=uLedPos; float dL=distance(vW,ledP);
  col+=base*vec3(1.0)*uLedOn*0.5/(1.0+26.0*dL*dL);
  /* --- FUENTE 3: linterna --- */
  if(uFlash>0.5){
@@ -306,7 +332,7 @@ const prog=gl.createProgram();
 gl.attachShader(prog,shader(gl.VERTEX_SHADER,VS));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,FS));
 gl.linkProgram(prog);gl.useProgram(prog);
 const A={p:gl.getAttribLocation(prog,"p"),n:gl.getAttribLocation(prog,"n"),c:gl.getAttribLocation(prog,"c"),me:gl.getAttribLocation(prog,"me")};
-const U={};["uMVP","uModel","uCam","uColor","uMat","uEmis","uAlpha","uTime","uScreen","uTVCol","uTVOn","uBroken","uLedOn","uFlash","uFlashDir"]
+const U={};["uMVP","uModel","uCam","uColor","uMat","uEmis","uAlpha","uTime","uScreen","uTVCol","uTVOn","uBroken","uLedOn","uFlash","uFlashDir","uTVPos","uLedPos"]
  .forEach(k=>U[k]=gl.getUniformLocation(prog,k));
 gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);
 
@@ -511,7 +537,8 @@ function doorFrame(axis,fixed,center,yBase){
 const WALL_EXT=0x9a8f7d, WALL_INT=0xb8ab94, WALL_ACC=0x7d8aa0;
 (function buildHouse(){
  /* pisos y losas */
- sBox(5.05,-0.1,4.7,13.3,0.2,9.4,0x8a7a63,MAT.tile);               // cimentación PB (con ala este)
+ sBox(6.5,-0.1,4.7,16.2,0.2,9.4,0x8a7a63,MAT.tile);                // cimentación PB (ala este + taller)
+ sBox(13.15,-0.1,2.3,2.9,0.2,4.6,0x8a7a63,MAT.tile);
  sBox(3.775,2.8,4,7.55,0.2,8,0x9c8b72,MAT.plaster);                // entrepiso (hueco escalera der.)
  sBox(8.225,2.8,7.54,1.35,0.2,0.92,0x9c8b72,MAT.plaster); // descanso norte, sin duplicar
  sBox(-0.8,2.8,7.44,1.6,0.2,3.92,0x9c8b72,MAT.plaster);            // descanso escalera izq. + galería oeste
@@ -519,6 +546,7 @@ const WALL_EXT=0x9a8f7d, WALL_INT=0xb8ab94, WALL_ACC=0x7d8aa0;
  sBox(10.3,2.8,3.955,2.8,0.2,7.91,0x9c8b72,MAT.plaster);           // entrepiso ala este
  sBox(8.225,2.8,1.3,1.35,0.2,2.6,0x9c8b72,MAT.plaster);            // descanso sur PA, sin duplicar
  sBox(5.05,5.725,4.7,13.6,0.25,9.7,0x4a4038,MAT.plaster);          // azotea sellada
+ sBox(13.15,2.82,2.3,3.1,0.24,4.9,0x4a4038,MAT.plaster);           // techo del taller (una planta)
  /* acabados de piso PB */
  sBox(2.8,0.006,2.4,5.2,0.012,4.4,0xa08b6d,MAT.wood);
  sBox(7.1,0.006,2.4,3.4,0.012,4.4,0x9b968c,MAT.tile);
@@ -537,6 +565,7 @@ const WALL_EXT=0x9a8f7d, WALL_INT=0xb8ab94, WALL_ACC=0x7d8aa0;
  sBox(-0.8,2.906,7.44,1.6,0.012,3.92,0xa8906f,MAT.wood);            // descanso izq. PA
  sBox(4.5,2.906,8.7,9,0.012,1.4,0xa8906f,MAT.wood);                 // galería norte PA
  sBox(10.3,0.006,3.955,2.62,0.012,7.73,0xa08b6d,MAT.wood);         // oficina PB
+ sBox(13.15,0.006,2.3,2.9,0.012,4.6,0x8f8a80,MAT.tile);            // piso taller
  sBox(10.26,2.906,3.955,2.7,0.012,7.73,0xa8906f,MAT.wood);        // visitas PA (sin tapar hueco escalera)
  sBox(8.2,2.906,1.3,1.42,0.012,2.6,0xa8906f,MAT.wood);            // descanso sur PA
  /* paredes exteriores (0.18) con ventanas */
@@ -572,9 +601,10 @@ const WALL_EXT=0x9a8f7d, WALL_INT=0xb8ab94, WALL_ACC=0x7d8aa0;
  wall("x",2.6,7.49,8.91,2.9,5.6,0.12,WALL_INT,[]);                              // visitas sobre escalera
  wall("x",7.91,9,11.7,0,5.6,0.18,WALL_EXT,[
   {a:9.9,b:11.1,y1:1.0,y2:2.2},{a:9.9,b:11.1,y1:3.8,y2:5.1}]);                // norte ala este
- wall("z",11.61,0.18,7.82,0,5.6,0.18,WALL_EXT,[
-  {a:2.0,b:3.4,y1:0.95,y2:2.2},{a:5.6,b:7.0,y1:0.95,y2:2.2},
-  {a:2.0,b:3.4,y1:3.8,y2:5.1},{a:5.6,b:7.0,y1:3.8,y2:5.1}]);                  // fachada este
+ wall("z",11.61,0.18,4.6,0,2.7,0.12,WALL_INT,[{a:0.65,b:1.55,y1:0,y2:2.15}]);   // oficina/taller
+ wall("z",11.61,4.6,7.82,0,2.7,0.18,WALL_EXT,[{a:5.6,b:7.0,y1:0.95,y2:2.2}]);  // fachada este PB norte
+ wall("z",11.61,0.18,7.82,2.7,5.6,0.18,WALL_EXT,[
+  {a:2.0,b:3.4,y1:3.8,y2:5.1},{a:5.6,b:7.0,y1:3.8,y2:5.1}]);                  // fachada este PA
  windowUnit("x",0.09,2.7,0.85,2.2,2.2); curtains("x",0.09,2.7,0.85,2.2,2.2,0x3d4a6b);
  windowUnit("x",0.09,-0.85,1.0,2.1,0.8);
  windowUnit("x",0.09,2.6,3.75,5.1,1.8); curtains("x",0.09,2.6,3.75,5.1,1.8,0x5b3d4a);
@@ -592,7 +622,7 @@ const WALL_EXT=0x9a8f7d, WALL_INT=0xb8ab94, WALL_ACC=0x7d8aa0;
  doorFrame("z",8.91,1.3,0);doorFrame("z",7.49,1.3,2.9);
  windowUnit("x",0.09,10.4,0.95,2.2,1.2);curtains("x",0.09,10.4,0.95,2.2,1.2,0x3d5b4a);
  windowUnit("x",0.09,10.4,3.8,5.1,1.2);curtains("x",0.09,10.4,3.8,5.1,1.2,0x5b3d4a);
- windowUnit("z",11.61,2.7,0.95,2.2,1.4);windowUnit("z",11.61,6.3,0.95,2.2,1.4);
+ windowUnit("z",11.61,6.3,0.95,2.2,1.4);doorFrame("z",11.61,1.1,0);
  windowUnit("z",11.61,2.7,3.8,5.1,1.4);windowUnit("z",11.61,6.3,3.8,5.1,1.4);
  windowUnit("x",7.91,10.5,1.0,2.2,1.2);windowUnit("x",7.91,10.5,3.8,5.1,1.2);
  wall("z",9.0,7.82,9.31,0,5.6,0.18,WALL_EXT,[{a:8.15,b:8.95,y1:1.0,y2:2.2},{a:8.15,b:8.95,y1:3.8,y2:5.1}]); // cierra galería noreste
@@ -645,11 +675,8 @@ const WALL_EXT=0x9a8f7d, WALL_INT=0xb8ab94, WALL_ACC=0x7d8aa0;
  sBox(0.71,0.28,2.0,0.02,0.34,0.66,0x3a2817,MAT.wood);sBox(0.71,0.28,2.8,0.02,0.34,0.66,0x3a2817,MAT.wood);
  furn(0.42,0.92,2.4,0.06,0.68,1.12,0x11131a,MAT.metal);                 // TV (marco)
  sBox(0.42,0.55,2.4,0.3,0.05,0.5,0x11131a,MAT.metal);
- /* Xbox Series S blanco con rejilla circular negra y LED */
- furn(0.44,0.5525,1.72,0.151,0.065,0.275,0xf2f2f0,MAT.flat);
- S.cyl(0.44,0.588,1.72,0.055,0.008,0x0c0c0e,MAT.flat,0,"y",18);
- sBox(0.52,0.5525,1.60,0.012,0.03,0.05,0xffffff,MAT.flat,1.6);          // LED
- sBox(0.36,0.53,1.86,0.02,0.02,0.14,0x111111,MAT.flat);                 // cable
+ /* Xbox Series S: dinámico (se dibuja en render, puede moverse/robarse) */
+ sBox(0.36,0.53,1.86,0.02,0.02,0.14,0x111111,MAT.flat);                 // cable sala
  /* sillón 3 plazas frente a TV */
  furn(3.675,0.24,2.4,0.95,0.48,2.1,0x44506e,MAT.fabric);
  furn(4.02,0.66,2.4,0.26,0.85,2.1,0x3c4763,MAT.fabric);
@@ -704,7 +731,16 @@ const WALL_EXT=0x9a8f7d, WALL_INT=0xb8ab94, WALL_ACC=0x7d8aa0;
  furn(0.45,3.18,1.13,0.5,0.56,0.42,0x6e4f30,MAT.wood);                   // burós
  furn(3.35,3.18,3.27,0.5,0.56,0.42,0x6e4f30,MAT.wood);                  // buró (fuera de la ruta a lavado)
  furn(2.75,3.325,4.115,1.2,0.85,0.53,0x6e4f30,MAT.wood);                 // cómoda (fuera del barrido)
- for(let i=0;i<3;i++)sBox(2.75,3.08+i*0.26,3.84,1.05,0.2,0.02,0x5a3f26,MAT.wood);
+ for(let i=0;i<3;i++)sBox(2.75,3.08+i*0.26,3.84,1.05,0.2,0x5a3f26,MAT.wood);
+ /* tele de su cuarto (la otra tele) contra muro este + mueble + sillón */
+ furn(4.82,3.15,2.65,0.45,0.5,1.35,0x4f3822,MAT.wood);
+ furn(4.98,3.82,2.65,0.06,0.68,1.12,0x11131a,MAT.metal);
+ sBox(4.82,3.45,2.65,0.3,0.05,0.5,0x11131a,MAT.metal);
+ sBox(4.9,3.43,2.95,0.02,0.02,0.14,0x111111,MAT.flat);
+ furn(3.95,3.14,2.65,0.8,0.48,0.95,0x44506e,MAT.fabric);                 // sillón de su cuarto
+ furn(3.68,3.62,2.65,0.24,0.85,0.95,0x3c4763,MAT.fabric);
+ furn(3.95,3.42,2.22,0.7,0.55,0.2,0x3c4763,MAT.fabric);
+ furn(3.95,3.42,3.08,0.7,0.55,0.2,0x3c4763,MAT.fabric);
  /* clóset empotrado hueco caminable (puertas dinámicas) */
  sBox(4.315,4.05,0.28,1.53,2.3,0.16,0x7a6248,MAT.wood);                  // fondo
  sBox(3.6,4.05,0.575,0.1,2.3,0.75,0x7a6248,MAT.wood);addCol(3.55,0.2,3.65,0.95,2.9,5.2);
@@ -809,7 +845,7 @@ const WALL_EXT=0x9a8f7d, WALL_INT=0xb8ab94, WALL_ACC=0x7d8aa0;
  furn(9.45,0.24,6.9,0.85,0.48,1.7,0x44506e,MAT.fabric);                  // sofá oficina
  furn(10.55,0.21,6.9,0.65,0.42,0.95,0x5d422a,MAT.wood);                  // mesita
  sBox(10.3,0.008,4.6,1.9,0.016,2.6,0x3a4a6e,MAT.rug);
- furn(11.25,0.45,0.65,0.45,0.9,0.45,0x3a5a44,MAT.fabric);S.sphere(11.25,1.15,0.65,0.32,0x2e6e3e,MAT.fabric);
+ furn(9.35,0.45,0.62,0.45,0.9,0.45,0x3a5a44,MAT.fabric);S.sphere(9.35,1.15,0.62,0.32,0x2e6e3e,MAT.fabric);
  sBox(10.35,1.75,7.82,1.05,0.72,0.04,0x7a4a2a,MAT.wood);sBox(10.35,1.75,7.79,0.92,0.6,0.02,0x2e4a6b,MAT.flat,0.08);
  /* ===== CUARTO DE VISITAS PA (ala este, una puerta desde bodega) ===== */
  furn(10.15,3.18,2.2,1.65,0.55,2.05,0x97a8c8,MAT.fabric);                // cama visitas
@@ -832,6 +868,31 @@ const WALL_EXT=0x9a8f7d, WALL_INT=0xb8ab94, WALL_ACC=0x7d8aa0;
  for(let i=0;i<4;i++)sBox(11.16,4.02,6.53+i*0.25,0.07,0.98,0.17,[0x44506e,0x6e4450,0x446e50,0x8a7a4a][i],MAT.fabric);
  addCol(11.48,6.2,11.62,7.6,2.9,5.05);addCol(10.92,6.16,11.62,6.28,2.9,5.05);
  addCol(10.92,7.52,11.62,7.64,2.9,5.05);addCol(10.92,6.16,11.62,7.64,4.92,5.1);
+ /* ===== TALLER / SALA DE HERRAMIENTAS (ala este PB, una puerta desde oficina) ===== */
+ wall("x",0.09,11.7,14.6,0,2.7,0.18,WALL_EXT,[{a:12.6,b:13.8,y1:1.0,y2:2.1}]);   // sur taller
+ wall("x",4.51,11.61,14.6,0,2.7,0.18,WALL_EXT,[{a:12.8,b:14.0,y1:1.0,y2:2.1}]);  // norte taller
+ wall("z",14.51,0.18,4.42,0,2.7,0.18,WALL_EXT,[{a:1.8,b:3.0,y1:1.0,y2:2.1}]);   // este taller
+ windowUnit("x",0.09,13.2,1.0,2.1,1.2);windowUnit("x",4.51,13.4,1.0,2.1,1.2);windowUnit("z",14.51,2.4,1.0,2.1,1.2);
+ furn(13.1,0.45,4.08,2.2,0.9,0.65,0x6e5a44,MAT.wood);                    // mesa de trabajo norte
+ sBox(13.1,0.93,4.08,2.3,0.06,0.72,0x8a7558,MAT.wood);addSurf(11.95,3.72,14.25,4.44,0.96);
+ sBox(13.1,1.75,4.38,2.2,0.7,0.06,0x7a6248,MAT.wood);                    // tablero de herramientas
+ for(let i=0;i<6;i++){sBox(12.25+i*0.34,1.78,4.33,0.05,0.42,0.04,[0xb03a3a,0x3a6e8c,0xc9a227,0x4a5058,0x8c3a5a,0x2e6e3e][i],MAT.metal);
+  S.cyl(12.25+i*0.34,1.5,4.33,0.035,0.12,0x2c2f34,MAT.metal,0,"y",8)}
+ furn(14.22,0.95,3.55,0.45,1.9,1.1,0x4a5058,MAT.metal);                  // estante este
+ for(let i=0;i<3;i++){sBox(14.22,0.55+i*0.55,3.55,0.5,0.04,1.14,0x5a626c,MAT.metal);
+  sBox(14.22,0.72+i*0.55,3.3,0.34,0.3,0.4,0x9a7d55,MAT.paper);
+  sBox(14.22,0.72+i*0.55,3.8,0.34,0.3,0.4,0x7d8a9a,MAT.paper)}
+ furn(12.05,0.3,3.95,0.55,0.6,0.55,0x7a6248,MAT.wood);                   // caja
+ furn(12.05,0.85,3.95,0.45,0.5,0.45,0x8a6a4a,MAT.paper);
+ furn(13.85,0.24,2.95,0.5,0.48,0.5,0x2e3440,MAT.fabric);                 // banco taller (fuera de ruta)
+ sBox(13.0,0.008,2.3,2.2,0.016,2.6,0x3a3f47,MAT.rug);                    // tapete taller
+ /* breaker/switch de luz en muro oeste del taller */
+ sBox(11.72,1.55,3.8,0.1,0.62,0.44,0x3a3f47,MAT.metal);
+ sBox(11.78,1.55,3.8,0.03,0.5,0.34,0x22262c,MAT.metal);
+ /* panel de cables (3 cables) muro norte junto a la mesa */
+ sBox(12.05,1.5,4.4,0.55,0.8,0.08,0x2c2f34,MAT.metal);
+ /* generador en esquina sureste (dinámico: se dibuja en render) */
+ furn(13.95,0.06,0.75,1.0,0.12,0.8,0x555a60,MAT.metal);                  // base generador
  /* luna y estrellas fuera */
  S.sphere(-6,11,-9,1.1,0xe8eef8,MAT.flat,1.4);
  for(let i=0;i<130;i++){const a=rnd(0,6.28),e=rnd(0.25,1.3),r=34;
@@ -882,6 +943,7 @@ makeDoor("galería de arriba",4.48,7.91,-1,0,-1,2.9); // bisagra este: hoja cont
 makeDoor("galería de arriba",8.05,7.91,-1,0,-1,2.9); // bisagra este: hoja al descanso contra el este, galería libre
 makeDoor("oficina",8.91,0.87,0,1,1,0);       // abre a la oficina contra el sur
 makeDoor("visitas",7.49,0.87,0,1,1,2.9);    // abre a visitas contra el sur
+makeDoor("taller",11.61,0.67,0,1,1,0);       // abre al taller contra el sur
 const wardrobe={id:"recibidor",label:"armario del recibidor",x:5.85,z:0.43,yBase:0,frontX:5.85,frontZ:0.74,
  bounds:{x1:5.28,x2:6.42,z1:0.18,z2:0.78,y1:-0.5,y2:0.5},
  doors:[makeDoor("armario",5.27,0.74,1,0,-1,0,0.58),makeDoor("armario",6.43,0.74,-1,0,1,0,0.58)]};
@@ -938,7 +1000,7 @@ function collideCircle(e,r){
       const nx=clamp(x,c.x1,c.x2),nz=clamp(z,c.z1,c.z2);
       if(Math.hypot(x-nx,z-nz)<r*0.92)return false;
      }
-     return x>-1.3&&x<11.4&&z>0.3&&z<9.1;
+     return x>-1.3&&x<14.3&&z>0.3&&z<9.1;
     };
     const ax=e.x+px*side*push,az=e.z+pz*side*push;
     const bx=e.x-px*side*push,bz=e.z-pz*side*push;
@@ -948,7 +1010,7 @@ function collideCircle(e,r){
    }
   }
  }
- e.x=clamp(e.x,-1.25,11.35);e.z=clamp(e.z,0.35,9.05);
+ e.x=clamp(e.x,-1.25,14.25);e.z=clamp(e.z,0.35,9.05);
 }
 function pointBlocked(x,z,y,r){
  for(const c of colliders){
@@ -991,7 +1053,8 @@ const NAV=[
  [-0.85,8.55,2.9],[1.6,8.55,2.9],[4.05,8.55,2.9],[6.2,8.55,2.9],[7.6,8.55,2.9],[4.05,7.25,2.9],[7.6,7.35,2.9],
  [0.55,6.45,2.9],[0.55,0.55,0],[0.55,6.9,0],
  [8.55,1.3,0],[10.3,1.3,0],[9.7,4.0,0],[10.45,5.85,0],
- [8.2,1.3,2.9],[8.6,2.2,2.9],[9.7,4.2,2.9],[10.0,6.2,2.9],[6.3,6.65,0]
+ [8.2,1.3,2.9],[8.6,2.2,2.9],[9.7,4.2,2.9],[10.0,6.2,2.9],[6.3,6.65,0],
+ [12.45,1.1,0],[13.1,2.35,0],[12.55,3.55,0],[13.75,1.65,0]
 ];
 const NAV_EDGES=[[0,38],[1,3],[1,8],[1,38],[2,3],[2,4],[2,5],[2,39],[3,5],[3,8],[4,5],[4,14],[4,37],[4,39],[5,6],[6,7],[39,36],[39,37],
  [8,9],[9,10],[9,13],[10,11],[12,13],[9,12],[14,15],[15,16],[16,17],[17,18],[18,19],[19,20],[19,35],
@@ -999,7 +1062,7 @@ const NAV_EDGES=[[0,38],[1,3],[1,8],[1,38],[2,3],[2,4],[2,5],[2,39],[3,5],[3,8],
  [30,35],[32,33],[33,34],[0,36],[32,35],[21,22],[22,30],[30,40],[22,27],[21,30],
  [63,41],[41,42],[42,43],[43,44],[44,45],[45,62],[45,55],[62,25],[62,24],[63,0],[63,36],
  [46,47],[46,64],[64,11],[47,48],[48,49],[49,50],[50,51],[49,52],[52,12],[52,13],[50,53],[53,7],
- [54,6],[54,13],[54,9],[55,56],[56,57],[57,58],[58,59],[57,60],[60,23],[60,22],[59,61],[61,19],[61,35],[37,65],[65,66],[66,67],[67,68],[34,69],[69,70],[70,71],[71,72],[6,73]];
+ [54,6],[54,13],[54,9],[65,74],[74,75],[75,76],[75,77],[66,75],[55,56],[56,57],[57,58],[58,59],[57,60],[60,23],[60,22],[59,61],[61,19],[61,35],[37,65],[65,66],[66,67],[67,68],[34,69],[69,70],[70,71],[71,72],[6,73]];
 const navAdj=NAV.map(()=>[]);
 for(const[a,b]of NAV_EDGES){navAdj[a].push(b);navAdj[b].push(a)}
 function nearestNode(x,z,y){
@@ -1117,6 +1180,12 @@ addProp("almohada",10.15,3.625,1.55,0.62,0.15,0.4,"box",0xe4ded2,MAT.fabric,0.35
 addProp("libro",9.05,3.485,1.25,0.16,0.035,0.23,"box",0x3a6e4a,MAT.paper,0.8,8,"madera");
 addProp("despertador",11.15,3.85,4.0,0.12,0.16,0.06,"box",0x2a6e8c,MAT.metal,1.2,12,"metal");
 addProp("peluche",9.55,3.53,5.15,0.28,0.3,0.24,"sph",0xb87a9a,MAT.fabric,0.4,4,"tela");
+/* taller: herramientas clave */
+const hammerProp=addProp("martillo",12.55,1.0,4.05,0.09,0.07,0.34,"box",0x8a5a34,MAT.wood,1.4,13,"madera");hammerProp.kind="hammer";
+const pliersProp=addProp("pinzas de electricidad",13.55,0.99,4.1,0.07,0.05,0.24,"box",0xb03a3a,MAT.metal,0.7,9,"metal");pliersProp.kind="pliers";
+addProp("llave inglesa",13.15,0.99,3.9,0.06,0.04,0.28,"box",0x9aa0a8,MAT.metal,1.0,11,"metal");
+addProp("destornillador",12.9,0.985,4.28,0.045,0.04,0.22,"box",0x3a6e8c,MAT.flat,0.5,8,"plastico");
+addProp("caja de tornillos",13.85,1.02,4.15,0.2,0.12,0.16,"box",0x7d8a9a,MAT.metal,0.8,10,"metal");
 
 /* ---------- audio sintetizado + voz TTS existente ---------- */
 let AC=null,masterGain=null,noiseBuf=null,voiceGain=null,voiceFilter=null,voicePanner=null,voiceAnalyser=null;
@@ -1226,6 +1295,26 @@ LINES.wardrobe=["¿En el armario, cabrón? ¡Sal de ahí, pinche escondido!","Te
 LINES.warn_hard=["¡TE DIJE QUE PARARAS, CABRÓN! ¡YA ME TIENES HASTA LA MADRE!","¡Una más y te rompo tu madre, pinche castroso, una más!","¡Ya valiste, pendejo, me colmaste la paciencia!"];
 LINES.chase_fury=["¡TE VOY A MATAR, CABRÓN, DE ESTA NO TE SALVAS!","¡HIJO DE TU PUTA MADRE, VEN PARA ACÁ QUE TE PARTO!","¡AHORA SÍ, PINCHE PENDEJO, YA TE LLEVÓ LA VERGA!"];
 LINES.search_hard=["¡SAL, CABRÓN, QUE TE VOY A ENCONTRAR AUNQUE SEA ABAJO DE LA CAMA!","¡Dónde chingados estás, pinche rata, sal ya!"];
+LINES.xbox_mover_cuarto=["A la verga, me llevo mi Xbox a mi cuarto, cabrón.","Aquí nomás me chingan la partida, mejor arriba.","Órale, Xbox, nos vamos a mi cuarto, a huevo.","Pinche castroso, ni así me vas a quitar el vicio."];
+LINES.xbox_jugar_arriba=["A huevo, en mi cuarto y sin pinches castrosos.","Aquí sí juego a gusto, que se chinguen los de abajo.","Pinche paz, cabrón, así sí dan ganas de ganar.","Cierro mi puerta y a darle, a la verga el mundo."];
+LINES.xbox_regresar_sala=["Ya, mejor regreso el Xbox a la sala, no mames.","Arriba me aburro, pinche cuarto todo encerrado.","Órale, Xbox, de vuelta al sillón como Dios manda.","En la sala se juega mejor, cabrón, ni modo."];
+LINES.xbox_desaparecido=["¿Dónde chingados está mi Xbox, cabrón?!","¡Mi Xbox no está! ¡Pinche rata, devuélvelo!","No mames, ¿quién se llevó mi pinche Xbox?","Lo dejé aquí, güey... ¡alguien me lo robó, a la verga!"];
+LINES.xbox_en_manos=["¡Ese es MI Xbox, pinche rata! ¡Suéltalo ya!","¡Te vi con mi Xbox, cabrón, no te hagas pendejo!","¡Deja mi consola, animal, o te parto tu madre!","¡Con mi Xbox en las manos y todavía corres, culón!"];
+LINES.xbox_roto=["¡ME ROMPISTE EL XBOX, HIJO DE TU PUTA MADRE!","¡No mames, mi Xbox! ¡Te voy a matar, cabrón!","¡Pinche animal, era mi tesoro, a la verga!","¡Ya valiste madre, pendejo, nadie rompe mi Xbox!"];
+LINES.xbox_reconectado_roto=["¡Prende, cabrón, prende! ...No mames, no prende.","Pinche Xbox muerto, ni con el cable derecho jala.","¡Lo conecté bien, güey! ¿Por qué vergas no enciende?","Chingada madre, sí me lo desmadraron de verdad."];
+LINES.sin_luz_jugando=["¡NO MAMES! ¡Se fue la luz en plena partida, cabrón!","¡Mi partida, pinche apagón de mierda!","¿Quién chingados bajó el switch, pendejo?!","A la verga, justo cuando iba ganando, no mames."];
+LINES.sin_luz_queriendo_jugar=["¿Y la luz, cabrón? Yo nomás quiero jugar.","Pinche casa sin luz, ni el Xbox prende, chingada madre.","No mames, sin luz no hay partida, qué coraje.","Alguien se chingó la luz, seguro fue el castroso."];
+LINES.revisar_breaker=["Voy a revisar el pinche breaker, a ver qué madres.","Seguro se botó la pastilla, pinche instalación culera.","Órale, breaker, no me hagas encabronar más.","Si no es el breaker, alguien va a valer verga."];
+LINES.chispa_cables=["¡Ay, cabrón! ¡Esa pinche chispa casi me fríe!","¡Cortaron los cables, pinche animal desgraciado!","No mames, cables cortados... esto fue a propósito.","¡Huele a quemado, güey! ¡Casi me electrocuto, pendejo!"];
+LINES.buscar_herramientas=["¿Dónde chingados dejé el martillo, cabrón?","Pinches pinzas, siempre se pierden cuando urgen.","A buscar herramienta, ni modo, pinche noche culera.","Martillo, pinzas... ¿dónde madres están?"];
+LINES.reparar_generador=["Órale, pinche generador, arranca a la verga.","Con dos madrazos y queda, a huevo.","Échale, generador culero, no me dejes sin Xbox.","Ya casi, ya casi... ¡prende, cabrón, prende!"];
+LINES.generador_roto=["¡Pinche generador echando humo, no mames!","Se desmadró esta madre, chingada suerte la mía.","¡Humo, güey! ¡Se va a quemar todo, a la verga!","Ni a madrazos jala ya, pinche fierro inútil."];
+LINES.herramienta_en_manos=["¡Deja mi martillo, cabrón, que lo necesito!","¡Te vi con mis pinzas, pinche rata, suéltalas!","¡Esa herramienta es mía, pendejo, devuélvela!","¡Con mi martillo en la mano no te me escapas, culón!"];
+LINES.taller=["Mi taller, mi reino, pinche desmadre hermoso.","Aquí arreglo todo a madrazos, a huevo.","Huele a aceite y coraje, qué chingón.","Nadie entra a mi taller, cabrones, es sagrado."];
+LINES.xbox_encontrado=["¡Ahí está mi Xbox, cabrón! ¿Quién lo dejó aquí?","¡Mi tesoro! Ven acá, pinche Xbox, te extrañé.","Lo encontré, a huevo. Ahora sí, a jugar.","¿En serio lo escondieron aquí? Pinches castrosos."];
+LINES.generador_ok=["¡ARRANCÓ, CABRÓN! ¡Generador culero, te amo!","¡Luz, a huevo! Ahora sí, de vuelta a la partida.","Con generador y Xbox, que se chingue el apagón."];
+LINES.herramienta_encontrada=["¡Aquí estaba el martillo, cabrón!","Pinches pinzas, por fin aparecieron, a huevo.","Ya tengo herramienta, ahora sí a arreglar esta madre."];
+LINES.sin_herramientas=["Sin martillo ni pinzas no arreglo ni madres, cabrón.","Pinche noche: sin luz, sin herramientas y sin Xbox.","Me rindo tantito, pero esto no se queda así, eh."];
 const voiceCache=new Map(); let speakingUntil=0,speakingPrio=0,speakStart=0,mouthLevel=0,currentVoiceSrc=null,voicePlayingUntil=0,pendingLine=null;
 function stopVoice(){if(currentVoiceSrc){try{currentVoiceSrc.stop()}catch(e){}currentVoiceSrc=null}
  speakingUntil=0;speakingPrio=0;voicePlayingUntil=0;pendingLine=null;const el=$("subtitle");if(el)el.style.display="none";clearTimeout(speak._t)}
@@ -1313,19 +1402,31 @@ function prefetchVoices(){
 
 /* ---------- estado del juego ---------- */
 const SEAT={x:3.55,z:2.4}, STAND={x:2.88,z:2.4}, TVFRONT={x:1.18,z:2.05};
+const SPOTS={
+ sala:{id:"sala",label:"sala",seat:{x:3.55,z:2.4,y:0,yaw:-Math.PI/2},stand:{x:2.88,z:2.4,y:0},
+  front:{x:1.18,z:2.05,y:0},tv:{x:0.45,y:0.92,z:2.4},xbox:{x:0.44,y:0.585,z:1.72,yaw:0},screenX:0.465},
+ cuarto:{id:"cuarto",label:"su cuarto",seat:{x:3.95,z:2.65,y:2.9,yaw:Math.PI/2},stand:{x:3.3,z:2.65,y:2.9},
+  front:{x:4.3,z:3.48,y:2.9},tv:{x:4.98,y:3.82,z:2.65},xbox:{x:4.82,y:3.475,z:2.28,yaw:0},screenX:4.94}};
+const XBOX={state:"sala",spot:"sala",x:0.44,y:0.585,z:1.72,yaw:0,damage:0,broken:false,smokeUntil:-9};
+const PWR={breakerOn:true,cablesCut:0,gen:"roto",genDamage:0,genTimer:0,genSmokeUntil:-9,sparkUntil:-9,sparkPos:null,genCooldown:0};
+function powerOn(){return (PWR.breakerOn&&PWR.cablesCut<3)||PWR.gen==="ok"}
+function tvBrokenAt(spot){return spot==="cuarto"?G.tv2Broken:G.tvBroken}
+function xboxAtSpot(spot){return XBOX.state===spot&&XBOX.spot===spot}
+function canPlayAt(spot){return xboxAtSpot(spot)&&!XBOX.broken&&!tvBrokenAt(spot)&&powerOn()}
+function playSpotReady(){return canPlayAt("sala")?"sala":canPlayAt("cuarto")?"cuarto":null}
 const G={
  started:false,paused:false,caught:false,time:0,
- patience:100,lastProvoke:-99,tvOn:true,xboxOn:true,tvBroken:false,tvSparkUntil:-9,
+ patience:100,lastProvoke:-99,tvOn:true,xboxOn:true,tvBroken:false,tv2Broken:false,tvSparkUntil:-9,tv2SparkUntil:-9,playSpot:"sala",moveTimer:55,
  flash:false,quality:"medio",sens:1,
  radioOn:false,radioSince:-99,waterOn:false,sofaShakeUntil:-9,cd:{}
 };
 const player={x:7.4,y:0,z:1.1,yaw:-Math.PI/2+0.35,pitch:0,vy:0,crouch:false,runToggle:false,
- stamina:100,stamWait:0,held:null,bob:0,stepAcc:0,eyeH:1.62};
+ stamina:100,stamWait:0,held:null,heldXbox:false,bob:0,stepAcc:0,eyeH:1.62};
 const npc={isNPC:true,x:SEAT.x,y:0,z:SEAT.z,yaw:-Math.PI/2,state:"JUGANDO_XBOX",stateT:0,
  path:[],pathI:0,speed:0,walkPhase:0,headYaw:0,headPitch:0,coverEyes:0,hitT:0,hitHead:false,
  lastKnown:null,loseT:0,lookT:0,idleLineT:3.5,chaseLineT:6,searchLineT:5,doorWait:0,doorTarget:null,doorOpened:false,doorExit:null,radioTask:false,
  stuckT:0,lastX:SEAT.x,lastZ:SEAT.z,seePlayer:false,repathT:0,gestureT:0,sitBlend:1,reactT:rnd(6,12),reactKind:0,
- activity:null,actIdx:0,actPhase:"go",actT:0,actDur:18,sawHide:false,furyFrom:null,furyTo:null};
+ activity:null,actIdx:0,actPhase:"go",actT:0,actDur:18,sawHide:false,furyFrom:null,furyTo:null,task:null,carry:null};
 let chargeStart=0,charging=false;
 function provoke(amount,cat,prio){
  const before=G.patience;
@@ -1358,29 +1459,37 @@ function pickActivity(forceId){
 }
 function startActivities(){npc.state="ACTIVIDAD";pickActivity()}
 function calmTransition(){
- if(G.tvBroken)startActivities();
- else{npc.state="REGRESANDO_AL_XBOX";npc.stateT=0;npc.path=[]}
+ npc.task=null;
+ const ready=playSpotReady();
+ if(ready)goPlay(ready);
+ else if(XBOX.state==="floor"||XBOX.broken||!powerOn()||tvBrokenAt(XBOX.spot))resolvePlayProblem();
+ else startActivities();
  updatePatienceHUD();
 }
 function triggerFury(){
  const gaming=npc.state==="JUGANDO_XBOX"||npc.state==="MOLESTIA_ADVERTENCIA";
  const pose=npcPose();
+ npc.task=null;
  if(gaming||pose==="sit"||pose==="lie"){
   npc.furyFrom={x:npc.x,z:npc.z,y:npc.y};
-  npc.furyTo=gaming?{x:STAND.x,z:STAND.z,y:0}
+  const gst=SPOTS[G.playSpot].stand;
+  npc.furyTo=gaming?{x:gst.x,z:gst.z,y:gst.y}
    :pose==="lie"?{x:2.6,z:2.2,y:2.9}
    :{x:npc.x+Math.sin(npc.yaw)*0.75,z:npc.z+Math.cos(npc.yaw)*0.75,y:npc.y};
   npc.state="LEVANTANDOSE_FURIOSO";npc.stateT=0;speak("burst",5);
- }else if(["ACTIVIDAD","DISTRAIDO_INVESTIGANDO","REGRESANDO_AL_XBOX","BUSCANDO"].includes(npc.state)){
+ }else if(["ACTIVIDAD","DISTRAIDO_INVESTIGANDO","REGRESANDO_AL_XBOX","BUSCANDO","TAREA"].includes(npc.state)){
   npc.state="PERSIGUIENDO";npc.stateT=0;npc.path=[];speak("burst",5);
  }
 }
-function breakTV(){
- if(G.tvBroken)return false;
- G.tvBroken=true;G.tvOn=false;G.tvSparkUntil=G.time+0.8;
- sfxGlass();noiseEvent(0.45,1,2.4,14,true);
+function breakTV(which){
+ which=which||"sala";
+ if(tvBrokenAt(which))return false;
+ if(which==="cuarto"){G.tv2Broken=true;G.tv2SparkUntil=G.time+0.8}
+ else{G.tvBroken=true;G.tvSparkUntil=G.time+0.8}
+ if(G.playSpot===which)G.tvOn=false;
+ sfxGlass();const tv=SPOTS[which].tv;noiseEvent(tv.x,tv.y,tv.z,14,true);
  G.patience=Math.min(G.patience,15);G.lastProvoke=G.time;
- speak("tvbroken",5);triggerFury();updatePatienceHUD();
+ speak("tvbroken",5);triggerFury();updatePatienceHUD();updateSysHud();
  return true;
 }
 function npcHeadPos(){
@@ -1393,7 +1502,7 @@ function canSeePlayer(){
  const h=npcHeadPos(),e=playerEye();
  const d=Math.hypot(e.x-h.x,e.y-h.y,e.z-h.z);
  let range=player.flash?16:(player.crouch?2.8:6.5);
- if(!player.flash&&e.x<5.4&&e.z<4.6&&G.tvOn&&!G.tvBroken)range=Math.max(range,10);
+ if(!player.flash&&G.tvOn&&powerOn()&&xboxAtSpot(G.playSpot)&&!tvBrokenAt(G.playSpot))range=Math.max(range,10);
  if(d>range)return false;
  const angTo=Math.atan2(e.x-h.x,e.z-h.z);
  const fov=(d<2.2?2.8:2.0)/2;
@@ -1418,6 +1527,318 @@ function noiseEvent(x,y,z,radius,fromThrow){
   if(Math.random()<0.6)speak("noise",3);
  }else if(npc.state==="PERSIGUIENDO"&&!npc.seePlayer){
   npc.lastKnown={x,z,y};
+ }
+}
+
+/* ---------- v5: Xbox movible, energía, taller, generador ---------- */
+const SEARCH_POINTS=[[2.2,2.4,0],[4.6,2.4,0],[2.6,6.2,0],[6.4,2.6,0],[6.3,6.7,0],[10.3,3.2,0],[13.1,2.3,0],[-0.8,6.6,0],[4.4,8.55,0],[2.6,2.4,2.9],[6.3,3.4,2.9],[3.2,6.2,2.9],[10.0,4.2,2.9],[6.2,8.55,2.9],[-0.85,6.9,2.9]];
+let sysHudT=0,toolSuspicionCd=0,xboxSeenCd=0;
+function updateSysHud(){
+ const el=$("sysHud");if(!el)return;
+ const xb=XBOX.broken?"roto 🔥":XBOX.state==="player"?"en tus manos":XBOX.state==="npc"?"lo carga él":
+  XBOX.state==="floor"?"tirado/escondido":XBOX.spot==="cuarto"?"su cuarto":"sala";
+ let t=(powerOn()?"⚡ Luz: sí":"⚡ Luz: NO")+" · 🎮 Xbox: "+xb;
+ if(PWR.cablesCut>0)t+="\n🔌 Cables cortados: "+PWR.cablesCut+"/3";
+ if(PWR.gen==="ok")t+="\n🔋 Generador: encendido";
+ if(npc.task&&npc.task.kind==="generator"&&PWR.genTimer>0)
+  t+="\n⏱️ Generador: "+Math.ceil(PWR.genTimer)+" s";
+ el.innerText=t;
+}
+function sfxSpark(){playNoise(0.28,7000,0.32,"highpass");playTone(2800,0.2,0.16,"square",500);
+ setTimeout(()=>playNoise(0.18,6000,0.2,"highpass"),80)}
+function sfxHammer(){playTone(180,0.16,0.35,"triangle",70);playNoise(0.1,2600,0.22,"highpass")}
+function sparkAt(x,y,z,big){
+ PWR.sparkUntil=G.time+(big?1.1:0.7);PWR.sparkPos={x,y,z};sfxSpark();
+}
+function setXboxSpot(spot){
+ const s=SPOTS[spot];XBOX.state=spot;XBOX.spot=spot;
+ XBOX.x=s.xbox.x;XBOX.y=s.xbox.y;XBOX.z=s.xbox.z;XBOX.yaw=s.xbox.yaw;
+ updateSysHud();
+}
+function npcTakeXbox(){XBOX.state="npc";npc.carry="xbox";updateSysHud()}
+function startTask(kind,data){
+ npc.task=Object.assign({kind,phase:"go",t:0,i:0,points:null},data||{});
+ npc.state="TAREA";npc.stateT=0;npc.path=[];npc.repathTarget=null;npc.lookT=0;
+ updatePatienceHUD();updateSysHud();
+}
+function taskGo(x,z,y,speed,dt){
+ if(!npc.path.length)npcRepath(x,z,y);
+ if(npc.doorWait>0)return false;
+ const done=npcGoTo(x,z,y,speed||2.3,dt);
+ const d=dist2(npc.x,npc.z,x,z);
+ return (done&&d<0.75&&Math.abs(npc.y-y)<0.8)||
+  (d<0.45&&Math.abs(npc.y-y)<0.8&&losClear(npc.x,npc.y+1.4,npc.z,x,y+1,z));
+}
+function faceTo(x,z,dt){
+ const a=Math.atan2(x-npc.x,z-npc.z);
+ npc.yaw+=angDiff(a,npc.yaw)*clamp(dt*6,0,1);
+}
+function toolProp(kind){return kind==="hammer"?hammerProp:pliersProp}
+function toolFree(kind){const p=toolProp(kind);return !p.held&&!p.npcHeld}
+function npcPickupTool(kind){
+ const p=toolProp(kind);p.npcHeld=true;p.held=false;p.rest=false;npc.carry=kind;
+ if(player.held===p)player.held=null;
+}
+function npcDropCarry(x,y,z){
+ if(npc.carry==="hammer"||npc.carry==="pliers"){
+  const p=toolProp(npc.carry);p.npcHeld=false;p.rest=true;p.vx=p.vy=p.vz=0;
+  p.x=x;p.y=y;p.z=z;
+ }
+ npc.carry=null;
+}
+function toolVisibleToNpc(kind){
+ const p=toolProp(kind);
+ if(p.held||p.npcHeld)return false;
+ const d=Math.hypot(p.x-npc.x,p.z-npc.z)+Math.abs(p.y-(npc.y+1))*1.2;
+ return d<4.5&&losClear(npc.x,npc.y+1.55,npc.z,p.x,p.y,p.z);
+}
+function xboxVisibleToNpc(){
+ if(XBOX.state!=="floor")return false;
+ const d=Math.hypot(XBOX.x-npc.x,XBOX.z-npc.z)+Math.abs(XBOX.y-(npc.y+1))*1.2;
+ return d<4.8&&losClear(npc.x,npc.y+1.55,npc.z,XBOX.x,XBOX.y,XBOX.z);
+}
+function preferredSpot(){
+ if(!tvBrokenAt("sala")&&Math.random()<0.6)return"sala";
+ if(!tvBrokenAt("cuarto"))return"cuarto";
+ return"sala";
+}
+function goPlay(spot){
+ G.playSpot=spot;G.tvOn=true;G.xboxOn=true;
+ npc.task=null;npc.state="REGRESANDO_AL_XBOX";npc.stateT=0;npc.path=[];npc.repathTarget=null;
+ updatePatienceHUD();updateSysHud();
+}
+function resolvePlayProblem(reason){
+ /* decide qué hace cuando quiere jugar y algo falta */
+ const ready=playSpotReady();
+ if(ready){goPlay(ready);return}
+ if(XBOX.state==="player"){
+  G.patience=Math.min(G.patience,20);speak("xbox_en_manos",5);triggerFury();return;
+ }
+ if(XBOX.state==="floor"||XBOX.state==="npc"){
+  if(XBOX.broken&&XBOX.state==="floor"){startTask("repairXbox",{phase:"goXbox"});return}
+  speak("xbox_desaparecido",4);
+  startTask("findXbox",{points:SEARCH_POINTS.slice(),i:0});return;
+ }
+ if(XBOX.broken){ /* conectado pero destruido */
+  speak("xbox_reconectado_roto",5);
+  G.patience=Math.min(G.patience,35);G.lastProvoke=G.time;
+  startTask("repairXbox",{phase:"goXbox"});updatePatienceHUD();return;
+ }
+ if(tvBrokenAt(XBOX.spot)){
+  const other=XBOX.spot==="sala"?"cuarto":"sala";
+  if(!tvBrokenAt(other)){startTask("moveXbox",{dest:other,phase:"goFront"});return}
+  startActivities();return;
+ }
+ if(!powerOn()){
+  speak(reason==="jugando"?"sin_luz_jugando":"sin_luz_queriendo_jugar",5);
+  startTask("power",{phase:"goBreaker"});return;
+ }
+ startActivities();
+}
+function onPowerLost(){
+ updateSysHud();
+ const gaming=npc.state==="JUGANDO_XBOX"||npc.state==="MOLESTIA_ADVERTENCIA";
+ if(gaming){
+  G.patience=clamp(G.patience-18,0,100);G.lastProvoke=G.time;
+  speak("sin_luz_jugando",5);
+  npc.furyFrom={x:npc.x,z:npc.z,y:npc.y};
+  const st=SPOTS[G.playSpot].stand;npc.furyTo={x:st.x,z:st.z,y:st.y};
+  npc.state="LEVANTANDOSE_FURIOSO";npc.stateT=0;npc.afterFury="power";
+  updatePatienceHUD();
+ }
+}
+function onPowerRestored(){
+ updateSysHud();
+ if(npc.task&&(npc.task.kind==="power"||npc.task.kind==="generator")){
+  speak("generador_ok",3);resolvePlayProblem();
+ }
+}
+function investigate(x,y,z,cat){
+ if(npc.state==="PERSIGUIENDO"||npc.state==="LEVANTANDOSE_FURIOSO")return;
+ if(cat)speak(cat,4);
+ startTask("investigate",{x,y,z,phase:"go"});
+}
+function updateTask(dt){
+ const t=npc.task;if(!t){calmTransition();return}
+ t.t+=dt;
+ if(G.patience<50&&t.kind!=="findXbox"){npc.task=null;triggerFury();return}
+ const speed=npc.carry==="xbox"?2.15:2.35;
+ switch(t.kind){
+ case "moveXbox": {
+  const from=SPOTS[XBOX.spot]||SPOTS.sala,dest=SPOTS[t.dest];
+  if(t.phase==="goFront"){
+   if(taskGo(from.front.x,from.front.z,from.front.y,speed,dt)){t.phase="disconnect";t.t=0}
+  }else if(t.phase==="disconnect"){
+   faceTo(from.tv.x,from.tv.z,dt);npc.gestureT=0.4;
+   if(t.t>1.8){npcTakeXbox();sfxClick();t.phase="carry";npc.path=[];npc.repathTarget=null;
+    speak(t.dest==="cuarto"?"xbox_mover_cuarto":"xbox_regresar_sala",3)}
+  }else if(t.phase==="carry"){
+   if(taskGo(dest.front.x,dest.front.z,dest.front.y,speed,dt)){t.phase="connect";t.t=0}
+  }else if(t.phase==="connect"){
+   faceTo(dest.tv.x,dest.tv.z,dt);npc.gestureT=0.4;
+   if(t.t>1.8){npc.carry=null;setXboxSpot(t.dest);sfxClick();
+    if(XBOX.broken){speak("xbox_reconectado_roto",5);G.patience=Math.min(G.patience,30);
+     startTask("repairXbox",{phase:"goXbox"})}
+    else if(!powerOn()){speak("sin_luz_queriendo_jugar",4);startTask("power",{phase:"goBreaker"})}
+    else{speak(t.dest==="cuarto"?"xbox_jugar_arriba":"idle",3);goPlay(t.dest)}}
+  }
+  break;
+ }
+ case "findXbox": {
+  if(XBOX.state==="player"){npc.task=null;G.patience=Math.min(G.patience,20);
+   speak("xbox_en_manos",5);triggerFury();break}
+  if(xboxVisibleToNpc()){
+   if(taskGo(XBOX.x,XBOX.z,Math.max(0,XBOX.y-0.6),2.6,dt)||dist2(npc.x,npc.z,XBOX.x,XBOX.z)<1.1){
+    speak("xbox_encontrado",4);npcTakeXbox();
+    if(XBOX.broken)startTask("repairXbox",{phase:"carryTaller"});
+    else startTask("moveXbox",{dest:preferredSpot(),phase:"carry"});
+   }
+   break;
+  }
+  if(t.i>=t.points.length){
+   /* no apareció: actividades un rato y reintenta luego */
+   speak("xbox_desaparecido",3);npc.task=null;G.moveTimer=40;startActivities();break;
+  }
+  const pt=t.points[t.i];
+  if(t.phase==="look"){
+   npc.yaw+=Math.sin(G.time*1.7)*dt*1.5;
+   if(t.t>1.6){t.i++;t.phase="go";t.t=0;npc.path=[];npc.repathTarget=null}
+  }else if(taskGo(pt[0],pt[1],pt[2],2.7,dt)){t.phase="look";t.t=0;
+   if(Math.random()<0.35)speak("xbox_desaparecido",3)}
+  if(t.t>14){t.i++;t.phase="go";t.t=0;npc.path=[];npc.repathTarget=null}
+  break;
+ }
+ case "power": {
+  if(t.phase==="goBreaker"){
+   if(taskGo(12.9,3.8,0,speed,dt)){t.phase="inspect";t.t=0;speak("revisar_breaker",3)}
+  }else if(t.phase==="inspect"){
+   faceTo(11.72,3.8,dt);npc.gestureT=0.4;
+   if(t.t>1.6){
+    if(PWR.cablesCut>=3){speak("chispa_cables",5);startTask("generator",{phase:"goTaller"});PWR.genTimer=90}
+    else if(!PWR.breakerOn){PWR.breakerOn=true;sfxClick();updateSysHud();
+     speak("revisar_breaker",3);resolvePlayProblem()}
+    else if(PWR.gen!=="ok"){startTask("generator",{phase:"goTaller"});PWR.genTimer=90}
+    else resolvePlayProblem();
+   }
+  }
+  break;
+ }
+ case "generator": {
+  if(PWR.genTimer>0)PWR.genTimer-=dt;
+  updateSysHud();
+  if(PWR.gen==="ok"){PWR.genTimer=0;resolvePlayProblem();break}
+  if(PWR.genTimer<=0){
+   speak("sin_herramientas",4);npc.task=null;PWR.genCooldown=G.time+75;
+   if(npc.carry)npcDropCarry(npc.x,npc.y+0.15,npc.z);
+   startActivities();break;
+  }
+  const need=["hammer","pliers"].filter(k=>{
+   const p=toolProp(k);return !p.npcHeld;
+  });
+  if(t.phase==="goTaller"){
+   if(taskGo(13.1,3.35,0,speed,dt)){t.phase="check";t.t=0;speak("taller",2)}
+  }else if(t.phase==="check"){
+   if(need.length===0){t.phase="repair";t.t=0;npc.path=[];npc.repathTarget=null}
+   else{
+    const k=need[0],p=toolProp(k);
+    if(toolVisibleToNpc(k)||(!p.held&&dist2(npc.x,npc.z,p.x,p.z)<5&&Math.abs(p.y-npc.y)<1.6)){
+     if(taskGo(p.x,p.z,Math.max(0,p.y-0.9),2.6,dt)||dist2(npc.x,npc.z,p.x,p.z)<1.0){
+      npcPickupTool(k);speak("herramienta_encontrada",3);t.phase="check";npc.path=[];npc.repathTarget=null;
+     }
+    }else{
+     speak("buscar_herramientas",4);
+     t.searchKind=k;t.points=SEARCH_POINTS.slice();t.i=0;t.phase="search";t.t=0;npc.path=[];npc.repathTarget=null;
+    }
+   }
+  }else if(t.phase==="search"){
+   const k=t.searchKind,p=toolProp(k);
+   if(p.npcHeld){t.phase="check";npc.path=[];npc.repathTarget=null;break}
+   if(toolVisibleToNpc(k)){
+    if(taskGo(p.x,p.z,Math.max(0,p.y-0.9),2.7,dt)||dist2(npc.x,npc.z,p.x,p.z)<1.0){
+     npcPickupTool(k);speak("herramienta_encontrada",3);
+     t.phase="goTaller";npc.path=[];npc.repathTarget=null;
+    }
+    break;
+   }
+   if(t.i>=t.points.length){t.i=0} /* sigue buscando hasta que acabe el temporizador */
+   const pt=t.points[t.i];
+   if(t.phase2==="look"){
+    npc.yaw+=Math.sin(G.time*1.8)*dt*1.6;
+    if(t.t>1.3){t.i++;t.phase2="go";t.t=0;npc.path=[];npc.repathTarget=null}
+   }else if(taskGo(pt[0],pt[1],pt[2],2.9,dt)){t.phase2="look";t.t=0;
+    if(Math.random()<0.3)speak("buscar_herramientas",3)}
+   if(t.t>12){t.i++;t.phase2="go";t.t=0;npc.path=[];npc.repathTarget=null}
+  }else if(t.phase==="repair"){
+   if(taskGo(13.35,1.55,0,speed,dt)){
+    faceTo(13.95,0.75,dt);npc.gestureT=0.5;
+    if(Math.random()<dt*0.7)sfxHammer();
+    if(t.t>7){
+     PWR.gen="ok";PWR.genDamage=0;PWR.genTimer=0;
+     npcDropCarry(12.55,1.0,4.05);npc.carry=null;
+     /* deja ambas herramientas en la mesa */
+     hammerProp.npcHeld=false;hammerProp.x=12.55;hammerProp.y=1.0;hammerProp.z=4.05;hammerProp.rest=true;
+     pliersProp.npcHeld=false;pliersProp.x=13.55;pliersProp.y=0.99;pliersProp.z=4.1;pliersProp.rest=true;
+     sparkAt(13.95,0.7,0.75,false);speak("generador_ok",4);updateSysHud();
+     resolvePlayProblem();
+    }
+   }
+  }
+  break;
+ }
+ case "repairXbox": {
+  if(t.phase==="goXbox"){
+   if(XBOX.state==="player"){npc.task=null;speak("xbox_en_manos",5);
+    G.patience=Math.min(G.patience,20);triggerFury();break}
+   const tx=XBOX.x,tz=XBOX.z,ty=XBOX.state==="floor"?Math.max(0,XBOX.y-0.6):SPOTS[XBOX.spot].front.y;
+   if(taskGo(tx,tz,ty,2.6,dt)||dist2(npc.x,npc.z,tx,tz)<1.15){
+    npcTakeXbox();t.phase="carryTaller";npc.path=[];npc.repathTarget=null;
+   }
+  }else if(t.phase==="carryTaller"){
+   if(taskGo(13.1,3.35,0,speed,dt)){
+    XBOX.state="floor";XBOX.x=13.1;XBOX.y=1.03;XBOX.z=4.05;XBOX.yaw=0;npc.carry=null;
+    t.phase="fetchTools";t.t=0;updateSysHud();
+   }
+  }else if(t.phase==="fetchTools"){
+   const need=["hammer","pliers"].filter(k=>!toolProp(k).npcHeld);
+   if(need.length===0){t.phase="repair";t.t=0}
+   else{
+    const k=need[0],p=toolProp(k);
+    if(!p.held&&taskGo(p.x,p.z,Math.max(0,p.y-0.9),2.6,dt)||(!p.held&&dist2(npc.x,npc.z,p.x,p.z)<1.0)){
+     npcPickupTool(k);speak("herramienta_encontrada",3);npc.path=[];npc.repathTarget=null;
+    }else if(p.held){
+     speak("herramienta_en_manos",4);
+     if(t.t>20){npc.task=null;startActivities()}
+    }
+   }
+  }else if(t.phase==="repair"){
+   faceTo(13.1,4.05,dt);npc.gestureT=0.5;
+   if(Math.random()<dt*0.6)sfxHammer();
+   if(t.t>8){
+    XBOX.broken=false;XBOX.damage=0;
+    hammerProp.npcHeld=false;hammerProp.x=12.55;hammerProp.y=1.0;hammerProp.z=4.05;hammerProp.rest=true;
+    pliersProp.npcHeld=false;pliersProp.x=13.55;pliersProp.y=0.99;pliersProp.z=4.1;pliersProp.rest=true;
+    npc.carry=null;speak("xbox_encontrado",4);
+    npcTakeXbox();startTask("moveXbox",{dest:preferredSpot(),phase:"carry"});
+   }
+  }
+  break;
+ }
+ case "investigate": {
+  if(t.phase==="go"){
+   if(taskGo(t.x,t.z,t.y,2.9,dt)){t.phase="look";t.t=0}
+  }else{
+   npc.yaw+=Math.sin(G.time*1.5)*dt*1.4;
+   if(t.t>2.6){
+    npc.task=null;
+    if(!powerOn()&&PWR.gen!=="ok")resolvePlayProblem();
+    else if(G.patience>=52)calmTransition();
+    else{npc.state="BUSCANDO";npc.stateT=0;npc.lookT=0.5}
+   }
+  }
+  if(t.t>30){npc.task=null;calmTransition()}
+  break;
+ }
+ default: npc.task=null;calmTransition();
  }
 }
 
@@ -1512,6 +1933,19 @@ function updateNPC(dt){
  if(sensorT<=0){sensorT=0.12;npc.seePlayer=canSeePlayer();
   if(npc.seePlayer)npc.lastKnown={x:player.x,z:player.z,y:player.y};
   if(inWardrobe()&&npc.seePlayer&&!npc.sawHide){npc.sawHide=true;speak("wardrobe",4)}
+  if(npc.seePlayer&&player.heldXbox&&npc.state!=="PERSIGUIENDO"&&npc.state!=="LEVANTANDOSE_FURIOSO"){
+   G.patience=Math.min(G.patience,18);G.lastProvoke=G.time;
+   speak("xbox_en_manos",5);triggerFury();
+  }
+  if(npc.seePlayer&&player.held&&player.held.kind&&G.time>toolSuspicionCd&&
+     npc.state!=="PERSIGUIENDO"){
+   const nearXbox=dist2(player.x,player.z,XBOX.x,XBOX.z)<2.2&&Math.abs(player.y-XBOX.y)<1.8;
+   const nearGen=dist2(player.x,player.z,13.95,0.75)<2.4;
+   if(nearXbox||nearGen||(npc.task&&npc.task.kind==="generator")){
+    toolSuspicionCd=G.time+25;speak("herramienta_en_manos",4);
+    provoke(6,null,0);
+   }
+  }
   if(!inWardrobe())npc.sawHide=false;
   if(playerHidden()&&G.patience>=52)npc.sawHide=false;}
  const seated=npc.state==="JUGANDO_XBOX"||npc.state==="MOLESTIA_ADVERTENCIA"||
@@ -1538,8 +1972,31 @@ function updateNPC(dt){
  }
  switch(npc.state){
   case "JUGANDO_XBOX": case "MOLESTIA_ADVERTENCIA": {
-   npc.x=lerp(npc.x,SEAT.x,dt*4);npc.z=lerp(npc.z,SEAT.z,dt*4);npc.y=0;
-   npc.yaw+=angDiff(-Math.PI/2,npc.yaw)*dt*3;
+   const seat=SPOTS[G.playSpot].seat;
+   npc.x=lerp(npc.x,seat.x,dt*4);npc.z=lerp(npc.z,seat.z,dt*4);npc.y=seat.y;
+   npc.yaw+=angDiff(seat.yaw,npc.yaw)*dt*3;
+   if(!powerOn()){onPowerLost();break}
+   if(!xboxAtSpot(G.playSpot)||XBOX.broken||tvBrokenAt(G.playSpot)){
+    npc.furyFrom={x:npc.x,z:npc.z,y:npc.y};
+    const st2=SPOTS[G.playSpot].stand;npc.furyTo={x:st2.x,z:st2.z,y:st2.y};
+    npc.state="LEVANTANDOSE_FURIOSO";npc.stateT=0;npc.afterFury="resolve";
+    if(XBOX.broken&&xboxAtSpot(G.playSpot))speak("xbox_reconectado_roto",5);
+    else if(tvBrokenAt(G.playSpot))speak("tvbroken",5);
+    else speak("xbox_desaparecido",5);
+    break;
+   }
+   G.moveTimer-=dt;
+   if(G.moveTimer<=0&&G.patience>=70){
+    G.moveTimer=rnd(70,130);
+    const other=G.playSpot==="sala"?"cuarto":"sala";
+    if(!tvBrokenAt(other)&&dist2(player.x,player.z,npc.x,npc.z)>2.2){
+     speak(other==="cuarto"?"xbox_mover_cuarto":"xbox_regresar_sala",3);
+     npc.furyFrom={x:npc.x,z:npc.z,y:npc.y};
+     const st3=SPOTS[G.playSpot].stand;npc.furyTo={x:st3.x,z:st3.z,y:st3.y};
+     npc.state="LEVANTANDOSE_FURIOSO";npc.stateT=0;npc.afterFury="move:"+other;
+     break;
+    }
+   }
    npc.idleLineT-=dt;
    if(npc.idleLineT<=0){npc.idleLineT=rnd(12,22);if(G.patience>=75)speak("idle",1)}
    npc.reactT-=dt;
@@ -1558,7 +2015,15 @@ function updateNPC(dt){
    const ff=npc.furyFrom||SEAT,ft=npc.furyTo||STAND;
    npc.x=lerp(ff.x,ft.x,t);npc.z=lerp(ff.z,ft.z,t);npc.y=lerp(ff.y||0,ft.y||0,t);
    npc.yaw+=angDiff(Math.atan2(player.x-npc.x,player.z-npc.z),npc.yaw)*dt*5;
-   if(t>=1){npc.state="PERSIGUIENDO";npc.stateT=0;npcRepath(player.x,player.z,player.y);npc.loseT=0}
+   if(t>=1){
+    if(npc.afterFury==="power"){npc.afterFury=null;startTask("power",{phase:"goBreaker"})}
+    else if(npc.afterFury==="resolve"){npc.afterFury=null;resolvePlayProblem()}
+    else if(npc.afterFury&&npc.afterFury.indexOf("move:")===0){
+     const dest=npc.afterFury.slice(5);npc.afterFury=null;
+     startTask("moveXbox",{dest,phase:"goFront"});
+    }
+    else{npc.state="PERSIGUIENDO";npc.stateT=0;npcRepath(player.x,player.z,player.y);npc.loseT=0}
+   }
    break;
   }
   case "PERSIGUIENDO": {
@@ -1637,21 +2102,24 @@ function updateNPC(dt){
    }
    break;
   }
+  case "TAREA": { updateTask(dt); break; }
   case "REGRESANDO_AL_XBOX": {
    if(G.patience<50){triggerFury();break}
-   const needTV=!G.tvBroken&&(!G.tvOn||!G.xboxOn);
-   if(needTV){
-    if(!npc.path.length)npcRepath(TVFRONT.x,TVFRONT.z,0);
-    if(npc.doorWait<=0&&npcGoTo(TVFRONT.x,TVFRONT.z,0,2.3,dt)){
-     npc.yaw+=angDiff(-Math.PI/2,npc.yaw)*dt*6;npc.gestureT=0.8;
+   const spot=SPOTS[G.playSpot];
+   if(!canPlayAt(G.playSpot)){resolvePlayProblem();break}
+   if(!G.tvOn||!G.xboxOn){
+    if(!npc.path.length)npcRepath(spot.front.x,spot.front.z,spot.front.y);
+    if(npc.doorWait<=0&&npcGoTo(spot.front.x,spot.front.z,spot.front.y,2.3,dt)){
+     faceTo(spot.tv.x,spot.tv.z,dt);npc.gestureT=0.8;
      if(npc.stateT>1.2){G.tvOn=true;G.xboxOn=true;sfxClick();npc.path=[];npc.stateT=0}
     }
    }else{
-    if(!npc.path.length)npcRepath(STAND.x,STAND.z,0);
-    if(npc.doorWait<=0&&npcGoTo(STAND.x,STAND.z,0,2.3,dt)){
-     npc.yaw+=angDiff(-Math.PI/2,npc.yaw)*dt*5;
-     if(Math.abs(angDiff(-Math.PI/2,npc.yaw))<0.25){
+    if(!npc.path.length)npcRepath(spot.stand.x,spot.stand.z,spot.stand.y);
+    if(npc.doorWait<=0&&npcGoTo(spot.stand.x,spot.stand.z,spot.stand.y,2.3,dt)){
+     npc.yaw+=angDiff(spot.seat.yaw,npc.yaw)*dt*5;
+     if(Math.abs(angDiff(spot.seat.yaw,npc.yaw))<0.25){
       npc.state="JUGANDO_XBOX";npc.stateT=0;npc.idleLineT=rnd(8,16);npc.path=[];
+      G.moveTimer=Math.max(G.moveTimer,35);
      }
     }
    }
@@ -1704,6 +2172,7 @@ function updatePatience(dt){
  else if(npc.state==="BUSCANDO")rate=2.0;
  else if(npc.state==="PERSIGUIENDO")rate=npc.seePlayer?(dist2(npc.x,npc.z,player.x,player.z)<4?0:0.2):2.0;
  else if(npc.state==="REGRESANDO_AL_XBOX")rate=3.0;
+ else if(npc.state==="TAREA")rate=2.6;
  else if(npc.state==="ACTIVIDAD")rate=3.0;
  if(playerHidden())rate=npc.sawHide?0:Math.max(rate,2.6);
  if(rate>0&&G.patience<100){G.patience=clamp(G.patience+rate*dt,0,100);updatePatienceHUD()}
@@ -1719,8 +2188,12 @@ function updatePatienceHUD(){
   npc.state==="BUSCANDO"?"Te está buscando… escóndete":
   npc.state==="DISTRAIDO_INVESTIGANDO"?"Distraído por el ruido":
   npc.state==="REGRESANDO_AL_XBOX"?"Se calmó, regresa al Xbox":
+  npc.state==="TAREA"?(npc.task&&npc.task.kind==="generator"?"Arreglando el generador…":
+   npc.task&&npc.task.kind==="findXbox"?"Buscando su Xbox…":
+   npc.task&&npc.task.kind==="moveXbox"?"Moviendo su Xbox…":
+   npc.task&&npc.task.kind==="power"?"Revisando la luz…":"Anda en sus cosas"):
   npc.state==="ACTIVIDAD"?(npc.actPhase==="do"&&npc.activity?npc.activity.label:"Se calmó, anda en sus cosas"):
-  G.patience>=75?(G.tvBroken?"Sin tele, anda en sus cosas":"Jugando Xbox tranquilo"):"Molesto… te está advirtiendo";
+  G.patience>=75?("Jugando Xbox tranquilo"+(G.playSpot==="cuarto"?" (arriba)":"")):"Molesto… te está advirtiendo";
  st.style.color=G.patience<50?"#ffb3ab":"#cfe3ff";
 }
 /* provocaciones continuas */
@@ -1748,8 +2221,9 @@ function updateProvocations(dt){
  const d=dist2(player.x,player.z,npc.x,npc.z);
  if(seated){
   // tapar la TV: jugador entre TV y el hombre
-  const dd=segPointDist(player.x,player.z,0.7,2.4,npc.x,npc.z);
-  if(!G.tvBroken&&dd<0.45&&player.x>0.7&&player.x<npc.x-0.4&&Math.abs(player.y-npc.y)<1){
+  const tvp=SPOTS[G.playSpot].tv;
+  const dd=segPointDist(player.x,player.z,tvp.x,tvp.z,npc.x,npc.z);
+  if(!tvBrokenAt(G.playSpot)&&powerOn()&&dd<0.45&&Math.abs(player.y-npc.y)<1&&dist2(player.x,player.z,tvp.x,tvp.z)>0.5){
    provoke(8.5*0.12,null,0);
    if(G.time>tvBlockLineT){tvBlockLineT=G.time+4;speak("tvblock",4);npc.gestureT=1}
   }
@@ -1840,6 +2314,10 @@ function jump(){
 /* ---------- objetos: física, agarre, lanzamiento ---------- */
 function updateProps(dt){
  for(const p of props){
+  if(p.npcHeld){
+   p.x=npc.x+Math.sin(npc.yaw)*0.42;p.z=npc.z+Math.cos(npc.yaw)*0.42;
+   p.y=npc.y+0.95;continue;
+  }
   if(p.held){
    const e=playerEye();
    const fx=Math.sin(player.yaw)*Math.cos(player.pitch),fy=Math.sin(player.pitch),fz=Math.cos(player.yaw)*Math.cos(player.pitch);
@@ -1857,18 +2335,27 @@ function updateProps(dt){
   const pvx=p.x,pvy=p.y,pvz=p.z;
   p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;
   p.spin+=p.spinV*dt;
-  /* golpe contra la pantalla de la TV (plano frontal + radio del objeto) */
-  const tvPlane=0.465+Math.max(0.07,p.r*0.75);
-  if(p.thrown>0&&pvx>tvPlane&&p.x<=tvPlane){
-   const tt=(pvx-tvPlane)/Math.max(pvx-p.x,1e-6);
-   const hy=lerp(pvy,p.y,tt),hz=lerp(pvz,p.z,tt);
-   if(hy>0.56&&hy<1.28&&hz>1.82&&hz<2.98){
-    const speed=Math.hypot(p.vx,p.vy,p.vz);
-    p.x=tvPlane+0.01;p.vx=Math.abs(p.vx)*0.35;p.vz*=0.5;p.thrown=0;
-    if(!G.tvBroken&&p.mass>=0.35&&speed>=5&&p.mass*speed>=2.4)breakTV();
-    else if(!G.tvBroken){sfxImpact("vidrio",speed);provoke(10,"warn",3)}
-    else sfxImpact("vidrio",speed);
+  /* golpe contra cualquiera de las dos teles */
+  for(const spotId of["sala","cuarto"]){
+   const sp=SPOTS[spotId],plane=sp.screenX+Math.max(0.07,p.r*0.75)*(spotId==="sala"?1:-1);
+   const crossed=spotId==="sala"?(pvx>plane&&p.x<=plane):(pvx<plane&&p.x>=plane);
+   if(p.thrown>0&&crossed){
+    const tt=(pvx-plane)/Math.max(Math.abs(pvx-p.x),1e-6)*(spotId==="sala"?1:-1);
+    const hy=lerp(pvy,p.y,clamp(tt,0,1)),hz=lerp(pvz,p.z,clamp(tt,0,1));
+    if(Math.abs(hy-sp.tv.y)<0.36&&Math.abs(hz-sp.tv.z)<0.58){
+     const speed=Math.hypot(p.vx,p.vy,p.vz);
+     p.x=plane+(spotId==="sala"?0.01:-0.01);p.vx=(spotId==="sala"?1:-1)*Math.abs(p.vx)*0.35;
+     p.vz*=0.5;p.thrown=0;
+     if(!tvBrokenAt(spotId)&&p.mass>=0.35&&speed>=5&&p.mass*speed>=2.4)breakTV(spotId);
+     else if(!tvBrokenAt(spotId)){sfxImpact("vidrio",speed);provoke(10,"warn",3)}
+     else sfxImpact("vidrio",speed);
+    }
    }
+  }
+  /* martillo aventado contra Xbox/generador también daña */
+  if(p.thrown>0&&p.kind==="hammer"){
+   if(Math.hypot(p.x-XBOX.x,p.y-XBOX.y,p.z-XBOX.z)<0.42){p.thrown=0;hammerHit("xbox")}
+   else if(Math.hypot(p.x-13.95,p.y-0.55,p.z-0.75)<0.65){p.thrown=0;hammerHit("generator")}
   }
   const tmp={x:p.x,y:p.y-p.sy/2,z:p.z,h:Math.max(p.sy,0.1)};
   const ox=p.x,oz=p.z;collideCircle(tmp,Math.max(0.07,p.r*0.75));
@@ -1943,12 +2430,49 @@ function nearestInteract(){
  const curW=currentWardrobe();
  if(curW)return{kind:"wardrobe",wardrobe:curW,
   label:wardrobeClosed(curW)?"Salir del armario":"Cerrar y esconderte"};
- // TV y Xbox
- let d=aim(0.45,0.95,2.4,2.3);
- if(d>0&&d<bd){bd=d;best={kind:"tv",label:G.tvBroken?"Tele rota (ya no prende)"
-  :G.tvOn?"Apagar la TV (o aviéntale algo…)":"Prender la TV"}}
- d=aim(0.44,0.58,1.72,2.1);
- if(d>0&&d<bd){bd=d;best={kind:"xbox",label:(G.xboxOn?"Apagar":"Prender")+" el Xbox Series S"}}
+ // Teles, Xbox, taller
+ let d=1e9;
+ for(const spotId of["sala","cuarto"]){
+  const sp=SPOTS[spotId];
+  d=aim(sp.tv.x,sp.tv.y,sp.tv.z,2.3);
+  if(d>0&&d<bd){bd=d;best={kind:"tv",spot:spotId,
+   label:tvBrokenAt(spotId)?"Tele rota (ya no prende)":
+    !powerOn()?"Tele sin luz":
+    (G.tvOn&&G.playSpot===spotId?"Apagar la TV (o aviéntale algo…)":"Prender la TV")}}
+  if(xboxAtSpot(spotId)&&!player.heldXbox){
+   d=aim(XBOX.x,XBOX.y,XBOX.z,2.1);
+   if(d>0&&d-1<bd){bd=d-1;best={kind:"xboxHold",spot:spotId,
+    label:XBOX.broken?"Xbox roto: mantén Usar 3 s para llevártelo":
+     "Mantén Usar 3 s para desconectar y robar el Xbox"}}
+  }
+  if(player.heldXbox&&XBOX.state==="player"&&!xboxAtSpot(spotId)){
+   d=aim(sp.xbox.x,sp.xbox.y,sp.xbox.z,2.2);
+   if(d>0&&d-1<bd){bd=d-1;best={kind:"xboxConnect",spot:spotId,
+    label:XBOX.broken?"Mantén Usar para conectarle el Xbox destruido":"Mantén Usar para conectar el Xbox aquí"}}
+  }
+ }
+ if(XBOX.state==="floor"&&!player.heldXbox){
+  d=aim(XBOX.x,XBOX.y,XBOX.z,2.2);
+  if(d>0&&d<bd){bd=d;best={kind:"xboxTake",
+   label:XBOX.broken?"Agarrar el Xbox roto":"Agarrar el Xbox"}}
+ }
+ d=aim(11.78,1.55,3.8,2.3);
+ if(d>0&&d<bd){bd=d;best={kind:"breaker",
+  label:PWR.breakerOn?"Bajar el switch de luz":"Subir el switch de luz"}}
+ d=aim(12.05,1.5,4.35,2.3);
+ if(d>0&&d<bd){bd=d;best={kind:"cablePanel",
+  label:PWR.cablesCut>=3?"Cables ya cortados (3/3)":
+   player.held&&player.held.kind==="pliers"?"Cortar cables con las pinzas":"Panel de cables (necesitas las pinzas)"}}
+ d=aim(13.95,0.6,0.75,2.5);
+ if(d>0&&d<bd){bd=d;best={kind:"generator",
+  label:PWR.gen==="ok"?(player.held&&player.held.kind==="hammer"?"Martillar el generador":
+    player.held&&player.held.kind==="pliers"?"Cortar cables del generador":"Generador encendido"):
+   "Generador roto (él lo arregla con martillo y pinzas)"}}
+ if(player.held&&player.held.kind==="hammer"){
+  d=aim(XBOX.x,XBOX.y,XBOX.z,2.3);
+  if(d>0&&XBOX.state!=="player"&&d-2.2<bd){bd=d-2.2;best={kind:"hammerXbox",
+   label:XBOX.broken?"Xbox ya destruido":"¡Martillar el Xbox!"}}
+ }
  for(const w of wardrobes){
   d=aim(w.frontX,w.yBase+1.05,w.frontZ,2.3,w.doors);
   if(d>0&&d<bd){bd=d;best={kind:"wardrobe",wardrobe:w,
@@ -1970,17 +2494,185 @@ function nearestInteract(){
   d=aim(sp.x,sp.y,sp.z,2.3);
   if(d>0&&d-1.2<bd){bd=d-1.2;best=sp} // especiales mandan sobre objetos cercanos
  }
- if(!player.held)for(const p of props){
-  if(p.held)continue;
+ if(!player.held&&!player.heldXbox)for(const p of props){
+  if(p.held||p.npcHeld)continue;
   d=aim(p.x,p.y,p.z,2.3,null,0.74);
   if(d>0){const dx=p.x-e.x,dy=p.y-e.y,dz=p.z-e.z;
    const dot=(dx*fx+dy*fy+dz*fz)/Math.max(d,0.001);
    const score=(1-dot)*3+d*0.1; // manda la puntería, no solo la cercanía
    if(score<bd){bd=score;best={kind:"prop",prop:p,label:"Agarrar "+p.name}}}
  }
+ if(player.heldXbox&&!best)best={kind:"heldXbox",label:"Llevas el Xbox · V para dejarlo donde sea"};
  if(player.held&&!best)best={kind:"held",label:"Aventar "+player.held.name+" (mantén para cargar)"};
  return best;
 }
+/* ---------- v5: desconectar/robar Xbox, martillo, pinzas, breaker ---------- */
+let holdAction=null,hammerCd=0;
+const WIRE={active:false,target:null,idx:0,pos:0.5,dir:1,speed:0.85,targets:[],done:[]};
+function playerTakeXbox(){
+ if(player.held)dropProp(false);
+ XBOX.state="player";player.heldXbox=true;updateSysHud();
+ noiseEvent(player.x,player.y,player.z,5,false);
+}
+function dropXboxPlayer(throwIt){
+ if(!player.heldXbox)return;
+ player.heldXbox=false;
+ const fx=Math.sin(player.yaw),fz=Math.cos(player.yaw);
+ XBOX.state="floor";
+ XBOX.x=player.x+fx*(throwIt?1.1:0.55);XBOX.z=player.z+fz*(throwIt?1.1:0.55);
+ XBOX.y=surfaceAt(XBOX.x,XBOX.z,player.y+1.2)+0.035;XBOX.yaw=player.yaw;
+ const tmp={x:XBOX.x,y:XBOX.y-0.03,z:XBOX.z,h:0.1};collideCircle(tmp,0.16);
+ XBOX.x=tmp.x;XBOX.z=tmp.z;
+ XBOX.y=surfaceAt(XBOX.x,XBOX.z,player.y+1.2)+0.035;
+ playNoise(0.1,900,0.12);updateSysHud();
+ if(inWardrobe()&&G.time>=(G.cd.xboxHide||0)){G.cd.xboxHide=G.time+45;provoke(6,"xbox_desaparecido",4)}
+}
+function hammerHit(target){
+ if(G.time<hammerCd)return;hammerCd=G.time+0.55;
+ sfxHammer();npc.gestureT=Math.max(npc.gestureT,0.2);
+ if(target==="xbox"){
+  XBOX.damage++;
+  noiseEvent(XBOX.x,XBOX.y,XBOX.z,9,true);
+  if(XBOX.damage>=3&&!XBOX.broken){
+   XBOX.broken=true;XBOX.smokeUntil=G.time+4;sparkAt(XBOX.x,XBOX.y+0.08,XBOX.z,true);
+   G.patience=Math.min(G.patience,12);G.lastProvoke=G.time;
+   speak("xbox_roto",5);triggerFury();
+  }else provoke(14,"xbox_roto",4);
+ }else if(target==="generator"){
+  PWR.genDamage++;
+  noiseEvent(13.95,0.7,0.75,7,true);
+  if(PWR.gen==="ok"&&PWR.genDamage>=4){
+   PWR.gen="roto";PWR.genSmokeUntil=G.time+6;sparkAt(13.95,0.75,0.75,true);
+   speak("generador_roto",4);updateSysHud();
+   if(!powerOn())onPowerLost();
+   else investigate(13.1,0,2.3,"generador_roto");
+  }else if(PWR.gen!=="ok"&&PWR.genDamage>=4){
+   PWR.genSmokeUntil=G.time+3;sparkAt(13.95,0.75,0.75,false);
+   investigate(13.1,0,2.3,"generador_roto");
+  }else provoke(5,"taller",3);
+ }
+ updateSysHud();updatePatienceHUD();
+}
+function toggleBreaker(){
+ PWR.breakerOn=!PWR.breakerOn;sfxClick();updateSysHud();
+ if(!powerOn())onPowerLost();
+ else onPowerRestored();
+}
+function openWireGame(target){
+ if(WIRE.active)return;
+ WIRE.active=true;WIRE.target=target;WIRE.idx=0;WIRE.done=[false,false,false];
+ WIRE.targets=[rnd(0.18,0.82),rnd(0.18,0.82),rnd(0.18,0.82)];
+ WIRE.pos=0;WIRE.dir=1;WIRE.speed=target==="generator"?1.0:0.85;
+ const colors=["#e74c3c","#f1c40f","#3498db"],names=["rojo","amarillo","azul"];
+ $("wireRows").innerHTML=colors.map((c,i)=>
+  '<div class="wireRow" id="wireRow'+i+'"><span>Cable '+names[i]+'</span>'+
+  '<div class="wireTrack"><div class="wireCable" style="background:'+c+'"></div>'+
+  '<div class="wireZone" style="left:'+((WIRE.targets[i]-0.045)*100)+'%;width:9%"></div>'+
+  '<div class="wireTarget" style="left:'+(WIRE.targets[i]*100)+'%"></div>'+
+  '<div class="wirePliers" id="wirePliers'+i+'">✂️</div></div>'+
+  '<span id="wireState'+i+'">•</span></div>').join("");
+ $("wireMsg").textContent=target==="generator"
+  ?"Corta los cables del generador sin hacer ruido…"
+  :"Corta los 3 cables del panel. Sin chispa, sin ruido.";
+ $("wireGame").classList.remove("hidden");
+ cancelCharge();releaseMouseLock();updateWireUI();
+}
+function closeWireGame(){
+ WIRE.active=false;$("wireGame").classList.add("hidden");
+ if(isPlaying()&&inputMode==="pc"&&lockWanted)requestMouseLock();
+}
+function updateWireUI(){
+ for(let i=0;i<3;i++){
+  const row=$("wireRow"+i),pl=$("wirePliers"+i),st=$("wireState"+i);
+  if(!row)continue;
+  row.classList.toggle("done",WIRE.done[i]);
+  row.classList.toggle("active",i===WIRE.idx&&!WIRE.done[i]);
+  if(pl)pl.style.left=(WIRE.pos*100)+"%";
+  if(st)st.textContent=WIRE.done[i]?"✓ cortado":i===WIRE.idx?"← corta":"•";
+ }
+}
+function wireCut(){
+ if(!WIRE.active)return;
+ const target=WIRE.targets[WIRE.idx];
+ const hit=Math.abs(WIRE.pos-target)<=0.045;
+ if(!hit){
+  /* fallo: chispa, humo, ruido y él viene a ver */
+  const px=WIRE.target==="generator"?13.95:12.05;
+  const pz=WIRE.target==="generator"?0.75:4.2;
+  sparkAt(px,1.2,pz,true);
+  if(WIRE.target==="generator")PWR.genSmokeUntil=G.time+4;
+  $("wireMsg").textContent="¡CHISPA! Fallaste… viene a ver qué pasó.";
+  provoke(10,"chispa_cables",5);
+  closeWireGame();
+  investigate(13.1,0,2.3,"chispa_cables");
+  return;
+ }
+ WIRE.done[WIRE.idx]=true;sfxClick();playNoise(0.08,3000,0.1,"highpass");
+ WIRE.idx++;
+ if(WIRE.idx>=3){
+  const wasPower=powerOn();
+  if(WIRE.target==="generator"){
+   if(PWR.gen==="ok"){PWR.gen="roto";PWR.genDamage=4}
+   $("wireMsg").textContent="Generador desconectado en silencio.";
+  }else{
+   PWR.cablesCut=3;
+   $("wireMsg").textContent="3 cables cortados. Sin luz hasta el generador.";
+  }
+  updateSysHud();updateWireUI();
+  setTimeout(()=>{if(WIRE.active)closeWireGame()},650);
+  if(wasPower&&!powerOn())onPowerLost();
+  return;
+ }
+ WIRE.pos=0;WIRE.dir=1;WIRE.speed+=0.18;
+ $("wireMsg").textContent="Corte limpio. Sigue el cable "+(WIRE.idx+1)+"/3";
+ updateWireUI();
+}
+function updateWireGame(dt){
+ if(!WIRE.active)return;
+ WIRE.pos+=WIRE.dir*WIRE.speed*dt;
+ if(WIRE.pos>1){WIRE.pos=1;WIRE.dir=-1}
+ if(WIRE.pos<0){WIRE.pos=0;WIRE.dir=1}
+ updateWireUI();
+}
+function updateHold(dt){
+ const el=$("holdWrap");
+ if(!holdAction){el.style.display="none";return}
+ const it=nearestInteract();
+ const ok=it&&it.kind===holdAction.kind&&(holdAction.kind!=="xboxHold"||it.spot===holdAction.spot);
+ if(!ok||!isPlaying()){holdAction=null;el.style.display="none";return}
+ holdAction.t+=dt;
+ el.style.display="block";
+ $("holdLabel").textContent=holdAction.label+" "+Math.max(0,holdAction.dur-holdAction.t).toFixed(1)+" s";
+ $("holdBar").style.width=clamp(holdAction.t/holdAction.dur*100,0,100)+"%";
+ if(holdAction.t>=holdAction.dur){
+  const h=holdAction;holdAction=null;el.style.display="none";
+  if(h.kind==="xboxHold"){
+   const wasGaming=(npc.state==="JUGANDO_XBOX"||npc.state==="MOLESTIA_ADVERTENCIA")&&G.playSpot===h.spot;
+   playerTakeXbox();sfxClick();
+   if(wasGaming){G.patience=Math.min(G.patience,15);speak("xbox_en_manos",5);triggerFury()}
+   else provoke(10,null,0);
+  }else if(h.kind==="xboxConnect"){
+   player.heldXbox=false;setXboxSpot(h.spot);sfxClick();
+   if(XBOX.broken)provoke(8,null,0);
+   if(npc.state==="ACTIVIDAD"||npc.state==="BUSCANDO")resolvePlayProblem();
+  }
+ }
+}
+function interactDown(){
+ if(WIRE.active){wireCut();return}
+ const it=nearestInteract();if(!it)return;
+ if(it.kind==="xboxHold"){
+  holdAction={kind:"xboxHold",spot:it.spot,t:0,dur:3,label:"Desconectando el Xbox… no sueltes"};
+  return;
+ }
+ if(it.kind==="xboxConnect"){
+  holdAction={kind:"xboxConnect",spot:it.spot,t:0,dur:2,label:"Conectando el Xbox…"};
+  return;
+ }
+ interact();
+}
+function interactUp(){if(holdAction)holdAction=null}
+
 let doorSlamCount=0,doorSlamT=0;
 function interact(){
  const it=nearestInteract();if(!it)return;
@@ -1990,13 +2682,27 @@ function interact(){
   for(const d of w.doors){d.target=target;d.speed=DOOR_SPEED;d.lastToggle=G.time}
   sfxDoor(false);noiseEvent(player.x,player.y,player.z,4,false);
  }else if(it.kind==="tv"){
-  if(G.tvBroken){sfxClick();speak("act_sofa",2)}
-  else{G.tvOn=!G.tvOn;sfxClick();
-   if(!G.tvOn)provoke(45,"sabotage",5);}
- }else if(it.kind==="xbox"){
-  G.xboxOn=!G.xboxOn;sfxClick();
-  if(!G.xboxOn){G.tvOn=false;provoke(60,"sabotage",5)}
-  else if(!G.tvBroken)G.tvOn=true;
+  if(tvBrokenAt(it.spot)){sfxClick();speak("act_sofa",2)}
+  else if(!powerOn()){sfxClick();controlToast("No hay luz: revisa el taller")}
+  else{
+   if(G.playSpot===it.spot&&G.tvOn){G.tvOn=false;sfxClick();provoke(45,"sabotage",5)}
+   else{G.playSpot=it.spot;G.tvOn=true;if(xboxAtSpot(it.spot))G.xboxOn=true;sfxClick()}
+  }
+ }else if(it.kind==="xboxTake"){
+  playerTakeXbox();sfxClick();
+ }else if(it.kind==="breaker"){
+  toggleBreaker();
+  if(!PWR.breakerOn)provoke(8,null,0);
+ }else if(it.kind==="cablePanel"){
+  if(PWR.cablesCut>=3)sfxClick();
+  else if(player.held&&player.held.kind==="pliers")openWireGame("panel");
+  else{controlToast("Necesitas las pinzas de electricidad del taller");sfxClick()}
+ }else if(it.kind==="generator"){
+  if(player.held&&player.held.kind==="hammer")hammerHit("generator");
+  else if(player.held&&player.held.kind==="pliers"&&PWR.gen==="ok")openWireGame("generator");
+  else sfxClick();
+ }else if(it.kind==="hammerXbox"){
+  hammerHit("xbox");
  }else if(it.kind==="door"){
   const door=it.door;
   const closing=door.target>0.5;
@@ -2029,11 +2735,14 @@ function interact(){
   const p=it.prop;p.held=true;p.rest=false;p.vx=p.vy=p.vz=0;player.held=p;
   const e=playerEye();p.x=e.x+Math.sin(player.yaw)*0.55;p.z=e.z+Math.cos(player.yaw)*0.55;p.y=e.y-0.18;
   playNoise(0.06,1200,0.05);
+  if(p.kind&&npc.seePlayer&&G.time>toolSuspicionCd){
+   toolSuspicionCd=G.time+25;speak("herramienta_en_manos",4);provoke(5,null,0)}
   if(p.name==="control remoto"&&G.time>=(G.cd.control||0)){
    G.cd.control=G.time+30;npc.gestureT=1;provoke(8,"control",4)}
  }
 }
 function dropProp(throwIt,charge){
+ if(player.heldXbox){dropXboxPlayer(throwIt);return}
  const p=player.held;if(!p)return;
  if(p.name==="control remoto"&&inWardrobe()&&G.time>=(G.cd.controlHide||0)){
   G.cd.controlHide=G.time+45;provoke(6,"control",4)}
@@ -2079,16 +2788,21 @@ function updateDoors(dt){
  }
 }
 function resetGame(){
- G.patience=100;G.tvOn=true;G.xboxOn=true;G.tvBroken=false;G.tvSparkUntil=-9;G.flash=false;G.caught=false;G.lastProvoke=-99;
+ G.patience=100;G.tvOn=true;G.xboxOn=true;G.tvBroken=false;G.tv2Broken=false;G.tvSparkUntil=-9;G.tv2SparkUntil=-9;
+ G.flash=false;G.caught=false;G.lastProvoke=-99;G.playSpot="sala";G.moveTimer=55;
+ XBOX.damage=0;XBOX.broken=false;XBOX.smokeUntil=-9;setXboxSpot("sala");
+ PWR.breakerOn=true;PWR.cablesCut=0;PWR.gen="roto";PWR.genDamage=0;PWR.genTimer=0;
+ PWR.genSmokeUntil=-9;PWR.sparkUntil=-9;PWR.genCooldown=0;holdAction=null;
+ if(WIRE.active)closeWireGame();
  G.radioOn=false;G.waterOn=false;G.sofaShakeUntil=-9;G.cd={};
  player.x=7.4;player.y=0;player.z=1.1;player.yaw=-Math.PI/2+0.35;player.pitch=0;player.vy=0;
- player.stamina=100;player.held=null;player.crouch=false;player.runToggle=false;
+ player.stamina=100;player.held=null;player.heldXbox=false;player.crouch=false;player.runToggle=false;
  npc.x=SEAT.x;npc.y=0;npc.z=SEAT.z;npc.yaw=-Math.PI/2;npc.state="JUGANDO_XBOX";npc.path=[];
  npc.sitBlend=1;npc.hitT=0;npc.doorWait=0;npc.doorTarget=null;npc.doorOpened=false;npc.radioTask=false;npc.idleLineT=3.5;
- npc.activity=null;npc.actIdx=0;npc.actPhase="go";npc.sawHide=false;npc.furyFrom=null;npc.furyTo=null;
+ npc.activity=null;npc.actIdx=0;npc.actPhase="go";npc.sawHide=false;npc.furyFrom=null;npc.furyTo=null;npc.task=null;npc.carry=null;npc.afterFury=null;
  for(const d of doors){d.angle=0;d.target=0;d.closedByPlayerAt=0}
  for(const p of props){p.x=p.home.x;p.y=p.home.y;p.z=p.home.z;p.vx=p.vy=p.vz=0;
-  p.held=false;p.thrown=0;p.rest=true;p.spinV=0;p.lastHit=-9}
+  p.held=false;p.npcHeld=false;p.thrown=0;p.rest=true;p.spinV=0;p.lastHit=-9}
  cancelCharge();for(const k in keys)keys[k]=false;joyVec={x:0,y:0};mouseDrag=null;
  player.eyeH=1.62;player.bob=0;player.stepAcc=0;player.speedNow=0;player.crouchNow=false;
  npc.speed=0;npc.walkPhase=0;npc.headYaw=0;npc.headPitch=0;npc.coverEyes=0;npc.gestureT=0;
@@ -2097,7 +2811,7 @@ function resetGame(){
  stopVoice();
  $("caughtMenu").classList.add("hidden");
  $("btnFlash").classList.remove("on");$("btnRun").classList.remove("on");$("btnCrouch").classList.remove("on");
- updatePatienceHUD();
+ updatePatienceHUD();updateSysHud();
 }
 
 /* ---------- dibujo del hombre (modelo articulado propio) ---------- */
@@ -2178,7 +2892,8 @@ function drawNPC(){
   else if(cover&&side>0){shoulderPitch=-2.5;elbowBend=-0.5}
   else if(npc.state==="PERSIGUIENDO"&&dist2(npc.x,npc.z,player.x,player.z)<2.2){shoulderPitch=-1.35;elbowBend=-0.25}
   else{shoulderPitch=swing;elbowBend=-0.35-Math.abs(swing)*0.4}
-  if(npc.gestureT>0&&side>0&&sit<=0.5){shoulderPitch=-1.5+gesture;elbowBend=-0.3}
+  if(npc.carry==="xbox"&&sit<=0.5){shoulderPitch=-0.95;elbowBend=-0.55}
+  if(npc.gestureT>0&&side>0&&sit<=0.5&&npc.carry!=="xbox"){shoulderPitch=-1.5+gesture;elbowBend=-0.3}
   if(npc.hitT>0&&side>0){shoulderPitch=-1.9;elbowBend=-0.9}
   let m=mMul(base,mTrans(side*0.29,0.56,0.02));m=mMul(m,mRotX(shoulderPitch));m=mMul(m,mRotZ(side*0.13));
   drawMesh(unitBox,mMul(m,mMul(mTrans(0,-0.16,0),mScale(0.13,0.34,0.14))),shirt,MAT.fabric); // brazo
@@ -2196,8 +2911,14 @@ function drawNPC(){
   part(unitBox,0,0.28,0.42,0.16,0.055,0.11,0xf2f2f0,MAT.flat,-0.5);
   part(unitCyl,-0.04,0.315,0.45,0.028,0.03,0.028,0x22242a,MAT.flat);
   part(unitCyl,0.045,0.31,0.43,0.028,0.03,0.028,0x22242a,MAT.flat);
+ }else if(G.playSpot==="cuarto"){
+  drawBox(3.95,3.48,3.0,0.16,0.055,0.11,0xf2f2f0,MAT.flat,0,0.6);
  }else{
   drawBox(3.72,0.6,2.78,0.16,0.055,0.11,0xf2f2f0,MAT.flat,0,0.6);
+ }
+ if(npc.carry==="xbox"){
+  part(unitBox,0,0.32,0.42,0.3,0.09,0.28,0xf2f2f0,MAT.flat,-0.25);
+  part(unitCyl,0,0.385,0.42,0.11,0.02,0.11,0x0c0c0e,MAT.flat);
  }
 }
 function drawDoors(){
@@ -2222,17 +2943,38 @@ function drawProps(){
   else if(p.shape==="sph")drawSph(p.x,p.y,p.z,p.sx/2,p.color,p.mat);
   else drawBox(p.x,p.y,p.z,p.sx,p.sy,p.sz,p.color,p.mat,0,p.spin,p.held?0.3:0);
   if(p.name==="sartén")drawBox(p.x+0.2,p.y,p.z,0.16,0.025,0.045,0x1c1e22,MAT.metal,0,p.spin);
+  if(p.kind==="hammer")drawBox(p.x,p.y+0.02,p.z+0.16,0.16,0.09,0.09,0x4a5058,MAT.metal,0,p.spin);
+  if(p.kind==="pliers"){drawBox(p.x-0.035,p.y,p.z+0.1,0.035,0.04,0.12,0x9aa0a8,MAT.metal,0,p.spin+0.25);
+   drawBox(p.x+0.035,p.y,p.z+0.1,0.035,0.04,0.12,0x9aa0a8,MAT.metal,0,p.spin-0.25)}
   if(p.name==="tenis")drawBox(p.x,p.y-0.04,p.z,p.sx,0.03,p.sz,0xf0f0f0,MAT.flat,0,p.spin);
  }
 }
 function drawTransparent(){
  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
- if(G.time<G.tvSparkUntil){ // chispas al romperse la tele
+ if(G.time<PWR.sparkUntil&&PWR.sparkPos){
+  gl.blendFunc(gl.SRC_ALPHA,gl.ONE);
+  const seed=Math.floor(G.time*24);
+  for(let i=0;i<16;i++){
+   const a=(seed*37+i*61)%100/100,b=(seed*53+i*29)%100/100,c=(seed*17+i*43)%100/100;
+   drawBox(PWR.sparkPos.x+(a-0.5)*0.55,PWR.sparkPos.y+(b-0.5)*0.55,PWR.sparkPos.z+(c-0.5)*0.55,
+    0.014,0.014,0.014,0xffd27a,MAT.flat,1.8,0,0,0,0.95);
+  }
+  gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+ }
+ for(const sm of[{x:XBOX.x,y:XBOX.y+0.12,z:XBOX.z,until:XBOX.smokeUntil},
+                 {x:13.95,y:0.85,z:0.75,until:PWR.genSmokeUntil}]){
+  if(G.time<sm.until)for(let i=0;i<7;i++){
+   const ph=(G.time*0.55+i/7)%1;
+   drawSph(sm.x+Math.sin(G.time+i*2)*0.07,sm.y+ph*0.85,sm.z+Math.cos(G.time*0.8+i)*0.05,
+    0.07+ph*0.13,0x3a3f47,MAT.flat,0,1,0.34*(1-ph));
+  }
+ }
+ if(G.time<G.tvSparkUntil||G.time<G.tv2SparkUntil){ // chispas al romperse la tele
   gl.blendFunc(gl.SRC_ALPHA,gl.ONE);
   const seed=Math.floor(G.time*24);
   for(let i=0;i<12;i++){
    const a=(seed*37+i*61)%100/100,b=(seed*53+i*29)%100/100;
-   drawBox(0.52+a*0.25,0.65+b*0.55,1.95+((seed*17+i*43)%100/100)*0.9,
+   drawBox((G.time<G.tv2SparkUntil?4.75-a*0.25:0.52+a*0.25),(G.time<G.tv2SparkUntil?3.55:0.65)+b*0.55,(G.time<G.tv2SparkUntil?2.2:1.95)+((seed*17+i*43)%100/100)*0.9,
     0.012,0.012,0.012,0xffd27a,MAT.flat,1.6,0,0,0,0.9);
   }
   gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
@@ -2278,21 +3020,66 @@ function render(){
  if(Math.sin(t*11)>0.93)tvColor=[1.2,0.9,0.6]; // destello disparo
  gl.uniform3f(U.uCam,camPos[0],camPos[1],camPos[2]);
  gl.uniform1f(U.uTime,t);
- gl.uniform1f(U.uScreen,G.tvOn&&G.xboxOn&&!G.tvBroken?1:0);
- gl.uniform1f(U.uBroken,G.tvBroken?1:0);
- gl.uniform1f(U.uLedOn,G.xboxOn?1:0);
+ const activeSpot=playSpotReady()||G.playSpot;
+ const screenOn=G.tvOn&&G.xboxOn&&powerOn()&&xboxAtSpot(activeSpot)&&!XBOX.broken&&!tvBrokenAt(activeSpot);
+ gl.uniform3f(U.uTVPos,SPOTS[activeSpot].tv.x,SPOTS[activeSpot].tv.y,SPOTS[activeSpot].tv.z);
+ gl.uniform3f(U.uLedPos,XBOX.x,XBOX.y,XBOX.z);
+ gl.uniform1f(U.uLedOn,G.xboxOn&&powerOn()&&!XBOX.broken&&(XBOX.state==="sala"||XBOX.state==="cuarto")?1:0);
  gl.uniform3f(U.uTVCol,tvColor[0],tvColor[1],tvColor[2]);
- gl.uniform1f(U.uTVOn,G.tvOn&&G.xboxOn&&!G.tvBroken?1:0);
+ gl.uniform1f(U.uTVOn,screenOn?1:0);
  gl.uniform1f(U.uFlash,G.flash?1:0);
  gl.uniform3f(U.uFlashDir,Math.sin(player.yaw)*Math.cos(player.pitch),Math.sin(player.pitch),Math.cos(player.yaw)*Math.cos(player.pitch));
  drawMesh(staticMesh,mIdent(),0xffffff,0,0,1);
- // pantalla TV
- drawBox(0.455,0.92,2.4,0.02,0.6,1.04,0xffffff,MAT.screen,0);
- // LED Xbox apagado/encendido
- if(!G.xboxOn)drawBox(0.52,0.5525,1.60,0.014,0.032,0.052,0x333333,MAT.flat,0);
+ // pantallas de las dos teles (uniformes por pantalla)
+ for(const spotId of["sala","cuarto"]){
+  const sp=SPOTS[spotId];
+  gl.uniform1f(U.uBroken,tvBrokenAt(spotId)?1:0);
+  gl.uniform1f(U.uScreen,G.tvOn&&G.xboxOn&&powerOn()&&xboxAtSpot(spotId)&&!XBOX.broken&&!tvBrokenAt(spotId)?1:0);
+  drawBox(sp.screenX,sp.tv.y,sp.tv.z,0.02,0.6,1.04,0xffffff,MAT.screen,0);
+ }
+ gl.uniform1f(U.uBroken,0);gl.uniform1f(U.uScreen,0);
+ /* Xbox dinámico */
+ if(XBOX.state!=="npc"){
+  let xx=XBOX.x,xy=XBOX.y,xz=XBOX.z,xyaw=XBOX.yaw;
+  if(XBOX.state==="player"){
+   const e=playerEye(),fx=Math.sin(player.yaw),fz=Math.cos(player.yaw);
+   const rx=Math.cos(player.yaw),rz=-Math.sin(player.yaw);
+   xx=e.x+fx*0.55+rx*0.12;xz=e.z+fz*0.55+rz*0.12;xy=e.y-0.28;xyaw=player.yaw;
+   XBOX.x=xx;XBOX.y=xy;XBOX.z=xz;
+  }
+  drawBox(xx,xy,xz,0.30,0.065,0.28,XBOX.broken?0x8a8a86:0xf2f2f0,MAT.flat,0,xyaw,XBOX.state==="floor"?0.12:0);
+  drawCyl(xx,xy+0.037,xz,0.055,0.008,0x0c0c0e,MAT.flat,0,xyaw);
+  const ledOn=G.xboxOn&&powerOn()&&!XBOX.broken&&(XBOX.state==="sala"||XBOX.state==="cuarto");
+  drawBox(xx+Math.sin(xyaw)*0.16,xy,xz+Math.cos(xyaw)*0.16,0.05,0.03,0.012,
+   ledOn?0xffffff:0x333333,MAT.flat,ledOn?1.6:0,xyaw);
+  if(XBOX.damage>0)for(let i=0;i<XBOX.damage;i++)
+   drawBox(xx-0.08+i*0.08,xy+0.04,xz+0.05-i*0.04,0.09,0.012,0.02,0x2c2c2c,MAT.flat,0,xyaw+0.5);
+ }
+ /* breaker: palanca arriba/abajo + foco */
+ drawBox(11.83,PWR.breakerOn?1.68:1.42,3.8,0.05,0.16,0.07,PWR.breakerOn?0x2ecc71:0xe74c3c,MAT.flat,0.5);
+ drawSph(11.83,1.86,3.68,0.025,powerOn()?0x2ecc71:0x551111,MAT.flat,powerOn()?1.2:0);
+ /* panel cables: 3 cables, cortados se ven separados */
+ const cableCols=[0xe74c3c,0xf1c40f,0x3498db];
+ for(let i=0;i<3;i++){
+  const cz=4.22+i*0.13,cut=i<PWR.cablesCut;
+  drawCyl(12.05,1.68,cz,0.022,0.34,cableCols[i],MAT.flat,0,0,0,0);
+  if(cut){drawCyl(12.05,1.28,cz+0.05,0.022,0.3,cableCols[i],MAT.flat,0,0,0.35);
+   drawBox(12.05,1.48,cz,0.05,0.03,0.05,0xd8b46a,MAT.metal)}
+  else drawCyl(12.05,1.3,cz,0.022,0.42,cableCols[i],MAT.flat,0,0,0,0);
+ }
+ /* generador */
+ drawBox(13.95,0.42,0.75,0.92,0.6,0.68,PWR.gen==="ok"?0xb03a2a:0x7a4a3a,MAT.metal);
+ drawBox(13.95,0.76,0.75,0.8,0.08,0.56,0x2c2f34,MAT.metal);
+ drawCyl(13.62,0.45,0.75,0.16,0.06,0x22262c,MAT.metal,0,0,Math.PI/2);
+ drawBox(14.28,0.58,0.75,0.08,0.22,0.4,0x3a3f47,MAT.metal);
+ drawSph(13.55,0.72,0.5,0.03,PWR.gen==="ok"?0x2ecc71:0x551111,MAT.flat,PWR.gen==="ok"?1.4:0);
+ if(PWR.genDamage>0)for(let i=0;i<Math.min(4,PWR.genDamage);i++)
+  drawBox(13.7+i*0.16,0.74,0.55+i*0.1,0.1,0.02,0.03,0x1c1c1c,MAT.flat,0,0.4);
+ if(PWR.gen==="ok"&&Math.sin(G.time*13)>0.6)
+  drawBox(13.95,0.42+Math.sin(G.time*31)*0.004,0.75,0.94,0.62,0.7,0xb03a2a,MAT.metal,0.06);
  drawDoors();drawProps();drawNPC();
  if(G.started&&!G.caught)drawViewmodel();
- if(G.radioOn){drawBox(11.05,1.02,3.35,0.34,0.2,0.24,0x8a3a2a,MAT.wood,0.35);
+ if(G.radioOn&&powerOn()){drawBox(11.05,1.02,3.35,0.34,0.2,0.24,0x8a3a2a,MAT.wood,0.35);
   drawSph(11.05,1.32,3.35,0.09+0.03*Math.sin(G.time*9),0xffd166,MAT.flat,0.9)}
  if(G.waterOn)drawCyl(1.8,0.72,7.45,0.035,0.42,0x9fd4ff,MAT.glass,0.35);
  if(G.time<G.sofaShakeUntil)drawBox(3.55+Math.sin(G.time*22)*0.035,0.56,3.33,0.85,0.18,0.24,0x4d5c80,MAT.fabric);
@@ -2329,7 +3116,7 @@ let suppressLockLost=false,helpOpen=false,muted=false,volumeBeforeMute=volume;
 let gamepadVec={x:0,y:0},gamepadRun=false,gamepadCrouch=false,gamepadConnected=false;
 let chargeSource=null,mouseDrag=null,toastTimer=0;
 const gamepadPrev=[];
-function isPlaying(){return G.started&&!G.paused&&!G.caught&&!helpOpen&&!lockLost}
+function isPlaying(){return G.started&&!G.paused&&!G.caught&&!helpOpen&&!lockLost&&!WIRE.active}
 function controlToast(text){
  const el=$("controlToast");el.textContent=text;el.style.display="block";
  clearTimeout(toastTimer);toastTimer=setTimeout(()=>{el.style.display="none"},1300);
@@ -2396,7 +3183,7 @@ function toggleFlash(){G.flash=!G.flash;sfxClick();$("btnFlash").classList.toggl
 function setPaused(p){
  if(!G.started||G.caught)return;
  G.paused=p;$("pauseMenu").classList.toggle("hidden",!p);
- if(p){stopVoice();cancelCharge();releaseMouseLock()}
+ if(p){stopVoice();cancelCharge();holdAction=null;if(WIRE.active)closeWireGame();releaseMouseLock()}
  else{
   lockLost=false;updateLockPrompt();
   if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
@@ -2495,6 +3282,10 @@ addEventListener("keydown",e=>{
  if(gameKeys.includes(e.code)&&!(inSetting&&["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space","Enter"].includes(e.code)))
   e.preventDefault();
  if(e.repeat)return;
+ if(WIRE.active){
+  if(e.code==="KeyE"||e.code==="Space"||e.code==="Enter"){wireCut();return}
+  if(e.code==="Escape"){closeWireGame();return}
+ }
  if(e.code==="Enter"){confirmPrimary();return}
  if(e.code==="KeyH"){toggleHelp();return}
  if(e.code==="KeyM"){toggleMute();return}
@@ -2525,7 +3316,7 @@ addEventListener("keydown",e=>{
  }
  if(!isPlaying())return;
  if(e.code==="KeyF")toggleFlash();
- if(e.code==="KeyE")interact();
+ if(e.code==="KeyE")interactDown();
  if(e.code==="KeyQ")startCharge("keyQ");
  if(e.code==="KeyG")startCharge("keyG");
  if(e.code==="KeyV")dropProp(false);
@@ -2533,6 +3324,7 @@ addEventListener("keydown",e=>{
 });
 addEventListener("keyup",e=>{
  keys[e.code]=false;
+ if(e.code==="KeyE")interactUp();
  if(e.code==="KeyQ")releaseCharge("keyQ");
  if(e.code==="KeyG")releaseCharge("keyG");
 });
@@ -2582,16 +3374,19 @@ canvas.addEventListener("mousedown",e=>{
  e.preventDefault();
  if(canvas.focus)canvas.focus();
  if(e.button===0){
-  if(pointerLocked)interact();
+  if(pointerLocked)interactDown();
   else mouseDrag={x:e.clientX,y:e.clientY,startX:e.clientX,startY:e.clientY,moved:false};
  }
  if(e.button===1)toggleFlash();
  if(e.button===2)startCharge("mouseRight");
 });
 addEventListener("mouseup",e=>{
- if(e.button===0&&mouseDrag){
-  const wasDrag=mouseDrag.moved;mouseDrag=null;
-  if(!wasDrag&&isPlaying()&&!pointerLocked)interact();
+ if(e.button===0){
+  interactUp();
+  if(mouseDrag){
+   const wasDrag=mouseDrag.moved;mouseDrag=null;
+   if(!wasDrag&&isPlaying()&&!pointerLocked)interactDown(),setTimeout(interactUp,60);
+  }
  }
  if(e.button===2)releaseCharge("mouseRight");
 });
@@ -2632,7 +3427,8 @@ function pollGamepad(dt){
   player.yaw+=ax(2)*2.45*G.sens*dt;
   player.pitch=clamp(player.pitch-ax(3)*2.0*G.sens*dt,-1.35,1.35);
   if(pressed(0))jump();
-  if(pressed(2))interact();
+  if(pressed(2))interactDown();
+  if(!btn(2)&&gamepadPrev[2])interactUp();
   if(pressed(3))toggleFlash();
   if(btn(5)||btn(7))startCharge("gamepad");
   else if(chargeSource==="gamepad")releaseCharge("gamepad");
@@ -2687,7 +3483,7 @@ function bindBtn(id,down,up){
  el.addEventListener("mousedown",e=>{e.preventDefault();down&&down()});
  el.addEventListener("mouseup",e=>{e.preventDefault();up&&up()});
 }
-bindBtn("btnInteract",()=>{if(isPlaying())interact()});
+bindBtn("btnInteract",()=>{if(isPlaying())interactDown()},()=>interactUp());
 bindBtn("btnThrow",()=>startCharge("touch"),
  ()=>releaseCharge("touch"));
 bindBtn("btnFlash",()=>{if(G.started&&!G.paused&&!G.caught)toggleFlash()});
@@ -2738,6 +3534,8 @@ $("btnRestart").addEventListener("click",()=>{resetGame();setPaused(false)});
 $("btnHelpPause").addEventListener("click",()=>toggleHelp(true));
 $("btnMutePause").addEventListener("click",()=>toggleMute());
 $("btnCloseHelp").addEventListener("click",()=>toggleHelp(false));
+$("btnWireCut").addEventListener("click",()=>wireCut());
+$("btnWireCancel").addEventListener("click",()=>closeWireGame());
 $("btnContinue").addEventListener("click",continueAfterCaught);
 $("btnRetry").addEventListener("click",retryGame);
 $("setQuality").addEventListener("change",e=>setQuality(e.target.value,true));
@@ -2759,13 +3557,14 @@ function updateAmbience(dt){
   if(AC)for(let i=0;i<3;i++)setTimeout(()=>playTone(4200,0.05,0.012,"sine"),i*110);}
  tvSfxT-=dt;
  if(tvSfxT<=0){tvSfxT=rnd(0.4,1.1);
-  if(AC&&G.tvOn&&G.xboxOn&&!G.tvBroken){
-   const d=dist2(player.x,player.z,0.6,2.4)+Math.abs(player.y)*1.5;
+  if(AC&&G.tvOn&&G.xboxOn&&powerOn()&&xboxAtSpot(G.playSpot)&&!tvBrokenAt(G.playSpot)){
+   const _tv=SPOTS[G.playSpot].tv;const d=dist2(player.x,player.z,_tv.x,_tv.z)+Math.abs(player.y-_tv.y)*1.5;
    const g=clamp(0.10/(1+d*0.35),0.004,0.1);
    if(Math.random()<0.5)playNoise(0.07,2600,g,"bandpass");else playTone(rnd(300,700),0.08,g*0.7,"square");
   }
   // zumbido refrigerador
-  if(AC&&dist2(player.x,player.z,3.57,7.42)<3.5)playTone(110,0.5,0.012,"sine");
+  if(AC&&powerOn()&&dist2(player.x,player.z,3.57,7.42)<3.5)playTone(110,0.5,0.012,"sine");
+   if(AC&&PWR.gen==="ok"&&dist2(player.x,player.z,13.95,0.75)<6)playTone(72,0.5,0.03,"sawtooth",68);
  }
 }
 /* ---------- bucle principal ---------- */
@@ -2777,9 +3576,13 @@ function frame(now){
  adaptResolution(dtRaw);
  pollGamepad(Math.min(dtRaw,0.05));
  fpsCount++;fpsT+=dt;if(fpsT>=1){fps=fpsCount;fpsCount=0;fpsT=0}
+ if(WIRE.active&&G.started&&!G.paused&&!G.caught){
+  G.time+=dt;updateWireGame(dt);updateNPC(dt);updatePatience(dt);
+  updateProps(dt);updateDoors(dt);updateAmbience(dt);
+ }
  if(isPlaying()){
   G.time+=dt;
-  updatePlayer(dt);
+  updatePlayer(dt);updateHold(dt);
   updateNPC(dt);
   updatePatience(dt);
   updateProvocations(dt);
@@ -2818,7 +3621,7 @@ function frame(now){
  render();
 }
 requestAnimationFrame(frame);
-updatePatienceHUD();
+updatePatienceHUD();updateSysHud();
 /* hooks de depuración para verificación (sin UI visible) */
 window.__game={
  G,player,npc,props,doors,NAV,NAV_EDGES,colliders,pointBlocked,findPath,
@@ -2841,7 +3644,19 @@ window.__game={
   charging,chargeSource}},
  setInputMode,requestMouseLock,playWithoutCapture,toggleHelp,setSensitivity,setQuality,toggleMute,pollGamepad,
  stairs:{left:{x:-0.82,zBottom:1.0,zTop:5.48},right:{x:8.18,zBottom:2.6,zTop:7.08}},
- house:{xMin:-1.6,xMax:11.7,zMin:0,zMax:9.4},
+ XBOX,PWR,SPOTS,hammerProp,pliersProp,powerOn,canPlayAt,playSpotReady,
+ moveXbox(dest){startTask("moveXbox",{dest:dest||(G.playSpot==="sala"?"cuarto":"sala"),phase:"goFront"})},
+ stealXbox(){if(XBOX.state==="sala"||XBOX.state==="cuarto")playerTakeXbox()},
+ dropXbox(){dropXboxPlayer(false)},
+ breakXbox(){XBOX.damage=3;XBOX.broken=true;updateSysHud()},
+ setBreaker(on){if(PWR.breakerOn!==!!on)toggleBreaker()},
+ cutCables(){PWR.cablesCut=3;updateSysHud();if(!powerOn())onPowerLost()},
+ openWire:openWireGame,wireCut,closeWire:closeWireGame,wireState(){return{active:WIRE.active,pos:WIRE.pos,idx:WIRE.idx,targets:WIRE.targets.slice(),done:WIRE.done.slice()}},
+ repairGenerator(){PWR.gen="ok";PWR.genDamage=0;PWR.genTimer=0;updateSysHud()},
+ breakGenerator(){PWR.gen="roto";PWR.genDamage=4;PWR.genSmokeUntil=G.time+5;updateSysHud()},
+ giveTool(kind){const p=toolProp(kind);p.held=true;p.npcHeld=false;p.rest=false;player.held=p;p.x=player.x;p.y=player.y+1.3;p.z=player.z;return p.name},
+ resolvePlayProblem,interactDown,interactUp,
+ house:{xMin:-1.6,xMax:14.6,zMin:0,zMax:9.4},
  hidden(){return playerHidden()},
  inWardrobe(){return inWardrobe()},wardrobeId(){const w=currentWardrobe();return w?w.id:null},
  sabotage(what){if(what==="xbox"){G.xboxOn=false;G.tvOn=false;provoke(60,"sabotage",5)}
@@ -2854,6 +3669,13 @@ window.__game={
   hidden:playerHidden(),sawHide:npc.sawHide,fullscreen:isFullscreen(),
   inputMode,pointerLocked,lockLost,lockFallback,sensitivity:G.sens,muted,quality:G.quality,helpOpen,gamepad:gamepadConnected,
   radioOn:G.radioOn,waterOn:G.waterOn,doorWait:npc.doorWait,doorGesture:npc.gestureT>0&&npc.doorWait>0,
+  playSpot:G.playSpot,tv2Broken:G.tv2Broken,
+  xbox:{state:XBOX.state,spot:XBOX.spot,broken:XBOX.broken,damage:XBOX.damage,
+   pos:[+XBOX.x.toFixed(2),+XBOX.y.toFixed(2),+XBOX.z.toFixed(2)]},
+  power:{on:powerOn(),breakerOn:PWR.breakerOn,cablesCut:PWR.cablesCut,
+   gen:PWR.gen,genDamage:PWR.genDamage,genTimer:Math.ceil(PWR.genTimer)},
+  task:npc.task?{kind:npc.task.kind,phase:npc.task.phase}:null,carry:npc.carry,
+  heldXbox:player.heldXbox,held:player.held?player.held.name:null,wire:WIRE.active,
   floor:player.y>1.45?"arriba":"abajo"}}
 };
 </script>
