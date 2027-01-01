@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>La Casa del Xbox · v12.5</title>
+<title>La Casa del Xbox · v12.6</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 html,body{margin:0;height:100%;overflow:hidden;background:#05070d;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff}
@@ -104,8 +104,8 @@ details.ctrls summary{cursor:pointer;font-weight:900;color:#fff}
 
 /* ===== v12.1 HUD profesional: paneles en columna, iconos SVG uniformes ===== */
 #hudLeft{position:fixed;z-index:5;top:calc(env(safe-area-inset-top) + 10px);left:12px;display:flex;flex-direction:column;gap:8px;width:min(252px,44vw);pointer-events:none}
-#patienceBox{position:static;width:100%;background:linear-gradient(160deg,rgba(10,16,30,.82),rgba(6,10,20,.72));backdrop-filter:blur(6px);border:1px solid rgba(140,180,255,.35);border-radius:16px;padding:10px 12px 11px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
-#sysHud{position:static;width:100%;max-width:none;background:linear-gradient(160deg,rgba(10,16,30,.78),rgba(6,10,20,.68));backdrop-filter:blur(6px);border:1px solid rgba(255,209,102,.35);border-radius:14px;padding:8px 11px;font-size:11px;font-weight:700;line-height:1.55;color:#ffe9a8;box-shadow:0 8px 24px rgba(0,0,0,.4);white-space:pre-line}
+#patienceBox{position:static;width:100%;background:linear-gradient(160deg,rgba(10,16,30,.82),rgba(6,10,20,.72));border:1px solid rgba(140,180,255,.35);border-radius:16px;padding:10px 12px 11px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+#sysHud{position:static;width:100%;max-width:none;background:linear-gradient(160deg,rgba(10,16,30,.78),rgba(6,10,20,.68));border:1px solid rgba(255,209,102,.35);border-radius:14px;padding:8px 11px;font-size:11px;font-weight:700;line-height:1.55;color:#ffe9a8;box-shadow:0 8px 24px rgba(0,0,0,.4);white-space:pre-line}
 #patienceBox .lab{font-size:11px;letter-spacing:.14em;color:#dbeafe}
 #pbarWrap{height:10px;border-radius:6px}
 #pmark{height:16px}#pmark span{top:16px}
@@ -113,7 +113,7 @@ details.ctrls summary{cursor:pointer;font-weight:900;color:#fff}
 #hearts{display:flex;gap:3px;margin-top:7px}
 #hearts svg{width:19px;height:19px;filter:drop-shadow(0 1px 2px #000)}
 #hearts .off{opacity:.22;filter:grayscale(1)}
-.tbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:18px;border:1px solid rgba(160,195,255,.45);background:linear-gradient(160deg,rgba(18,28,52,.82),rgba(8,14,28,.78));backdrop-filter:blur(5px);box-shadow:0 6px 18px rgba(0,0,0,.4);font-size:11px;font-weight:800;letter-spacing:.02em}
+.tbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:18px;border:1px solid rgba(160,195,255,.45);background:linear-gradient(160deg,rgba(18,28,52,.82),rgba(8,14,28,.78));box-shadow:0 6px 18px rgba(0,0,0,.4);font-size:11px;font-weight:800;letter-spacing:.02em}
 .tbtn svg{width:23px;height:23px;flex:none}
 .tbtn.on{background:linear-gradient(160deg,rgba(24,140,84,.92),rgba(12,90,54,.9));border-color:#7be2ae}
 #btnDrop{flex-direction:row;gap:8px;font-size:15px;background:linear-gradient(160deg,rgba(22,150,60,.92),rgba(10,100,38,.9));border-color:#ffd166}
@@ -121,11 +121,11 @@ details.ctrls summary{cursor:pointer;font-weight:900;color:#fff}
 #btnDrop.dim{background:linear-gradient(160deg,rgba(18,28,52,.82),rgba(8,14,28,.78));border-color:rgba(160,195,255,.45)}
 #joy{background:radial-gradient(circle at 50% 50%,rgba(30,48,86,.35) 0 58%,rgba(10,16,30,.55) 60%);border:2px solid rgba(160,195,255,.45);box-shadow:0 8px 24px rgba(0,0,0,.45),inset 0 0 0 14px rgba(255,255,255,.04)}
 #joyKnob{background:radial-gradient(circle at 38% 32%,rgba(255,255,255,.85),rgba(150,180,230,.55));box-shadow:0 4px 12px rgba(0,0,0,.5)}
-.topbtn{display:flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid rgba(160,195,255,.5);background:linear-gradient(160deg,rgba(18,28,52,.85),rgba(8,14,28,.8));backdrop-filter:blur(5px);box-shadow:0 6px 18px rgba(0,0,0,.4);color:#fff}
+.topbtn{display:flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid rgba(160,195,255,.5);background:linear-gradient(160deg,rgba(18,28,52,.85),rgba(8,14,28,.8));box-shadow:0 6px 18px rgba(0,0,0,.4);color:#fff}
 .topbtn svg{width:22px;height:22px}
-#keyHints{left:12px;bottom:calc(env(safe-area-inset-bottom) + 162px);background:rgba(8,12,22,.72);backdrop-filter:blur(5px);border:1px solid rgba(140,180,255,.3);border-radius:12px}
+#keyHints{left:12px;bottom:calc(env(safe-area-inset-bottom) + 162px);background:rgba(8,12,22,.72);border:1px solid rgba(140,180,255,.3);border-radius:12px}
 @media (max-width:900px){#keyHints{display:none!important}}
-#subtitle{border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(5px);border-radius:14px}
+#subtitle{border:1px solid rgba(255,255,255,.22);border-radius:14px}
 #prompt{border-radius:14px;backdrop-filter:blur(5px)}
 @media (orientation:landscape) and (max-height:520px){
  #hudLeft{width:min(218px,38vw);gap:6px}
@@ -153,7 +153,7 @@ details.ctrls summary{cursor:pointer;font-weight:900;color:#fff}
 <div class="hud" id="subtitle"></div>
 <div class="hud" id="sysHud">⚡ Luz: sí · 🎮 Xbox: sala</div></div>
 <div class="hud" id="holdWrap"><span id="holdLabel">Desconectando…</span><div id="holdBarWrap"><div id="holdBar"></div></div></div>
-<div class="hud" id="version">La Casa del Xbox · v12.5</div>
+<div class="hud" id="version">La Casa del Xbox · v12.6</div>
 <div class="hud" id="keyHints"></div>
 <div class="hud" id="controlToast"></div>
 <div id="lockPrompt" class="hidden"><div class="lockCard">
@@ -202,7 +202,7 @@ details.ctrls summary{cursor:pointer;font-weight:900;color:#fff}
   <div class="scroll">
   <div style="font-size:44px">🎮</div>
   <h1>La Casa del Xbox</h1>
-  <p>Es de noche y él está clavado en su Xbox Series S con la mecha <b>cortísima</b>. Moléstalo: aviéntale cosas, tápale la tele, róbale el Xbox (mantén <b>Usar 3 s</b>), escóndelo o rómpelo con el martillo del <b>taller</b>, bájale el switch o córtale los cables con las pinzas. Si su <b>paciencia baja de 50%</b> te persigue por toda la casa: escóndete en un armario y distráelo con ruidos. Tienes <b>5 corazones ❤️</b>. <b>v12.5:</b> más fps en celular, sobre todo en Dúo: resolución interna adaptativa más decidida y menos costo por píxel, mismas texturas y modelos. <b>v12.4:</b> ya no va en cámara lenta en Dúo: el tiempo del juego es el tiempo real aunque bajen los fps. <b>v12.3:</b> optimización profunda, sobre todo en modo Dúo (el amigo ya no traba: rutas, colisiones y dibujo mucho más baratos; mismas texturas, modelos y mecánicas). <b>v12.2:</b> optimización de rendimiento. <b>v12.1:</b> HUD profesional nuevo con iconos claros y sin encimar (corazones, paciencia de ambos y estado en paneles limpios), y sin saltos al moverse entre pisos ni al forzar puertas. <b>v12:</b> ahora <b>repara sus cosas de verdad</b>: si algo suyo se rompe (generador, Xbox, teles, tinaco, tuberías, boiler o <b>ventanas</b>) lo descubre, busca herramienta en el taller, lo repara y prueba que quedó, en orden de prioridad y sin quedarse parado. Puedes <b>romper las ventanas</b> aventando algo duro o con el martillo: entra más ruido de los vecinos y frío, quedan vidrios en el piso y él las tapa con tablas del taller. Ya <b>no se teletransporta de abajo para arriba</b>: sube y baja caminando escalón por escalón. El teléfono ya no trae reloj: el <b>despertador se agarra, se deja y se esconde donde sea</b> con alarma 15/30/60 s desde el objeto. <b>Mantén Usar</b> frente a una puerta cerrada para ponerle <b>seguro 🔒</b>: él la fuerza a golpes (6–10) y luego la repara. Y trae <b>muchísimos más diálogos</b> para casi nunca repetir. <b>Modo Dúo:</b> vive su amigo con cuarto nuevo y <b>Xbox Series X negra</b>, otra voz, paciencia propia y las mismas mañas: si rompes algo sin que te vean puede culpar a su amigo y se pelean (groserías, maldades, aventarse cosas y hasta romperse la consola). Regla espejo: lo que se le agregue a uno se le agrega al otro, con sus pleitos. Conserva v11/v10: reparaciones, ventanas, seguro, despertador, puertas solo cerradas, robo sigiloso, sótano recto, calle y vecinos. Si llegas a <b>0 corazones</b> despiertas encerrado en la jaula con 5 y la llave brillante adentro. De vez en cuando pasa un <b>perro por la calle</b>: si lo invitas (botón 🐶 / prompt con Usar) se mete a la casa, a veces hace popó/pipí (alguien limpia, cuidado resbalar) y ladra cada que ellos gritan a tope de enojo.</p>
+  <p>Es de noche y él está clavado en su Xbox Series S con la mecha <b>cortísima</b>. Moléstalo: aviéntale cosas, tápale la tele, róbale el Xbox (mantén <b>Usar 3 s</b>), escóndelo o rómpelo con el martillo del <b>taller</b>, bájale el switch o córtale los cables con las pinzas. Si su <b>paciencia baja de 50%</b> te persigue por toda la casa: escóndete en un armario y distráelo con ruidos. Tienes <b>5 corazones ❤️</b>. <b>v12.6:</b> se ve HD como en gráficos altos (resolución interna alta y antialias) y fluido: motor optimizado por dentro (ya no dibuja las caras que no se ven, los objetos dinámicos van en un solo dibujo, el HUD ya no difumina la pantalla y la IA deja de recalcular rutas de vista), sin bajar texturas ni modelos. <b>v12.5:</b> más fps en celular. <b>v12.4:</b> ya no va en cámara lenta en Dúo: el tiempo del juego es el tiempo real aunque bajen los fps. <b>v12.3:</b> optimización profunda, sobre todo en modo Dúo (el amigo ya no traba: rutas, colisiones y dibujo mucho más baratos; mismas texturas, modelos y mecánicas). <b>v12.2:</b> optimización de rendimiento. <b>v12.1:</b> HUD profesional nuevo con iconos claros y sin encimar (corazones, paciencia de ambos y estado en paneles limpios), y sin saltos al moverse entre pisos ni al forzar puertas. <b>v12:</b> ahora <b>repara sus cosas de verdad</b>: si algo suyo se rompe (generador, Xbox, teles, tinaco, tuberías, boiler o <b>ventanas</b>) lo descubre, busca herramienta en el taller, lo repara y prueba que quedó, en orden de prioridad y sin quedarse parado. Puedes <b>romper las ventanas</b> aventando algo duro o con el martillo: entra más ruido de los vecinos y frío, quedan vidrios en el piso y él las tapa con tablas del taller. Ya <b>no se teletransporta de abajo para arriba</b>: sube y baja caminando escalón por escalón. El teléfono ya no trae reloj: el <b>despertador se agarra, se deja y se esconde donde sea</b> con alarma 15/30/60 s desde el objeto. <b>Mantén Usar</b> frente a una puerta cerrada para ponerle <b>seguro 🔒</b>: él la fuerza a golpes (6–10) y luego la repara. Y trae <b>muchísimos más diálogos</b> para casi nunca repetir. <b>Modo Dúo:</b> vive su amigo con cuarto nuevo y <b>Xbox Series X negra</b>, otra voz, paciencia propia y las mismas mañas: si rompes algo sin que te vean puede culpar a su amigo y se pelean (groserías, maldades, aventarse cosas y hasta romperse la consola). Regla espejo: lo que se le agregue a uno se le agrega al otro, con sus pleitos. Conserva v11/v10: reparaciones, ventanas, seguro, despertador, puertas solo cerradas, robo sigiloso, sótano recto, calle y vecinos. Si llegas a <b>0 corazones</b> despiertas encerrado en la jaula con 5 y la llave brillante adentro. De vez en cuando pasa un <b>perro por la calle</b>: si lo invitas (botón 🐶 / prompt con Usar) se mete a la casa, a veces hace popó/pipí (alguien limpia, cuidado resbalar) y ladra cada que ellos gritan a tope de enojo.</p>
   <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick para moverte, arrastra la pantalla para mirar y botones grandes para todo. Mantén <b>Usar</b> 3 s junto al Xbox para desconectarlo sin que sepa si no te ve, y toca <b>⬇ Dejar</b> para soltarlo donde sea. Mantén <b>Aventar</b> para cargar el tiro. <b>Mantén Usar</b> frente a una puerta cerrada para ponerle <b>seguro 🔒</b> (él la fuerza a golpes) y frente al <b>despertador</b> para poner su alarma; el despertador se agarra, se deja donde sea y se esconde. Toca <b>📱</b> arriba para marcarle a él o a los vecinos. Con martillo, Usar golpea (también rompe ventanas); con pinzas, Usar abre cables (orden 1 rojo, 2 amarillo, 3 azul). Puedes salir por la puerta principal a la calle y banqueta, pero no entrar a las casas vecinas.</div>
   <details class="ctrls pcHelp"><summary>⌨️ <b>Controles PC — tecla para cada cosa</b></summary><div class="helpGrid">
     <span><b>WASD / flechas</b> moverse</span><span><b>Ratón</b> mirar (capturado)</span>
@@ -334,15 +334,31 @@ function mViewInto(m,ex,ey,ez,yaw,pitch){
 
 /* ---------- WebGL ---------- */
 const IS_COARSE=(navigator.maxTouchPoints>0)||(window.matchMedia&&matchMedia("(pointer:coarse)").matches);
-const canvas=$("gl"), gl=canvas.getContext("webgl",{antialias:!IS_COARSE,alpha:false,stencil:false,depth:true,preserveDrawingBuffer:false,powerPreference:"high-performance"}); /* v12.5 MSAA fuera en móvil: de lo que más fps quita en GPU chica */
+const canvas=$("gl"), gl=canvas.getContext("webgl",{antialias:true,alpha:false,stencil:false,depth:true,preserveDrawingBuffer:false,powerPreference:"high-performance"}); /* v12.6 HD: antialias también en móvil (Jose quiere que se vea como gráficos altos) */
 if(!gl){document.body.innerHTML="<p style='padding:30px'>Tu navegador no soporta WebGL.</p>";throw new Error("no webgl")}
-const VS=`attribute vec3 p;attribute vec3 n;attribute vec3 c;attribute vec2 me;
-uniform mat4 uMVP;uniform mat4 uModel;
-varying vec3 vW;varying vec3 vN;varying vec3 vC;varying vec2 vME;varying vec3 vL;
-void main(){vec4 w=uModel*vec4(p,1.0);vW=w.xyz;vL=p;vN=normalize(mat3(uModel[0].xyz,uModel[1].xyz,uModel[2].xyz)*n);vC=c;vME=me;gl_Position=uMVP*vec4(p,1.0);}`;
+const VS=`attribute vec3 p;attribute vec3 n;attribute vec3 c;attribute vec2 me;attribute float aA;
+uniform mat4 uMVP;uniform mat4 uModel;uniform float uMat;
+varying vec3 vW;varying vec3 vN;varying vec3 vC;varying vec2 vME;varying vec3 vL;varying vec3 vTile;varying float vA;
+void main(){vA=aA;{vec4 w=uModel*vec4(p,1.0);vW=w.xyz;vL=p;vN=normalize(mat3(uModel[0].xyz,uModel[1].xyz,uModel[2].xyz)*n);vC=c;vME=me;
+ float mat=uMat>0.5?uMat:me.x; /* v12.6 tile del atlas por vértice: es constante por cara */
+ vec3 tp=vec3(-1.0,1.0,0.55);
+ if(mat>0.5&&mat<1.5)tp=vec3(0.0,0.33,0.55);
+ else if(mat>1.5&&mat<2.5)tp=vec3(1.0,0.7,0.55);
+ else if(mat>2.5&&mat<3.5)tp=vec3(2.0,0.55,0.55);
+ else if(mat>3.5&&mat<4.5)tp=vec3(3.0,1.05,0.94);
+ else if(mat>4.5&&mat<5.5)tp=vec3(4.0,0.9,0.55);
+ else if(mat>7.5&&mat<8.5)tp=vec3(5.0,0.28,0.88);
+ else if(mat>8.5&&mat<9.5)tp=vec3(6.0,1.0,0.55);
+ else if(mat>9.5&&mat<10.5)tp=vec3(7.0,0.42,0.55);
+ else if(mat>10.5&&mat<11.5)tp=vec3(8.0,0.4,0.55);
+ else if(mat>11.5&&mat<12.5)tp=vec3(9.0,0.3,0.55);
+ else if(mat>12.5&&mat<13.5)tp=vec3(10.0,0.33,0.55);
+ else if(mat>13.5&&mat<14.5)tp=vec3(11.0,0.8,0.75);
+ vTile=tp;
+ gl_Position=uMVP*vec4(p,1.0);}`;
 const FS_PREC=(gl.getShaderPrecisionFormat&&gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER,gl.HIGH_FLOAT)&&gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER,gl.HIGH_FLOAT).precision>0)?"highp":"mediump";
 const FS=`precision ${FS_PREC} float;
-varying vec3 vW;varying vec3 vN;varying vec3 vC;varying vec2 vME;varying vec3 vL;
+varying vec3 vW;varying vec3 vN;varying vec3 vC;varying vec2 vME;varying vec3 vL;varying vec3 vTile;varying float vA;
 uniform vec3 uCam;uniform vec3 uColor;uniform float uMat;uniform float uEmis;uniform float uAlpha;
 uniform float uTime;uniform float uScreen;uniform vec3 uTVCol;uniform float uTVOn;uniform float uBroken;uniform float uLedOn;uniform float uGlitch;
 uniform float uFlash;uniform vec3 uFlashDir;uniform vec3 uTVPos;uniform vec3 uLedPos;uniform float uBaseLight;
@@ -370,19 +386,7 @@ void main(){
  }
  /* --- v7: texturas reales Poly Haven (atlas 4x4, UV por eje dominante) --- */
  if(uTexOn>0.5){
-  float tile=-1.0;float sc=1.0;float tintMix=0.55;
-  if(mat>0.5&&mat<1.5){tile=0.0;sc=0.33;}            /* yeso interior */
-  else if(mat>1.5&&mat<2.5){tile=1.0;sc=0.7;}        /* madera muebles/puertas */
-  else if(mat>2.5&&mat<3.5){tile=2.0;sc=0.55;}       /* loseta */
-  else if(mat>3.5&&mat<4.5){tile=3.0;sc=1.05;tintMix=0.94;} /* tela sillón v8: color más vivo, menos lavado */
-  else if(mat>4.5&&mat<5.5){tile=4.0;sc=0.9;}        /* metal taller */
-  else if(mat>7.5&&mat<8.5){tile=5.0;sc=0.28;tintMix=0.88;} /* alfombra v8: escala grande, menos ruido */
-  else if(mat>8.5&&mat<9.5){tile=6.0;sc=1.0;}        /* papel */
-  else if(mat>9.5&&mat<10.5){tile=7.0;sc=0.42;}      /* piso madera */
-  else if(mat>10.5&&mat<11.5){tile=8.0;sc=0.4;}      /* concreto */
-  else if(mat>11.5&&mat<12.5){tile=9.0;sc=0.3;}      /* fachada */
-  else if(mat>12.5&&mat<13.5){tile=10.0;sc=0.33;}    /* techo */
-  else if(mat>13.5&&mat<14.5){tile=11.0;sc=0.8;tintMix=0.75;} /* cama */
+  float tile=vTile.x;float sc=vTile.y;float tintMix=vTile.z; /* v12.6 desde el vértice */
   if(tile>=0.0){
    vec2 f=fract(uv*sc);
    vec2 cell=vec2(mod(tile,4.0),floor(tile/4.0));
@@ -485,17 +489,17 @@ void main(){
  float _fd=distance(vW,uCam)*0.028;float fogF=_fd/(1.0+_fd); /* v12.5 niebla sin exp() por píxel, mismo aspecto */
  col=mix(col,vec3(0.02,0.03,0.06),fogF*0.55);
  col=col/(col+0.72)*1.32; /* tonemap suave tipo ACES */
- gl_FragColor=vec4(col,uAlpha);
+ gl_FragColor=vec4(col,uAlpha*vA);
 }`;
 function shader(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);
  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(s));return s}
 const prog=gl.createProgram();
 gl.attachShader(prog,shader(gl.VERTEX_SHADER,VS));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,FS));
 gl.linkProgram(prog);gl.useProgram(prog);
-const A={p:gl.getAttribLocation(prog,"p"),n:gl.getAttribLocation(prog,"n"),c:gl.getAttribLocation(prog,"c"),me:gl.getAttribLocation(prog,"me")};
+const A={p:gl.getAttribLocation(prog,"p"),n:gl.getAttribLocation(prog,"n"),c:gl.getAttribLocation(prog,"c"),me:gl.getAttribLocation(prog,"me"),aA:gl.getAttribLocation(prog,"aA")};
 const U={};["uMVP","uModel","uCam","uColor","uMat","uEmis","uAlpha","uTime","uScreen","uTVCol","uTVOn","uBroken","uLedOn","uGlitch","uFlash","uFlashDir","uTVPos","uLedPos","uTex","uTexOn","uBaseLight"]
  .forEach(k=>U[k]=gl.getUniformLocation(prog,k));
-gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);
+gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);gl.cullFace(gl.BACK); /* v12.6 winding unificado hacia afuera: las caras traseras ya no se dibujan (mitad de fragmentos) */
 /* v7: atlas de texturas reales; si falla, queda el procedural (nunca pantalla negra) */
 gl.uniform1i(U.uTex,0);gl.uniform1f(U.uTexOn,0);
 (function loadAtlas(){
@@ -513,7 +517,7 @@ gl.uniform1i(U.uTex,0);gl.uniform1f(U.uTexOn,0);
    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
    gl.generateMipmap(gl.TEXTURE_2D);
    const aniso=gl.getExtension("EXT_texture_filter_anisotropic");
-   if(aniso)gl.texParameteri(gl.TEXTURE_2D,aniso.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(IS_COARSE?2:4,gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+   if(aniso)gl.texParameteri(gl.TEXTURE_2D,aniso.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(4,gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)) /* v12.6 texturas nítidas en ángulo */);
    gl.uniform1f(U.uTexOn,1);
   }catch(e){}};
   img.onerror=()=>{};
@@ -529,7 +533,7 @@ class Builder{
  constructor(){this.v=[]}
  quad(a,b,c,d,n,col,mat,emis){
   const cc=hex(col),m=mat||0,e=emis||0;
-  for(const p of[a,b,c,a,c,d])this.v.push(p[0],p[1],p[2],n[0],n[1],n[2],cc[0],cc[1],cc[2],m,e);
+  for(const p of[a,d,c,a,c,b])this.v.push /* v12.6 winding hacia afuera: permite CULL_FACE */(p[0],p[1],p[2],n[0],n[1],n[2],cc[0],cc[1],cc[2],m,e);
  }
  box(cx,cy,cz,sx,sy,sz,col,mat,emis,ry,rx){
   const x=sx/2,y=sy/2,z=sz/2;
@@ -553,16 +557,20 @@ class Builder{
    return[px+cx,py+cy,pz+cz]};
   const N=(a)=>{let px=Math.cos(a),py=0,pz=Math.sin(a);
    if(axis==="x"){const t=px;px=py;py=t} if(axis==="z"){const t=pz;pz=py;py=t}return[px,py,pz]};
+  const flip=axis==="x"||axis==="z"; /* v12.6 la reflexión de eje voltea el winding */
   for(let i=0;i<seg;i++){const a1=i/seg*6.2832,a2=(i+1)/seg*6.2832;
-   this.quad(P(a1,-h/2),P(a2,-h/2),P(a2,h/2),P(a1,h/2),N((a1+a2)/2),col,mat,emis);
+   if(flip)this.quad(P(a2,-h/2),P(a1,-h/2),P(a1,h/2),P(a2,h/2),N((a1+a2)/2),col,mat,emis);
+   else this.quad(P(a1,-h/2),P(a2,-h/2),P(a2,h/2),P(a1,h/2),N((a1+a2)/2),col,mat,emis);
    const up=axis==="x"?[1,0,0]:axis==="z"?[0,0,1]:[0,1,0];
    const dn=[-up[0],-up[1],-up[2]];
    const ctr=P(0,h/2);ctr[0]=cx+up[0]*h/2;ctr[1]=cy+up[1]*h/2;ctr[2]=cz+up[2]*h/2;
    const ctr2=P(0,-h/2);ctr2[0]=cx-up[0]*h/2;ctr2[1]=cy-up[1]*h/2;ctr2[2]=cz-up[2]*h/2;
    // tapas como abanico usando quad degenerado
    const cc2=cc;
-   for(const p of[ctr,P(a1,h/2),P(a2,h/2)])this.v.push(p[0],p[1],p[2],up[0],up[1],up[2],cc2[0],cc2[1],cc2[2],m,e);
-   for(const p of[ctr2,P(a2,-h/2),P(a1,-h/2)])this.v.push(p[0],p[1],p[2],dn[0],dn[1],dn[2],cc2[0],cc2[1],cc2[2],m,e);
+   const capT=flip?[ctr,P(a1,h/2),P(a2,h/2)]:[ctr,P(a2,h/2),P(a1,h/2)];
+   const capB=flip?[ctr2,P(a2,-h/2),P(a1,-h/2)]:[ctr2,P(a1,-h/2),P(a2,-h/2)];
+   for(const p of capT)this.v.push(p[0],p[1],p[2],up[0],up[1],up[2],cc2[0],cc2[1],cc2[2],m,e);
+   for(const p of capB)this.v.push(p[0],p[1],p[2],dn[0],dn[1],dn[2],cc2[0],cc2[1],cc2[2],m,e);
   }
  }
  sphere(cx,cy,cz,r,col,mat,emis,sy){
@@ -571,7 +579,7 @@ class Builder{
    for(let j=0;j<seg;j++){const a1=j/seg*6.2832,a2=(j+1)/seg*6.2832;
     const P=(p,a)=>[cx+Math.sin(p)*Math.cos(a)*r,cy+Math.cos(p)*r*(sy||1),cz+Math.sin(p)*Math.sin(a)*r];
     const n=[Math.sin((p1+p2)/2)*Math.cos((a1+a2)/2),Math.cos((p1+p2)/2),Math.sin((p1+p2)/2)*Math.sin((a1+a2)/2)];
-    this.quad(P(p1,a1),P(p1,a2),P(p2,a2),P(p2,a1),n,col,mat,emis)}}
+    this.quad(P(p1,a2),P(p1,a1),P(p2,a1),P(p2,a2),n,col,mat,emis)}}
  }
  build(){
   const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
@@ -593,15 +601,20 @@ class Builder{
     if(x<ch.x1)ch.x1=x;if(x>ch.x2)ch.x2=x;if(y<ch.y1)ch.y1=y;if(y>ch.y2)ch.y2=y;
     if(z<ch.z1)ch.z1=z;if(z>ch.z2)ch.z2=z;}
   }
-  const out=[];
+  /* v12.6 un solo buffer estático: cada chunk es un rango [first,count),
+     sin bind ni uniforms por chunk al dibujar */
+  let total=0;for(const ch of map.values())total+=ch.v.length;
+  const all=new Float32Array(total);let off=0;const out=[];
+  const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
   for(const ch of map.values()){
-   const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
-   gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(ch.v),gl.STATIC_DRAW);
+   all.set(ch.v,off);
    const dx=ch.x2-ch.x1,dy=ch.y2-ch.y1,dz=ch.z2-ch.z1;
-   out.push({buf,count:ch.v.length/11,cx:(ch.x1+ch.x2)/2,cy:(ch.y1+ch.y2)/2,
+   out.push({buf,first:off/11,count:ch.v.length/11,cx:(ch.x1+ch.x2)/2,cy:(ch.y1+ch.y2)/2,
     cz:(ch.z1+ch.z2)/2,r:0.5*Math.sqrt(dx*dx+dy*dy+dz*dz),
     ex:dx/2,ey:dy/2,ez:dz/2});
+   off+=ch.v.length;
   }
+  gl.bufferData(gl.ARRAY_BUFFER,all,gl.STATIC_DRAW);
   return out;
  }
 }
@@ -614,6 +627,7 @@ function bindMesh(mesh){
  gl.enableVertexAttribArray(A.n);gl.vertexAttribPointer(A.n,3,gl.FLOAT,false,st,12);
  gl.enableVertexAttribArray(A.c);gl.vertexAttribPointer(A.c,3,gl.FLOAT,false,st,24);
  gl.enableVertexAttribArray(A.me);gl.vertexAttribPointer(A.me,2,gl.FLOAT,false,st,36);
+ gl.disableVertexAttribArray(A.aA);gl.vertexAttrib1f(A.aA,1); /* alfa por vértice solo en el batch */
 }
 const unitBox=(()=>{const b=new Builder();b.box(0,0,0,1,1,1,0xffffff,0);return b.build()})();
 const unitCyl=(()=>{const b=new Builder();b.cyl(0,0,0,0.5,1,0xffffff,0,0,"y",14);return b.build()})();
@@ -633,7 +647,7 @@ function drawMesh(mesh,model,color,mat,emis,alpha){
  if(mt!==_uMat){_uMat=mt;gl.uniform1f(U.uMat,mt)}
  if(em!==_uEmis){_uEmis=em;gl.uniform1f(U.uEmis,em)}
  if(al!==_uAlpha){_uAlpha=al;gl.uniform1f(U.uAlpha,al)}
- gl.drawArrays(gl.TRIANGLES,0,mesh.count);
+ gl.drawArrays(gl.TRIANGLES,mesh.first||0,mesh.count);
 }
 /* compone T*R*S en _model sin asignar (mismo orden y resultado que mTrans/mRot/mScale) */
 function composeModel(cx,cy,cz,sx,sy,sz,ry,rx,rz){
@@ -684,16 +698,99 @@ function _visBox(ch){
  if(du-eu>(df+ef)*_tanV||-du-eu>(df+ef)*_tanV)return false;
  const fr=46+ch.r;return dx*dx+dy*dy+dz*dz<fr*fr;
 }
+/* v12.6 batching dinámico: cajas/cilindros/esferas opacos se transforman en
+   CPU a un buffer único y salen en UN draw call (antes ~115). Color, material
+   y emisión van por vértice, mismo resultado que con uniforms. Las pantallas
+   (mat screen, usan vL local) y los transparentes siguen inmediatos. */
+const _unitGeom={};
+function unitGeom(kind){
+ if(_unitGeom[kind])return _unitGeom[kind];
+ const b=new Builder();
+ if(kind===0)b.box(0,0,0,1,1,1,0xffffff,0);
+ else if(kind===1)b.cyl(0,0,0,0.5,1,0xffffff,0,0,"y",14);
+ else b.sphere(0,0,0,0.5,0xffffff,0);
+ return _unitGeom[kind]=new Float32Array(b.v);
+}
+let _batchBuf=null;
+const _batches=[{data:new Float32Array(1<<19),len:0},{data:new Float32Array(1<<16),len:0}]; /* 0 opaco, 1 transparente */
+function flushBatch(which){
+ const B=_batches[which||0];
+ if(!B.len)return;
+ if(!_batchBuf)_batchBuf=gl.createBuffer();
+ gl.bindBuffer(gl.ARRAY_BUFFER,_batchBuf);_boundMesh=null;
+ gl.bufferData(gl.ARRAY_BUFFER,B.data.subarray(0,B.len),gl.STREAM_DRAW);
+ const st=48;
+ gl.enableVertexAttribArray(A.p);gl.vertexAttribPointer(A.p,3,gl.FLOAT,false,st,0);
+ gl.enableVertexAttribArray(A.n);gl.vertexAttribPointer(A.n,3,gl.FLOAT,false,st,12);
+ gl.enableVertexAttribArray(A.c);gl.vertexAttribPointer(A.c,3,gl.FLOAT,false,st,24);
+ gl.enableVertexAttribArray(A.me);gl.vertexAttribPointer(A.me,2,gl.FLOAT,false,st,36);
+ gl.enableVertexAttribArray(A.aA);gl.vertexAttribPointer(A.aA,1,gl.FLOAT,false,st,44);
+ gl.uniformMatrix4fv(U.uModel,false,_IDENT);
+ gl.uniformMatrix4fv(U.uMVP,false,VP);
+ if(_uColor!==0xffffff){_uColor=0xffffff;gl.uniform3f(U.uColor,1,1,1)}
+ if(_uMat!==0){_uMat=0;gl.uniform1f(U.uMat,0)}
+ if(_uEmis!==0){_uEmis=0;gl.uniform1f(U.uEmis,0)}
+ if(_uAlpha!==1){_uAlpha=1;gl.uniform1f(U.uAlpha,1)}
+ gl.drawArrays(gl.TRIANGLES,0,B.len/12);
+ B.len=0;
+}
+function batchGeom(kind,cx,cy,cz,sx,sy,sz,color,mat,emis,ry,rx,rz,alpha){
+ const g=unitGeom(kind),B=_batches[alpha!==undefined&&alpha<1?1:0];
+ const need=B.len+g.length/11*12;
+ if(need>B.data.length){const nd=new Float32Array(Math.max(need,B.data.length*2));nd.set(B.data);B.data=nd}
+ const m=composeModel(cx,cy,cz,sx,sy,sz,ry,rx,rz);
+ const c=hex(color===undefined?0xffffff:color),mt=mat||0,em=emis||0,d=B.data;
+ const al=alpha===undefined?1:alpha;
+ let o=B.len;
+ for(let i=0;i<g.length;i+=11){
+  const px=g[i],py=g[i+1],pz=g[i+2],nx=g[i+3],ny=g[i+4],nz=g[i+5];
+  d[o]=m[0]*px+m[4]*py+m[8]*pz+m[12];
+  d[o+1]=m[1]*px+m[5]*py+m[9]*pz+m[13];
+  d[o+2]=m[2]*px+m[6]*py+m[10]*pz+m[14];
+  d[o+3]=m[0]*nx+m[4]*ny+m[8]*nz;
+  d[o+4]=m[1]*nx+m[5]*ny+m[9]*nz;
+  d[o+5]=m[2]*nx+m[6]*ny+m[10]*nz;
+  d[o+6]=c[0];d[o+7]=c[1];d[o+8]=c[2];d[o+9]=mt;d[o+10]=em;d[o+11]=al;
+  o+=12;
+ }
+ B.len=o;
+}
+function batchModel(mesh,m,color,mat,emis){ /* v12.6 partes del NPC al batch */
+ const kind=mesh===unitBox?0:mesh===unitCyl?1:2;
+ const g=unitGeom(kind),B=_batches[0];
+ const need=B.len+g.length/11*12;
+ if(need>B.data.length){const nd=new Float32Array(Math.max(need,B.data.length*2));nd.set(B.data);B.data=nd}
+ const c=hex(color===undefined?0xffffff:color),mt=mat||0,em=emis||0,d=B.data;
+ let o=B.len;
+ for(let i=0;i<g.length;i+=11){
+  const px=g[i],py=g[i+1],pz=g[i+2],nx=g[i+3],ny=g[i+4],nz=g[i+5];
+  d[o]=m[0]*px+m[4]*py+m[8]*pz+m[12];
+  d[o+1]=m[1]*px+m[5]*py+m[9]*pz+m[13];
+  d[o+2]=m[2]*px+m[6]*py+m[10]*pz+m[14];
+  d[o+3]=m[0]*nx+m[4]*ny+m[8]*nz;
+  d[o+4]=m[1]*nx+m[5]*ny+m[9]*nz;
+  d[o+5]=m[2]*nx+m[6]*ny+m[10]*nz;
+  d[o+6]=c[0];d[o+7]=c[1];d[o+8]=c[2];d[o+9]=mt;d[o+10]=em;d[o+11]=1;
+  o+=12;
+ }
+ B.len=o;
+}
 function drawBox(cx,cy,cz,sx,sy,sz,color,mat,emis,ry,rx,rz,alpha){
  if(!_vis(cx,cy,cz,0.5*Math.sqrt(sx*sx+sy*sy+sz*sz)))return;
+ if(mat!==6){batchGeom(0,cx,cy,cz,sx,sy,sz,color,mat,emis,ry,rx,rz,alpha);return}
+ flushBatch();
  drawMesh(unitBox,composeModel(cx,cy,cz,sx,sy,sz,ry,rx,rz),color,mat,emis,alpha);
 }
 function drawCyl(cx,cy,cz,r,h,color,mat,emis,ry,rx,rz,alpha){
  if(!_vis(cx,cy,cz,0.5*Math.sqrt(4*r*r+h*h)))return;
+ if(mat!==6){batchGeom(1,cx,cy,cz,r*2,h,r*2,color,mat,emis,ry,rx,rz,alpha);return}
+ flushBatch();
  drawMesh(unitCyl,composeModel(cx,cy,cz,r*2,h,r*2,ry,rx,rz),color,mat,emis,alpha);
 }
 function drawSph(cx,cy,cz,r,color,mat,emis,sy,alpha){
  if(!_vis(cx,cy,cz,r*Math.max(1,sy||1)))return;
+ if(mat!==6){batchGeom(2,cx,cy,cz,r*2,r*2*(sy||1),r*2,color,mat,emis,0,0,0,alpha);return}
+ flushBatch();
  drawMesh(unitSph,composeModel(cx,cy,cz,r*2,r*2*(sy||1),r*2,0,0,0),color,mat,emis,alpha);
 }
 
@@ -709,7 +806,7 @@ function buildColliderGrid(){
  for(const c of colliders){
   const gx1=Math.floor(c.x1/2),gx2=Math.floor(c.x2/2),gz1=Math.floor(c.z1/2),gz2=Math.floor(c.z2/2);
   for(let gx=gx1;gx<=gx2;gx++)for(let gz=gz1;gz<=gz2;gz++){
-   const k=gx+","+gz;let a=_colGrid.get(k);if(!a){a=[];_colGrid.set(k,a)}a.push(c);
+   const k=(gx+64)*512+(gz+64);let a=_colGrid.get(k);if(!a){a=[];_colGrid.set(k,a)}a.push(c); /* v12.6 clave numérica */
   }
  }
 }
@@ -718,7 +815,7 @@ function collidersNear(x,z,r,out){
  out.length=0;const stamp=++_colStamp;
  const gx1=Math.floor((x-r)/2),gx2=Math.floor((x+r)/2),gz1=Math.floor((z-r)/2),gz2=Math.floor((z+r)/2);
  for(let gx=gx1;gx<=gx2;gx++)for(let gz=gz1;gz<=gz2;gz++){
-  const a=_colGrid.get(gx+","+gz);if(!a)continue;
+  const a=_colGrid.get((gx+64)*512+(gz+64));if(!a)continue;
   for(const c of a)if(c._q!==stamp){c._q=stamp;out.push(c)}
  }
  return out;
@@ -1419,7 +1516,7 @@ const WALL_EXT=0x9a8f7d, WALL_INT=0xb8ab94, WALL_ACC=0x7d8aa0;
   S.sphere(3.7+Math.cos(a)*Math.cos(e)*r,Math.sin(e)*r,4.7+Math.sin(a)*Math.cos(e)*r,0.06,0xcfe0ff,MAT.flat,1.2)}
  sBox(3.7,-0.35,4.7,60,0.1,60,0x141a24,MAT.flat);                          // suelo exterior
 })();
-const staticChunks=S.buildChunks(2.8); /* v12.3 chunks con culling */
+const staticChunks=S.buildChunks(5.6); /* v12.6 menos chunks/draws */ /* v12.3 chunks con culling */
 buildColliderGrid();
 
 /* ---------- suelo / escaleras ---------- */
@@ -1506,13 +1603,16 @@ function currentWardrobe(e){e=e||player;
 function inWardrobe(e,w){e=e||player;const c=currentWardrobe(e);return w?c===w:!!c}
 function wardrobeClosed(w){w=w||currentWardrobe()||wardrobe;return w.doors.every(d=>d.angle<0.25)}
 function playerHidden(){const w=currentWardrobe();return !!w&&wardrobeClosed(w)}
-function doorLeaf(d){const r=rotYv(d.dirx,d.dirz,d.angle*d.swing);
- return{x1:d.hx,z1:d.hz,x2:d.hx+r[0]*d.len,z2:d.hz+r[1]*d.len,dx:r[0],dz:r[1]}}
+function doorLeaf(d){ /* v12.6 caché: se llamaba miles de veces por frame en LOS/colisión */
+ if(d._leaf&&d._leafA===d.angle)return d._leaf;
+ const r=rotYv(d.dirx,d.dirz,d.angle*d.swing);
+ d._leafA=d.angle;
+ return d._leaf={x1:d.hx,z1:d.hz,x2:d.hx+r[0]*d.len,z2:d.hz+r[1]*d.len,dx:r[0],dz:r[1]}}
 function doorCenter(d){const l=doorLeaf(d);return[(l.x1+l.x2)/2,(l.z1+l.z2)/2]}
 function segPointDist(px,pz,x1,z1,x2,z2){
  const dx=x2-x1,dz=z2-z1,L2=dx*dx+dz*dz||1e-6;
- let t=((px-x1)*dx+(pz-z1)*dz)/L2;t=clamp(t,0,1);
- return Math.hypot(px-(x1+dx*t),pz-(z1+dz*t));
+ let t=((px-x1)*dx+(pz-z1)*dz)/L2;t=t<0?0:t>1?1:t;
+ const ex=px-(x1+dx*t),ez=pz-(z1+dz*t);return Math.sqrt(ex*ex+ez*ez); /* v12.6 sin hypot */
 }
 /* ---------- colisión círculo vs AABB (v10: puertas solo cerradas) ---------- */
 function collideCircle(e,r){
@@ -1645,15 +1745,24 @@ function losClear(x1,y1,z1,x2,y2,z2){
  if(!slab(2.9,(x,z)=>z<0||z>9.4||x<-1.6||x>14.6||(x>7.43&&x<8.9&&z>2.5&&z<7.12)||(x>-1.55&&x<-0.05&&z>0.9&&z<5.55)))return false;
  if(!slab(0,(x,z)=>z<1.55||z>7.97||x<7.45||x>14.5||(x>7.5&&x<8.87&&z>2.55&&z<7.12)))return false;
  const steps=Math.max(4,Math.ceil(Math.hypot(x2-x1,z2-z1)/0.14));
+ /* v12.6 puertas candidatas una sola vez por rayo, con su caja envolvente */
+ const rx1=Math.min(x1,x2)-0.06,rx2=Math.max(x1,x2)+0.06,rz1=Math.min(z1,z2)-0.06,rz2=Math.max(z1,z2)+0.06;
+ const cand=[];
+ for(const d of doors){
+  if(d.seeThrough||d.angle>0.5)continue;
+  if(Math.max(y1,y2)<d.yBase-0.1||Math.min(y1,y2)>d.yBase+2.1)continue;
+  const l=doorLeaf(d);
+  if(Math.max(l.x1,l.x2)<rx1||Math.min(l.x1,l.x2)>rx2||Math.max(l.z1,l.z2)<rz1||Math.min(l.z1,l.z2)>rz2)continue;
+  cand.push({d,l});
+ }
  for(let i=1;i<steps;i++){const t=i/steps;
   const x=lerp(x1,x2,t),z=lerp(z1,z2,t),y=lerp(y1,y2,t);
   for(const c of collidersNear(x,z,0.01,_nearC)){ /* v12.3 */
    if(c.seeThrough)continue;
    if(x>c.x1&&x<c.x2&&z>c.z1&&z<c.z2&&y>c.y1+0.03&&y<c.y2-0.03)return false;
   }
-  for(const d of doors){
-   if(d.seeThrough||d.angle>0.5||y<d.yBase-0.1||y>d.yBase+2.1)continue;
-   const l=doorLeaf(d);
+  for(const {d,l} of cand){
+   if(y<d.yBase-0.1||y>d.yBase+2.1)continue;
    if(segPointDist(x,z,l.x1,l.z1,l.x2,l.z2)<0.06)return false;
   }
  }
@@ -3777,7 +3886,7 @@ function damageList(){
 function repairQueue(){
  const ids=new Set(damageList().map(d=>d.id));
  for(const id in REPAIR.known)if(!ids.has(id))delete REPAIR.known[id];
- return damageList().filter(d=>REPAIR.known[d.id]);
+ return damageList().filter(d=>REPAIR.known[d.id]!==undefined); /* v12.6 known=0 (descubierto al segundo 0) también cuenta */
 }
 function startRepair(item){
  if(!item||G.caught)return false;
@@ -3815,7 +3924,7 @@ function discoverDamage(dt){
  const now=G.time;
  for(const item of damageList()){
   if(REPAIR.since[item.id]===undefined)REPAIR.since[item.id]=now;
-  if(REPAIR.known[item.id])continue;
+  if(REPAIR.known[item.id]!==undefined)continue;
   const age=now-REPAIR.since[item.id];
   if(item.id==="power"){
    /* casa oscura: se da cuenta en segundos, salvo ducha/vecinos fuera */
@@ -7256,7 +7365,7 @@ function drawNPC(who){
   if(pitch)m=mMul(m,mRotX(pitch));
   if(roll)m=mMul(m,mRotZ(roll));
   m=mMul(m,mScale(sx,sy,sz));
-  drawMesh(mesh,m,color,mat,emis||0);
+  batchModel(mesh,m,color,mat,emis||0);
  };
  const skin=0xb07a52,hair=0x17130f;
  const outfit=npc.outfit||"normal";
@@ -7273,7 +7382,7 @@ function drawNPC(who){
  const hpart=(mesh,ox,oy,oz,sx,sy,sz,color,mat,pitch,roll,emis)=>{
   let m=mMul(hm,mTrans(ox,oy,oz));
   if(pitch)m=mMul(m,mRotX(pitch));if(roll)m=mMul(m,mRotZ(roll));
-  m=mMul(m,mScale(sx,sy,sz));drawMesh(mesh,m,color,mat,emis||0);
+  m=mMul(m,mScale(sx,sy,sz));batchModel(mesh,m,color,mat,emis||0);
  };
  hpart(unitSph,0,0,0,0.27,0.32,0.29,skin,MAT.flat);                        // cráneo
  hpart(unitSph,0,0.075,-0.02,0.285,0.2,0.3,hair,MAT.fabric);               // cabello
@@ -7298,12 +7407,12 @@ function drawNPC(who){
   const kneeBend=lerp(walk?Math.max(0,-Math.cos(ph+(side>0?Math.PI:0)))*0.7:0.04,1.42,sit);
   // muslo (pivote cadera)
   let m=mMul(base,mTrans(side*0.13,-0.05,0));m=mMul(m,mRotX(thighPitch));
-  drawMesh(unitBox,mMul(m,mMul(mTrans(0,-0.21,0),mScale(0.17,0.44,0.19))),outfit==="normal"?pants:skin,MAT.fabric);
+  batchModel(unitBox,mMul(m,mMul(mTrans(0,-0.21,0),mScale(0.17,0.44,0.19))),outfit==="normal"?pants:skin,MAT.fabric);
   // espinilla (pivote rodilla)
   let m2=mMul(m,mTrans(0,-0.44,0));m2=mMul(m2,mRotX(kneeBend));
-  drawMesh(unitBox,mMul(m2,mMul(mTrans(0,-0.2,0),mScale(0.14,0.42,0.15))),outfit==="normal"?pants:skin,MAT.fabric);
+  batchModel(unitBox,mMul(m2,mMul(mTrans(0,-0.2,0),mScale(0.14,0.42,0.15))),outfit==="normal"?pants:skin,MAT.fabric);
   // tenis
-  drawMesh(unitBox,mMul(m2,mMul(mTrans(0,-0.44,0.05),mScale(0.13,0.09,0.29))),0xd8d8d8,MAT.fabric);
+  batchModel(unitBox,mMul(m2,mMul(mTrans(0,-0.44,0.05),mScale(0.13,0.09,0.29))),0xd8d8d8,MAT.fabric);
  }
  // brazos
  const cover=npc.coverEyes>0?1:0;
@@ -7328,13 +7437,13 @@ function drawNPC(who){
   if(npc.throwState&&npc.throwState.phase==="aim"&&side>0){shoulderPitch=-2.45;elbowBend=-0.55} /* apuntando para aventar */
   if(npc.tired&&sit<=0.5){shoulderPitch+=0.25;elbowBend=-0.15}
   let m=mMul(base,mTrans(side*0.29,0.56,0.02));m=mMul(m,mRotX(shoulderPitch));m=mMul(m,mRotZ(side*0.13));
-  drawMesh(unitBox,mMul(m,mMul(mTrans(0,-0.16,0),mScale(0.13,0.34,0.14))),shirt,MAT.fabric); // brazo
+  batchModel(unitBox,mMul(m,mMul(mTrans(0,-0.16,0),mScale(0.13,0.34,0.14))),shirt,MAT.fabric); // brazo
   let m2=mMul(m,mTrans(0,-0.34,0));m2=mMul(m2,mRotX(elbowBend));
-  drawMesh(unitBox,mMul(m2,mMul(mTrans(0,-0.14,0),mScale(0.11,0.3,0.12))),skin,MAT.flat);     // antebrazo
-  drawMesh(unitSph,mMul(m2,mMul(mTrans(0,-0.32,0.01),mScale(0.11,0.13,0.11))),skin,MAT.flat); // mano
+  batchModel(unitBox,mMul(m2,mMul(mTrans(0,-0.14,0),mScale(0.11,0.3,0.12))),skin,MAT.flat);     // antebrazo
+  batchModel(unitSph,mMul(m2,mMul(mTrans(0,-0.32,0.01),mScale(0.11,0.13,0.11))),skin,MAT.flat); // mano
   if(sit>0.5&&gaming){ // pulgares moviéndose en el control
    const tw=Math.sin(G.time*9+side*2.4)*0.02;
-   drawMesh(unitBox,mMul(m2,mMul(mTrans(-side*0.03,-0.36,0.07+tw),mScale(0.03,0.07,0.03))),skin,MAT.flat);
+   batchModel(unitBox,mMul(m2,mMul(mTrans(-side*0.03,-0.36,0.07+tw),mScale(0.03,0.07,0.03))),skin,MAT.flat);
   }
  }
  if(pose==="eat")part(unitBox,0.2,0.66+Math.sin(G.time*2.6)*0.09,0.36,0.13,0.05,0.13,0xd8b46a,MAT.paper,-0.4); // comida en la mano
@@ -7501,6 +7610,8 @@ function drawProps(){
  }
 }
 function drawTransparent(){
+ flushBatch(); /* v12.6 los opacos acumulados salen antes que los transparentes */
+ gl.disable(gl.CULL_FACE); /* vidrios/humo se ven de ambos lados */
  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
  if(G.time<PWR.sparkUntil&&PWR.sparkPos){
   gl.blendFunc(gl.SRC_ALPHA,gl.ONE);
@@ -7533,13 +7644,14 @@ function drawTransparent(){
  for(const pd of puddles)drawCyl(pd.x,pd.y+0.008,pd.z,0.22,0.012,0x5a8ab8,MAT.glass,0.25,0,0,0,0.55); /* agua derramada */
  drawParticles();
  // haces de luz lunar
- if(G.quality!=="bajo"&&!IS_COARSE){ /* v12.5 haces transparentes fuera en móvil */
+ if(G.quality!=="bajo"){ /* v12.6 haces lunares también en móvil (HD) */
   gl.blendFunc(gl.SRC_ALPHA,gl.ONE);
   drawBox(2.7,1.15,1.15,1.8,0.02,1.7,0x5a7ab8,MAT.flat,0.5,0,0.62,0,0.055);
   drawBox(2.6,4.05,1.15,1.5,0.02,1.7,0x5a7ab8,MAT.flat,0.5,0,0.62,0,0.055);
   gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
  }
- gl.depthMask(true);gl.disable(gl.BLEND);
+ flushBatch(1); /* v12.6 partículas/humo/vidrio en un solo dibujo */
+ gl.depthMask(true);gl.disable(gl.BLEND);gl.enable(gl.CULL_FACE);
 }
 function drawNeighbors(){
  const N=V10.neighbors,t=G.time;
@@ -7624,7 +7736,15 @@ function render(){
  gl.uniform1f(U.uFlash,G.flash?1:0);
  gl.uniform1f(U.uBaseLight,W9.light.val);
  gl.uniform3f(U.uFlashDir,Math.sin(player.yaw)*Math.cos(player.pitch),Math.sin(player.pitch),Math.cos(player.yaw)*Math.cos(player.pitch));
- for(const ch of staticChunks)if(_visBox(ch))drawMesh(ch,_IDENT,0xffffff,0,0,1); /* v12.3 */
+ { /* v12.6 estáticos: un bind y uniforms una vez, draw por chunk visible */
+  const ch0=staticChunks[0];bindMesh(ch0);
+  gl.uniformMatrix4fv(U.uModel,false,_IDENT);gl.uniformMatrix4fv(U.uMVP,false,VP);
+  if(_uColor!==0xffffff){_uColor=0xffffff;gl.uniform3f(U.uColor,1,1,1)}
+  if(_uMat!==0){_uMat=0;gl.uniform1f(U.uMat,0)}
+  if(_uEmis!==0){_uEmis=0;gl.uniform1f(U.uEmis,0)}
+  if(_uAlpha!==1){_uAlpha=1;gl.uniform1f(U.uAlpha,1)}
+  for(const ch of staticChunks)if(_visBox(ch))gl.drawArrays(gl.TRIANGLES,ch.first,ch.count);
+ }
  // pantallas de las dos teles (uniformes por pantalla)
  for(const spotId of["sala","cuarto"]){
   const sp=SPOTS[spotId];
@@ -7721,12 +7841,12 @@ function render(){
   drawSph(11.05,1.32,3.35,0.09+0.03*Math.sin(G.time*9),0xffd166,MAT.flat,0.9)}
  if(G.waterOn)drawCyl(1.8,0.72,7.45,0.035,0.42,0x9fd4ff,MAT.glass,0.35);
  if(G.time<G.sofaShakeUntil)drawBox(3.55+Math.sin(G.time*22)*0.035,0.56,3.33,0.85,0.18,0.24,0x4d5c80,MAT.fabric);
- drawTransparent();
+ drawTransparent();flushBatch();
 }
 /* resolución adaptativa interna: el selector de calidad es el techo; si el FPS
    sostenido baja se reduce el factor en pasos y se recupera si sobra (histéresis) */
-let dynScale=IS_COARSE?0.85:1,dynCool=0,dynAcc=0,dynFrames=0,dynGood=0; /* v12.5 arranque ya ligero en móvil */
-function qualityCeil(){const d=devicePixelRatio||1;return G.quality==="bajo"?(IS_COARSE?0.85:1):G.quality==="alto"?Math.min(d,IS_COARSE?1.5:2):Math.min(d,IS_COARSE?1.15:1.6)} /* v12.5 techo móvil: medio 1.6→1.15 (HUD DOM intacto) */
+let dynScale=1,dynCool=0,dynAcc=0,dynFrames=0,dynGood=0; /* v12.6 HD: arranque a calidad completa */
+function qualityCeil(){const d=devicePixelRatio||1;return G.quality==="bajo"?(IS_COARSE?0.85:1):G.quality==="alto"?Math.min(d,2):Math.min(d,1.6)} /* v12.6 HD en móvil igual que PC: medio 1.6, alto 2 */
 function resize(){
  const q=qualityCeil()*dynScale;
  const w=Math.max(2,Math.floor(innerWidth*q)),h=Math.max(2,Math.floor(innerHeight*q));
@@ -7738,10 +7858,10 @@ function adaptResolution(dtRaw){
  dynAcc+=dtRaw;dynFrames++;
  if(dynAcc<0.35)return;                          /* v12.3 ventana ~0.5 s: reacciona antes */
  const fpsAvg=dynFrames/dynAcc;dynAcc=0;dynFrames=0;
- const minDyn=Math.min(1,Math.max(0.3,(G.mode==="duo"?0.42:0.48)/qualityCeil())); /* v12.5 piso útil en Dúo */
- if(fpsAvg<27&&dynScale>minDyn+0.001){ /* v12.5 objetivo 30 fps estables, no perseguir 50 bajando a borroso */
-  dynScale=Math.max(minDyn,dynScale*(fpsAvg<16?0.6:fpsAvg<22?0.75:0.88));dynGood=0;dynCool=0.25;resize();
- }else if(fpsAvg>42&&dynScale<0.999){
+ const minDyn=Math.min(1,Math.max(0.45,1.0/qualityCeil())); /* v12.6 piso HD: nunca bajar de escala 1.0 salvo calidad baja */
+ if(fpsAvg<24&&dynScale>minDyn+0.001){ /* v12.6 solo último recurso si aun así no da */
+  dynScale=Math.max(minDyn,dynScale*0.85);dynGood=0;dynCool=0.4;resize();
+ }else if(fpsAvg>45&&dynScale<0.999){
   if(++dynGood>=4){dynScale=Math.min(1,dynScale*1.06);dynGood=0;dynCool=0.5;resize()}
  }else dynGood=0;
 }
@@ -8157,7 +8277,7 @@ $("btnCallNpc").addEventListener("click",()=>callNpc());
 $("btnCallFriend").addEventListener("click",()=>callFriend());
 function setMode(mode){
  G.mode=mode;
- if(mode==="duo"&&IS_COARSE&&dynScale>0.75){dynScale=0.75;resize()} /* v12.5 Dúo arranca en modo rendimiento */
+ /* v12.6 Dúo también HD: sin bajar resolución al entrar */
  $("btnModeSolo").style.outline=mode==="solo"?"3px solid #7CFC00":"none";
  $("btnModeDuo").style.outline=mode==="duo"?"3px solid #ffd166":"none";
  npc2.active=mode==="duo";
@@ -8286,7 +8406,7 @@ function frame(now){
  adaptResolution(dtRaw);
  pollGamepad(Math.min(dtRaw,0.05));
  fpsCount++;fpsT+=dtRaw;if(fpsT>=1){fps=fpsCount;fpsCount=0;fpsT=0}
- const nSub=Math.min(5,Math.max(1,Math.ceil(dtReal/(1/30)))); /* v12.5 menos IA repetida por frame a fps bajos */
+ const nSub=Math.min(3,Math.max(1,Math.ceil(dtReal/(1/30)))); /* v12.6 tope 3: a fps muy bajos no se multiplica la IA (espiral que clavaba en ~15) */
  const dt=dtReal/nSub;
  for(let i=0;i<nSub;i++)stepGame(dt);
  if(isPlaying()){
