@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>La Casa del Xbox · v15</title>
+<title>La Casa del Xbox · v15.1</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#05070d">
 <meta name="mobile-web-app-capable" content="yes">
@@ -438,7 +438,7 @@ body.lock-door #btnLock{display:flex}
 <div class="hud" id="subtitle"></div>
 <div class="hud" id="sysHud">⚡ Luz: sí · 🎮 Xbox: sala</div></div>
 <div class="hud" id="holdWrap"><span id="holdLabel">Desconectando…</span><div id="holdBarWrap"><div id="holdBar"></div></div></div>
-<div class="hud" id="version">La Casa del Xbox · v15</div>
+<div class="hud" id="version">La Casa del Xbox · v15.1</div>
 <div class="hud" id="keyHints"></div>
 <div class="hud" id="controlToast"></div>
 <div id="lockPrompt" class="hidden"><div class="lockCard">
@@ -491,7 +491,7 @@ body.lock-door #btnLock{display:flex}
   <div style="font-size:44px">🎮</div>
   <h1>La Casa del Xbox</h1>
   <p>De noche, Original juega Xbox y su amigo su Series X. Moléstalos sin que te atrapen: paciencia bajo 50% = persecución. Tienes 5 corazones; si llegas a 0 despiertas en la jaula del sótano.</p>
-  <p><b>v15:</b> despiertas en la jaula con cinemática, ruedita = inventario, E/R/F en orden, tormenta con aire y mejor navegación. <b>Quitado:</b> botón continuar.</p>
+  <p><b>v15.1:</b> el cuadro va al inventario sin tirar el de tu mano; seguro en PC rápido manteniendo E tantito.</p>
   <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick para moverte, arrastra la pantalla para mirar y botones grandes para todo. Mantén <b>Usar</b> 3 s junto al Xbox para desconectarlo sin que sepa si no te ve, y toca <b>⬇ Dejar</b> para soltarlo donde sea. Mantén <b>Lanzar</b> (arriba de Usar, solo con algo en manos) para cargar el tiro. Frente a una puerta cerrada sale el botón <b>Seguro 🔒</b>: un toque y listo (él la fuerza a golpes). <b>Mantén Usar</b> frente al <b>despertador</b> para poner su alarma; el despertador se agarra, se deja donde sea y se esconde. Toca <b>📱</b> arriba para marcarle a él o a los vecinos. Con martillo, Usar golpea (también rompe ventanas); con pinzas, Usar abre cables (orden 1 rojo, 2 amarillo, 3 azul). Puedes salir por la puerta principal a la calle y banqueta, pero no entrar a las casas vecinas.</div>
   <details class="ctrls pcHelp"><summary>⌨️ <b>Controles PC — tecla para cada cosa</b></summary><div class="helpGrid">
     <span><b>WASD / flechas</b> moverse</span><span><b>Ratón</b> mirar (capturado)</span>
@@ -8648,7 +8648,7 @@ function interactDown(){
  /* v15 E 1 clic = interactuar; mantén E frente a puerta cerrada = seguro.
     Toque corto al soltar = abrir puerta / agarrar despertador. */
  if(it.kind==="door"&&doorLockable(it.door)&&it.door.angle<0.35&&it.door.target<=0.5){
-  holdAction={kind:"doorSeguro",door:it.door,t:0,dur:0.45,
+  holdAction={kind:"doorSeguro",door:it.door,t:0,dur:0.18, /* v15.1 seguro rapido, clic corto abre */
    label:(it.door.seguro?"Quitando":"Poniendo")+" el seguro 🔒…"};
   return;
  }
@@ -10092,9 +10092,9 @@ const PROP_ICON={hammer:"🔨",pliers:"✂️","control remoto":"🎮",vaso:"�
  plato:"🍽️","botella de agua":"🍾",botella:"🍾",manzana:"🍎",salero:"🧂",despertador:"⏰",
  almohada:"🛏️",libro:"📕","llave inglesa":"🔧",llave:"🗝️",cuchara:"🥄",tenedor:"🍴",
  cuchillo:"🔪",sartén:"🍳",olla:"🍲",pelota:"⚽",juguete:"🧸",zapato:"👟",gorra:"🧢",
- radio:"📻",celular:"📱",linterna:"🔦",vela:"🕯️",caja:"📦",papel:"🧻",toalla:"🏖️"};
+ radio:"📻",celular:"📱",linterna:"🔦",vela:"🕯️",caja:"📦",papel:"🧻",toalla:"🏖️",cuadro:"🖼️"};
 function propIcon(p){return PROP_ICON[p.kind]||PROP_ICON[p.name]||"📦"}
-function invFits(p){return Math.max(p.sx,p.sz)<=0.62&&p.sy<=0.62&&p.mass<=4}
+function invFits(p){return p.kind==="cuadro"||(Math.max(p.sx,p.sz)<=0.62&&p.sy<=0.62&&p.mass<=4)} /* v15.1 cuadro al inventario de 5 */
 function invCount(){return INV.slots.filter(Boolean).length}
 function updateHotbar(){
  const bar=$("hotbar");if(!bar||typeof document.createElement!=="function")return;
@@ -10136,6 +10136,7 @@ function invAudit(){
  updateHotbar();updateDropBtn();
 }
 function equipSelected(){
+ if(player.held&&player.held.bigHands)return; /* v15.1 no fantasma: lo grande sigue en manos */
  const p=INV.slots[INV.sel];
  if(player.held&&player.held!==p&&!player.held.bigHands){
   player.held.held=false;player.held.inv=true;
@@ -10174,8 +10175,9 @@ function invPickup(p){
  }
  const i=INV.slots.indexOf(null);
  if(i<0){controlToast("🎒 Inventario lleno (5/5): suelta algo primero");sfxClick();return false}
- INV.slots[i]=p;INV.sel=i;p.inv=false;
- equipSelected();invAudit();
+ INV.slots[i]=p;p.inv=false;
+ if(player.held&&player.held.bigHands){p.held=false;p.inv=true;p.rest=false;p.vx=p.vy=p.vz=0;updateHotbar();updateDropBtn()}
+ else{INV.sel=i;equipSelected();invAudit()}
  controlToast(propIcon(p)+" Guardado: "+p.name+" ("+invCount()+"/5)");
  return true;
 }
