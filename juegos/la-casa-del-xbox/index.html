@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>La Casa del Xbox · v14.8</title>
+<title>La Casa del Xbox · v14.9</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#05070d">
 <meta name="mobile-web-app-capable" content="yes">
@@ -437,7 +437,7 @@ body.lock-door #btnLock{display:flex}
 <div class="hud" id="subtitle"></div>
 <div class="hud" id="sysHud">⚡ Luz: sí · 🎮 Xbox: sala</div></div>
 <div class="hud" id="holdWrap"><span id="holdLabel">Desconectando…</span><div id="holdBarWrap"><div id="holdBar"></div></div></div>
-<div class="hud" id="version">La Casa del Xbox · v14.8</div>
+<div class="hud" id="version">La Casa del Xbox · v14.9</div>
 <div class="hud" id="keyHints"></div>
 <div class="hud" id="controlToast"></div>
 <div id="lockPrompt" class="hidden"><div class="lockCard">
@@ -490,7 +490,7 @@ body.lock-door #btnLock{display:flex}
   <div style="font-size:44px">🎮</div>
   <h1>La Casa del Xbox</h1>
   <p>De noche, Original juega Xbox y su amigo su Series X. Moléstalos sin que te atrapen: paciencia bajo 50% = persecución. Tienes 5 corazones; si llegas a 0 despiertas en la jaula del sótano.</p>
-  <p><b>v14.8:</b> seguro de puerta rápido con botón aparte, solo frente a la puerta. <b>Quitado:</b> mantener Usar para el seguro.</p>
+  <p><b>v14.9:</b> más cuadros en la casa, fijos al pasar. <b>Quitado:</b> el azotón de la puerta antes del taller cuando pasas tú.</p>
   <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick para moverte, arrastra la pantalla para mirar y botones grandes para todo. Mantén <b>Usar</b> 3 s junto al Xbox para desconectarlo sin que sepa si no te ve, y toca <b>⬇ Dejar</b> para soltarlo donde sea. Mantén <b>Lanzar</b> (arriba de Usar, solo con algo en manos) para cargar el tiro. Frente a una puerta cerrada sale el botón <b>Seguro 🔒</b>: un toque y listo (él la fuerza a golpes). <b>Mantén Usar</b> frente al <b>despertador</b> para poner su alarma; el despertador se agarra, se deja donde sea y se esconde. Toca <b>📱</b> arriba para marcarle a él o a los vecinos. Con martillo, Usar golpea (también rompe ventanas); con pinzas, Usar abre cables (orden 1 rojo, 2 amarillo, 3 azul). Puedes salir por la puerta principal a la calle y banqueta, pero no entrar a las casas vecinas.</div>
   <details class="ctrls pcHelp"><summary>⌨️ <b>Controles PC — tecla para cada cosa</b></summary><div class="helpGrid">
     <span><b>WASD / flechas</b> moverse</span><span><b>Ratón</b> mirar (capturado)</span>
@@ -2150,13 +2150,35 @@ addProp("peluche",9.55,3.53,5.15,0.28,0.3,0.24,"sph",0xb87a9a,MAT.fabric,0.4,4,"
 /* taller: herramientas clave */
 const hammerProp=addProp("martillo",12.55,1.0,4.05,0.09,0.07,0.34,"box",0x8a5a34,MAT.wood,1.4,13,"madera");hammerProp.kind="hammer";
 const pliersProp=addProp("pinzas de electricidad",13.55,0.99,4.1,0.07,0.05,0.24,"box",0xb03a3a,MAT.metal,0.7,9,"metal");pliersProp.kind="pliers";
-/* v14.7 cuadros con retratos en la pared de la escalera principal:
-   se quitan para aventar y se rompen aventándoles cosas o al caer fuerte */
+/* v14.7/v14.9 cuadros con retratos/paisajes acomodados como humano en la
+   casa (escalera, sala, cocina, galería, oficina, pasillo y cuartos):
+   fijos en la pared, NO se caen ni se empujan al pasar junto a ellos;
+   solo se quitan con Usar o se rompen aventándoles algo / al caer fuerte.
+   face = hacia dónde mira el retrato (normal de la pared). */
+function addCuadro(x,y,z,fx,fz,bg,shirt,w,h){
+ const alongX=Math.abs(fz)>0.5; /* pared norte/sur: ancho en x; este/oeste: ancho en z */
+ const cp=addProp("cuadro",x,y,z,alongX?(w||0.62):0.06,h||0.64,alongX?0.06:(w||0.62),
+  "box",0x7a4a2a,MAT.wood,1.1,11,"vidrio");
+ cp.kind="cuadro";cp.wall=true;cp.spin=0;cp.homeSpin=0;cp.faceX=fx;cp.faceZ=fz;
+ cp.portraitBg=bg;cp.portraitShirt=shirt;cp.hard=true;return cp;
+}
 for(const[cz,bg,shirt]of[[3.35,0x2e4a6b,0xb03a4a],[4.35,0x3a5a3a,0xe8c84a],[5.35,0x5a3a6e,0x3a8c8c],[6.35,0x6e4a2a,0xd84a3a]]){
  const cy=clamp((cz-2.6)/4.48,0,1)*2.9+1.5;
- const cp=addProp("cuadro",8.84,cy,cz,0.06,0.64,0.5,"box",0x7a4a2a,MAT.wood,1.1,11,"vidrio");
- cp.kind="cuadro";cp.wall=true;cp.spin=0;cp.portraitBg=bg;cp.portraitShirt=shirt;cp.hard=true;
+ addCuadro(8.84,cy,cz,-1,0,bg,shirt,0.5,0.64); /* escalera principal, muro este */
 }
+/* v14.9 más cuadros: sin tapar puertas, ventanas ni pasos */
+addCuadro(8.84,1.68,2.25,-1,0,0x2e5a4a,0xe8c84a,0.58,0.66);  /* sala/recibidor, muro este */
+addCuadro(3.35,1.68,4.75,0,1,0x6e4a2a,0x3a8c8c,0.66,0.54);   /* cocina, muro sur */
+addCuadro(5.31,1.68,6.65,-1,0,0x3a5a3a,0xd84a3a,0.58,0.66);  /* cocina, muro este */
+addCuadro(3.15,1.68,9.22,0,-1,0x2e4a6b,0xb03a4a,0.82,0.58);  /* galería PB, muro norte */
+addCuadro(9.0,1.68,3.25,1,0,0x5a3a6e,0xe8c84a,0.62,0.72);     /* oficina, muro oeste */
+addCuadro(9.6,1.68,0.18,0,1,0x3d4a6b,0xd84a3a,0.54,0.64);   /* oficina, muro sur (sin tapar ventana) */
+addCuadro(3.55,4.58,7.82,0,-1,0x6e3a44,0x3a8c8c,0.72,0.58);  /* pasillo PA, muro norte */
+addCuadro(5.07,4.58,3.9,-1,0,0x2e5a4a,0xb03a4a,0.58,0.68);    /* recámara, muro este */
+addCuadro(5.26,4.58,3.6,1,0,0x4a3a5e,0xe8c84a,0.58,0.68);     /* bodega/juegos, muro oeste */
+addCuadro(9.32,4.58,4.07,0,-1,0x2e4a6b,0x3a8c8c,0.62,0.66);  /* cuarto del amigo, muro norte */
+addCuadro(10.0,4.58,7.82,0,-1,0x3a5a3a,0xd84a3a,0.72,0.58);   /* visitas, muro norte */
+addCuadro(-1.42,4.58,5.0,1,0,0x6e4a2a,0xb03a4a,0.56,0.66);    /* descanso izq. PA, muro oeste */
 const wrenchProp=addProp("llave inglesa",13.15,0.99,3.9,0.06,0.04,0.28,"box",0x9aa0a8,MAT.metal,1.0,11,"metal");wrenchProp.hard=true;
 addProp("destornillador",12.9,0.985,4.28,0.045,0.04,0.22,"box",0x3a6e8c,MAT.flat,0.5,8,"plastico");
 addProp("caja de tornillos",13.85,1.02,4.15,0.2,0.12,0.16,"box",0x7d8a9a,MAT.metal,0.8,10,"metal");
@@ -2853,9 +2875,9 @@ LINES.amigo_generador_ayuda=["¡Échale, compa, yo te ayudo y sale en chinga!","
 LINES.puerta_alterna=["¡Seguro, cabrón! Mejor entro por la otra puerta, menso.","¡No voy a tumbarla si hay otro camino, desgraciado!","¡Por el otro lado, güey, no me vas a encerrar!","¡Pinche seguro, pero conozco mi casa, cabrón!","¡Rodeo tantito y entro igual, pinche castroso!","¡Otra puerta y listo, no necesito forzar nada!"];
 LINES.puerta_alterna_cerrada=["¡También cerrada, cabrón! Ahora sí, a golpes, desgraciado.","¡No mames, las dos con seguro! ¡A forzar, güey!","¡Me encerraste por todos lados, pinche rata! ¡Tumbo esta!","¡Sin otro camino, cabrón, esta puerta va a valer verga!"];
 LINES.amigo_puerta_alterna=["¡Seguro, güey! Entro por la otra puerta, no hay pedo.","¡No la tumbo si hay otro camino, compa, tantito rodeo.","¡Conozco la casa, cabrón, por el otro lado entro.","¡Pinche seguro, pero no me encierras, desgraciado!","¡Rodeo y ya, menso, no necesito golpear nada!","¡Otra entrada y listo, pinche castroso!"];
-LINES.cuadro=["¡Ey, cabrón, deja el cuadro de la escalera!","¡Ese retrato no se toca, pinche castroso!","¡Si rompes el cuadro te rompo a ti, güey!","¡Mi cuadro, cabrón! ¡Suéltalo!"];
-LINES.cuadro_roto=["¡Rompiste el cuadro, hijo de la chingada!","¡El retrato de la escalera, cabrón! ¡Valiste!","¡No mames, el cuadro! ¡Ahora sí te parto tu madre!"];
-LINES.amigo_cuadro=["¡Ey, güey, deja el cuadro de la escalera!","¡Ese retrato no, cabrón, suéltalo!","¡Si lo rompes te va a ir mal, compa!"];
+LINES.cuadro=["¡Ey, cabrón, deja el cuadro!","¡Ese retrato no se toca, pinche castroso!","¡Si rompes el cuadro te rompo a ti, güey!","¡Mi cuadro, cabrón! ¡Suéltalo!"];
+LINES.cuadro_roto=["¡Rompiste el cuadro, hijo de la chingada!","¡El retrato, cabrón! ¡Valiste!","¡No mames, el cuadro! ¡Ahora sí te parto tu madre!"];
+LINES.amigo_cuadro=["¡Ey, güey, deja el cuadro!","¡Ese retrato no, cabrón, suéltalo!","¡Si lo rompes te va a ir mal, compa!"];
 LINES.amigo_cuadro_roto=["¡Rompiste el cuadro, cabrón! ¡Valiste verga!","¡El retrato, güey! ¡Ahora sí te chingo!","¡No mames, mi cuadro! ¡Ven acá, desgraciado!"];
 LINES.amigo_puerta_alterna_cerrada=["¡También cerrada, cabrón! Ahora sí la tumbo a golpes.","¡Las dos con seguro, no mames! ¡A forzar, güey!","¡Sin otro camino, desgraciado, esta puerta valió!","¡Me encerraron por todos lados, pinche rata!"];
 LINES.amigo_tele_martillo=["¡MI TELE, CABRÓN! ¡LA ESTRELLASTE A MARTILLAZOS!","¡Pinche animal, mi pantalla, no mames!","¡Eso costó un dineral, desgraciado!","¡Te vi con el martillo, rata, ven acá!"];
@@ -7681,7 +7703,7 @@ function updateProps(dt){
   if(p.rest){
    /* v13.2 empuje con peso: al caminar contra algo tirado se desliza
       según su masa (ligero sale fácil, pesado casi ni se mueve) */
-   if(G.started&&!p.inv&&Math.abs(p.y-(player.y+p.sy/2))<1.1){
+   if(G.started&&!p.inv&&!p.wall&&Math.abs(p.y-(player.y+p.sy/2))<1.1){ /* v14.9 cuadro en pared: no se empuja ni se cae al pasar */
     const dx=p.x-player.x,dz=p.z-player.z,d=Math.hypot(dx,dz);
     if(d>0.01&&d<0.42+p.r&&(keys.KeyW||keys.KeyA||keys.KeyS||keys.KeyD||joyVec.x||joyVec.y)){
      const push=clamp(1.6/Math.max(p.mass,0.25),0.25,2.2);
@@ -8113,7 +8135,7 @@ function nearestInteract(){
   if(d>0){const dx=p.x-e.x,dy=p.y-e.y,dz=p.z-e.z;
    const dot=(dx*fx+dy*fy+dz*fz)/Math.max(d,0.001);
    const score=(1-dot)*3+d*0.1; // manda la puntería, no solo la cercanía
-   if(score<bd){bd=score;best={kind:"prop",prop:p,label:p.kind==="cuadro"?"Quitar el cuadro de la escalera 🖼️":p.name==="despertador"?"Agarrar despertador ⏰ · mantén Usar: alarma 15/30/60 s":"Agarrar "+p.name}}}
+   if(score<bd){bd=score;best={kind:"prop",prop:p,label:p.kind==="cuadro"?"Quitar el cuadro 🖼️":p.name==="despertador"?"Agarrar despertador ⏰ · mantén Usar: alarma 15/30/60 s":"Agarrar "+p.name}}}
  }
  /* v11: el despertador es un prop normal: se agarra, se deja, se esconde;
     mantén Usar sobre él (o llevándolo) para poner su alarma 15/30/60 s */
@@ -8640,12 +8662,17 @@ function interact(){
   const closing=door.target>0.5;
   door.target=closing?0:DOOR_OPEN;door.speed=DOOR_SPEED;
   if(closing)door.closedByPlayerAt=G.time;
-  const nearNPC=dist2(player.x,player.z,npc.x,npc.z)<6&&Math.abs(player.y-npc.y)<1.5;
+  /* v14.9 la puerta anterior a la del taller (oficina) ya no se azota
+     cuando pasas/cierras tú ni baja paciencia por eso; lo demás igual
+     (los NPCs sí azotan, otras puertas igual que antes) */
+  const noSlamForPlayer=door.name==="oficina";
+  const nearNPC=!noSlamForPlayer&&dist2(player.x,player.z,npc.x,npc.z)<6&&Math.abs(player.y-npc.y)<1.5;
   sfxDoor(nearNPC);
-  if(nearNPC&&G.time-doorSlamT<4){doorSlamCount++;if(doorSlamCount>=2){provoke(5,"warn",3);if(duoOn())provoke2(5,"amigo_warn",3)}}
+  if(noSlamForPlayer){doorSlamCount=0}
+  else if(nearNPC&&G.time-doorSlamT<4){doorSlamCount++;if(doorSlamCount>=2){provoke(5,"warn",3);if(duoOn())provoke2(5,"amigo_warn",3)}}
   else doorSlamCount=1;
   doorSlamT=G.time;door.lastToggle=G.time;
-  noiseEvent(player.x,player.y,player.z,6,false);
+  noiseEvent(player.x,player.y,player.z,noSlamForPlayer?3:6,false);
   if(door===mainDoor&&!closing)controlToast("🌙 Calle y banqueta: la casa de la fiesta está enfrente");
   if(door===basementDoor&&!closing){
    controlToast("🕳️ Puerta del sótano: baja directo por la escalera recta");
@@ -8811,7 +8838,8 @@ function resetGame(){
  updateDuoHud();
  for(const p of props){p.x=p.home.x;p.y=p.home.y;p.z=p.home.z;p.vx=p.vy=p.vz=0;
   p.held=false;p.npcHeld=false;p.thrown=0;p.rest=true;p.spinV=0;p.lastHit=-9;
-  p.broken=false;p.npcThrown=false;p.hasWater=p.name==="vaso";p.throwOrigin=null}
+  p.broken=false;p.npcThrown=false;p.hasWater=p.name==="vaso";p.throwOrigin=null;
+  if(p.kind==="cuadro"){p.wall=true;p.spin=p.homeSpin||0}} /* v14.9 cuadro de vuelta fijo a su pared */
  cancelCharge();for(const k in keys)keys[k]=false;joyVec={x:0,y:0};mouseDrag=null;
  player.eyeH=1.62;player.bob=0;player.stepAcc=0;player.speedNow=0;player.crouchNow=false;
  npc.speed=0;npc.walkPhase=0;npc.headYaw=0;npc.headPitch=0;npc.coverEyes=0;npc.gestureT=0;npc.flashStunUntil=0;npc.flashStunCdUntil=0;npc.flashHits=[];if(typeof npc2!=="undefined"){npc2.flashStunUntil=0;npc2.flashStunCdUntil=0;npc2.flashHits=[]}
@@ -9147,12 +9175,15 @@ function drawProps(){
     0.07,0.012,0.05,p.color,p.mat,0.15,i*1.3);
    continue;
   }
-  if(p.kind==="cuadro"){ /* marco + retrato: fondo, cabeza y hombros */
-   const ry=p.spin,ox=-0.04*Math.cos(ry),oz=0.04*Math.sin(ry);
+  if(p.kind==="cuadro"){ /* marco + retrato: fondo, cabeza y hombros (v14.9 orientado por face) */
+   const ry=p.wall?0:p.spin,fx=p.faceX!==undefined?p.faceX:-1,fz=p.faceZ||0;
+   const alongX=Math.abs(fz)>0.5,ox=fx*0.04,oz=fz*0.04;
    drawBox(p.x,p.y,p.z,p.sx,p.sy,p.sz,p.color,p.mat,0,ry,p.held?0.3:0);
-   drawBox(p.x+ox,p.y,p.z+oz,0.02,p.sy-0.1,p.sz-0.1,p.portraitBg||0x2e4a6b,MAT.flat,0.06,ry,p.held?0.3:0);
+   drawBox(p.x+ox,p.y,p.z+oz,alongX?p.sx-0.1:0.02,p.sy-0.1,alongX?0.02:p.sz-0.1,
+    p.portraitBg||0x2e4a6b,MAT.flat,0.06,ry,p.held?0.3:0);
    drawSph(p.x+ox*1.6,p.y+0.1,p.z+oz*1.6,0.11,0xd8a878,MAT.flat);
-   drawBox(p.x+ox*1.6,p.y-0.16,p.z+oz*1.6,0.03,0.22,0.3,p.portraitShirt||0xb03a4a,MAT.fabric,0,ry,p.held?0.3:0);
+   drawBox(p.x+ox*1.6,p.y-0.16,p.z+oz*1.6,alongX?0.3:0.03,0.22,alongX?0.03:0.3,
+    p.portraitShirt||0xb03a4a,MAT.fabric,0,ry,p.held?0.3:0);
    continue;
   }
   if(p.shape==="cyl")drawCyl(p.x,p.y,p.z,p.sx/2,p.sy,p.color,p.mat,0,p.spin,p.held?0.4:p.spinV?0.8:0);
