@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Paciencia Cero · v18.13</title>
+<title>Paciencia Cero · v18.14</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#05070d">
 <meta name="mobile-web-app-capable" content="yes">
@@ -596,7 +596,7 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
 <div class="hud" id="subtitle"></div>
 <div class="hud" id="sysHud">⚡ Luz: sí · 🎮 GameBox: sala</div></div>
 <div class="hud" id="holdWrap"><span id="holdLabel">Desconectando…</span><div id="holdBarWrap"><div id="holdBar"></div></div></div>
-<div class="hud" id="version">Paciencia Cero · v18.13</div>
+<div class="hud" id="version">Paciencia Cero · v18.14</div>
 <div class="hud" id="keyHints"></div>
 <div class="hud" id="controlToast"></div>
 <div id="lockPrompt" class="hidden"><div class="lockCard">
@@ -649,7 +649,7 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
   <div style="font-size:44px">🎮</div>
   <h1>Paciencia Cero</h1>
   <p>De noche, Original juega GameBox y su amigo su GameBox X. Moléstalos sin que te atrapen: paciencia bajo 50% = persecución. Tienes 5 corazones; si llegas a 0 despiertas en la jaula del sótano.</p>
-  <p><b>v18.13:</b> tele apagada sin sonido hasta que él la prende en persona.</p>
+  <p><b>v18.14:</b> tele apagada sin sonido hasta que él la prende en persona.</p>
   <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick para moverte, arrastra la pantalla para mirar y botones grandes para todo. Mantén <b>Usar</b> 3 s junto al GameBox para desconectarlo sin que sepa si no te ve, y toca <b>⬇ Dejar</b> para soltarlo donde sea. Mantén <b>Lanzar</b> (arriba de Usar, solo con algo en manos) para cargar el tiro. Frente a una puerta cerrada sale el botón <b>Seguro 🔒</b>: manténlo medio segundo (él la fuerza a golpes). <b>Mantén Usar</b> frente al <b>despertador</b> para poner su alarma; el despertador se agarra, se deja donde sea y se esconde. Toca <b>📱</b> arriba para marcarle a él o a los vecinos. Con martillo, Usar golpea (también rompe ventanas); con pinzas, Usar abre cables (orden 1 rojo, 2 amarillo, 3 azul). Puedes salir por la puerta principal a la calle y banqueta, pero no entrar a las casas vecinas.</div>
   <details class="ctrls pcHelp"><summary>⌨️ <b>Controles PC — tecla para cada cosa</b></summary><div class="helpGrid">
     <span><b>WASD / flechas</b> moverse</span><span><b>Ratón</b> mirar (capturado)</span>
@@ -725,8 +725,8 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
  </div>
 </div>
 
-<script src="assets/texturas.js?v=18.13"></script>
-<script src="assets/sonidos.js?v=18.13"></script>
+<script src="assets/texturas.js?v=18.14"></script>
+<script src="assets/sonidos.js?v=18.14"></script>
 <script>
 "use strict";
 /* ============ PACIENCIA CERO v12 — motor WebGL ligero propio ============ */
@@ -2922,6 +2922,8 @@ LINES.sueter_amigo=["Me pongo mi suéter, menso, qué frío.","Suéter puesto, c
 LINES.tele_apagada=["¡¿Quién apagó mi tele, cabrón?! ¡Estaba en plena partida!","¡No mames, me apagaste la tele, pinche castroso!","¡Prende eso otra vez, desgraciado, que voy perdiendo!"];
 LINES.tele_prendida=["Ya, prendida otra vez. Y no la vuelvas a apagar, cabrón.","Ahí está, ya jaló. Pinche castroso, déjame jugar.","Prendida. La próxima te persigo, desgraciado."];
 LINES.amigo_tele_prendida=["Ya quedó prendida, compa. No me la apagues otra vez, güey.","Ahí está mi tele otra vez. Déjame en paz, compa.","Prendida, ya. Estaba en racha, no mames."];
+LINES.tele_apagada_sola=["¿Eh? ¿Se apagó sola la tele? Qué raro, cabrón.","¿Qué pedo? La tele se apagó de la nada... ¿o quién fue?","Chale, se apagó mi tele. A ver, la prendo otra vez."];
+LINES.amigo_tele_apagada_sola=["¿Eh, compa? ¿Se apagó sola mi tele? Qué raro.","¿Qué pedo, güey? Mi tele se apagó de la nada.","Chale, se apagó mi tele. La prendo otra vez, compa."];
 LINES.amigo_tele_apagada=["¡¿Quién apagó mi tele, compa?! ¡Mi GameBox X estaba prendida!","¡No mames, güey, me dejaste la pantalla negra!","¡Préndela otra vez, compa, que traigo racha!"];
 LINES.vecinos_reunion=["¡Ya llegaron más vecinos, cabrón, ahora sí se armó el escándalo!","¡Ese carro frenó en seco y ya bajaron todos gritando, no mames!","¡Con esa bocina afuera ya ni mi GameBox se oye, desgraciados!"];
 LINES.amigo_vecinos_reunion=["¡Ya llegaron los vecinos, compa, ahora sí se puso bueno!","¡Ese carro llegó frenando y bajaron todos, güey!","¡Súbanle a la bocina, compa, que se oiga en toda la cuadra!"];
@@ -4984,7 +4986,7 @@ function preferredSpot(){
 function goPlay(spot){
  if((phoneOut()||G.phonePlay)&&spot!=="cuarto"){packPhoneThen(()=>goPlay(spot));return}
  if(npc.sitBlend>0.5&&npc.state==="ACTIVIDAD")beginStand({x:STAND.x,z:STAND.z,y:0});
- G.playSpot=spot; /* v18.13 NO prender tele/GameBox de lejos: si estaba apagada, sigue apagada y sin sonido hasta que él llegue al frente y la prenda en persona (REGRESANDO_AL_XBOX), igual que el amigo */
+ G.playSpot=spot; /* v18.14 NO prender tele/GameBox de lejos: si estaba apagada, sigue apagada y sin sonido hasta que él llegue al frente y la prenda en persona (REGRESANDO_AL_XBOX), igual que el amigo */
  npc.task=null;npc.state="REGRESANDO_AL_XBOX";npc.stateT=0;npc.path=[];npc.repathTarget=null;
  updatePatienceHUD();updateSysHud();
 }
@@ -6878,6 +6880,7 @@ function updateFriend(dt){
   if(XBOX2.state!=="room"||XBOX2.broken||(G.tvFriendBroken&&!npc2.phonePlay)||
      (!powerOn()&&!npc2.phonePlay)){friendPlayProblem();break}
   if(!G.tvFriendOn&&powerOn()&&!npc2.phonePlay){ /* v17.3 se para a prender su tele */
+   if(G.tvFriendOffUnknown){G.tvFriendOffUnknown=false;speakFriend("amigo_tele_apagada_sola",4)}
    npc2.state="REGRESANDO";npc2.stateT=0;npc2.path=[];npc2.repathTarget=null;npc2.tvFixT=0;break}
   if(friendWindowBrain())break; /* v13 ventana de su zona */
   npc2.idleT-=dt;
@@ -6893,6 +6896,7 @@ function updateFriend(dt){
    if(friendGoTo(FRIEND_SPOT.front.x,FRIEND_SPOT.front.z,2.9,2.35,dt)){
     npc2.yaw+=angDiff(Math.atan2(FRIEND_SPOT.tv.x-npc2.x,FRIEND_SPOT.tv.z-npc2.z),npc2.yaw)*clamp(dt*5,0,1);
     npc2.gestureT=0.8;npc2.tvFixT=(npc2.tvFixT||0)+dt;
+    if(G.tvFriendOffUnknown){G.tvFriendOffUnknown=false;speakFriend("amigo_tele_apagada_sola",4)}
     if(npc2.tvFixT>0.9){G.tvFriendOn=true;sfxClick();speakFriend("amigo_tele_prendida",4);npc2.tvFixT=0}
    }
    break}
@@ -7131,7 +7135,7 @@ function clampNpcStep(dt){
  }
 }
 let sensorT=0,heartbeatT=0,cricketT=3,tvSfxT=0;
-const tvGameSfxCount={original:0,friend:0}; /* v18.13 conteo verificable */
+const tvGameSfxCount={original:0,friend:0}; /* v18.14 conteo verificable */
 
 /* ===== v14.1 árbitro de acciones: UNA sola acción activa por personaje.
    Antes podían convivir tarea+actividad, puerta+persecución, sueño+tarea,
@@ -7463,6 +7467,7 @@ function updateNPC(dt){
     break;
    }
    if(!G.tvOn&&powerOn()&&!G.phonePlay){ /* v17.3 apagada en su cara: se para a prenderla */
+    if(G.tvOffUnknown){G.tvOffUnknown=false;speak("tele_apagada_sola",4)}
     npc.state="REGRESANDO_AL_XBOX";npc.stateT=0;npc.path=[];npc.repathTarget=null;break;
    }
    G.showerTimer=(G.showerTimer===undefined?rnd(140,220):G.showerTimer)-dt;
@@ -7644,6 +7649,7 @@ function updateNPC(dt){
      npc.path=[];npc.repathTarget=null; /* v17.3 camino agotado lejos: replanifica, no la prende de lejos */
     }else if(arrivedFront){
      faceTo(spot.tv.x,spot.tv.z,dt);npc.gestureT=0.8;npc.tvFixT=(npc.tvFixT||0)+dt;
+     if(G.tvOffUnknown){G.tvOffUnknown=false;speak("tele_apagada_sola",4)}
      if(npc.tvFixT>0.9){G.tvOn=true;G.xboxOn=true;sfxClick();speak("tele_prendida",4);npc.path=[];npc.stateT=0;npc.tvFixT=0}
     }
    }else{
@@ -9315,7 +9321,9 @@ function interact(){
   if(tvBrokenAt(it.spot)){sfxClick();speak("act_sofa",2)}
   else if(!powerOn()){sfxClick();controlToast("No hay luz: revisa el taller")}
   else{
-   if(G.playSpot===it.spot&&G.tvOn){G.tvOn=false;sfxClick();provoke(45,"tele_apagada",5)}
+   if(G.playSpot===it.spot&&G.tvOn){G.tvOn=false;sfxClick();
+     /* v18.14 sin magia: solo baja paciencia si te vio apagarla; si estaba lejos, no sabe quién fue y lo descubre al llegar */
+     if(npc.seePlayer||canSeePlayer())provoke(45,"tele_apagada",5);else G.tvOffUnknown=true}
    else{G.playSpot=it.spot;G.tvOn=true;if(xboxAtSpot(it.spot))G.xboxOn=true;sfxClick()}
   }
  }else if(it.kind==="xbox2Take"){
@@ -9328,7 +9336,8 @@ function interact(){
  }else if(it.kind==="tvFriend"){
   if(G.tvFriendBroken){sfxClick();speakFriend("amigo_tele_rota",3)}
   else if(!powerOn()){sfxClick();controlToast("No hay luz")}
-  else if(G.tvFriendOn){G.tvFriendOn=false;sfxClick();provoke2(40,"amigo_tele_apagada",5)}
+  else if(G.tvFriendOn){G.tvFriendOn=false;sfxClick();
+   if(npc2.seePlayer||friendCanSeePlayer())provoke2(40,"amigo_tele_apagada",5);else G.tvFriendOffUnknown=true}
   else{G.tvFriendOn=true;sfxClick();controlToast("Tele del amigo prendida")}
  }else if(it.kind==="hammerTvFriend"){
   if(G.time>=hammerCd){hammerCd=G.time+0.55;sfxHammer();breakFriendTV(false,true)}
@@ -10933,7 +10942,7 @@ function updateAmbience(dt){
   if(AC&&!sfxBufs.grillos)for(let i=0;i<3;i++)setTimeout(()=>playTone(4200,0.05,0.012,"sine"),i*110);}
  tvSfxT-=dt;
  if(tvSfxT<=0){tvSfxT=rnd(0.4,1.1);
-  /* v18.13 sonido de juego SOLO con la tele de su dueño encendida y
+  /* v18.14 sonido de juego SOLO con la tele de su dueño encendida y
      ocluido por paredes/piso: la otra tele ya no se oye a través de la casa */
   const _tvSfx=(owner,tv)=>{
    const sp=spatialAudio(tv.x,tv.y,tv.z);
@@ -10943,9 +10952,9 @@ function updateAmbience(dt){
    if(Math.random()<0.5)playNoise(0.07,Math.min(2600,sp.cutoff),g,"bandpass");
    else playTone(owner==="friend"?rnd(350,800):rnd(300,700),0.08,g*0.7,"square",null,sp.cutoff);
   };
-  if(G.tvOn&&G.xboxOn&&powerOn()&&xboxAtSpot(G.playSpot)&&!tvBrokenAt(G.playSpot)&&!XBOX.broken)
+  if(G.tvOn&&G.xboxOn&&powerOn()&&xboxAtSpot(G.playSpot)&&!tvBrokenAt(G.playSpot)&&!XBOX.broken&&(npc.state==="JUGANDO_XBOX"||npc.state==="MOLESTIA_ADVERTENCIA")) /* v18.14 pew-pew solo jugando con tele prendida: fuera/actividad/apagada = silencio */
    _tvSfx("original",SPOTS[G.playSpot].tv);
-  if(duoOn()&&G.tvFriendOn&&powerOn()&&XBOX2.state==="room"&&!XBOX2.broken&&!G.tvFriendBroken)
+  if(duoOn()&&G.tvFriendOn&&powerOn()&&XBOX2.state==="room"&&!XBOX2.broken&&!G.tvFriendBroken&&npc2.state==="JUGANDO")
    _tvSfx("friend",FRIEND_SPOT.tv);
   if(AC&&G.phonePlay&&!XBOX.broken){const d2=dist2(player.x,player.z,npc.x,npc.z);
    if(d2<4&&Math.random()<0.6)playTone(rnd(500,900),0.05,0.018/(1+d2*0.4),"square")} /* celular bajito, también con batería */
