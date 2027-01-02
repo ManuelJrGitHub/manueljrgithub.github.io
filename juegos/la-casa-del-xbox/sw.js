@@ -4,9 +4,9 @@
    - assets (texturas/sonidos/icono/manifest): cache-first con revalidacion
    - al activarse una version nueva avisa a la pagina para recargar sola.
    Nunca se queda pegado en una version vieja si hay internet. */
-const CACHE = "paciencia-cero-v19.2";
+const CACHE = "paciencia-cero-v19.3";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg",
-              "./assets/texturas.js?v=19.2", "./assets/sonidos.js?v=19.2"];
+              "./assets/texturas.js?v=19.3", "./assets/sonidos.js?v=19.3"];
 
 self.addEventListener("install", e => {
   e.waitUntil(

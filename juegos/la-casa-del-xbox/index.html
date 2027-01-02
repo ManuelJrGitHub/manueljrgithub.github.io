@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Paciencia Cero · v19.2</title>
+<title>Paciencia Cero · v19.3</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#05070d">
 <meta name="mobile-web-app-capable" content="yes">
@@ -593,7 +593,7 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
 <div class="hud" id="subtitle"></div>
 <div class="hud" id="sysHud">⚡ Luz: sí · 🎮 GameBox S: sala</div></div>
 <div class="hud" id="holdWrap"><span id="holdLabel">Desconectando…</span><div id="holdBarWrap"><div id="holdBar"></div></div></div>
-<div class="hud" id="version">Paciencia Cero · v19.2</div>
+<div class="hud" id="version">Paciencia Cero · v19.3</div>
 <div class="hud" id="keyHints"></div>
 <div class="hud" id="controlToast"></div>
 <div id="updateToast"></div>
@@ -645,7 +645,7 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
   <div style="font-size:44px">🎮</div>
   <h1>Paciencia Cero</h1>
   <p>De noche, Original juega GameBox y su amigo su GameBox X. Moléstalos sin que te atrapen: paciencia bajo 50% = persecución. Tienes 5 corazones; si llegas a 0 despiertas en la jaula del sótano.</p>
-  <p><b>v19.2:</b> linterna al cuerpo pregunta pa' qué le apuntas; a la cara sí se enoja.</p>
+  <p><b>v19.3:</b> más diálogos para todo, menos repetitivos · la paciencia sube más lento.</p>
   <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick para moverte, arrastra la pantalla para mirar y botones grandes para todo. Mantén <b>Usar</b> 3 s junto al GameBox para desconectarlo sin que sepa si no te ve, y toca <b>⬇ Dejar</b> para soltarlo donde sea. Mantén <b>Lanzar</b> (arriba de Usar, solo con algo en manos) para cargar el tiro. Frente a una puerta cerrada sale el botón <b>Seguro 🔒</b>: manténlo medio segundo (él la fuerza a golpes). <b>Mantén Usar</b> frente al <b>despertador</b> para poner su alarma; el despertador se agarra, se deja donde sea y se esconde. Toca <b>📱</b> arriba para marcarle a él o a los vecinos. Con martillo, Usar golpea (también rompe ventanas); con pinzas, Usar abre cables (orden 1 rojo, 2 amarillo, 3 azul). Puedes salir por la puerta principal a la calle y banqueta, pero no entrar a las casas vecinas.</div>
   <details class="ctrls pcHelp"><summary>⌨️ <b>Controles PC — tecla para cada cosa</b></summary><div class="helpGrid">
     <span><b>WASD / flechas</b> moverse</span><span><b>Ratón</b> mirar (capturado)</span>
@@ -716,8 +716,8 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
  </div>
 </div>
 
-<script src="assets/texturas.js?v=19.2"></script>
-<script src="assets/sonidos.js?v=19.2"></script>
+<script src="assets/texturas.js?v=19.3"></script>
+<script src="assets/sonidos.js?v=19.3"></script>
 <script>
 "use strict";
 /* ============ PACIENCIA CERO v12 — motor WebGL ligero propio ============ */
@@ -3229,10 +3229,90 @@ LINES.jugador_jaula=["Ah, ¿qué me pasó?","Ay, mi cabeza… ¿dónde estoy?","
 LINES.ventana_cerrar_tormenta=["¡Cierro esta ventana, cabrón, que se mete todo el aire!","¡Pinche tormenta, está entrando el agua por la ventana!","¡A cerrar, desgraciado, que el aire me apaga todo!","¡Qué frío de mierda se está metiendo, güey!"];
 LINES.amigo_ventana_cerrar_tormenta=["¡Cierro mi ventana, compa, que se mete todo el aire!","¡Pinche tormenta, está entrando el agua a mi cuarto!","¡A cerrar, cabrón, que el aire me vuela todo!","¡Qué frío culero se está metiendo, güey!"];
 
+/* v19.3 mas dialogos para todo, menos repetitivos */
+(LINES.idle=LINES.idle||[]).push("Este sillón ya tiene mi forma, a huevo.","Una partida más y me duermo, lo juro por mi GameBox.","Si gano esta, mañana sí lavo los trastes.","Qué silencio tan bonito cuando nadie friega.","Mi puntería hoy anda fina, cabrón.","Nomás no me distraigan y subo de rango.");
+(LINES.warn=LINES.warn||[]).push("Ey, te estoy viendo, no te hagas el inocente.","Lejos de mis cosas, por las buenas, cabrón.","Ya sé que andas tramando algo, menso.","Una más y se me acaba la paciencia, güey.","No me hagas pararme, que ando en partida.","Esa miradita tuya no me gusta nada.");
+(LINES.chase=LINES.chase||[]).push("¡Corre, corre, que ya te traigo cerquita!","¡No te escondas, sal y da la cara, cabrón!","¡Hoy sí te cobro todas juntas, desgraciado!","¡Párate tantito, nomás quiero hablar, ajá!","¡Te conozco todos los escondites de la casa!","¡Ahorita vas a ver lo que es bueno, menso!");
+(LINES.flash=LINES.flash||[]).push("¡Baja esa luz, cabrón, que no soy foco!","¡Mis ojos, güey, apaga esa madre!","¡Otra vez con la linterna en la jeta, menso!","¡Ya, desgraciado, me dejaste viendo puntos!");
+(LINES.tvblock=LINES.tvblock||[]).push("¡Hazte a un lado, cabrón, tapas la partida!","¡No eres de cristal, menso, quítate!","¡Muévete, güey, que me van a matar en el juego!","¡Esa cabezota tuya tapa media tele, cabrón!");
+(LINES.noise=LINES.noise||[]).push("¿Qué fue ese ruido, cabrón?","Algo se cayó por allá, voy a checar.","Ese golpe se oyó hasta acá, güey.","¿Quién anda haciendo escándalo, eh?");
+(LINES.search=LINES.search||[]).push("¿Dónde te metiste, desgraciado?","Sal, sal, que te estoy buscando.","Reviso cuarto por cuarto si hace falta.","Ya te oí, no te escondas, menso.");
+(LINES.caught=LINES.caught||[]).push("¡Te caché, cabrón, ahora sí valiste!","¡Ahí estás, desgraciado, ven para acá!","¡Te encontré, menso, se acabó el escondite!","¡Ni modo, güey, te tocó perder!");
+(LINES.calm=LINES.calm||[]).push("Ya, ya, respiro y sigo jugando.","Se me bajó el coraje, a la partida.","Tranquilo, Original, no vale la pena.","Bueno, borrón y cuenta nueva, cabrón.");
+(LINES.hit=LINES.hit||[]).push("¡Toma, cabrón, pa' que aprendas!","¡Ese golpe te lo ganaste a pulso, menso!","¡Ándale, desgraciado, así se siente!","¡Uno más y te mando a la jaula, güey!");
+(LINES.door=LINES.door||[]).push("Esa puerta otra vez, carajo.","¿Quién anda abriendo puertas a esta hora?","Cierren bien, que se mete el frío.","Esa bisagra ya suena a fantasma, güey.");
+(LINES.burst=LINES.burst||[]).push("¡Ya me harté, cabrón, se acabó la paciencia!","¡Esto ya fue demasiado, desgraciado!","¡Ahora sí me encabroné de verdad, menso!","¡Se llenó el vaso, güey, a correr!");
+(LINES.sabotage=LINES.sabotage||[]).push("¡Mis cosas otra vez, hijo de la chingada!","¡Quién tocó mi GameBox, desgraciado?!","¡Esto fue sabotaje, cabrón, lo sé!","¡Me van a pagar cada cosa que rompieron!");
+(LINES.amigo_idle=LINES.amigo_idle||[]).push("Este sillón y yo ya somos uno, compa.","Una partida más y a dormir, lo juro, güey.","Hoy sí subo de rango, vas a ver, cabrón.","Qué a gusto sin que nadie friegue, compa.","Mi GameBox X ronronea bonito, ¿verdad?","Nomás termino esta y lavo mi plato, eh.");
+(LINES.amigo_warn=LINES.amigo_warn||[]).push("Ey, compa, te estoy viendo, eh.","Lejos de mi consola, por las buenas, güey.","Ya sé que andas tramando algo, menso.","Una más y se acaba la amistad, cabrón.","No me distraigas, voy ganando, compa.","Esa cara de inocente no te la creo, güey.");
+(LINES.amigo_chase=LINES.amigo_chase||[]).push("¡Corre, güey, que ya te alcanzo, compa!","¡Sal y da la cara, desgraciado!","¡Hoy sí te cobro todas, cabrón!","¡Párate tantito, nomás platicamos, ajá!","¡Conozco cada rincón de esta casa, menso!","¡Ahorita vas a ver, compa, corre!");
+(LINES.amigo_linterna=LINES.amigo_linterna||[]).push("¡Baja esa luz, compa, no soy foco!","¡Mis ojos, güey, apaga esa madre!","¡Otra vez la linterna en la jeta, menso!","¡Ya, cabrón, me dejaste viendo puntos!","¡Esa lucecita métetela donde quieras, compa!","¡Apúntala al piso, desgraciado, no a mí!");
+(LINES.amigo_tele_tapada=LINES.amigo_tele_tapada||[]).push("¡Hazte a un lado, compa, tapas la partida!","¡No eres de cristal, güey, quítate!","¡Muévete, menso, que me matan en el juego!","¡Esa cabezota tapa media tele, cabrón!");
+(LINES.amigo_ruido=LINES.amigo_ruido||[]).push("¿Qué fue ese ruido, compa?","Algo se cayó por allá, voy a ver, güey.","Ese golpe se oyó clarito, cabrón.","¿Quién anda de escandaloso, eh, menso?");
+(LINES.amigo_hit=LINES.amigo_hit||[]).push("¡Toma, compa, pa' que aprendas!","¡Ese te lo ganaste solito, güey!","¡Ándale, desgraciado, así se siente!","¡Uno más y a la jaula, cabrón!");
+(LINES.amigo_calm=LINES.amigo_calm||[]).push("Ya, respiro y sigo en mi partida, compa.","Se me bajó el coraje, a jugar, güey.","Tranquilo, no vale la pena, cabrón.","Borrón y cuenta nueva, menso.");
+(LINES.radio_off=LINES.radio_off||[]).push("Por fin apagaron esa radio, a huevo.","Silencio, bendito silencio, cabrón.","Ya era hora, esa radio me hartaba.","Gracias, quien sea, ya puedo concentrarme.");
+(LINES.search_hard=LINES.search_hard||[]).push("Reviso hasta debajo de la cama, cabrón.","Ni en el sótano te vas a esconder, menso.","Cuarto por cuarto, desgraciado, sal ya.","Te busco en serio, güey, no es juego.");
+(LINES.telefono_npc_ocupado=LINES.telefono_npc_ocupado||[]).push("Estoy en partida, cabrón, marca luego.","Ocupado, güey, no puedo contestar.","Ahorita no, menso, voy perdiendo.","Deja mensaje y a ver si te pelo.");
+(LINES.telefono_npc_ducha=LINES.telefono_npc_ducha||[]).push("¡Estoy en la regadera, cabrón, espera!","Con jabón en los ojos y tú marcando, güey.","Ahorita salgo, menso, no insistas.","¡Qué puntería pa' marcar, desgraciado!");
+(LINES.telefono_npc_persigue=LINES.telefono_npc_persigue||[]).push("¡Estoy correteando a un menso, no molestes!","Ahorita no puedo, cabrón, voy tras él.","Marca luego, güey, ando en cacería.","¡Colgaré y te cobro también a ti, eh!");
+(LINES.telefono_npc_cama=LINES.telefono_npc_cama||[]).push("Estaba dormido, cabrón, ¿qué quieres?","Me despertaste, menso, más vale que importe.","A esta hora no se marca, desgraciado.","Ya, ya, dime rápido que me duermo.");
+(LINES.ducha_salir=LINES.ducha_salir||[]).push("Se acabó el baño, a revisar qué pasó.","Ni modo, salgo en toalla a checar, cabrón.","Este baño nomás no se me hace, güey.","A ver qué se descompuso ahora, carajo.");
+(LINES.escandalo_vecino=LINES.escandalo_vecino||[]).push("¡Esos vecinos otra vez con su escándalo!","Ya empezaron, cabrón, qué coraje.","Ese ruido no deja ni pensar, güey.","Ahorita salgo a callarlos, desgraciados.");
+(LINES.amigo_radio=LINES.amigo_radio||[]).push("Esa radio me desconcentra, compa, apágala.","¿Quién prendió la radio, güey? Estoy en partida.","Bájale a esa madre, cabrón, no oigo el juego.","Radio otra vez, menso, qué castre.");
+(LINES.amigo_agua=LINES.amigo_agua||[]).push("Esa llave abierta se oye hasta mi cuarto, compa.","Cierren el agua, güey, qué desperdicio.","Otra vez el chorro, cabrón, ciérrenlo.","Ese goteo me va a volver loco, menso.");
+(LINES.amigo_timbre=LINES.amigo_timbre||[]).push("El timbre otra vez, compa, yo no abro.","¿Quién toca a esta hora, güey?","Que abra el otro, cabrón, estoy en partida.","Timbre y timbre, menso, qué castre.");
+(LINES.amigo_sillon=LINES.amigo_sillon||[]).push("No muevas el sillón, compa, me desconcentras.","Ey, casi tiro el control, güey.","Mi sillón se queda donde está, cabrón.","Deja mi lugar, menso, es sagrado.");
+(LINES.amigo_control=LINES.amigo_control||[]).push("¡Mi control, compa, devuélvelo ya!","Sin control no hay partida, güey, no seas así.","¿Dónde quedó mi control, cabrón?","Ese control es mío, menso, suéltalo.");
+(LINES.doorface=LINES.doorface||[]).push("¡La puerta en la cara otra vez, cabrón!","Casi me dejas sin nariz, desgraciado.","¡Fíjate, menso, que voy pasando!","Ese portazo me encabronó, güey.");
+(LINES.warn_hard=LINES.warn_hard||[]).push("Última advertencia, cabrón, en serio.","Ya no es broma, menso, párale.","Te lo digo una vez más y ya, desgraciado.","Estás a nada de que me pare, güey.");
+(LINES.chase_fury=LINES.chase_fury||[]).push("¡AHORA SÍ, CABRÓN, CORRE CON TODO!","¡Te voy a agarrar aunque sea en la calle!","¡Se acabó la paciencia, desgraciado, a correr!","¡Ni la jaula te va a salvar, menso!");
+(LINES.herramienta_encontrada=LINES.herramienta_encontrada||[]).push("¡Aquí está, a huevo, ya la encontré!","Sabía que por aquí andaba, cabrón.","Con esto arreglo todo, güey, vas a ver.","Por fin, menso, ya tengo la herramienta.");
+(LINES.sin_herramientas=LINES.sin_herramientas||[]).push("¿Dónde quedaron las herramientas, carajo?","Sin herramienta no arreglo nada, cabrón.","Alguien las escondió, lo sé, desgraciado.","Busco y busco y nada, qué coraje, güey.");
+(LINES.xbox_glitch=LINES.xbox_glitch||[]).push("La imagen se está trabando, cabrón.","Ese glitch otra vez, pinche consola.","Se ve todo raro, güey, qué pasó.","No, no, no, mi partida, desgraciado.");
+(LINES.celular_bateria=LINES.celular_bateria||[]).push("La pila va bajando, carajo, apúrate.","Queda poca batería, cabrón, ni modo.","Este celular no aguanta nada, güey.","A jugar rápido antes de que se apague.");
+(LINES.celular_sin_bateria=LINES.celular_sin_bateria||[]).push("Se apagó el celular, chingada madre.","Sin pila y sin tele, qué suerte, cabrón.","Ni modo, a esperar que cargue, güey.","Pinche batería, me dejó a medias, menso.");
+(LINES.xbox_buscar=LINES.xbox_buscar||[]).push("¿Dónde está mi GameBox, cabrón?","Reviso la sala, luego el cuarto, güey.","Mi consola no aparece, desgraciado.","Alguien la movió, lo sé, menso.");
+(LINES.amigo_telefono_colgar=LINES.amigo_telefono_colgar||[]).push("¿Me colgaste, compa? Qué grosero, güey.","Ah, bueno, cuélgame, cabrón, ya verás.","Eso no se hace, menso, me dejaste hablando.","Me colgó el desgraciado, qué coraje, compa.");
+(LINES.grito=LINES.grito||[]).push("¡AAAAH, CABRÓN, YA ME HARTÉ!","¡NO MAMES, OTRA VEZ NO, DESGRACIADO!","¡ESTO YA ES EL COLMO, MENSO!","¡ME VAN A OÍR HASTA LA ESQUINA, GÜEY!");
+(LINES.grito_amigo=LINES.grito_amigo||[]).push("¡AAAAH, GÜEY, YA ME HARTÉ, COMPA!","¡NO MAMES, OTRA VEZ NO, CABRÓN!","¡ESTO YA ES EL COLMO, MENSO!","¡QUE ME OIGAN TODOS, DESGRACIADO!");
+(LINES.tele_apagada=LINES.tele_apagada||[]).push("¿Quién apagó la tele, cabrón?","Se apagó sola o qué, güey.","Mi partida, desgraciado, la tele.","A prenderla otra vez, ni modo, menso.");
+(LINES.tele_prendida=LINES.tele_prendida||[]).push("Ya prendió, a huevo, a jugar.","Ahí está la imagen, cabrón, por fin.","Tele lista, control listo, a darle.","Ahora sí, que nadie me moleste, güey.");
+(LINES.amigo_tele_prendida=LINES.amigo_tele_prendida||[]).push("Ya prendió mi tele, compa, a jugar.","Ahí está, güey, imagen clarita.","Tele lista, a darle, cabrón.","Ahora sí, que nadie friegue, menso.");
+(LINES.amigo_tele_apagada=LINES.amigo_tele_apagada||[]).push("¿Quién apagó mi tele, compa?","Se apagó sola o qué, güey.","Mi partida, cabrón, la tele.","A prenderla otra vez, ni modo, menso.");
+(LINES.tele_apagada_sola=LINES.tele_apagada_sola||[]).push("¿Se apagó sola la tele o qué, cabrón?","Qué raro, güey, nadie la tocó.","Igual fue la luz, menso, a prenderla.","No me gusta esto, desgraciado, algo pasó.");
+(LINES.amigo_tele_apagada_sola=LINES.amigo_tele_apagada_sola||[]).push("¿Se apagó sola mi tele, compa?","Qué raro, güey, nadie la tocó.","Igual fue la luz, cabrón, a prenderla.","Algo pasó aquí, menso, no me gusta.");
+(LINES.vecinos_reunion=LINES.vecinos_reunion||[]).push("Ya se juntó la bola otra vez, cabrón.","Reunión con bocinota, qué coraje, güey.","Esa gente no duerme nunca, desgraciados.","Ahorita salgo a callarlos, mensos.");
+(LINES.amigo_vecinos_reunion=LINES.amigo_vecinos_reunion||[]).push("Ya se juntó la bola, compa, qué ambiente.","Reunión con bocinota, a huevo, güey.","Esa música se oye hasta acá, cabrón.","Que le suban tantito, menso, se oye bien.");
+(LINES.vecinos_musica=LINES.vecinos_musica||[]).push("Esa música otra vez, cabrón, qué castre.","Bájenle, desgraciados, estoy jugando.","Ese ruido me desconcentra todo, güey.","Ahorita voy y les digo, mensos.");
+(LINES.vecinos_gritar=LINES.vecinos_gritar||[]).push("¡BÁJENLE A ESA MÚSICA, CABRONES!","¡YA ESTUVO, DESGRACIADOS, SILENCIO!","¡NO DEJAN JUGAR, MENSOS, BÁJENLE!","¡LA PRÓXIMA LLAMO A LA PATRULLA, GÜEYES!");
+(LINES.telefono_npc=LINES.telefono_npc||[]).push("¿Bueno? ¿Quién es, cabrón?","Dime rápido, güey, estoy en partida.","¿Qué quieres, menso? Habla ya.","Órale, te escucho, desgraciado.");
+(LINES.alarma=LINES.alarma||[]).push("¡Esa alarma otra vez, cabrón, apáguenla!","Qué ruido tan castroso, güey.","¿Quién puso esa alarma, desgraciado?","Ya, ya, que se calle esa madre, menso.");
+(LINES.ventana_rota=LINES.ventana_rota||[]).push("¡La ventana, cabrón, la rompieron!","Vidrios por todos lados, desgraciado.","Quién fue, güey, que dé la cara.","A taparla con tablas, ni modo, menso.");
+(LINES.puerta_seguro=LINES.puerta_seguro||[]).push("¡Seguro puesto, cabrón? Ahora a forzar.","Me encerraron, desgraciado, ya verás.","Ese seguro no me detiene, menso.","Ábreme o tumbo la puerta, güey.");
+(LINES.puerta_forzar=LINES.puerta_forzar||[]).push("¡Abre, cabrón, que la tumbo!","Un golpe más y cae, desgraciado.","¡Sal de ahí, menso, ya te oí!","Esta puerta no aguanta mucho, güey.");
+(LINES.dormir=LINES.dormir||[]).push("A dormir tantito, que nadie friegue.","Este sillón me llama, cabrón.","Nomás un sueñito y sigo jugando.","Que no hagan ruido, desgraciados.");
+(LINES.despertar=LINES.despertar||[]).push("¿Eh? ¿Qué pasó, cabrón?","Ya desperté, güey, ¿qué hora es?","Qué sueño tan bueno, menso.","A jugar otra vez, a huevo.");
+(LINES.comida=LINES.comida||[]).push("Algo de comer y sigo en la partida.","Este antojo no se quita solo, cabrón.","Reviso la cocina a ver qué hay, güey.","Con la panza llena juego mejor, menso.");
+(LINES.generador_urgente=LINES.generador_urgente||[]).push("¡El generador, cabrón, rápido que se va todo!","Sin luz no hay partida, desgraciado, muévete.","A poner el generador ya, güey, ya.","Esto urge, menso, la consola espera.");
+(LINES.estufa_huele=LINES.estufa_huele||[]).push("Huele a quemado, cabrón, ¿qué es eso?","Ese olor viene de la cocina, güey.","Algo se está quemando, desgraciado, corre.","Qué peste, menso, revisa la estufa.");
+(LINES.humo_lleno=LINES.humo_lleno||[]).push("¡Humo por toda la casa, cabrón!","No se ve nada, güey, abran ventanas.","Esto se llenó de humo negro, desgraciado.","A ventilar todo, mensos, rápido.");
+(LINES.humo_abrir=LINES.humo_abrir||[]).push("Abro esta ventana pa' que salga el humo.","A ventilar, cabrón, que no se ve nada.","Que entre aire, güey, rápido.","Esta ventana y la de arriba, desgraciado.");
+(LINES.consola_quemada=LINES.consola_quemada||[]).push("¡MI GAMEBOX QUEMADA, HIJO DE LA CHINGADA!","Esto no tiene reparación, cabrón, valió.","Quién metió mi consola a la estufa, desgraciado?!","Mi consola, güey, mi pinche consola.");
+(LINES.comprar_consola=LINES.comprar_consola||[]).push("Ni modo, a comprar una nueva, cabrón.","Salgo por otra consola y regreso, güey.","Esto me va a salir caro, desgraciado.","A la tienda, menso, no hay de otra.");
+(LINES.amigo_vecinos=LINES.amigo_vecinos||[]).push("Los vecinos otra vez, compa, qué ambiente.","Esa música me gusta, güey, que le suban.","Que se arme, cabrón, yo feliz.","Se oye bien desde acá, menso.");
+(LINES.amigo_alarma=LINES.amigo_alarma||[]).push("Esa alarma otra vez, compa, apáguenla.","Qué ruido tan castroso, güey.","¿Quién la puso, cabrón? Que la quite.","Ya, que se calle esa madre, menso.");
+(LINES.amigo_ventana=LINES.amigo_ventana||[]).push("Mi ventana, compa, entró el frío.","A cerrar esto, güey, que me congelo.","Esa ventana abierta me mata, cabrón.","Que nadie la abra otra vez, menso.");
+(LINES.amigo_puerta_seguro=LINES.amigo_puerta_seguro||[]).push("¿Seguro puesto, compa? Ahora a forzar.","Me encerraron, güey, ya verás.","Ese seguro no me detiene, cabrón.","Ábreme o tumbo la puerta, menso.");
+(LINES.amigo_dormir=LINES.amigo_dormir||[]).push("A dormir tantito, compa, no frieguen.","Mi cama me llama, güey.","Nomás un sueñito y sigo jugando, cabrón.","Que no hagan ruido, mensos.");
+(LINES.amigo_generador_urgente=LINES.amigo_generador_urgente||[]).push("¡El generador, compa, rápido!","Sin luz no hay partida, güey, muévete.","A ponerlo ya, cabrón, ya.","Esto urge, menso, mi consola espera.");
+(LINES.amigo_estufa_huele=LINES.amigo_estufa_huele||[]).push("Huele a quemado, compa, ¿qué es eso?","Ese olor viene de la cocina, güey.","Algo se quema, cabrón, corre.","Qué peste, menso, revisa la estufa.");
+(LINES.amigo_humo_lleno=LINES.amigo_humo_lleno||[]).push("¡Humo por toda la casa, compa!","No se ve nada, güey, abran ventanas.","Se llenó de humo negro, cabrón.","A ventilar todo, mensos, rápido.");
+(LINES.amigo_consola_quemada=LINES.amigo_consola_quemada||[]).push("¡MI GAMEBOX X QUEMADA, COMPA, NO MAMES!","Esto no tiene reparación, güey, valió.","¿Quién metió mi consola a la estufa, cabrón?!","Mi consola, menso, mi pinche consola.");
 const voiceCache=new Map(); let speakingUntil=0,speakingPrio=0,speakStart=0,mouthLevel=0,currentVoiceSrc=null,voicePlayingUntil=0,pendingLine=null;
 function stopVoice(){if(currentVoiceSrc){try{currentVoiceSrc.stop()}catch(e){}currentVoiceSrc=null}
  speakingUntil=0;speakingPrio=0;voicePlayingUntil=0;pendingLine=null;const el=$("subtitle");if(el)el.style.display="none";clearTimeout(speak._t)}
-const lastLines={},lineBags={};
+const lastLines={},lineBags={},recentLines=[]; /* v19.3 */
 function pickLine(cat){
  /* v11: bolsa barajada por categoría: no repite hasta agotar casi todo el
     repertorio de esa categoría (y al rebarajar evita la última que salió) */
@@ -3245,7 +3325,12 @@ function pickLine(cat){
   if(arr.length>1&&bag[bag.length-1]===last){const t=bag[0];bag[0]=bag[bag.length-1];bag[bag.length-1]=t}
   lineBags[cat]=bag;
  }
- const idx=bag.pop();lastLines[cat]=idx;
+ let idx=bag.pop();
+ if(recentLines.includes(arr[idx])&&bag.length){ /* v19.3 no repetir lo reciente */
+  const alt=bag.findIndex(i=>!recentLines.includes(arr[i]));
+  if(alt>=0){const t=bag[alt];bag[alt]=idx;idx=t}}
+ lastLines[cat]=idx;recentLines.push(arr[idx]);
+ if(recentLines.length>10)recentLines.shift();
  return arr[idx];
 }
 function dialogueCount(){let n=0;for(const k in LINES)n+=LINES[k].length;return n}
@@ -7617,8 +7702,8 @@ function updateFriend(dt){
   return;
  }
  /* paciencia se recupera jugando/tranquilo */
- if(G.time-npc2.lastProvoke>2.5&&npc2.patience<100)
-  npc2.patience=clamp(npc2.patience+dt*(npc2.state==="JUGANDO"?3.0:2.2),0,100); /* v18.26 espejo regeneracion */
+ if(G.time-npc2.lastProvoke>4&&npc2.patience<100)
+  npc2.patience=clamp(npc2.patience+dt*(npc2.state==="JUGANDO"?1.6:1.2),0,100); /* v19.3 espejo: sube mas lento */
  switch(npc2.state){
  case "JUGANDO":{
   const seat=FRIEND_SPOT.seat;
@@ -8530,16 +8615,16 @@ function updateNPC(dt){
 }
 /* regeneración de paciencia */
 function updatePatience(dt){
- if(G.time-G.lastProvoke<2.5)return;
+ if(G.time-G.lastProvoke<4)return; /* v19.3 tarda mas en calmarse */
  let rate=0;
- if(npc.state==="JUGANDO_XBOX"||npc.state==="MOLESTIA_ADVERTENCIA")rate=3.0;
- else if(npc.state==="DISTRAIDO_INVESTIGANDO")rate=2.2;
- else if(npc.state==="BUSCANDO")rate=2.0;
- else if(npc.state==="PERSIGUIENDO")rate=npc.seePlayer?(dist2(npc.x,npc.z,player.x,player.z)<4?0:0.2):2.0;
- else if(npc.state==="REGRESANDO_AL_XBOX")rate=3.0;
- else if(npc.state==="TAREA")rate=2.6;
- else if(npc.state==="ACTIVIDAD")rate=3.0;
- if(playerHidden())rate=npc.sawHide?0:Math.max(rate,2.6);
+ if(npc.state==="JUGANDO_XBOX"||npc.state==="MOLESTIA_ADVERTENCIA")rate=1.6;
+ else if(npc.state==="DISTRAIDO_INVESTIGANDO")rate=1.2;
+ else if(npc.state==="BUSCANDO")rate=1.1;
+ else if(npc.state==="PERSIGUIENDO")rate=npc.seePlayer?(dist2(npc.x,npc.z,player.x,player.z)<4?0:0.1):1.1;
+ else if(npc.state==="REGRESANDO_AL_XBOX")rate=1.6;
+ else if(npc.state==="TAREA")rate=1.4;
+ else if(npc.state==="ACTIVIDAD")rate=1.6;
+ if(playerHidden())rate=npc.sawHide?0:Math.max(rate,1.4);
  if(rate>0&&G.patience<100){G.patience=clamp(G.patience+rate*dt,0,100);updatePatienceHUD()}
 }
 let _patHudKey="";
