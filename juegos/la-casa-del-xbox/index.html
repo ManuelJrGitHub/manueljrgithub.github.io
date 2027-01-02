@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Paciencia Cero · v17.1</title>
+<title>Paciencia Cero · v17.2</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#05070d">
 <meta name="mobile-web-app-capable" content="yes">
@@ -453,7 +453,7 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
 <div class="hud" id="subtitle"></div>
 <div class="hud" id="sysHud">⚡ Luz: sí · 🎮 GameBox: sala</div></div>
 <div class="hud" id="holdWrap"><span id="holdLabel">Desconectando…</span><div id="holdBarWrap"><div id="holdBar"></div></div></div>
-<div class="hud" id="version">Paciencia Cero · v17.1</div>
+<div class="hud" id="version">Paciencia Cero · v17.2</div>
 <div class="hud" id="keyHints"></div>
 <div class="hud" id="controlToast"></div>
 <div id="lockPrompt" class="hidden"><div class="lockCard">
@@ -506,7 +506,7 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
   <div style="font-size:44px">🎮</div>
   <h1>Paciencia Cero</h1>
   <p>De noche, Original juega GameBox y su amigo su GameBox X. Moléstalos sin que te atrapen: paciencia bajo 50% = persecución. Tienes 5 corazones; si llegas a 0 despiertas en la jaula del sótano.</p>
-  <p><b>v17.1:</b> cruz verde al apuntar bien, sin timbre ni pilar en la sala, y no te ven a través de paredes ni pisos.</p>
+  <p><b>v17.2:</b> la linterna ya no atraviesa puertas ni paredes, y todo el objeto completo es interactuable con la cruz.</p>
   <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick para moverte, arrastra la pantalla para mirar y botones grandes para todo. Mantén <b>Usar</b> 3 s junto al GameBox para desconectarlo sin que sepa si no te ve, y toca <b>⬇ Dejar</b> para soltarlo donde sea. Mantén <b>Lanzar</b> (arriba de Usar, solo con algo en manos) para cargar el tiro. Frente a una puerta cerrada sale el botón <b>Seguro 🔒</b>: manténlo medio segundo (él la fuerza a golpes). <b>Mantén Usar</b> frente al <b>despertador</b> para poner su alarma; el despertador se agarra, se deja donde sea y se esconde. Toca <b>📱</b> arriba para marcarle a él o a los vecinos. Con martillo, Usar golpea (también rompe ventanas); con pinzas, Usar abre cables (orden 1 rojo, 2 amarillo, 3 azul). Puedes salir por la puerta principal a la calle y banqueta, pero no entrar a las casas vecinas.</div>
   <details class="ctrls pcHelp"><summary>⌨️ <b>Controles PC — tecla para cada cosa</b></summary><div class="helpGrid">
     <span><b>WASD / flechas</b> moverse</span><span><b>Ratón</b> mirar (capturado)</span>
@@ -1828,6 +1828,18 @@ function playerHidden(){const w=currentWardrobe();return !!w&&wardrobeClosed(w)}
 function doorLeaf(d){const r=rotYv(d.dirx,d.dirz,d.angle*d.swing);
  return{x1:d.hx,z1:d.hz,x2:d.hx+r[0]*d.len,z2:d.hz+r[1]*d.len,dx:r[0],dz:r[1]}}
 function doorCenter(d){const l=doorLeaf(d);return[(l.x1+l.x2)/2,(l.z1+l.z2)/2]}
+function rayDoorHit(d,e,fx,fy,fz,maxD){
+ /* v17.2 rayo exacto contra TODA la hoja (cualquier parte/alto de la
+    textura cuenta), no un circulo al centro: devuelve distancia o -1 */
+ const l=doorLeaf(d),vx=l.x2-l.x1,vz=l.z2-l.z1;
+ const den=fx*vz-fz*vx;if(Math.abs(den)<1e-9)return -1;
+ const t=((l.x1-e.x)*vz-(l.z1-e.z)*vx)/den;
+ const u=((l.x1-e.x)*fz-(l.z1-e.z)*fx)/den;
+ if(t<0.05||t>maxD||u<-0.03||u>1.03)return -1;
+ const y=e.y+fy*t;
+ if(y<d.yBase-0.02||y>d.yBase+2.08)return -1;
+ return t;
+}
 function segPointDist(px,pz,x1,z1,x2,z2){
  const dx=x2-x1,dz=z2-z1,L2=dx*dx+dz*dz||1e-6;
  let t=((px-x1)*dx+(pz-z1)*dz)/L2;t=clamp(t,0,1);
@@ -1984,7 +1996,7 @@ function losClear(x1,y1,z1,x2,y2,z2){
   }
  }
  for(const d of doors){
-  if(d.seeThrough||d.angle>0.5)continue;
+  if(d.seeThrough)continue; /* v17.2 hoja abierta tambien tapa: linterna/vista no la atraviesan */
   const l=doorLeaf(d),vx=l.x2-l.x1,vz=l.z2-l.z1;
   const den=dx*vz-dz*vx;if(Math.abs(den)<1e-9)continue;
   const t=((l.x1-x1)*vz-(l.z1-z1)*vx)/den;
@@ -5302,19 +5314,11 @@ function nearestLockDoor(){
  for(const d of doors){
   if(!doorLockable(d)||d.angle>=0.35||d.target>0.5)continue;
   if(Math.abs(player.y-d.yBase)>1.6)continue;
-  /* v17 seguro solo con la cruz EN la hoja de la puerta */
-  const l=doorLeaf(d),vx=l.x2-l.x1,vz=l.z2-l.z1,vv=vx*vx+vz*vz||1;
-  let tt=((e.x-l.x1)*vx+(e.z-l.z1)*vz)/vv;tt=clamp(tt,0,1);
-  const px=l.x1+vx*tt,pz=l.z1+vz*tt;
-  const py=e.y+Math.hypot(px-e.x,pz-e.z)*(fy/Math.max(0.2,Math.hypot(fx,fz)));
-  if(py<d.yBase+0.08||py>d.yBase+2.02)continue; /* v17.1 cruz dentro de la hoja */
-  const dx=px-e.x,dy=py-e.y,dz=pz-e.z;
-  const dist=Math.hypot(dx,dy,dz);if(dist>2.25)continue;
-  const dot=(dx*fx+dy*fy+dz*fz)/Math.max(dist,0.001);
-  if(dot<Math.cos(Math.atan2(0.14,Math.max(dist,0.05))))continue;
-  if(!losClear(e.x,e.y,e.z,px,py,pz))continue;
-  const score=dist-(dot-0.9)*2.2;
-  if(score<bd){bd=score;best=d}
+  /* v17.2 seguro con la cruz en CUALQUIER parte de la hoja */
+  const t=rayDoorHit(d,e,fx,fy,fz,2.25);
+  if(t<0)continue;
+  if(!losClear(e.x,e.y,e.z,e.x+fx*t,e.y+fy*t,e.z+fz*t))continue;
+  if(t<bd){bd=t;best=d}
  }
  return best;
 }
@@ -8455,7 +8459,7 @@ function nearestInteract(){
    }
    for(const dr of doors){
     if(dr===ignore||(ignore&&ignore.indexOf&&ignore.indexOf(dr)>=0))continue;
-    if(dr.angle>0.5||py<dr.yBase-0.1||py>dr.yBase+2.1)continue;
+    if(py<dr.yBase-0.1||py>dr.yBase+2.1)continue; /* v17.2 hoja abierta ocluye igual */
     const l=doorLeaf(dr);
     if(segPointDist(px,pz,l.x1,l.z1,l.x2,l.z2)<0.06)return false;
    }
@@ -8464,26 +8468,33 @@ function nearestInteract(){
  };
  const sameFloor=(ty)=>player.y<-1.2?ty<0.6:player.y<1.2?ty>-1.2&&ty<2.2:ty>2.2;
  const aim=(x,y,z,maxD,ignore,minDot,radius)=>{
-  /* v17 la cruz debe estar EN la textura/objeto, no solo cerca:
-     el ángulo permitido es el tamaño real del objeto a esa distancia */
+  /* v17.2 TODO el objeto completo interactuable: rayo de la cruz contra
+     la caja real del objeto (cualquier parte de su textura/modelo),
+     con oclusion real; cerca pero cruz fuera de la caja no cuenta */
   if(!sameFloor(y))return -1;
+  if(Array.isArray(radius)){
+   let t0=0,t1=maxD;
+   const axes=[[e.x,fx,x-radius[0],x+radius[0]],[e.y,fy,y-radius[1],y+radius[1]],[e.z,fz,z-radius[2],z+radius[2]]];
+   for(const[o,dir,lo,hi]of axes){
+    if(Math.abs(dir)<1e-9){if(o<lo||o>hi)return -1}
+    else{let ta=(lo-o)/dir,tb=(hi-o)/dir;if(ta>tb)[ta,tb]=[tb,ta];
+     t0=Math.max(t0,ta);t1=Math.min(t1,tb);if(t0>t1)return -1}
+   }
+   const t=Math.max(t0,0.05);if(t>maxD)return -1;
+   return losTo(e.x+fx*t,e.y+fy*t,e.z+fz*t,ignore)?t:-1;
+  }
   const dx=x-e.x,dy=y-e.y,dz=z-e.z,d=Math.hypot(dx,dy,dz);
   if(d>maxD)return -1;
   const dot=(dx*fx+dy*fy+dz*fz)/Math.max(d,0.001);
-  const r=(radius||0.36)*0.78; /* v17.1 cruz en la textura, no cerca */
-  const need=Math.cos(Math.atan2(r,Math.max(d,0.05)));
+  const need=Math.cos(Math.atan2(radius||0.36,Math.max(d,0.05)));
   if(dot<need)return -1;
   return losTo(x,y,z,ignore)?d-(dot-need)*2.4:-1;
  };
  const aimDoor=(door)=>{
-  /* cruz sobre la hoja de la puerta (cualquier altura de la hoja) */
-  const l=doorLeaf(door);
-  const vx=l.x2-l.x1,vz=l.z2-l.z1,vv=vx*vx+vz*vz||1;
-  let t=((e.x-l.x1)*vx+(e.z-l.z1)*vz)/vv;t=clamp(t,0,1);
-  const px=l.x1+vx*t,pz=l.z1+vz*t;
-  const py=e.y+(Math.hypot(px-e.x,pz-e.z))*(fy/Math.max(0.2,Math.hypot(fx,fz)));
-  if(py<door.yBase+0.08||py>door.yBase+2.02)return -1; /* v17.1 cruz dentro de la hoja */
-  return aim(px,py,pz,2.2,door,null,0.16);
+  /* v17.2 cruz en cualquier parte de la hoja completa */
+  const t=rayDoorHit(door,e,fx,fy,fz,2.3);
+  if(t<0)return -1;
+  return losTo(e.x+fx*t,e.y+fy*t,e.z+fz*t,door)?t:-1;
  };
  let best=null,bd=1e9;
  const curW=currentWardrobe();
@@ -8493,114 +8504,111 @@ function nearestInteract(){
  let d=1e9;
  for(const spotId of["sala","cuarto"]){
   const sp=SPOTS[spotId];
-  d=aim(sp.tv.x,sp.tv.y,sp.tv.z,2.3,null,null,0.58);
+  d=aim(sp.tv.x,sp.tv.y,sp.tv.z,2.3,null,null,[0.10,0.36,0.59]);
   if(d>0&&d<bd){bd=d;best={kind:"tv",spot:spotId,
    label:tvBrokenAt(spotId)?"Tele rota (ya no prende)":
     !powerOn()?"Tele sin luz":
     (G.tvOn&&G.playSpot===spotId?"Apagar la TV (o aviéntale algo…)":"Prender la TV")}}
   if(xboxAtSpot(spotId)&&!player.heldXbox){
-   d=aim(XBOX.x,XBOX.y,XBOX.z,2.1,null,null,0.30);
+   d=aim(XBOX.x,XBOX.y,XBOX.z,2.1,null,null,[0.19,0.10,0.19]);
    if(d>0&&d-1<bd){bd=d-1;best={kind:"xboxHold",spot:spotId,
     label:XBOX.broken?"GameBox roto: mantén Usar 3 s para llevártelo":
      "Mantén Usar 3 s para desconectar y robar el GameBox"}}
   }
   if(player.heldXbox&&XBOX.state==="player"&&!xboxAtSpot(spotId)){
-   d=aim(sp.xbox.x,sp.xbox.y,sp.xbox.z,2.2,null,null,0.34);
+   d=aim(sp.xbox.x,sp.xbox.y,sp.xbox.z,2.2,null,null,[0.24,0.16,0.24]);
    if(d>0&&d-1<bd){bd=d-1;best={kind:"xboxConnect",spot:spotId,
     label:XBOX.broken?"Mantén Usar para conectarle el GameBox destruido":"Mantén Usar para conectar el GameBox aquí"}}
   }
  }
  if(duoOn()){
-  d=aim(FRIEND_SPOT.tv.x,FRIEND_SPOT.tv.y,FRIEND_SPOT.tv.z,2.3,null,null,0.58);
+  d=aim(FRIEND_SPOT.tv.x,FRIEND_SPOT.tv.y,FRIEND_SPOT.tv.z,2.3,null,null,[0.10,0.36,0.59]);
   if(d>0&&d<bd){bd=d;best={kind:"tvFriend",
    label:G.tvFriendBroken?"Tele del amigo rota":!powerOn()?"Tele del amigo sin luz":G.tvFriendOn?"Apagar la tele del amigo":"Prender la tele del amigo"}}
   if(XBOX2.state==="room"&&!player.heldXbox2){
-   d=aim(XBOX2.x,XBOX2.y,XBOX2.z,2.1,null,null,0.30);
+   d=aim(XBOX2.x,XBOX2.y,XBOX2.z,2.1,null,null,[0.19,0.12,0.19]);
    if(d>0&&d-1<bd){bd=d-1;best={kind:"xbox2Hold",
     label:XBOX2.broken?"GameBox X rota: mantén Usar 3 s para llevártela":
      "Mantén Usar 3 s para desconectar y robar la GameBox X del amigo"}}
   }
   if(player.heldXbox2){
-   d=aim(FRIEND_SPOT.xbox.x,FRIEND_SPOT.xbox.y,FRIEND_SPOT.xbox.z,2.2,null,null,0.34);
+   d=aim(FRIEND_SPOT.xbox.x,FRIEND_SPOT.xbox.y,FRIEND_SPOT.xbox.z,2.2,null,null,[0.24,0.16,0.24]);
    if(d>0&&d-1<bd){bd=d-1;best={kind:"xbox2Connect",
     label:XBOX2.broken?"Mantén Usar para conectarle la GameBox X destruida":"Mantén Usar para conectar la GameBox X aquí"}}
   }
   if(player.held&&player.held.kind==="hammer"&&!G.tvFriendBroken){
-   d=aim(FRIEND_SPOT.tv.x,FRIEND_SPOT.tv.y,FRIEND_SPOT.tv.z,2.3,null,null,0.58);
+   d=aim(FRIEND_SPOT.tv.x,FRIEND_SPOT.tv.y,FRIEND_SPOT.tv.z,2.3,null,null,[0.10,0.36,0.59]);
    if(d>0&&d-2.2<bd){bd=d-2.2;best={kind:"hammerTvFriend",
     label:"¡Martillar la tele del amigo!"}}
   }
   if(XBOX2.state==="floor"&&!player.heldXbox2){
-   d=aim(XBOX2.x,XBOX2.y,XBOX2.z,2.6,null,null,0.30);
+   d=aim(XBOX2.x,XBOX2.y,XBOX2.z,2.6,null,null,[0.19,0.12,0.19]);
    if(d>0&&d-1.5<bd){bd=d-1.5;best={kind:"xbox2Take",
     label:XBOX2.broken?"Agarrar la GameBox X rota":"Agarrar la GameBox X del amigo"}}
   }
   if(player.held&&player.held.kind==="hammer"){
-   d=aim(XBOX2.x,XBOX2.y,XBOX2.z,2.3,null,null,0.30);
+   d=aim(XBOX2.x,XBOX2.y,XBOX2.z,2.3,null,null,[0.19,0.12,0.19]);
    if(d>0&&XBOX2.state!=="player"&&d-2.2<bd){bd=d-2.2;best={kind:"hammerXbox2",
     label:XBOX2.broken?"GameBox X ya destruida":"¡Martillar la GameBox X del amigo!"}}
   }
  }
  if(XBOX.state==="floor"&&!player.heldXbox){
-  d=aim(XBOX.x,XBOX.y,XBOX.z,2.6,null,null,0.30);
+  d=aim(XBOX.x,XBOX.y,XBOX.z,2.6,null,null,[0.19,0.10,0.19]);
   if(d>0&&d-1.5<bd){bd=d-1.5;best={kind:"xboxTake",
    label:XBOX.broken?"Agarrar el GameBox roto":"Agarrar el GameBox"}}
  }
- d=aim(11.78,1.55,3.8,2.3,null,null,0.26);
+ d=aim(11.78,1.55,3.8,2.3,null,null,[0.10,0.30,0.24]);
  if(d>0&&d<bd){bd=d;best={kind:"breaker",
   label:PWR.breakerOn?"Bajar el switch de luz":"Subir el switch de luz"}}
- d=aim(12.05,1.5,4.35,2.3,null,null,0.32);
+ d=aim(12.05,1.5,4.35,2.3,null,null,[0.10,0.32,0.32]);
  if(d>0&&d<bd){bd=d;best={kind:"cablePanel",
   label:PWR.cablesCut>=3?"Cables ya cortados (3/3)":
    player.held&&player.held.kind==="pliers"?"Cortar cables (orden 1 rojo, 2 amarillo, 3 azul)":"Panel de cables 1🔴2🟡3🔵 (necesitas las pinzas)"}}
- d=aim(GEN.x,GEN.y+0.6,GEN.z,2.5,null,null,0.58);
+ d=aim(GEN.x,GEN.y+0.6,GEN.z,2.5,null,null,[0.44,0.44,0.34]);
  if(d>0&&d<bd){bd=d;best={kind:"generator",
   label:PWR.gen==="ok"?(player.held&&player.held.kind==="hammer"?"Martillar el generador":
     player.held&&player.held.kind==="pliers"?"Cortar cables del generador":"Generador encendido"):
    "Generador roto (él lo arregla con martillo y pinzas)"}}
  if(player.held&&player.held.kind==="hammer"){
-  d=aim(XBOX.x,XBOX.y,XBOX.z,2.3,null,null,0.30);
+  d=aim(XBOX.x,XBOX.y,XBOX.z,2.3,null,null,[0.19,0.10,0.19]);
   if(d>0&&XBOX.state!=="player"&&d-2.2<bd){bd=d-2.2;best={kind:"hammerXbox",
    label:XBOX.broken?"GameBox ya destruido":"¡Martillar el GameBox!"}}
  }
  /* v9 sótano/agua */
  if(player.y<-1.2){
   if(!W9.cageKey.taken){
-   d=aim(W9.cageKey.x,W9.cageKey.y,W9.cageKey.z,2.4,null,null,0.20);
+   d=aim(W9.cageKey.x,W9.cageKey.y,W9.cageKey.z,2.4,null,null,[0.15,0.15,0.15]);
    if(d>0&&d-2<bd){bd=d-2;best={kind:"cageKey",label:"Agarrar la llave brillante de la jaula 🗝️"}}
   }
-  d=aim(13.0,-2.15,5.35,2.3,null,null,0.24);
+  d=aim(13.0,-2.15,5.35,2.3,null,null,[0.17,0.17,0.17]);
   if(d>0&&d-1.2<bd){bd=d-1.2;best={kind:"tinacoValve",
    label:W9.tinaco.valveOpen?"Cerrar la válvula del tinaco":"Abrir la válvula del tinaco"}}
-  d=aim(12.35,-1.05,7.6,2.3,null,null,0.24);
+  d=aim(12.35,-1.05,7.6,2.3,null,null,[0.17,0.17,0.17]);
   if(d>0&&d-1.2<bd){bd=d-1.2;best={kind:"mainValve",
    label:W9.mainValveOpen?"Cerrar la válvula general de agua":"Abrir la válvula general de agua"}}
   const toolHeld=player.held&&(player.held.kind==="hammer"||player.held===wrenchProp);
-  d=aim(13.3,-1.55,5.35,2.5,null,null,0.62);
+  d=aim(13.3,-1.55,5.35,2.5,null,null,[0.60,0.62,0.60]);
   if(d>0&&d-0.8<bd){bd=d-0.8;best={kind:"tinaco",
    label:W9.tinaco.broken?"Tinaco roto chorreando a la alcantarilla":
     toolHeld?"¡Golpear el tinaco con "+player.held.name+"!":"Tinaco (válvula abajo; se rompe a golpes de llave/martillo)"}}
-  d=aim(11.55,-1.8,7.1,2.4,null,null,0.58);
+  d=aim(11.55,-1.8,7.1,2.4,null,null,[0.44,0.68,0.44]);
   if(d>0&&d-0.8<bd){bd=d-0.8;best={kind:"boiler",
    label:toolHeld?"¡Golpear el boiler con "+player.held.name+"! (Usar sin herramienta ajusta)":
     "Boiler: "+boilerLabel()+" · Usar ajusta frío/caliente/muy caliente/apagado"}}
   if(toolHeld)for(const pipe of W9.pipes){
    /* hoyo donde quieras: punto del tubo más cercano a la mira */
-   for(let i=0;i<=10;i++){
-    const t=i/10,px=lerp(pipe.x1,pipe.x2,t),pz=lerp(pipe.z1,pipe.z2,t);
-    d=aim(px,pipe.y,pz,2.5,null,null,0.20);
-    if(d>0&&d-0.9<bd){bd=d-0.9;best={kind:"pipe",pipe,hit:{x:px,y:pipe.y,z:pz},
-     label:pipe.leak?"Tubería agujerada chorreando":"¡Golpear la tubería aquí con "+player.held.name+"!"}}
-   }
-  }
+   {const px=(pipe.x1+pipe.x2)/2,pz=(pipe.z1+pipe.z2)/2;
+     d=aim(px,pipe.y,pz,2.5,null,null,[Math.abs(pipe.x2-pipe.x1)/2+0.09,0.11,Math.abs(pipe.z2-pipe.z1)/2+0.09]);
+     if(d>0&&d-0.9<bd){bd=d-0.9;best={kind:"pipe",pipe,hit:{x:clamp(e.x+fx*d,Math.min(pipe.x1,pipe.x2),Math.max(pipe.x1,pipe.x2)),y:pipe.y,z:clamp(e.z+fz*d,Math.min(pipe.z1,pipe.z2),Math.max(pipe.z1,pipe.z2))},
+      label:pipe.leak?"Tubería agujerada chorreando":"¡Golpear la tubería aquí con "+player.held.name+"!"}}}  }
  }
  if(player.y>1.8){
-  d=aim(2.15,3.95,7.5,2.3,null,null,0.26);
+  d=aim(2.15,3.95,7.5,2.3,null,null,[0.18,0.18,0.18]);
   if(d>0&&d-1<bd){bd=d-1;best={kind:"showerKnob",
    label:W9.showerOn?"Cerrar la regadera":"Abrir la regadera ("+(waterTemp()==="sin"?"sin agua":waterTemp())+")"}}
  }
  for(const w of wardrobes){
-  d=aim(w.frontX,w.yBase+1.05,w.frontZ,2.3,w.doors,null,0.58);
+  d=aim((w.bounds.x1+w.bounds.x2)/2,w.yBase+1.05,(w.bounds.z1+w.bounds.z2)/2,2.3,w.doors,null,[(w.bounds.x2-w.bounds.x1)/2,1.08,(w.bounds.z2-w.bounds.z1)/2]);
   if(d>0&&d<bd){bd=d;best={kind:"wardrobe",wardrobe:w,
    label:(wardrobeClosed(w)?"Abrir ":"Cerrar ")+w.label}}
  }
@@ -8608,7 +8616,7 @@ function nearestInteract(){
  if(!(player.held&&player.held.kind==='hammer')){
   for(const w of WINDOWS){
    if(w.state!=="intact")continue;
-   const c=windowCenter(w);d=aim(c.x,c.y,c.z,2.4,null,null,0.68);
+   const c=windowCenter(w);d=aim(c.x,c.y,c.z,2.4,null,null,w.axis==="x"?[w.w/2+0.05,(w.y2-w.y1)/2+0.05,0.14]:[0.14,(w.y2-w.y1)/2+0.05,w.w/2+0.05]);
    if(d>0&&d<bd){bd=d;best={kind:"windowToggle",win:w,
     label:w.open?"🪟 Cerrar la ventana":"🪟 Abrir la ventana (entra frío y ruido)"}}
   }
@@ -8616,7 +8624,7 @@ function nearestInteract(){
  if(player.held&&player.held.kind==="hammer")for(const w of WINDOWS){
   if(w.state==="broken")continue;
   const c=windowCenter(w);
-  d=aim(c.x,c.y,c.z,2.4,null,null,0.68);
+  d=aim(c.x,c.y,c.z,2.4,null,null,w.axis==="x"?[w.w/2+0.05,(w.y2-w.y1)/2+0.05,0.14]:[0.14,(w.y2-w.y1)/2+0.05,w.w/2+0.05]);
   if(d>0&&d-1.4<bd){bd=d-1.4;best={kind:"windowHammer",win:w.id,
    label:w.state==="boarded"?"¡Romper las tablas de la ventana con el martillo!":"¡Romper la ventana con el martillo! 🪟"}}
  }
@@ -8634,17 +8642,17 @@ function nearestInteract(){
  }
  /* provocaciones nuevas */
  const specials=[
-  {kind:"radio",x:11.05,y:1.0,z:3.35,label:G.radioOn?"Apagar la radio":"Prender la radio a todo volumen"},
-  {kind:"water",x:1.8,y:1.0,z:7.45,label:G.waterOn?"Cerrar la llave del agua":"Abrir la llave del agua"},
-  {kind:"sofa",x:3.55,y:0.75,z:3.33,label:"Moverle el sillón"},
-  {kind:"eat",x:3.575,y:1.1,z:7.1,label:player.hearts<5?"Comer algo del refri (+1 ❤️)":"Refrigerador (corazones llenos)"}];
+  {kind:"radio",x:11.05,y:1.0,z:3.35,size:[0.30,0.24,0.22],label:G.radioOn?"Apagar la radio":"Prender la radio a todo volumen"},
+  {kind:"water",x:1.8,y:1.0,z:7.45,size:[0.24,0.24,0.24],label:G.waterOn?"Cerrar la llave del agua":"Abrir la llave del agua"},
+  {kind:"sofa",x:3.55,y:0.65,z:2.4,size:[0.48,0.52,1.08],label:"Moverle el sillón"},
+  {kind:"eat",x:3.575,y:1.1,z:7.1,size:[0.44,0.98,0.40],label:player.hearts<5?"Comer algo del refri (+1 ❤️)":"Refrigerador (corazones llenos)"}];
  for(const sp of specials){
-  d=aim(sp.x,sp.y,sp.z,2.3,null,null,0.36);
+  d=aim(sp.x,sp.y,sp.z,2.3,null,null,sp.size);
   if(d>0&&d<bd){bd=d;best=sp} // v16 puntería real, sin prioridad por proximidad
  }
  if(!player.heldXbox&&!player.heldXbox2)for(const p of props){ /* v13.2 agarrar guarda en inventario */
   if(p.held||p.inv||p.npcHeld||p.broken)continue;
-  d=aim(p.x,p.y,p.z,2.3,null,null,Math.max(0.17,Math.max(p.sx,p.sy,p.sz)/2+0.09));
+  d=aim(p.x,p.y,p.z,2.3,null,null,[p.sx/2+0.035,p.sy/2+0.035,p.sz/2+0.035]); /* v17.2 prop completo, no un pedazo */
   if(d>0&&d<bd){bd=d;best={kind:"prop",prop:p,label:p.kind==="cuadro"?(p.wall?"Quitar el cuadro 🖼️":"Agarrar el cuadro 🖼️"):p.name==="despertador"?"Agarrar despertador ⏰ · mantén Usar: alarma 15/30/60 s":"Agarrar "+p.name}}
  }
  /* v11: el despertador es un prop normal: se agarra, se deja, se esconde;
