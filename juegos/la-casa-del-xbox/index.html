@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>La Casa del Xbox · v14.2</title>
+<title>La Casa del Xbox · v14.3</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#05070d">
 <meta name="mobile-web-app-capable" content="yes">
@@ -223,6 +223,116 @@ body.pc #subtitle{bottom:calc(env(safe-area-inset-bottom) + 68px)}
  #btns{grid-template-columns:64px 52px}
  #btnDrop{width:122px}
 }
+
+/* ===== v14.3 pantallas de 5" y de todo tamano + joystick GRANDE =====
+   Botones/HUD escalan con la pantalla (clamp + breakpoints): celular
+   chico 5" (360x640 / 640x360), OPPO, tablet y PC, vertical y
+   horizontal, sin encimar ni salirse. Usar sigue principal a la
+   derecha en horizontal. El joystick es mas grande y su zona tactil
+   generosa abajo a la izquierda captura el toque aunque caiga fuera
+   del circulo (corriendo ya no se va a mirar); el resto de la
+   pantalla sigue siendo para mirar. */
+#joyZone{position:fixed;z-index:5;left:0;bottom:0;width:min(44vw,238px);
+ height:min(44dvh,238px);touch-action:none}
+#joy{z-index:6;width:124px;height:124px;left:calc(env(safe-area-inset-left) + 14px);
+ bottom:calc(env(safe-area-inset-bottom) + 28px);
+ border:3px solid rgba(180,210,255,.6);
+ background:radial-gradient(circle at 50% 50%,rgba(40,64,112,.42) 0 55%,rgba(10,16,30,.6) 62%,rgba(10,16,30,.35) 100%);
+ box-shadow:0 10px 28px rgba(0,0,0,.5),inset 0 0 0 16px rgba(255,255,255,.05),inset 0 0 0 3px rgba(255,209,102,.25)}
+#joy::after{content:"MOVER";position:absolute;left:50%;bottom:7px;transform:translateX(-50%);
+ font-size:9px;font-weight:900;letter-spacing:.18em;color:rgba(219,234,254,.75);pointer-events:none}
+#joyKnob{width:56px;height:56px;border:2px solid rgba(255,255,255,.65)}
+#joy.active{border-color:#ffd166}
+#version{bottom:calc(env(safe-area-inset-bottom) + 5px)}
+#btns{right:calc(env(safe-area-inset-right) + 10px);grid-template-columns:56px 56px;gap:7px}
+.tbtn{width:56px;height:50px;font-size:11px}
+#btnDrop{width:119px;height:50px}
+.hslot{width:48px;height:48px}
+#subtitle{bottom:calc(env(safe-area-inset-bottom) + 78px)}
+#hudLeft{width:min(210px,44vw)}
+.card{padding:clamp(12px,3vmin,22px)}
+.card h1{font-size:clamp(24px,6vw,40px)}
+.bigbtn{padding:clamp(11px,2.2vmin,15px);font-size:clamp(15px,2.6vmin,18px)}
+/* tablet / PC grande: controles un poco mas grandes, HUD contenido */
+@media (min-width:900px) and (min-height:600px){
+ #joy{width:138px;height:138px}#joyKnob{width:62px;height:62px}
+ #btns{grid-template-columns:62px 62px}.tbtn{width:62px;height:54px}
+ #btnDrop{width:131px}.hslot{width:52px;height:52px}
+ #hudLeft{width:228px}
+}
+/* horizontal celular (incluye 5" 640x360 y OPPO): todo cabe a lo alto */
+@media (orientation:landscape) and (max-height:600px){
+ #joy{width:clamp(104px,31dvh,124px);height:clamp(104px,31dvh,124px);
+  left:calc(env(safe-area-inset-left) + 12px);bottom:calc(env(safe-area-inset-bottom) + 24px)}
+ #joyKnob{width:52px;height:52px}
+ #joyZone{width:min(40vw,232px);height:min(52dvh,232px)}
+ #btns{right:calc(env(safe-area-inset-right) + 100px);grid-template-columns:48px 48px;gap:5px;
+  bottom:calc(env(safe-area-inset-bottom) + 8px)}
+ .tbtn{width:48px;height:41px;font-size:9.5px;border-radius:12px}
+ .tbtn svg{width:17px;height:17px}
+ #btnDrop{width:101px;height:43px;font-size:12.5px}
+ #btnInteract{width:clamp(76px,23dvh,88px);height:clamp(76px,23dvh,88px);
+  right:calc(env(safe-area-inset-right) + 9px);bottom:calc(env(safe-area-inset-bottom) + 9px)}
+ #hotbar{transform:translateX(-68%);padding:4px;gap:4px;bottom:calc(env(safe-area-inset-bottom) + 6px)}
+ .hslot{width:40px;height:40px;border-radius:10px}.hslot .ic{font-size:18px}.hslot .nm{font-size:7px;max-width:37px}
+ #hudLeft{width:min(186px,33vw);gap:5px}
+ #patienceBox{padding:5px 8px 6px}#sysHud{font-size:9px;line-height:1.32;max-height:15dvh}
+ #btnPhone,#btnFull,#btnPause{width:38px;height:38px}
+ #btnPhone{right:calc(env(safe-area-inset-right) + 96px)}
+ #btnFull{right:calc(env(safe-area-inset-right) + 52px)}
+ #btnPause{right:calc(env(safe-area-inset-right) + 8px)}
+ #subtitle{left:45%;bottom:calc(env(safe-area-inset-bottom) + 56px);width:min(400px,36vw);
+  font-size:13.5px;padding:5px 9px;max-height:64px}
+ #prompt{left:40%;max-width:28vw;bottom:calc(env(safe-area-inset-bottom) + 112px);font-size:13px;padding:6px 10px}
+ #controlToast{bottom:calc(env(safe-area-inset-bottom) + 162px);max-width:52vw;font-size:12px}
+}
+/* horizontal muy bajo (5" acostado y similares) */
+@media (orientation:landscape) and (max-height:400px){
+ #hudLeft{width:min(172px,31vw)}
+ #sysHud{display:none}
+ #pstate{font-size:9.5px}#hearts svg{width:13px;height:13px}
+ .card p{font-size:12.5px}
+}
+/* vertical celular chico 5" (360x640) y OPPO vertical */
+@media (orientation:portrait) and (max-width:430px){
+ #joy{width:118px;height:118px;left:calc(env(safe-area-inset-left) + 12px);
+  bottom:calc(env(safe-area-inset-bottom) + 30px)}
+ #joyKnob{width:54px;height:54px}
+ #joyZone{width:min(46vw,190px);height:min(40dvh,250px)}
+ #btns{right:calc(env(safe-area-inset-right) + 8px);grid-template-columns:62px 50px;gap:6px;
+  bottom:calc(env(safe-area-inset-bottom) + 12px)}
+ .tbtn{width:50px;height:45px;font-size:10px}
+ #btnInteract{width:62px;height:56px}
+ #btnDrop{width:118px;height:47px}
+ #hotbar{bottom:calc(env(safe-area-inset-bottom) + 216px);padding:4px;gap:4px}
+ .hslot{width:43px;height:43px}.hslot .ic{font-size:19px}
+ #hudLeft{width:min(196px,56vw)}
+ #sysHud{font-size:9.5px;max-height:13dvh}
+ #subtitle{bottom:calc(env(safe-area-inset-bottom) + 284px);width:94vw;font-size:13.5px;max-height:84px}
+ #prompt{bottom:calc(env(safe-area-inset-bottom) + 376px);max-width:94vw;font-size:13.5px}
+ #controlToast{bottom:calc(env(safe-area-inset-bottom) + 428px)}
+ #btnPhone,#btnFull,#btnPause{width:40px;height:40px}
+}
+@media (orientation:portrait) and (min-width:431px){
+ #btns{grid-template-columns:64px 56px;gap:7px}
+ #btnDrop{width:127px}
+ #hotbar{bottom:calc(env(safe-area-inset-bottom) + 224px)}
+}
+/* vertical bajo (5" 360x640 y mas bajo): la pila no choca con el HUD de arriba */
+@media (orientation:portrait) and (max-height:620px){
+ #subtitle{bottom:calc(env(safe-area-inset-bottom) + 272px)}
+ #prompt{bottom:calc(env(safe-area-inset-bottom) + 326px)}
+ #controlToast{bottom:calc(env(safe-area-inset-bottom) + 378px)}
+ #sysHud{max-height:9dvh}
+}
+/* vertical muy angosto */
+@media (orientation:portrait) and (max-width:340px){
+ #joy{width:106px;height:106px}#joyKnob{width:48px;height:48px}
+ #btns{grid-template-columns:56px 46px}.tbtn{width:46px;height:42px}
+ #btnInteract{width:56px;height:52px}#btnDrop{width:108px}
+ .hslot{width:39px;height:39px}
+ #hudLeft{width:52vw}
+}
 </style></head><body>
 <canvas id="gl" tabindex="0" aria-label="La Casa del Xbox"></canvas>
 <div id="hudLeft"><div class="hud" id="patienceBox"><div class="lab"><span>ORIGINAL</span><span id="ppct">100%</span></div>
@@ -240,7 +350,7 @@ body.pc #subtitle{bottom:calc(env(safe-area-inset-bottom) + 68px)}
 <div class="hud" id="subtitle"></div>
 <div class="hud" id="sysHud">⚡ Luz: sí · 🎮 Xbox: sala</div></div>
 <div class="hud" id="holdWrap"><span id="holdLabel">Desconectando…</span><div id="holdBarWrap"><div id="holdBar"></div></div></div>
-<div class="hud" id="version">La Casa del Xbox · v14.2</div>
+<div class="hud" id="version">La Casa del Xbox · v14.3</div>
 <div class="hud" id="keyHints"></div>
 <div class="hud" id="controlToast"></div>
 <div id="lockPrompt" class="hidden"><div class="lockCard">
@@ -251,7 +361,8 @@ body.pc #subtitle{bottom:calc(env(safe-area-inset-bottom) + 68px)}
 </div></div>
 <div id="updateToast"></div>
 <div id="hotbar" aria-label="Inventario rápido de 5 espacios"></div>
-<div id="joy"><div id="joyKnob"></div></div>
+<div id="joyZone" aria-hidden="true"></div>
+<div id="joy" aria-label="Joystick para moverte"><div id="joyKnob"></div></div>
 <div id="btns">
 <button class="tbtn dim" id="btnDrop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13h4l2 3h4l2-3h4v6a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M12 3v8"/><path d="m8.5 7.5 3.5 3.5 3.5-3.5"/></svg><span>Dejar</span></button>
 <button class="tbtn" id="btnInteract"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 13 8-7.5 1.5L8 20z"/><circle cx="18.5" cy="18.5" r="2.6"/><path d="M18.5 17v1.6l1.1.8"/></svg><span>Usar</span></button>
@@ -290,7 +401,7 @@ body.pc #subtitle{bottom:calc(env(safe-area-inset-bottom) + 68px)}
   <div class="scroll">
   <div style="font-size:44px">🎮</div>
   <h1>La Casa del Xbox</h1>
-  <p>Es de noche y él está clavado en su Xbox Series S con la mecha <b>cortísima</b>. Moléstalo: aviéntale cosas, tápale la tele, róbale el Xbox (mantén <b>Usar 3 s</b>), escóndelo o rómpelo con el martillo del <b>taller</b>, bájale el switch o córtale los cables con las pinzas. Si su <b>paciencia baja de 50%</b> te persigue por toda la casa: escóndete en un armario y distráelo con ruidos. Tienes <b>5 corazones ❤️</b>. <b>v14.2:</b> si apagas y prendes la linterna muy rápido apuntándole a la cara se queda aturdido unos segundos tapándose los ojos (los dos, con cooldown para no abusar; en PC con la F), botón <b>Usar grande</b> en la esquina para el pulgar derecho en horizontal con los demás botones reacomodados sin encimar, y sonido <b>real</b> de puerta azotándose y golpeándose (Freesound CC0) para azotones y forzar puertas con seguro. <b>v14.1:</b> ya no se quedan atorados entre dos acciones (una sola acción manda, con prioridad y tiempos límite), sin botón Azotar para ti (azotar es solo de ellos), si te azotan la puerta correteándote te pega y te aturde unos segundos mientras te gritan, sonido de azotón nuevo y muy fuerte, golpes de forzar puerta con seguro con ruido distinto, y shake leve de cámara tipo adrenalina al correr, lanzar fuerte, aturdirte, azotones cercanos y truenos, y <b>música sin copyright fuerte y escandalosa</b>: varias pistas completas originales (banda, cumbia, dembow, norteña, tribal) aleatorias como radio en la bocina de los vecinos y en la JBL del amigo (canciones comerciales no se pueden subir a GitHub público por derechos). <b>v14:</b> si te le quedas viendo fijo 5 segundos te dice «¿qué me ves?» y se enoja más si sigues (los dos, con su voz), diálogos nuevos al taparles la tele, <b>lluvia</b> con gotas en ventanas y charcos en la calle y de vez en cuando, sin aviso, <b>tormenta fuerte con granizo y truenos</b> que les molesta, se duermen en sillón o cama máximo minuto y medio con animación de acostarse/despertarse sobresaltados por el ruido, si el ruido les molesta mucho azotan la puerta con seguro o van a pelear con el amigo/vecinos (al amigo no le pelea los vecinos: le gusta su música), martillo TAS TAS y generador con su ruido al trabajar, animaciones nuevas para todo eso y <b>app instalable</b> que se actualiza sola. <b>v13.3:</b> el generador lo cargan con todas sus fuerzas hasta donde está su consola para conectarlo ahí, ya no mueven su consola a otra tele (la reparan donde está), sin perro, Original se culpa a sí mismo a groserías y cuarto del amigo despejado puerta a puerta. <b>v13.2:</b> inventario rápido tipo Minecraft de <b>5 espacios</b> abajo (toca un espacio o teclas <b>1–5</b>; agarrar guarda si hay lugar, soltar/aventar desde el seleccionado; Xbox y cosas grandes se llevan en manos), HUD minimizado con iconos nuevos, mejores físicas y animaciones, cortar los cables = apagón real y a poner el único generador (sin ir al switch), puerta con seguro busca otra entrada antes de forzar, tele del amigo rompible igual que la del Original y paso libre en cuarto del amigo y cocina. <b>v13.1:</b> ventana rota lejana no se repara de inmediato (solo si le molesta cerca o ya pasó un rato) y cama del amigo contra la pared con paso libre. <b>v13:</b> ventana sin bucle al repararla (Original y amigo), animaciones mucho más humanas, ya no se atoran en la pared persiguiendo, amigo con ropa distinta y gorra, su JBL en su cuarto (le gusta la música y les marca a los vecinos que le suban; a <b>Original</b> le molesta y reclama), memoria alta de lo que hiciste y de lo que se hacen entre ellos, y muchos más diálogos estilo chavo, más groseros. <b>v12.13:</b> escalera principal completa (ya no hay pedazo invisible), al amigo le molesta lo mismo que al original, más diálogos con voz y voz del amigo más realista y humana. <b>v12.12:</b> un solo modo de gráficos HD, sin selector: ya no se ve pixelado. <b>v12.11:</b> más fps en celular, sobre todo en Dúo: resolución interna adaptativa más decidida y menos costo por píxel, mismas texturas y modelos. <b>v12.4:</b> ya no va en cámara lenta en Dúo: el tiempo del juego es el tiempo real aunque bajen los fps. <b>v12.3:</b> optimización profunda, sobre todo en modo Dúo (el amigo ya no traba: rutas, colisiones y dibujo mucho más baratos; mismas texturas, modelos y mecánicas). <b>v12.2:</b> optimización de rendimiento. <b>v12.1:</b> HUD profesional nuevo con iconos claros y sin encimar (corazones, paciencia de ambos y estado en paneles limpios), y sin saltos al moverse entre pisos ni al forzar puertas. <b>v12:</b> ahora <b>repara sus cosas de verdad</b>: si algo suyo se rompe (generador, Xbox, teles, tinaco, tuberías, boiler o <b>ventanas</b>) lo descubre, busca herramienta en el taller, lo repara y prueba que quedó, en orden de prioridad y sin quedarse parado. Puedes <b>romper las ventanas</b> aventando algo duro o con el martillo: entra más ruido de los vecinos y frío, quedan vidrios en el piso y él las tapa con tablas del taller. Ya <b>no se teletransporta de abajo para arriba</b>: sube y baja caminando escalón por escalón. El teléfono ya no trae reloj: el <b>despertador se agarra, se deja y se esconde donde sea</b> con alarma 15/30/60 s desde el objeto. <b>Mantén Usar</b> frente a una puerta cerrada para ponerle <b>seguro 🔒</b>: él la fuerza a golpes (6–10) y luego la repara. Y trae <b>muchísimos más diálogos</b> para casi nunca repetir. <b>Modo Dúo:</b> vive su amigo con cuarto nuevo y <b>Xbox Series X negra</b>, otra voz, paciencia propia y las mismas mañas: si rompes algo sin que te vean puede culpar a su amigo y se pelean (groserías, maldades, aventarse cosas y hasta romperse la consola). Regla espejo: lo que se le agregue a uno se le agrega al otro, con sus pleitos. Conserva v11/v10: reparaciones, ventanas, seguro, despertador, puertas solo cerradas, robo sigiloso, sótano recto, calle y vecinos. Si llegas a <b>0 corazones</b> despiertas encerrado en la jaula con 5 y la llave brillante adentro.</p>
+  <p>Es de noche y él está clavado en su Xbox Series S con la mecha <b>cortísima</b>. Moléstalo: aviéntale cosas, tápale la tele, róbale el Xbox (mantén <b>Usar 3 s</b>), escóndelo o rómpelo con el martillo del <b>taller</b>, bájale el switch o córtale los cables con las pinzas. Si su <b>paciencia baja de 50%</b> te persigue por toda la casa: escóndete en un armario y distráelo con ruidos. Tienes <b>5 corazones ❤️</b>. <b>v14.3:</b> botones y HUD se ajustan a pantallas de <b>5 pulgadas</b> y de todo tamaño (celular chico, OPPO, tablet y PC, vertical y horizontal) sin encimar, y <b>joystick más grande</b> con zona táctil generosa abajo a la izquierda: si picas cerca corriendo se captura como joystick y ya no se te va a mirar. <b>v14.2:</b> si apagas y prendes la linterna muy rápido apuntándole a la cara se queda aturdido unos segundos tapándose los ojos (los dos, con cooldown para no abusar; en PC con la F), botón <b>Usar grande</b> en la esquina para el pulgar derecho en horizontal con los demás botones reacomodados sin encimar, y sonido <b>real</b> de puerta azotándose y golpeándose (Freesound CC0) para azotones y forzar puertas con seguro. <b>v14.1:</b> ya no se quedan atorados entre dos acciones (una sola acción manda, con prioridad y tiempos límite), sin botón Azotar para ti (azotar es solo de ellos), si te azotan la puerta correteándote te pega y te aturde unos segundos mientras te gritan, sonido de azotón nuevo y muy fuerte, golpes de forzar puerta con seguro con ruido distinto, y shake leve de cámara tipo adrenalina al correr, lanzar fuerte, aturdirte, azotones cercanos y truenos, y <b>música sin copyright fuerte y escandalosa</b>: varias pistas completas originales (banda, cumbia, dembow, norteña, tribal) aleatorias como radio en la bocina de los vecinos y en la JBL del amigo (canciones comerciales no se pueden subir a GitHub público por derechos). <b>v14:</b> si te le quedas viendo fijo 5 segundos te dice «¿qué me ves?» y se enoja más si sigues (los dos, con su voz), diálogos nuevos al taparles la tele, <b>lluvia</b> con gotas en ventanas y charcos en la calle y de vez en cuando, sin aviso, <b>tormenta fuerte con granizo y truenos</b> que les molesta, se duermen en sillón o cama máximo minuto y medio con animación de acostarse/despertarse sobresaltados por el ruido, si el ruido les molesta mucho azotan la puerta con seguro o van a pelear con el amigo/vecinos (al amigo no le pelea los vecinos: le gusta su música), martillo TAS TAS y generador con su ruido al trabajar, animaciones nuevas para todo eso y <b>app instalable</b> que se actualiza sola. <b>v13.3:</b> el generador lo cargan con todas sus fuerzas hasta donde está su consola para conectarlo ahí, ya no mueven su consola a otra tele (la reparan donde está), sin perro, Original se culpa a sí mismo a groserías y cuarto del amigo despejado puerta a puerta. <b>v13.2:</b> inventario rápido tipo Minecraft de <b>5 espacios</b> abajo (toca un espacio o teclas <b>1–5</b>; agarrar guarda si hay lugar, soltar/aventar desde el seleccionado; Xbox y cosas grandes se llevan en manos), HUD minimizado con iconos nuevos, mejores físicas y animaciones, cortar los cables = apagón real y a poner el único generador (sin ir al switch), puerta con seguro busca otra entrada antes de forzar, tele del amigo rompible igual que la del Original y paso libre en cuarto del amigo y cocina. <b>v13.1:</b> ventana rota lejana no se repara de inmediato (solo si le molesta cerca o ya pasó un rato) y cama del amigo contra la pared con paso libre. <b>v13:</b> ventana sin bucle al repararla (Original y amigo), animaciones mucho más humanas, ya no se atoran en la pared persiguiendo, amigo con ropa distinta y gorra, su JBL en su cuarto (le gusta la música y les marca a los vecinos que le suban; a <b>Original</b> le molesta y reclama), memoria alta de lo que hiciste y de lo que se hacen entre ellos, y muchos más diálogos estilo chavo, más groseros. <b>v12.13:</b> escalera principal completa (ya no hay pedazo invisible), al amigo le molesta lo mismo que al original, más diálogos con voz y voz del amigo más realista y humana. <b>v12.12:</b> un solo modo de gráficos HD, sin selector: ya no se ve pixelado. <b>v12.11:</b> más fps en celular, sobre todo en Dúo: resolución interna adaptativa más decidida y menos costo por píxel, mismas texturas y modelos. <b>v12.4:</b> ya no va en cámara lenta en Dúo: el tiempo del juego es el tiempo real aunque bajen los fps. <b>v12.3:</b> optimización profunda, sobre todo en modo Dúo (el amigo ya no traba: rutas, colisiones y dibujo mucho más baratos; mismas texturas, modelos y mecánicas). <b>v12.2:</b> optimización de rendimiento. <b>v12.1:</b> HUD profesional nuevo con iconos claros y sin encimar (corazones, paciencia de ambos y estado en paneles limpios), y sin saltos al moverse entre pisos ni al forzar puertas. <b>v12:</b> ahora <b>repara sus cosas de verdad</b>: si algo suyo se rompe (generador, Xbox, teles, tinaco, tuberías, boiler o <b>ventanas</b>) lo descubre, busca herramienta en el taller, lo repara y prueba que quedó, en orden de prioridad y sin quedarse parado. Puedes <b>romper las ventanas</b> aventando algo duro o con el martillo: entra más ruido de los vecinos y frío, quedan vidrios en el piso y él las tapa con tablas del taller. Ya <b>no se teletransporta de abajo para arriba</b>: sube y baja caminando escalón por escalón. El teléfono ya no trae reloj: el <b>despertador se agarra, se deja y se esconde donde sea</b> con alarma 15/30/60 s desde el objeto. <b>Mantén Usar</b> frente a una puerta cerrada para ponerle <b>seguro 🔒</b>: él la fuerza a golpes (6–10) y luego la repara. Y trae <b>muchísimos más diálogos</b> para casi nunca repetir. <b>Modo Dúo:</b> vive su amigo con cuarto nuevo y <b>Xbox Series X negra</b>, otra voz, paciencia propia y las mismas mañas: si rompes algo sin que te vean puede culpar a su amigo y se pelean (groserías, maldades, aventarse cosas y hasta romperse la consola). Regla espejo: lo que se le agregue a uno se le agrega al otro, con sus pleitos. Conserva v11/v10: reparaciones, ventanas, seguro, despertador, puertas solo cerradas, robo sigiloso, sótano recto, calle y vecinos. Si llegas a <b>0 corazones</b> despiertas encerrado en la jaula con 5 y la llave brillante adentro.</p>
   <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick para moverte, arrastra la pantalla para mirar y botones grandes para todo. Mantén <b>Usar</b> 3 s junto al Xbox para desconectarlo sin que sepa si no te ve, y toca <b>⬇ Dejar</b> para soltarlo donde sea. Mantén <b>Aventar</b> para cargar el tiro. <b>Mantén Usar</b> frente a una puerta cerrada para ponerle <b>seguro 🔒</b> (él la fuerza a golpes) y frente al <b>despertador</b> para poner su alarma; el despertador se agarra, se deja donde sea y se esconde. Toca <b>📱</b> arriba para marcarle a él o a los vecinos. Con martillo, Usar golpea (también rompe ventanas); con pinzas, Usar abre cables (orden 1 rojo, 2 amarillo, 3 azul). Puedes salir por la puerta principal a la calle y banqueta, pero no entrar a las casas vecinas.</div>
   <details class="ctrls pcHelp"><summary>⌨️ <b>Controles PC — tecla para cada cosa</b></summary><div class="helpGrid">
     <span><b>WASD / flechas</b> moverse</span><span><b>Ratón</b> mirar (capturado)</span>
@@ -9483,7 +9594,10 @@ function pollGamepad(dt){
 let lookTouch=null,lookLast=null;
 canvas.addEventListener("touchstart",e=>{
  setInputMode("touch");
- for(const t of e.changedTouches)if(lookTouch===null){lookTouch=t.identifier;lookLast={x:t.clientX,y:t.clientY}}
+ for(const t of e.changedTouches){
+  if(typeof inJoyZone==="function"&&inJoyZone(t)&&joyStart(t))continue; /* v14.3: cerca del joystick = joystick */
+  if(lookTouch===null){lookTouch=t.identifier;lookLast={x:t.clientX,y:t.clientY}}
+ }
  e.preventDefault();
 },{passive:false});
 canvas.addEventListener("touchmove",e=>{
@@ -9496,20 +9610,42 @@ canvas.addEventListener("touchmove",e=>{
 },{passive:false});
 const endTouch=e=>{for(const t of e.changedTouches)if(t.identifier===lookTouch){lookTouch=null;lookLast=null}};
 canvas.addEventListener("touchend",endTouch);canvas.addEventListener("touchcancel",endTouch);
-/* joystick */
-const joy=$("joy"),knob=$("joyKnob");let joyId=null,joyRect=null;
+/* joystick GRANDE v14.3: zona tactil generosa abajo a la izquierda.
+   Si el toque cae cerca del joystick (aunque sea fuera del circulo)
+   se captura como joystick y NO como mirar, para que corriendo no
+   se te vaya la vista. El resto de la pantalla sigue mirando. */
+const joy=$("joy"),knob=$("joyKnob"),joyZone=$("joyZone");let joyId=null,joyRect=null;
 function joyMove(t){
- if(!joyRect)joyRect=joy.getBoundingClientRect(); /* v12.12 rect cacheado: respuesta inmediata */
+ if(!joyRect)joyRect=joy.getBoundingClientRect(); /* rect cacheado: respuesta inmediata */
  const r=joyRect,cx=r.left+r.width/2,cy=r.top+r.height/2;
  let dx=(t.clientX-cx)/(r.width/2),dy=(t.clientY-cy)/(r.height/2);
  const m=Math.hypot(dx,dy);if(m>1){dx/=m;dy/=m}
  joyVec={x:dx*1.12,y:dy*1.12}; /* leve curva para que responda rápido al tacto */
- knob.style.transform=`translate(calc(-50% + ${dx*32}px),calc(-50% + ${dy*32}px))`;
+ const trav=r.width*0.34;
+ knob.style.transform=`translate(calc(-50% + ${dx*trav}px),calc(-50% + ${dy*trav}px))`;
 }
-joy.addEventListener("touchstart",e=>{setInputMode("touch");joyRect=joy.getBoundingClientRect();joyId=e.changedTouches[0].identifier;joyMove(e.changedTouches[0]);e.preventDefault()},{passive:false});
-joy.addEventListener("touchmove",e=>{for(const t of e.changedTouches)if(t.identifier===joyId)joyMove(t);e.preventDefault()},{passive:false});
-const joyEnd=e=>{for(const t of e.changedTouches)if(t.identifier===joyId){joyId=null;joyVec={x:0,y:0};knob.style.transform="translate(-50%,-50%)"}};
-joy.addEventListener("touchend",joyEnd);joy.addEventListener("touchcancel",joyEnd);
+function joyStart(t){
+ if(joyId!==null)return false;
+ setInputMode("touch");joyRect=joy.getBoundingClientRect();
+ joyId=t.identifier;joy.classList.add("active");joyMove(t);return true;
+}
+function inJoyZone(t){
+ if(!joyZone)return false;
+ const r=joyZone.getBoundingClientRect();
+ return t.clientX>=r.left&&t.clientX<=r.right&&t.clientY>=r.top&&t.clientY<=r.bottom;
+}
+const joyTouchStart=e=>{for(const t of e.changedTouches)if(joyStart(t))break;e.preventDefault()};
+joy.addEventListener("touchstart",joyTouchStart,{passive:false});
+if(joyZone)joyZone.addEventListener("touchstart",joyTouchStart,{passive:false});
+addEventListener("touchmove",e=>{
+ if(joyId===null)return;
+ for(const t of e.changedTouches)if(t.identifier===joyId){joyMove(t);e.preventDefault()}
+},{passive:false});
+const joyEnd=e=>{for(const t of e.changedTouches)if(t.identifier===joyId){
+ joyId=null;joyVec={x:0,y:0};joy.classList.remove("active");
+ knob.style.transform="translate(-50%,-50%)"}};
+addEventListener("touchend",joyEnd);addEventListener("touchcancel",joyEnd);
+addEventListener("resize",()=>{joyRect=null});
 /* botones táctiles */
 function bindBtn(id,down,up){
  const el=$(id);let touches=0;
