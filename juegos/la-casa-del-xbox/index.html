@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Paciencia Cero · v16.1</title>
+<title>Paciencia Cero · v16.2</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#05070d">
 <meta name="mobile-web-app-capable" content="yes">
@@ -452,7 +452,7 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
 <div class="hud" id="subtitle"></div>
 <div class="hud" id="sysHud">⚡ Luz: sí · 🎮 GameBox: sala</div></div>
 <div class="hud" id="holdWrap"><span id="holdLabel">Desconectando…</span><div id="holdBarWrap"><div id="holdBar"></div></div></div>
-<div class="hud" id="version">Paciencia Cero · v16.1</div>
+<div class="hud" id="version">Paciencia Cero · v16.2</div>
 <div class="hud" id="keyHints"></div>
 <div class="hud" id="controlToast"></div>
 <div id="lockPrompt" class="hidden"><div class="lockCard">
@@ -505,7 +505,7 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
   <div style="font-size:44px">🎮</div>
   <h1>Paciencia Cero</h1>
   <p>De noche, Original juega GameBox y su amigo su GameBox X. Moléstalos sin que te atrapen: paciencia bajo 50% = persecución. Tienes 5 corazones; si llegas a 0 despiertas en la jaula del sótano.</p>
-  <p><b>v16.1:</b> menú opaco sin HUD detrás y marca 50% sin encimar.</p>
+  <p><b>v16.2:</b> el jugador no azota puertas, solo los NPCs.</p>
   <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick para moverte, arrastra la pantalla para mirar y botones grandes para todo. Mantén <b>Usar</b> 3 s junto al GameBox para desconectarlo sin que sepa si no te ve, y toca <b>⬇ Dejar</b> para soltarlo donde sea. Mantén <b>Lanzar</b> (arriba de Usar, solo con algo en manos) para cargar el tiro. Frente a una puerta cerrada sale el botón <b>Seguro 🔒</b>: manténlo medio segundo (él la fuerza a golpes). <b>Mantén Usar</b> frente al <b>despertador</b> para poner su alarma; el despertador se agarra, se deja donde sea y se esconde. Toca <b>📱</b> arriba para marcarle a él o a los vecinos. Con martillo, Usar golpea (también rompe ventanas); con pinzas, Usar abre cables (orden 1 rojo, 2 amarillo, 3 azul). Puedes salir por la puerta principal a la calle y banqueta, pero no entrar a las casas vecinas.</div>
   <details class="ctrls pcHelp"><summary>⌨️ <b>Controles PC — tecla para cada cosa</b></summary><div class="helpGrid">
     <span><b>WASD / flechas</b> moverse</span><span><b>Ratón</b> mirar (capturado)</span>
@@ -5696,8 +5696,7 @@ function npcGoTo(x,z,y,speed,dt){
      {x:c[0]+nn[0]*npcSideSign*0.8-door.dirx*0.5,z:c[1]+nn[1]*npcSideSign*0.8-door.dirz*0.5},
      {x:npc.x,z:npc.z}];
     npc.doorStance=stanceCands.find(q=>!pointBlocked(q.x,q.z,npc.y,0.2))||stanceCands[3];
-    if(door.closedByPlayerAt&&G.time-door.closedByPlayerAt<2.5)speak("doorface",5);
-    else if(npc.state==="PERSIGUIENDO")speak("door",4);
+    if(npc.state==="PERSIGUIENDO")speak("door",4);
    }
    npc.speed=0;
    return false;
@@ -8855,7 +8854,6 @@ function interactUp(){
  }
 }
 
-let doorSlamCount=0,doorSlamT=0;
 function ringDoorbell(){ /* v15 tecla R junto a la puerta principal */
  const d=Math.hypot(player.x-7.85,player.z-0.28);
  if(Math.abs(player.y)>1.6||d>3.2){controlToast("🔔 El timbre está en la puerta principal (R)");sfxClick();return false}
@@ -8965,18 +8963,11 @@ function interact(){
    if(V10.neighbors.musicOn&&Math.random()<0.6)speakNeighbor("vecino_burla",4);return}
   const closing=door.target>0.5;
   door.target=closing?0:DOOR_OPEN;door.speed=DOOR_SPEED;
-  if(closing)door.closedByPlayerAt=G.time;
-  /* v14.10 la puerta anterior a la del taller (oficina) ya no se azota
-     cuando pasas/cierras tú ni baja paciencia por eso; lo demás igual
-     (los NPCs sí azotan, otras puertas igual que antes) */
-  const noSlamForPlayer=door.name==="oficina";
-  const nearNPC=!noSlamForPlayer&&dist2(player.x,player.z,npc.x,npc.z)<6&&Math.abs(player.y-npc.y)<1.5;
-  sfxDoor(nearNPC);
-  if(noSlamForPlayer){doorSlamCount=0}
-  else if(nearNPC&&G.time-doorSlamT<4){doorSlamCount++;if(doorSlamCount>=2){provoke(5,"warn",3);if(duoOn())provoke2(5,"amigo_warn",3)}}
-  else doorSlamCount=1;
-  doorSlamT=G.time;door.lastToggle=G.time;
-  noiseEvent(player.x,player.y,player.z,noSlamForPlayer?3:6,false);
+  /* v16.2 el jugador nunca azota ninguna puerta: sonido normal,
+     sin bajar paciencia ni conteo; solo los NPCs azotan */
+  sfxDoor(false);
+  door.lastToggle=G.time;
+  noiseEvent(player.x,player.y,player.z,3,false);
   if(door===mainDoor&&!closing)controlToast("🌙 Calle y banqueta: la casa de la fiesta está enfrente");
   if(door===basementDoor&&!closing){
    controlToast("🕳️ Puerta del sótano: baja directo por la escalera recta");
