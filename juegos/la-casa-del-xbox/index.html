@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Paciencia Cero · v18.24</title>
+<title>Paciencia Cero · v18.25</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#05070d">
 <meta name="mobile-web-app-capable" content="yes">
@@ -593,7 +593,7 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
 <div class="hud" id="subtitle"></div>
 <div class="hud" id="sysHud">⚡ Luz: sí · 🎮 GameBox: sala</div></div>
 <div class="hud" id="holdWrap"><span id="holdLabel">Desconectando…</span><div id="holdBarWrap"><div id="holdBar"></div></div></div>
-<div class="hud" id="version">Paciencia Cero · v18.24</div>
+<div class="hud" id="version">Paciencia Cero · v18.25</div>
 <div class="hud" id="keyHints"></div>
 <div class="hud" id="controlToast"></div>
 <div id="updateToast"></div>
@@ -645,7 +645,7 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
   <div style="font-size:44px">🎮</div>
   <h1>Paciencia Cero</h1>
   <p>De noche, Original juega GameBox y su amigo su GameBox X. Moléstalos sin que te atrapen: paciencia bajo 50% = persecución. Tienes 5 corazones; si llegas a 0 despiertas en la jaula del sótano.</p>
-  <p><b>v18.24:</b> Música normal de consola solo jugando sentado con tele prendida; sin piu al caminar ni apagada.</p>
+  <p><b>v18.25:</b> Texto del HUD estable sin parpadeo; los NPCs deciden y siguen su acción.</p>
   <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick para moverte, arrastra la pantalla para mirar y botones grandes para todo. Mantén <b>Usar</b> 3 s junto al GameBox para desconectarlo sin que sepa si no te ve, y toca <b>⬇ Dejar</b> para soltarlo donde sea. Mantén <b>Lanzar</b> (arriba de Usar, solo con algo en manos) para cargar el tiro. Frente a una puerta cerrada sale el botón <b>Seguro 🔒</b>: manténlo medio segundo (él la fuerza a golpes). <b>Mantén Usar</b> frente al <b>despertador</b> para poner su alarma; el despertador se agarra, se deja donde sea y se esconde. Toca <b>📱</b> arriba para marcarle a él o a los vecinos. Con martillo, Usar golpea (también rompe ventanas); con pinzas, Usar abre cables (orden 1 rojo, 2 amarillo, 3 azul). Puedes salir por la puerta principal a la calle y banqueta, pero no entrar a las casas vecinas.</div>
   <details class="ctrls pcHelp"><summary>⌨️ <b>Controles PC — tecla para cada cosa</b></summary><div class="helpGrid">
     <span><b>WASD / flechas</b> moverse</span><span><b>Ratón</b> mirar (capturado)</span>
@@ -716,8 +716,8 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
  </div>
 </div>
 
-<script src="assets/texturas.js?v=18.24"></script>
-<script src="assets/sonidos.js?v=18.24"></script>
+<script src="assets/texturas.js?v=18.25"></script>
+<script src="assets/sonidos.js?v=18.25"></script>
 <script>
 "use strict";
 /* ============ PACIENCIA CERO v12 — motor WebGL ligero propio ============ */
@@ -2494,7 +2494,7 @@ function spatialAudio(x,y,z){
  return{d,gain,cutoff,clear,floors,pan};
 }
 function sfxStep(run,crouch){
- /* v18.24 pasos solo ruido suave de pisada, sin tono ni muestra */
+ /* v18.25 pasos solo ruido suave de pisada, sin tono ni muestra */
  const surf=stepSurface(player.x,player.z,player.y);
  playNoise(0.07,surf==="madera"?420:560,crouch?0.008:run?0.035:0.02,"lowpass");
 }
@@ -4762,6 +4762,32 @@ const SEARCH_POINTS=[[2.2,2.4,0],[4.6,2.4,0],[6.4,2.6,0],[2.6,6.2,0],[6.3,6.7,0]
  [2.6,2.4,2.9],[6.3,3.4,2.9],[3.2,6.2,2.9],[3.2,7.0,2.9],[6.2,8.55,2.9],
  [10.0,4.2,2.9],[10.2,6.6,2.9],[-0.85,6.9,2.9],[11.9,5.9,-2.9],[10.6,7.4,-2.9],[9.3,6.6,-2.9]];
 let sysHudT=0,toolSuspicionCd=0,xboxSeenCd=0;
+/* v18.25 texto HUD estable: un solo texto, sin pelear con otro a
+   velocidad; el nuevo debe durar 0.9 s para salir (persecución inmediata) */
+function stableHudText(el,txt,urgent){
+ if(!el)return;
+ if(urgent||!el._stableTxt){el._stableTxt=txt;el._pendTxt=null;el.textContent=txt;return}
+ if(txt===el._stableTxt){el._pendTxt=null;return}
+ if(el._pendTxt!==txt){el._pendTxt=txt;el._pendSince=G.time;return}
+ if(G.time-(el._pendSince||0)>=0.9){el._stableTxt=txt;el._pendTxt=null;el.textContent=txt}
+}
+/* v18.25 decidir y seguir: compromiso de 4 s con la acción elegida y
+   freno a reiniciar la misma tarea en bucle; lo urgente sí interrumpe */
+const URGENT_TASKS=["power","generator","repairXbox","findXbox","repairTV",
+ "findConsole","repairConsole","neighbors","alarm","cageMock","breakMain",
+ "breakFriendConsole","interference"];
+function decideGuard(w,kind){
+ if(URGENT_TASKS.includes(kind))return true;
+ w._taskBlock=w._taskBlock||{};
+ if(G.time<(w._taskBlock[kind]||0))return false;
+ if(w.task&&w.task.kind!==kind&&G.time<(w._commitUntil||0))return false;
+ w._taskStarts=w._taskStarts||{};
+ const arr=(w._taskStarts[kind]=w._taskStarts[kind]||[]).filter(t=>G.time-t<6);
+ arr.push(G.time);w._taskStarts[kind]=arr;
+ if(arr.length>=3){w._taskBlock[kind]=G.time+8;w._taskStarts[kind]=[];return false}
+ w._commitUntil=G.time+4;
+ return true;
+}
 function updateSysHud(){
  const el=$("sysHud");if(!el)return;
  const xb=XBOX.broken?"roto 🔥":XBOX.state==="player"?"en tus manos 🤫":XBOX.state==="npc"?"lo carga Original":
@@ -4877,7 +4903,7 @@ function updateGlitch(dt){
  if(G.caught||dist2(npc.x,npc.z,sp.tv.x,sp.tv.z)<1.6&&Math.abs(npc.y-sp.tv.y)<1.8){
   glitchUntil=0;G.xboxOn=false;updateSysHud();return;
  }
- /* v18.24 interferencia solo visual: la consola/tele no emite sonido nunca */
+ /* v18.25 interferencia solo visual: la consola/tele no emite sonido nunca */
 }
 function setXboxSpot(spot){
  const s=SPOTS[spot];XBOX.state=spot;XBOX.spot=spot;
@@ -4887,6 +4913,8 @@ function setXboxSpot(spot){
 function npcTakeXbox(){XBOX.state="npc";npc.carry="xbox";updateSysHud()}
 function startTask(kind,data){
  if(phoneOut()||G.phonePlay){packPhoneThen(()=>startTask(kind,data));return}
+ if(!decideGuard(npc,kind)){ /* v18.25 no alterna: sigue lo que trae o decide actividad */
+  if(!npc.task&&npc.state!=="ACTIVIDAD")pickActivity();return}
  if(npc.task&&npc.task.kind==="shower"&&kind!=="shower")cleanupShower(true);
  if(npc.sitBlend>0.5)beginStand(SPOTS[G.playSpot].stand);
  npc.task=Object.assign({kind,phase:"go",t:0,i:0,points:null},data||{});
@@ -6449,6 +6477,8 @@ function friendTaskGo(x,z,y,speed,dt){
  return false;
 }
 function friendStartTask(kind,data){
+ if(!decideGuard(npc2,kind)){ /* v18.25 espejo: sigue lo que trae o decide actividad */
+  if(!npc2.task&&npc2.state!=="ACTIVIDAD")friendStartActivity();return}
  npc2.task=Object.assign({kind,phase:"go",t:0,i:0},data||{});
  npc2.state="TAREA";npc2.stateT=0;npc2.path=[];npc2.repathTarget=null;
  npc2.activity=null;npc2.sleeping=false;npc2.sleepPlan=false;
@@ -6989,7 +7019,7 @@ function updateFriend(dt){
 let _duoHudKey="";
 function updateDuoHud(){
  const el=$("duoHud");if(!el)return;
- const _dk=duoOn()?(Math.round(npc2.patience)+"|"+npc2.state+"|"+(npc2.task?npc2.task.kind:"")+"|"+(npc2.activity?npc2.activity.id:"")+"|"+npc2.actPhase+"|"+BLAME.level+"|"+XBOX2.broken+"|"+npc2.phonePlay):"off";
+ const _dk=duoOn()?(Math.round(npc2.patience)+"|"+npc2.state+"|"+(npc2.task?npc2.task.kind:"")+"|"+(npc2.activity?npc2.activity.id:"")+"|"+npc2.actPhase+"|"+BLAME.level+"|"+XBOX2.broken+"|"+npc2.phonePlay+"|"+Math.floor(G.time*3)):"off";
  if(_dk===_duoHudKey)return;_duoHudKey=_dk;
  el.style.display=duoOn()?"block":"none";
  const bf=$("btnCallFriend");if(bf)bf.style.display=duoOn()?"block":"none";
@@ -6997,7 +7027,7 @@ function updateDuoHud(){
  $("ppct2").textContent=Math.round(npc2.patience)+"%";
  const bar=$("pbar2");bar.style.width=npc2.patience+"%";
  bar.style.background=npc2.patience>=75?"#2ecc71":npc2.patience>=50?"#f39c12":"#e74c3c";
- $("pstate2").textContent=
+ stableHudText($("pstate2"),
   npc2.state==="PERSIGUIENDO"?"¡El amigo te persigue!":
   npc2.state==="TAREA"?(npc2.task&&npc2.task.kind==="repairConsole"?"Reparando su GameBox X…":
    npc2.task&&npc2.task.kind==="findConsole"?"Buscando su GameBox X…":
@@ -7005,7 +7035,8 @@ function updateDuoHud(){
   npc2.state==="ACTIVIDAD"?(npc2.actPhase==="do"&&npc2.activity?npc2.activity.label:"Yendo a "+(npc2.activity?npc2.activity.label.toLowerCase():"sus cosas")):
   npc2.phonePlay?"Jugando en su celular 📱":
   "Jugando su GameBox X"+(XBOX2.broken?" (rota)":"")+
-  (BLAME.level>0?" · pelea nivel "+BLAME.level:"");
+  (BLAME.level>0?" · pelea nivel "+BLAME.level:""),
+  npc2.state==="PERSIGUIENDO");
 }
 /* ---------- sistema de culpa y pelea entre roommates ---------- */
 function blameLevel(score){return score>=12?4:score>=8?3:score>=4?2:score>=1?1:0}
@@ -7158,6 +7189,10 @@ function clearDoorState(w){
  w.doorPhase=0;w.doorPhaseT=0;w.doorStance=null;
 }
 function cancelAction(w,why){
+ /* v18.25 la tarea cancelada no se reinicia en bucle: decide otra cosa */
+ if(w.task&&!URGENT_TASKS.includes(w.task.kind)){
+  w._taskBlock=w._taskBlock||{};w._taskBlock[w.task.kind]=G.time+8}
+ w._commitUntil=0;
  /* cancela la acción actual sin dejar objetos/estados colgados */
  if(w.friend){
   if(GEN.carriedBy==="friend")genDrop("friend",w);
@@ -7770,13 +7805,13 @@ function updatePatience(dt){
 let _patHudKey="";
 function updatePatienceHUD(){
  const p=Math.round(G.patience);
- const _k=p+"|"+npc.state+"|"+(npc.task?npc.task.kind:"")+"|"+npc.actPhase+"|"+G.playSpot+"|"+(typeof JBL!=="undefined"&&JBL.on)+"|"+(typeof V10!=="undefined"&&V10.neighbors.musicOn);
+ const _k=p+"|"+npc.state+"|"+(npc.task?npc.task.kind:"")+"|"+npc.actPhase+"|"+G.playSpot+"|"+(typeof JBL!=="undefined"&&JBL.on)+"|"+(typeof V10!=="undefined"&&V10.neighbors.musicOn)+"|"+Math.floor(G.time*3);
  if(_k===_patHudKey)return;_patHudKey=_k; /* v12.2 DOM solo si cambió algo visible */
  $("ppct").textContent=p+"%";
  const bar=$("pbar");bar.style.width=G.patience+"%";
  bar.style.background=G.patience>=75?"#2ecc71":G.patience>=50?"#f39c12":"#e74c3c";
  const st=$("pstate");
- st.textContent=((typeof JBL!=="undefined"&&JBL.on)||(typeof V10!=="undefined"&&V10.neighbors.musicOn&&V10.neighbors.volume>1))&&npc.state!=="PERSIGUIENDO"?"Molesto por la música 🔊":
+ stableHudText(st,((typeof JBL!=="undefined"&&JBL.on)||(typeof V10!=="undefined"&&V10.neighbors.musicOn&&V10.neighbors.volume>1))&&npc.state!=="PERSIGUIENDO"?"Molesto por la música 🔊":
   npc.state==="PERSIGUIENDO"||npc.state==="LEVANTANDOSE_FURIOSO"?"¡TE ESTÁ PERSIGUIENDO!":
   npc.state==="BUSCANDO"?"Te está buscando… escóndete":
   npc.state==="DISTRAIDO_INVESTIGANDO"?"Distraído por el ruido":
@@ -7786,7 +7821,8 @@ function updatePatienceHUD(){
    npc.task&&npc.task.kind==="returnXbox"?"Regresando su GameBox a su lugar…":
    npc.task&&npc.task.kind==="power"?"Revisando la luz…":   npc.task&&npc.task.kind==="repairTV"?"Reparando su tele…":   npc.task&&npc.task.kind==="repairWindow"?"Tapando la ventana con tablas…":   npc.task&&npc.task.kind==="repairDoor"?"Reparando la puerta…":   npc.task&&npc.task.kind==="waterFix"?"Reparando el agua…":   npc.task&&npc.task.kind==="repairXbox"?"Reparando su GameBox…":   npc.task&&npc.task.kind==="neighbors"?"¡Salió a callar a los vecinos!":"Anda en sus cosas"):
   npc.state==="ACTIVIDAD"?(npc.actPhase==="do"&&npc.activity?npc.activity.label:"Se calmó, anda en sus cosas"):
-  G.patience>=75?("Jugando GameBox tranquilo"+(G.playSpot==="cuarto"?" (arriba)":"")):"Molesto… te está advirtiendo";
+  G.patience>=75?("Jugando GameBox tranquilo"+(G.playSpot==="cuarto"?" (arriba)":"")):"Molesto… te está advirtiendo",
+  npc.state==="PERSIGUIENDO"||npc.state==="LEVANTANDOSE_FURIOSO");
  st.style.color=G.patience<50?"#ffb3ab":"#cfe3ff";
 }
 /* provocaciones continuas */
@@ -10962,10 +10998,10 @@ updateKeyHints();
 function updateAmbience(dt){
  setLoop("grillos",!!(AC&&G.started&&!G.paused),{vol:0.16});
  cricketT-=dt;
- if(cricketT<=0){cricketT=rnd(1.2,3.2);} /* v18.24 sin tono agudo de grillos */
+ if(cricketT<=0){cricketT=rnd(1.2,3.2);} /* v18.25 sin tono agudo de grillos */
  tvSfxT-=dt;
  if(tvSfxT<=0){tvSfxT=0.32;
-  /* v18.24 música normal de consola SOLO jugando sentado con tele
+  /* v18.25 música normal de consola SOLO jugando sentado con tele
      prendida; apagada/de pie/caminando él = silencio. Sin piu/disparo. */
   const _music=(owner,tv)=>{
    const sp=spatialAudio(tv.x,tv.y,tv.z);
