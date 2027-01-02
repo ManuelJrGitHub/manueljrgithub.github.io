@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Paciencia Cero · v18.10</title>
+<title>Paciencia Cero · v18.11</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#05070d">
 <meta name="mobile-web-app-capable" content="yes">
@@ -596,7 +596,7 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
 <div class="hud" id="subtitle"></div>
 <div class="hud" id="sysHud">⚡ Luz: sí · 🎮 GameBox: sala</div></div>
 <div class="hud" id="holdWrap"><span id="holdLabel">Desconectando…</span><div id="holdBarWrap"><div id="holdBar"></div></div></div>
-<div class="hud" id="version">Paciencia Cero · v18.10</div>
+<div class="hud" id="version">Paciencia Cero · v18.11</div>
 <div class="hud" id="keyHints"></div>
 <div class="hud" id="controlToast"></div>
 <div id="lockPrompt" class="hidden"><div class="lockCard">
@@ -649,7 +649,7 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
   <div style="font-size:44px">🎮</div>
   <h1>Paciencia Cero</h1>
   <p>De noche, Original juega GameBox y su amigo su GameBox X. Moléstalos sin que te atrapen: paciencia bajo 50% = persecución. Tienes 5 corazones; si llegas a 0 despiertas en la jaula del sótano.</p>
-  <p><b>v18.10:</b> te preguntan qué quieres solo si estás atrás de ellos por un ratillo.</p>
+  <p><b>v18.11:</b> diálogos de atrás solo mirándolos; tele apagada sin sonido de juego; música vecina nueva.</p>
   <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick para moverte, arrastra la pantalla para mirar y botones grandes para todo. Mantén <b>Usar</b> 3 s junto al GameBox para desconectarlo sin que sepa si no te ve, y toca <b>⬇ Dejar</b> para soltarlo donde sea. Mantén <b>Lanzar</b> (arriba de Usar, solo con algo en manos) para cargar el tiro. Frente a una puerta cerrada sale el botón <b>Seguro 🔒</b>: manténlo medio segundo (él la fuerza a golpes). <b>Mantén Usar</b> frente al <b>despertador</b> para poner su alarma; el despertador se agarra, se deja donde sea y se esconde. Toca <b>📱</b> arriba para marcarle a él o a los vecinos. Con martillo, Usar golpea (también rompe ventanas); con pinzas, Usar abre cables (orden 1 rojo, 2 amarillo, 3 azul). Puedes salir por la puerta principal a la calle y banqueta, pero no entrar a las casas vecinas.</div>
   <details class="ctrls pcHelp"><summary>⌨️ <b>Controles PC — tecla para cada cosa</b></summary><div class="helpGrid">
     <span><b>WASD / flechas</b> moverse</span><span><b>Ratón</b> mirar (capturado)</span>
@@ -725,8 +725,8 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
  </div>
 </div>
 
-<script src="assets/texturas.js?v=18.10"></script>
-<script src="assets/sonidos.js?v=18.10"></script>
+<script src="assets/texturas.js?v=18.11"></script>
+<script src="assets/sonidos.js?v=18.11"></script>
 <script>
 "use strict";
 /* ============ PACIENCIA CERO v12 — motor WebGL ligero propio ============ */
@@ -4116,6 +4116,15 @@ const TRACKS=[
   mel:[12,-1,15,-1,12,-1,19,-1,15,-1,15,-1,22,-1,19,-1,17,-1,17,-1,24,-1,22,-1,19,-1,15,-1,12,-1,-1,-1]},
  {name:"Música en la Calle",style:"banda",bpm:150,root:73.42,prog:[0,7,5,7],
   mel:[19,-1,16,12,-1,16,19,-1,21,-1,17,14,-1,17,21,-1,23,-1,19,16,-1,19,23,-1,24,23,19,16,12,-1,-1,-1]},
+ /* v18.11 música vecina NUEVA, original sin copyright y escandalosa */
+ {name:"Quebradita de la Cuadra",style:"banda",bpm:158,root:69.30,prog:[0,7,5,7],
+  mel:[24,21,19,16,19,21,24,-1,26,24,21,19,21,24,28,-1,24,21,19,16,14,16,19,-1,21,19,16,12,16,-1,-1,-1]},
+ {name:"Cumbia del Callejón",style:"cumbia",bpm:112,root:87.31,prog:[0,5,7,5],
+  mel:[16,-1,19,-1,24,-1,21,19,17,-1,21,-1,19,-1,16,-1,14,-1,17,-1,21,-1,24,21,19,-1,17,16,14,-1,-1,-1]},
+ {name:"Dembow de la Banqueta",style:"dembow",bpm:104,root:49.00,prog:[0,0,10,8],
+  mel:[15,-1,15,18,-1,15,-1,22,20,-1,18,-1,15,-1,13,-1,15,-1,15,18,-1,22,-1,20,18,-1,15,-1,-1,-1,-1,-1]},
+ {name:"Norteña del Vecino",style:"nortena",bpm:140,root:73.42,prog:[0,5,7,0],
+  mel:[19,24,21,19,16,19,24,28,26,24,21,24,19,21,24,-1,23,21,19,17,19,23,26,23,21,19,16,14,12,-1,-1,-1]},
 ];
 const TRACK_LEN=256; /* 256 corcheas = pista completa ~51-80 s segun bpm */
 function pickTrack(st,pool){
@@ -4208,14 +4217,14 @@ function scheduleFiesta(){
  V10.music.filter.frequency.setTargetAtTime(clamp(sp.cutoff,500,7200),tNow,0.15);
  if(V10.music.pan)V10.music.pan.pan.setTargetAtTime(sp.pan,tNow,0.12);
  if(!N.musicOn||level<0.012){V10.music.nextStep=Math.max(V10.music.nextStep,tNow+0.05);return}
- if(V10.music.track==null)pickTrack(V10.music,[0,1,3,4,5]);
+ if(V10.music.track==null)pickTrack(V10.music,[6,7,8,9]);
  const tr=TRACKS[V10.music.track],spb=60/tr.bpm/2; /* corcheas */
  V10.music.trackName=tr.name;
  while(V10.music.nextStep<tNow+0.22){
   const t=V10.music.nextStep;
   playTrackStep(fiestaNote,fiestaNoise,tr,V10.music.step,t,spb);
   V10.music.step++;V10.music.nextStep+=spb;
-  if(V10.music.step>=TRACK_LEN){pickTrack(V10.music,[0,1,3,4,5]);break} /* radio: siguiente pista */
+  if(V10.music.step>=TRACK_LEN){pickTrack(V10.music,[6,7,8,9]);break} /* radio: siguiente pista */
  }
 }
 function ensureJblNodes(){
@@ -7116,7 +7125,7 @@ function clampNpcStep(dt){
   const _ad=Math.hypot(e.x-e._px,e.z-e._pz),_actual=_ad/Math.max(dt,0.001);
   const _target=(e.speed||0)>0.1?Math.min(e.speed,_actual):0;
   e.animSpeed=_actual<0.08?0:(_target<(e.animSpeed||0)?Math.max(_target,(e.animSpeed||0)-dt*16):lerp(e.animSpeed||0,_target,clamp(dt*10,0,1)));
-  if(e.animSpeed>0.1)e.walkPhase+=dt*(1.1+e.animSpeed*1.55);else{/* v18.10 pierna no se congela levantada: baja a neutro */const _n=Math.round(e.walkPhase/Math.PI)*Math.PI;e.walkPhase+=(_n-e.walkPhase)*clamp(dt*10,0,1)}
+  if(e.animSpeed>0.1)e.walkPhase+=dt*(1.1+e.animSpeed*1.55);else{/* v18.11 pierna no se congela levantada: baja a neutro */const _n=Math.round(e.walkPhase/Math.PI)*Math.PI;e.walkPhase+=(_n-e.walkPhase)*clamp(dt*10,0,1)}
   e.lean=lerp(e.lean||0,clamp(e.animSpeed*0.035,0,0.16),clamp(dt*5,0,1));
   e._px=e.x;e._pz=e.z;e._py=e.y;
  }
@@ -7251,7 +7260,7 @@ function arbitrateActions(w,dt){
   /* v18.8 oscilar 0.3 m ida y vuelta en una esquina NO es progreso:
      solo se resetea si de verdad se acercó al objetivo */
   if(wd>0.3&&(!_wt||_wdT<(w._walkBest??1e9)-0.25)){w._walkX=w.x;w._walkZ=w.z;w._walkT=0;w._walkStrikes=0;w._walkBest=_wdT}
-  else if(w._walkT>=1.0){ /* v18.10 ni un segundo caminando en el lugar */
+  else if(w._walkT>=1.0){ /* v18.11 ni un segundo caminando en el lugar */
    w._walkT=0;w._walkX=w.x;w._walkZ=w.z;w._walkBest=_wdT;w._walkStrikes=(w._walkStrikes||0)+1;
    if(w._walkStrikes>=2&&!chase){cancelAction(w,"caminando-en-el-lugar");return}
    unstickNpc(w);
@@ -8160,8 +8169,9 @@ function updateProvocations(dt){
     setAnim(npc,"tvblock",1.8)} /* v14 se asoma y manotea */
   }
  }
- /* v18.10 solo si estás atrás de él por un ratillo dice esos diálogos */
- if(!blind&&d<1.35&&Math.abs(player.y-npc.y)<1&&Math.abs(angDiff(Math.atan2(player.x-npc.x,player.z-npc.z),npc.yaw))>2.0&&losClear(player.x,player.y+1.2,player.z,npc.x,npc.y+1.2,npc.z)){npc.behindT=(npc.behindT||0)+0.12;if(npc.behindT>=2.5&&G.time>(npc.proxLineT||0)){npc.proxLineT=G.time+8;speak("atras",4);npc.gestureT=0.8}}else npc.behindT=0;
+ /* v18.11 atrás por un ratillo Y mirándolo; de espaldas no dice nada */
+ const _lookNpc=d>0.01?(Math.sin(player.yaw)*(npc.x-player.x)+Math.cos(player.yaw)*(npc.z-player.z))/d:0;
+ if(!blind&&_lookNpc>0.55&&d<1.35&&Math.abs(player.y-npc.y)<1&&Math.abs(angDiff(Math.atan2(player.x-npc.x,player.z-npc.z),npc.yaw))>2.0&&losClear(player.x,player.y+1.2,player.z,npc.x,npc.y+1.2,npc.z)){npc.behindT=(npc.behindT||0)+0.12;if(npc.behindT>=2.5&&G.time>(npc.proxLineT||0)){npc.proxLineT=G.time+8;speak("atras",4);npc.gestureT=0.8}}else npc.behindT=0;
  // linterna a la cara
  if(!blind&&G.flash&&d<8&&Math.abs(player.y-npc.y)<1.6){
   const h=npcHeadPos(),e=playerEye();
@@ -8188,7 +8198,8 @@ function updateProvocations(dt){
      setAnim(npc2,"tvblock",1.8)}
    }
   }
-  if(!blind2&&d2<1.35&&Math.abs(player.y-npc2.y)<1&&Math.abs(angDiff(Math.atan2(player.x-npc2.x,player.z-npc2.z),npc2.yaw))>2.0&&losClear(player.x,player.y+1.2,player.z,npc2.x,npc2.y+1.2,npc2.z)){npc2.behindT=(npc2.behindT||0)+0.12;if(npc2.behindT>=2.5&&G.time>(npc2.proxLineT||0)){npc2.proxLineT=G.time+8;speakFriend("amigo_atras",4);npc2.gestureT=0.8}}else npc2.behindT=0;
+  const _lookNpc2=d2>0.01?(Math.sin(player.yaw)*(npc2.x-player.x)+Math.cos(player.yaw)*(npc2.z-player.z))/d2:0;
+  if(!blind2&&_lookNpc2>0.55&&d2<1.35&&Math.abs(player.y-npc2.y)<1&&Math.abs(angDiff(Math.atan2(player.x-npc2.x,player.z-npc2.z),npc2.yaw))>2.0&&losClear(player.x,player.y+1.2,player.z,npc2.x,npc2.y+1.2,npc2.z)){npc2.behindT=(npc2.behindT||0)+0.12;if(npc2.behindT>=2.5&&G.time>(npc2.proxLineT||0)){npc2.proxLineT=G.time+8;speakFriend("amigo_atras",4);npc2.gestureT=0.8}}else npc2.behindT=0;
   if(!blind2&&G.flash&&d2<8&&Math.abs(player.y-npc2.y)<1.6){
    const e2=playerEye(),h2={x:npc2.x,y:npc2.y+(npc2.sitBlend>0.5?1.22:1.64),z:npc2.z};
    const dir2=[Math.sin(player.yaw)*Math.cos(player.pitch),Math.sin(player.pitch),Math.cos(player.yaw)*Math.cos(player.pitch)];
@@ -10925,6 +10936,12 @@ function updateAmbience(dt){
    const _tv=SPOTS[G.playSpot].tv;const d=dist2(player.x,player.z,_tv.x,_tv.z)+Math.abs(player.y-_tv.y)*1.5;
    const g=clamp(0.10/(1+d*0.35),0.004,0.1);
    if(Math.random()<0.5)playNoise(0.07,2600,g,"bandpass");else playTone(rnd(300,700),0.08,g*0.7,"square");
+  }
+  /* v18.11 ambas teles: apagada = sin sonido de juego */
+  if(AC&&duoOn()&&G.tvFriendOn&&powerOn()&&XBOX2.state==="room"&&!XBOX2.broken&&!G.tvFriendBroken){
+   const _tv2=FRIEND_SPOT.tv;const d3=dist2(player.x,player.z,_tv2.x,_tv2.z)+Math.abs(player.y-_tv2.y)*1.5;
+   const g2=clamp(0.10/(1+d3*0.35),0.004,0.1);
+   if(Math.random()<0.5)playNoise(0.07,2400,g2,"bandpass");else playTone(rnd(350,800),0.08,g2*0.7,"square");
   }
   if(AC&&G.phonePlay&&!XBOX.broken){const d2=dist2(player.x,player.z,npc.x,npc.z);
    if(d2<4&&Math.random()<0.6)playTone(rnd(500,900),0.05,0.018/(1+d2*0.4),"square")} /* celular bajito, también con batería */
