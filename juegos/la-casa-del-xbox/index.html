@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Paciencia Cero · v19</title>
+<title>Paciencia Cero · v19.1</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#05070d">
 <meta name="mobile-web-app-capable" content="yes">
@@ -580,7 +580,7 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
 <canvas id="gl" tabindex="0" aria-label="Paciencia Cero"></canvas>
 <div id="hudLeft"><div class="hud" id="patienceBox"><div class="lab"><span>ORIGINAL</span><span id="ppct">100%</span></div>
 <div id="pbarWrap"><div id="pbar"></div><div id="pmark"><span>50%</span></div></div>
-<div id="pstate">Jugando GameBox tranquilo</div>
+<div id="pstate">Jugando GameBox tranquilo</div><div id="angerLegend" style="font-size:8px;opacity:.5;letter-spacing:.04em;margin-top:1px"><span style="color:#ff6b5e">●</span> contra ti · <span style="color:#5ea8ff">●</span> contra el otro</div>
 <div id="duoHud" style="display:none;margin-top:6px;border-top:1px solid rgba(255,255,255,.18);padding-top:5px">
  <div class="lab"><span style="color:#ffd166">AMIGO</span><span id="ppct2">100%</span></div>
  <div style="position:relative;height:8px;background:rgba(255,255,255,.15);border-radius:6px;overflow:visible"><div id="pbar2" style="height:100%;width:100%;background:#2ecc71;border-radius:6px"></div><div style="position:absolute;left:50%;top:-2px;width:2px;height:12px;background:#fff"></div><span style="position:absolute;left:50%;top:9px;transform:translateX(-50%);font-size:8px;color:#fff">50%</span></div>
@@ -593,7 +593,7 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
 <div class="hud" id="subtitle"></div>
 <div class="hud" id="sysHud">⚡ Luz: sí · 🎮 GameBox S: sala</div></div>
 <div class="hud" id="holdWrap"><span id="holdLabel">Desconectando…</span><div id="holdBarWrap"><div id="holdBar"></div></div></div>
-<div class="hud" id="version">Paciencia Cero · v19</div>
+<div class="hud" id="version">Paciencia Cero · v19.1</div>
 <div class="hud" id="keyHints"></div>
 <div class="hud" id="controlToast"></div>
 <div id="updateToast"></div>
@@ -645,7 +645,7 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
   <div style="font-size:44px">🎮</div>
   <h1>Paciencia Cero</h1>
   <p>De noche, Original juega GameBox y su amigo su GameBox X. Moléstalos sin que te atrapen: paciencia bajo 50% = persecución. Tienes 5 corazones; si llegas a 0 despiertas en la jaula del sótano.</p>
-  <p><b>v19:</b> generador con prioridad + Ruidix a pila · estufa al rojo vivo que quema lo de adentro con humo negro techo a techo · ventanas para ventilar · consola quemada = compra nueva con bolsa.</p>
+  <p><b>v19.1:</b> amigo sin bucle en el taller y discusión por el generador · paciencia bajo 50: <span style="color:#ff6b5e">rojo = contra ti</span>, <span style="color:#5ea8ff">azul = contra el otro</span> (solo te culpa si te vio) · geometría apenas redondeada.</p>
   <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick para moverte, arrastra la pantalla para mirar y botones grandes para todo. Mantén <b>Usar</b> 3 s junto al GameBox para desconectarlo sin que sepa si no te ve, y toca <b>⬇ Dejar</b> para soltarlo donde sea. Mantén <b>Lanzar</b> (arriba de Usar, solo con algo en manos) para cargar el tiro. Frente a una puerta cerrada sale el botón <b>Seguro 🔒</b>: manténlo medio segundo (él la fuerza a golpes). <b>Mantén Usar</b> frente al <b>despertador</b> para poner su alarma; el despertador se agarra, se deja donde sea y se esconde. Toca <b>📱</b> arriba para marcarle a él o a los vecinos. Con martillo, Usar golpea (también rompe ventanas); con pinzas, Usar abre cables (orden 1 rojo, 2 amarillo, 3 azul). Puedes salir por la puerta principal a la calle y banqueta, pero no entrar a las casas vecinas.</div>
   <details class="ctrls pcHelp"><summary>⌨️ <b>Controles PC — tecla para cada cosa</b></summary><div class="helpGrid">
     <span><b>WASD / flechas</b> moverse</span><span><b>Ratón</b> mirar (capturado)</span>
@@ -716,8 +716,8 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
  </div>
 </div>
 
-<script src="assets/texturas.js?v=19"></script>
-<script src="assets/sonidos.js?v=19"></script>
+<script src="assets/texturas.js?v=19.1"></script>
+<script src="assets/sonidos.js?v=19.1"></script>
 <script>
 "use strict";
 /* ============ PACIENCIA CERO v12 — motor WebGL ligero propio ============ */
@@ -993,6 +993,35 @@ class Builder{
   faces.forEach((f,i)=>{const n=tn(norms[i]);
    this.quad(tr(pts[f[0]]),tr(pts[f[1]]),tr(pts[f[2]]),tr(pts[f[3]]),n,col,mat,emis)});
  }
+ /* v19.1 caja apenas redondeada (tipo control/almohada), geometria
+    ligera propia sin modelos pesados: rejilla 3x3 por cara proyectada
+    a esquinas redondas, normales smooth, mismo stride 11 y shader */
+ rbox(cx,cy,cz,sx,sy,sz,col,mat,emis,ry,rx,rad){
+  const r=Math.min(rad||0.16,0.45),b=0.5-r,N=3;
+  const tr=(p)=>{let[px,py,pz]=p;
+   if(rx){const c=Math.cos(rx),sn=Math.sin(rx);const ny=py*c-pz*sn,nz=py*sn+pz*c;py=ny;pz=nz}
+   if(ry){const q=rotYv(px,pz,ry);px=q[0];pz=q[1]}
+   return[px*sx+cx,py*sy+cy,pz*sz+cz]};
+  const tn=(n)=>{let[px,py,pz]=n;
+   if(rx){const c=Math.cos(rx),sn=Math.sin(rx);const ny=py*c-pz*sn,nz=py*sn+pz*c;py=ny;pz=nz}
+   if(ry){const q=rotYv(px,pz,ry);px=q[0];pz=q[1]}
+   const l=Math.hypot(px,py,pz)||1;return[px/l,py/l,pz/l]};
+  const P=(face,u,v)=>{
+   let p;const a=-0.5+u,bv=-0.5+v;
+   if(face===0)p=[a,bv,0.5];else if(face===1)p=[-a,bv,-0.5];
+   else if(face===2)p=[0.5,bv,-a];else if(face===3)p=[-0.5,bv,a];
+   else if(face===4)p=[a,0.5,-bv];else p=[a,-0.5,bv];
+   const q=[clamp(p[0],-b,b),clamp(p[1],-b,b),clamp(p[2],-b,b)];
+   const d=[p[0]-q[0],p[1]-q[1],p[2]-q[2]],l=Math.hypot(d[0],d[1],d[2]);
+   if(l<1e-6)return{pos:p,nor:face===0?[0,0,1]:face===1?[0,0,-1]:face===2?[1,0,0]:face===3?[-1,0,0]:face===4?[0,1,0]:[0,-1,0]};
+   const n=[d[0]/l,d[1]/l,d[2]/l];
+   return{pos:[q[0]+n[0]*r,q[1]+n[1]*r,q[2]+n[2]*r],nor:n};
+  };
+  for(let f=0;f<6;f++)for(let i=0;i<N;i++)for(let j=0;j<N;j++){
+   const A=P(f,i/N,j/N),B=P(f,(i+1)/N,j/N),C=P(f,(i+1)/N,(j+1)/N),D=P(f,i/N,(j+1)/N);
+   this.quadN(tr(A.pos),tr(B.pos),tr(C.pos),tr(D.pos),tn(A.nor),tn(B.nor),tn(C.nor),tn(D.nor),col,mat,emis);
+  }
+ }
  cyl(cx,cy,cz,r,h,col,mat,emis,axis,seg){
   seg=seg||16;const cc=hex(col),m=mat||0,e=emis||0;
   const P=(a,yy)=>{let px=Math.cos(a)*r,py=yy,pz=Math.sin(a)*r;
@@ -1063,6 +1092,7 @@ function bindMesh(mesh){
  gl.enableVertexAttribArray(A.me);gl.vertexAttribPointer(A.me,2,gl.FLOAT,false,st,36);
 }
 const unitBox=(()=>{const b=new Builder();b.box(0,0,0,1,1,1,0xffffff,0);return b.build()})();
+const unitRBox=(()=>{const b=new Builder();b.rbox(0,0,0,1,1,1,0xffffff,0,0,0,0,0.16);return b.build()})(); /* v19.1 apenas redondeado */
 const unitCyl=(()=>{const b=new Builder();b.cyl(0,0,0,0.5,1,0xffffff,0,0,"y",20);return b.build()})();
 const unitSph=(()=>{const b=new Builder();b.sphere(0,0,0,0.5,0xffffff,0);return b.build()})();
 let VP=mIdent(), camPos=[7.4,1.62,1.1];
@@ -1133,7 +1163,11 @@ function _visBox(ch){
 }
 function drawBox(cx,cy,cz,sx,sy,sz,color,mat,emis,ry,rx,rz,alpha){
  if(!_vis(cx,cy,cz,0.5*Math.sqrt(sx*sx+sy*sy+sz*sz)))return;
- drawMesh(unitBox,composeModel(cx,cy,cz,sx,sy,sz,ry,rx,rz),color,mat,emis,alpha);
+ /* v19.1 objetos/muebles dinamicos apenas redondeados; laminas y
+    volumenes grandes (paredes, humo, pisos) siguen caja normal */
+ const mn=Math.min(sx,sy,sz),mx=Math.max(sx,sy,sz);
+ const mesh=(mn>=0.035&&mx<=2.4&&mx/mn<=28)?unitRBox:unitBox;
+ drawMesh(mesh,composeModel(cx,cy,cz,sx,sy,sz,ry,rx,rz),color,mat,emis,alpha);
 }
 function drawCyl(cx,cy,cz,r,h,color,mat,emis,ry,rx,rz,alpha){
  if(!_vis(cx,cy,cz,0.5*Math.sqrt(4*r*r+h*h)))return;
@@ -1172,9 +1206,20 @@ function collidersNear(x,z,r,out){
 }
 function addSurf(x1,z1,x2,z2,top){surfaces.push({x1:Math.min(x1,x2),z1:Math.min(z1,z2),x2:Math.max(x1,x2),z2:Math.max(z1,z2),top})}
 const S=new Builder(); // geometría estática de la casa
-function sBox(cx,cy,cz,sx,sy,sz,col,mat,emis,ry,rx){S.box(cx,cy,cz,sx,sy,sz,col,mat,emis,ry,rx)}
+function sBox(cx,cy,cz,sx,sy,sz,col,mat,emis,ry,rx){
+ /* v19.1 todo lo que se pueda apenas redondeado (muebles, aparatos,
+    repisas, camas); paredes/pisos/losas largas siguen caja normal
+    para no deformar la casa ni meter texturas flotando */
+ const mn=Math.min(sx,sy,sz),mx=Math.max(sx,sy,sz);
+ if(mn>=0.09&&mx<=3.4&&mx/mn<=16)
+  S.rbox(cx,cy,cz,sx,sy,sz,col,mat,emis,ry,rx,Math.min(0.045,mn*0.3)/mx*2);
+ else S.box(cx,cy,cz,sx,sy,sz,col,mat,emis,ry,rx);
+}
 function furn(cx,cy,cz,sx,sy,sz,col,mat,emis){ // mueble con colisión y superficie
- sBox(cx,cy,cz,sx,sy,sz,col,mat,emis);
+ /* v19.1 muebles apenas redondeados; colision/superficie intactas */
+ const mn=Math.min(sx,sy,sz),mx=Math.max(sx,sy,sz);
+ if(mn>=0.12&&mx<=3.4)S.rbox(cx,cy,cz,sx,sy,sz,col,mat,emis,0,0,Math.min(0.05,mn*0.3)/Math.max(sx,sy,sz)*2);
+ else sBox(cx,cy,cz,sx,sy,sz,col,mat,emis);
  addCol(cx-sx/2,cz-sz/2,cx+sx/2,cz+sz/2,cy-sy/2,cy+sy/2);
  addSurf(cx-sx/2,cz-sz/2,cx+sx/2,cz+sz/2,cy+sy/2);
 }
@@ -3106,6 +3151,8 @@ LINES.amigo_generador_ayuda=["¡Échale, compa, yo te ayudo y sale en chinga!","
 LINES.generador_prioridad=["¡Generador puesto, cabrón! Nomás mi GameBox jala con esta madre, prioridad mía.","¡A huevo! Con el generador solo funciona mi consola, los demás que esperen.","Yo lo puse, yo lo uso: mi GameBox con generador y a la verga el apagón."];
 LINES.amigo_generador_prioridad=["¡Generador puesto, compa! Nomás mi GameBox X jala con esta madre, prioridad mía.","¡A huevo, güey! Con el generador solo funciona mi consola, que esperen los demás.","Yo lo puse, yo lo uso: mi GameBox X con generador y a la verga el apagón."];
 LINES.generador_sin_prioridad=["¡Pinche generador, nomás jala el GameBox del otro y el mío no, cabrón!","¿Cómo que prioridad del otro? ¡Mi consola no prende con el generador, no mames!","Ni modo, el generador es de uno solo... mi GameBox se queda apagado, qué coraje."];
+LINES.generador_discusion=["¡Yo lo pongo, cabrón, nomás hay uno y mi GameBox urge más!","¡No te adueñes del generador, güey, también es de la casa!","¡Quítate, menso, yo sé prenderlo y tú nomás estorbas!","¡Si lo pones tú, nomás jala tu consola, pinche egoísta!"];
+LINES.amigo_generador_discusion=["¡Yo lo pongo, Original, mi GameBox X urge más, cabrón!","¡No te adueñes del generador, güey, también es mío!","¡Quítate, compa, yo le sé a esa madre mejor que tú!","¡Si lo pones tú, nomás jala tu consola, pinche egoísta!"];
 LINES.amigo_generador_sin_prioridad=["¡Pinche generador, güey, nomás jala el GameBox de Original y el mío no!","¿Cómo que prioridad de Original? ¡Mi GameBox X no prende con el generador, compa!","Ni modo, el generador es de uno solo... mi consola se queda apagada, pero mi Ruidix es a pila, a huevo."];
 LINES.amigo_ruidix_pila=["Mi Ruidix es a pila, compa: sin luz igual suena, a huevo.","¿Apagón? Mi bocina ni se entera, es a pila, güey.","Ruidix a pila, cabrón: que se vaya la luz, la música sigue."];
 LINES.estufa_vacia=["¡¿Quién dejó la estufa prendida al rojo vivo, cabrón?! ¡La apago ya!","¡Pinche estufa prendida sin nada, menso! Casi quemas la casa.","¿Estufa al rojo vivo y vacía? ¡No mames, la apago y se acabó!"];
@@ -3631,7 +3678,7 @@ const V10={
 V10.neighbors.hear=V10.neighbors.headphones?rnd(0.38,0.62):rnd(0.75,1.05);
 const G={
  started:false,paused:false,caught:false,time:0,
- patience:100,lastProvoke:-99,tvOn:true,xboxOn:true,tvBroken:false,tv2Broken:false,tvSparkUntil:-9,tv2SparkUntil:-9,playSpot:"sala",moveTimer:55,
+ patience:100,lastProvoke:-99,angerAt:null,angerAtT:-99,tvOn:true,xboxOn:true,tvBroken:false,tv2Broken:false,tvSparkUntil:-9,tv2SparkUntil:-9,playSpot:"sala",moveTimer:55,
  flash:false,quality:"alto",sens:1,
  radioOn:false,radioSince:-99,waterOn:false,cd:{},phonePlay:false,mode:"solo",tvFriendOn:true,tvFriendBroken:false,tvFriendSparkUntil:-9,glitchFriendUntil:-9
 };
@@ -4145,11 +4192,30 @@ function drawBasement(){
 function S_pipeStub(x,y,z){drawCyl(x,y,z,0.045,0.22,0x7d858e,MAT.metal,0,0,0,Math.PI/2)}
 
 let chargeStart=0,charging=false;
+/* v19.1 color de enojo: rojo=contra el jugador (solo si lo vio),
+   azul=contra el otro NPC (no lo vio: culpa al amigo/Original) */
+function setAnger(who,target){
+ if(who==="friend"){npc2.angerAt=target;npc2.angerAtT=G.time}
+ else{G.angerAt=target;G.angerAtT=G.time}
+}
+function angerColor(pat,target){
+ if(pat>=50)return pat>=75?"#2ecc71":"#f39c12";
+ return target==="friend"||target==="original"?"#2e7fe8":"#e74c3c"; /* azul otro, rojo ti */
+}
+function genDiscuss(who){
+ if(!duoOn()||G.time<(PWR._discussAt||0))return;
+ PWR._discussAt=G.time+18;
+ if(who==="friend"){speakFriend("amigo_generador_discusion",5);
+  setTimeout(()=>speak("generador_discusion",4),1700)}
+ else{speak("generador_discusion",5);
+  setTimeout(()=>speakFriend("amigo_generador_discusion",4),1700)}
+}
 function provoke(amount,cat,prio,opts){
  if(amount>=8&&cat&&typeof remember==="function")remember("main",cat.replace(/_hard|_fury/,""));
  const before=G.patience;
  G.patience=clamp(G.patience-amount,0,100);
  if(opts&&opts.floor52)G.patience=Math.max(G.patience,52);
+ if(G.patience<52)setAnger("original",(opts&&opts.blame)||(npc.seePlayer?"player":duoOn()?"friend":"player"));
  G.lastProvoke=G.time;
  if(cat)speak(cat,prio||3);
  if(!(opts&&opts.noFury)&&before>=50&&G.patience<50)triggerFury();
@@ -4237,6 +4303,11 @@ function calmTransition(){
  updatePatienceHUD();
 }
 function triggerFury(){
+ if(duoOn()&&G.angerAt==="friend"&&!npc.seePlayer&&G.patience<50){
+  /* azul: no te vio, culpa al amigo y va a pelear con él */
+  if(npc.sleeping){npc.sleeping=false;setAnim(npc,"wake",1.2)}
+  beginGenDrop(npc);startTask("confront",{phase:"go"});updatePatienceHUD();return;
+ }
  if(npc.sleeping){npc.sleeping=false;setAnim(npc,"wake",1.2)} /* v14 sobresalto */
  if(phoneOut()||G.phonePlay){packPhoneThen(()=>triggerFury());return}
  const gaming=npc.state==="JUGANDO_XBOX"||npc.state==="MOLESTIA_ADVERTENCIA";
@@ -5104,7 +5175,7 @@ function stableHudText(el,txt,urgent){
 }
 /* v18.26 decidir y seguir: compromiso de 4 s con la acción elegida y
    freno a reiniciar la misma tarea en bucle; lo urgente sí interrumpe */
-const URGENT_TASKS=["power","generator","repairXbox","findXbox","repairTV",
+const URGENT_TASKS=["power","generator","confront","repairXbox","findXbox","repairTV",
  "findConsole","repairConsole","neighbors","alarm","cageMock","breakMain",
  "breakFriendConsole","interference","buyConsole","stoveCheck","ventSmoke"];
 function decideGuard(w,kind){
@@ -5400,11 +5471,10 @@ function startPowerFixOriginal(){
  /* v13.2 cables cortados: directo al generador, NUNCA al switch.
     El switch solo se revisa/sube cuando el problema es el switch. */
  if(PWR.cablesCut>=3){
-  if(PWR.genClaim==="friend"){speak("generador_quiero_usarlo",5);
-   if(Math.random()<0.6)speak("generador_ayuda",4);
-   pickActivity();return} /* v18.26 el amigo ya lo trae: decide otra cosa */
+  if(PWR.genClaim==="friend"){genDiscuss("original");
+   pickActivity();return} /* v19.1 discuten y decide otra cosa, sin bucle */
   PWR.genClaim="original";speak("cables_apagon",5);
-  if(duoOn())speakFriend("amigo_generador_urgente",4);
+  if(duoOn())genDiscuss("friend");
   startTask("generator",{phase:"goTaller"});PWR.genTimer=240;return;
  }
  startTask("power",{phase:"goBreaker"});
@@ -5417,11 +5487,10 @@ function startPowerFixFriend(){
   if(!JBL.on)setJbl(true,"friend");
   friendStartActivity();return}
  if(PWR.cablesCut>=3){
-  if(PWR.genClaim==="original"){speakFriend("amigo_generador_quiero_usarlo",5);
-   if(Math.random()<0.6)speakFriend("amigo_generador_ayuda",4);
-   friendStartActivity();return}
+  if(PWR.genClaim==="original"){genDiscuss("friend");
+   friendStartActivity();return} /* v19.1 discuten, sin quedarse en el taller */
   PWR.genClaim="friend";speakFriend("amigo_cables_apagon",5);
-  speak("generador_urgente",4);
+  genDiscuss("original");
   friendStartTask("generator",{phase:"fetchHammer"});return;
  }
  friendStartTask("power",{phase:"goBreaker"});
@@ -5620,7 +5689,14 @@ function fetchToolStep(t,dt,kind){
  if(t.fetchKind!==kind){t.fetchKind=kind;t.memChecked=false;
   t.toolSearch=false;t.lookT=0} /* v18.27 cada herramienta su búsqueda */
  const p=toolProp(kind);
- if(p.npcHeld||npc.carry===kind)return"done";
+ if(npc.carry===kind)return"done";
+ if(p.npcHeld){ /* v19.1 lo trae el amigo: discuten, no finge tenerla */
+  t.toolWaitT=(t.toolWaitT||0)+dt;
+  if(t.toolWaitT>2&&!t.toolDiscussed){t.toolDiscussed=true;genDiscuss("original")}
+  if(t.toolWaitT>14){t.toolWaitT=0;t.toolDiscussed=false;
+   if(PWR.genClaim==="original")PWR.genClaim=null;
+   npc.task=null;pickActivity();return"wait"}
+  npc.speed=0;return"wait"}
  if(p.held&&npc.seePlayer){
   if(G.time>(t.toolAngerAt||0)){
    t.toolAngerAt=G.time+14;speak("herramienta_en_manos",5);
@@ -5984,7 +6060,7 @@ function updateTask(dt){
   else calmTransition();
   return;
  }
- if(G.patience<50&&!["findXbox","interference","confused","shower","waterFix","cageMock","neighbors","alarm","buyConsole","stoveCheck","ventSmoke"].includes(t.kind)){if(GEN.carriedBy==="original")genDrop("original",npc);npc.task=null;triggerFury();return}
+ if(G.patience<50&&!["findXbox","interference","confused","shower","waterFix","cageMock","neighbors","alarm","buyConsole","stoveCheck","ventSmoke","confront"].includes(t.kind)){if(GEN.carriedBy==="original")genDrop("original",npc);npc.task=null;triggerFury();return}
  const speed=npc.carry==="xbox"?2.15:2.35;
  switch(t.kind){
  case "returnXbox": { /* v13.3 ya no mueve su consola a otra tele: la regresa a su lugar y la repara ahí */
@@ -6039,11 +6115,11 @@ function updateTask(dt){
  }
  case "power": {
   if(t.phase==="goBreaker"){
-   if(taskGo(12.5,3.3,0,speed,dt)){t.phase="inspect";t.t=0;speak("revisar_breaker",3)}
+   if(taskGo(12.5,3.3,0,speed,dt)||dist2(npc.x,npc.z,12.5,3.3)<1.3||t.t>20){t.phase="inspect";t.t=0;speak("revisar_breaker",3)}
   }else if(t.phase==="inspect"){
    faceTo(11.72,3.8,dt);npc.gestureT=0.4;
    if(t.t>1.6){
-    if(PWR.cablesCut>=3){PWR.genClaim="original";speak("cables_apagon",5);startTask("generator",{phase:"goTaller"});PWR.genTimer=240}
+    if(PWR.cablesCut>=3){startPowerFixOriginal()} /* v19.1 respeta reclamo y discuten */
     else if(!PWR.breakerOn){PWR.breakerOn=true;sfxClick();updateSysHud();
      speak("revisar_breaker",3);resolvePlayProblem()}
     else if(PWR.gen!=="ok"){startTask("generator",{phase:"goTaller"});PWR.genTimer=240}
@@ -6376,6 +6452,20 @@ function updateTask(dt){
     if(t.i>=t.wins.length){npc.task=null;calmTransition()}
    }
   }else if(!t.actAt)t.actAt=t.t;
+  break;
+ }
+ case "confront": { /* v19.1 azul: va a pelear con el amigo, no contigo */
+  if(npc.seePlayer&&G.angerAt==="player"){npc.task=null;triggerFury();break}
+  const d=dist2(npc.x,npc.z,npc2.x,npc2.z);
+  if(t.phase==="go"){
+   if(taskGo(npc2.x,npc2.z,npc2.y,3.0,dt)||d<1.5||t.t>22){t.phase="argue";t.t=0;speak("culpa_mediano",6);shoutGrosero("main")}
+  }else{
+   faceTo(npc2.x,npc2.z,dt);npc.gestureT=0.85;npc.speed=0;
+   if(t.t>2.2&&!t.replied){t.replied=true;speakFriend("culpa_mediano_amigo",5)}
+   if(t.t>5){G.patience=Math.max(G.patience,56);G.angerAt=null;
+    BLAME.score=clamp(BLAME.score+2,0,16);BLAME.level=blameLevel(BLAME.score);
+    npc.task=null;calmTransition()}
+  }
   break;
  }
  default: npc.task=null;calmTransition();
@@ -6805,11 +6895,18 @@ function provoke2(amount,cat,prio,opts){
  if(amount>=8&&cat&&typeof remember==="function")remember("friend",cat.replace(/^amigo_/,""));
  npc2.patience=clamp(npc2.patience-amount,0,100);
  if(opts&&opts.floor52)npc2.patience=Math.max(npc2.patience,52); /* v14.5 espejo */
+ if(npc2.patience<52)setAnger("friend",(opts&&opts.blame)||(npc2.seePlayer?"player":duoOn()?"original":"player"));
  npc2.lastProvoke=G.time;
  if(cat)speakFriend(cat,prio||3);
- if(!(opts&&opts.noFury)&&npc2.patience<50&&npc2.state!=="PERSIGUIENDO"&&npc2.state!=="TAREA"){
+ if(!(opts&&opts.noFury)&&npc2.patience<50&&npc2.state!=="PERSIGUIENDO"&&
+    !(npc2.task&&npc2.task.kind==="confront")){
   if(npc2.sleeping){npc2.sleeping=false;setAnim(npc2,"wake",1.2)}
-  npc2.state="PERSIGUIENDO";npc2.stateT=0;npc2.path=[];speakFriend("amigo_chase",5);
+  if(duoOn()&&npc2.angerAt==="original"&&!npc2.seePlayer){
+   /* azul: no te vio, se pelea con Original, no contigo */
+   friendStartTask("confront",{phase:"go"});
+  }else if(npc2.state!=="TAREA"){
+   npc2.state="PERSIGUIENDO";npc2.stateT=0;npc2.path=[];speakFriend("amigo_chase",5);
+  }
  }
  updateDuoHud();
 }
@@ -7038,7 +7135,13 @@ function friendFetchHammer(t,dt,kind){
  if(t.fetchKind!==kind){t.fetchKind=kind;t.memChecked=false;
   t.search=false;t.lookT=0} /* v18.27 espejo */
  const p=toolProp(kind);
- if(p.npcHeld&&npc.carry===kind)return"wait"; /* lo trae el principal: espera */
+ if(p.npcHeld&&npc.carry===kind){ /* v19.1 lo trae Original: discuten, no espera eterna */
+  t.toolWaitT=(t.toolWaitT||0)+dt;
+  if(t.toolWaitT>2&&!t.toolDiscussed){t.toolDiscussed=true;genDiscuss("friend")}
+  if(t.toolWaitT>14){t.toolWaitT=0;t.toolDiscussed=false;
+   if(PWR.genClaim==="friend")PWR.genClaim=null;
+   npc2.task=null;friendStartActivity();return"wait"}
+  npc2.speed=0;return"wait"}
  if(npc2.carry===kind||(kind==="pliers"&&t.gotPliers))return"done";
  if(p.held&&npc2.seePlayer){
   if(G.time>(t.toolAngerAt||0)){t.toolAngerAt=G.time+14;
@@ -7070,8 +7173,8 @@ function friendFetchHammer(t,dt,kind){
   if(kind==="pliers")t.gotPliers=true;
   speakFriend("amigo_reparar",3);npc2.path=[];npc2.repathTarget=null;return"done";
  }
- if(friendTaskGo(13.1,3.35,0,2.6,dt)){
-  if(dist2(npc2.x,npc2.z,p.x,p.z)<1.7&&Math.abs(npc2.y-p.y)<1.8){
+ if(friendTaskGo(13.1,3.35,0,2.6,dt)||(dist2(npc2.x,npc2.z,13.1,3.35)<1.35&&Math.abs(npc2.y)<0.85)){
+  if(dist2(npc2.x,npc2.z,p.x,p.z)<1.95&&Math.abs(npc2.y-p.y)<1.8){
    p.npcHeld=true;p.held=false;p.rest=false;npc2.carry=kind;if(kind==="pliers")t.gotPliers=true;
    speakFriend("amigo_reparar",3);npc2.path=[];npc2.repathTarget=null;return"done";
   }
@@ -7135,7 +7238,7 @@ function updateFriendTask(dt){
  const pk=t.kind+"/"+t.phase;
  if(npc2.phaseKey!==pk){npc2.phaseKey=pk;npc2.phaseT=0}else npc2.phaseT=(npc2.phaseT||0)+dt;
  if(npc2.phaseT>34&&!["findConsole","repairConsole","generator","buyConsole","stoveCheck","ventSmoke"].includes(t.kind)){cancelAction(npc2,"fase-eterna-amigo");return} /* v14.7/v15.4 buscar no se cancela */
- if(npc2.patience<50&&!["findConsole","neighbors","breakMain","buyConsole","stoveCheck","ventSmoke"].includes(t.kind)){
+ if(npc2.patience<50&&!["findConsole","neighbors","breakMain","buyConsole","stoveCheck","ventSmoke","confront"].includes(t.kind)){
   npc2.task=null;npc2.state="PERSIGUIENDO";speakFriend("amigo_chase",5);return;
  }
  switch(t.kind){
@@ -7274,7 +7377,7 @@ function updateFriendTask(dt){
  case "power":{
   if(powerOn()){friendCalm();break}
   if(t.phase==="goBreaker"){
-   if(friendTaskGo(12.5,3.3,0,2.6,dt)){t.phase="inspect";t.t=0;speakFriend("amigo_sin_luz",3)}
+   if(friendTaskGo(12.5,3.3,0,2.6,dt)||dist2(npc2.x,npc2.z,12.5,3.3)<1.3||t.t>20){t.phase="inspect";t.t=0;speakFriend("amigo_sin_luz",3)}
   }else{
    npc2.gestureT=0.5;npc2.speed=0;
    if(t.t>1.6){
@@ -7459,6 +7562,20 @@ function updateFriendTask(dt){
    }
   }else if(!t.actAt)t.actAt=t.t;
   break}
+ case "confront":{ /* v19.1 azul espejo: pelea con Original */
+  if(npc2.seePlayer&&npc2.angerAt==="player"){npc2.task=null;npc2.state="PERSIGUIENDO";speakFriend("amigo_chase",5);break}
+  const d=dist2(npc2.x,npc2.z,npc.x,npc.z);
+  if(t.phase==="go"){
+   if(friendTaskGo(npc.x,npc.z,npc.y,3.0,dt)||d<1.5||t.t>22){t.phase="argue";t.t=0;speakFriend("culpa_mediano_amigo",6);shoutGrosero("friend")}
+  }else{
+   npc2.yaw+=angDiff(Math.atan2(npc.x-npc2.x,npc.z-npc2.z),npc2.yaw)*clamp(dt*6,0,1);
+   npc2.gestureT=0.85;npc2.speed=0;
+   if(t.t>2.2&&!t.replied){t.replied=true;speak("culpa_mediano",5)}
+   if(t.t>5){npc2.patience=Math.max(npc2.patience,56);npc2.angerAt=null;
+    BLAME.score=clamp(BLAME.score+2,0,16);BLAME.level=blameLevel(BLAME.score);
+    npc2.task=null;friendCalm()}
+  }
+  break}
  default:npc2.task=null;friendCalm();
  }
 }
@@ -7619,14 +7736,18 @@ function updateFriend(dt){
 let _duoHudKey="";
 function updateDuoHud(){
  const el=$("duoHud");if(!el)return;
- const _dk=duoOn()?(Math.round(npc2.patience)+"|"+npc2.state+"|"+(npc2.task?npc2.task.kind:"")+"|"+(npc2.activity?npc2.activity.id:"")+"|"+npc2.actPhase+"|"+BLAME.level+"|"+XBOX2.broken+"|"+npc2.phonePlay+"|"+Math.floor(G.time*3)):"off";
+ const _dk=duoOn()?(Math.round(npc2.patience)+"|"+npc2.angerAt+"|"+npc2.state+"|"+(npc2.task?npc2.task.kind:"")+"|"+(npc2.activity?npc2.activity.id:"")+"|"+npc2.actPhase+"|"+BLAME.level+"|"+XBOX2.broken+"|"+npc2.phonePlay+"|"+Math.floor(G.time*3)):"off";
  if(_dk===_duoHudKey)return;_duoHudKey=_dk;
  el.style.display=duoOn()?"block":"none";
  const bf=$("btnCallFriend");if(bf)bf.style.display=duoOn()?"block":"none";
  if(!duoOn())return;
  $("ppct2").textContent=Math.round(npc2.patience)+"%";
  const bar=$("pbar2");bar.style.width=npc2.patience+"%";
- bar.style.background=npc2.patience>=75?"#2ecc71":npc2.patience>=50?"#f39c12":"#e74c3c";
+ if(npc2._prevPat!==undefined&&npc2.patience<npc2._prevPat-0.5&&npc2.patience<50&&G.time-(npc2.angerAtT||-99)>1)
+  setAnger("friend",npc2.seePlayer?"player":duoOn()?"original":"player");
+ npc2._prevPat=npc2.patience;
+ if(npc2.patience>=52)npc2.angerAt=null;
+ bar.style.background=angerColor(npc2.patience,npc2.angerAt);
  stableHudText($("pstate2"),
   npc2.state==="PERSIGUIENDO"?"¡El amigo te persigue!":
   npc2.state==="TAREA"?(npc2.task&&npc2.task.kind==="repairConsole"?"Reparando su GameBox X…":
@@ -8424,11 +8545,15 @@ function updatePatience(dt){
 let _patHudKey="";
 function updatePatienceHUD(){
  const p=Math.round(G.patience);
- const _k=p+"|"+npc.state+"|"+(npc.task?npc.task.kind:"")+"|"+npc.actPhase+"|"+G.playSpot+"|"+(typeof JBL!=="undefined"&&JBL.on)+"|"+(typeof V10!=="undefined"&&V10.neighbors.musicOn)+"|"+Math.floor(G.time*3);
+ const _k=p+"|"+G.angerAt+"|"+npc.state+"|"+(npc.task?npc.task.kind:"")+"|"+npc.actPhase+"|"+G.playSpot+"|"+(typeof JBL!=="undefined"&&JBL.on)+"|"+(typeof V10!=="undefined"&&V10.neighbors.musicOn)+"|"+Math.floor(G.time*3);
  if(_k===_patHudKey)return;_patHudKey=_k; /* v12.2 DOM solo si cambió algo visible */
  $("ppct").textContent=p+"%";
  const bar=$("pbar");bar.style.width=G.patience+"%";
- bar.style.background=G.patience>=75?"#2ecc71":G.patience>=50?"#f39c12":"#e74c3c";
+ if(G._prevPat!==undefined&&G.patience<G._prevPat-0.5&&G.patience<50&&G.time-(G.angerAtT||-99)>1)
+  setAnger("original",npc.seePlayer?"player":duoOn()?"friend":"player");
+ G._prevPat=G.patience;
+ if(G.patience>=52)G.angerAt=null;
+ bar.style.background=angerColor(G.patience,G.angerAt);
  const st=$("pstate");
  stableHudText(st,((typeof JBL!=="undefined"&&JBL.on)||(typeof V10!=="undefined"&&V10.neighbors.musicOn&&V10.neighbors.volume>1))&&npc.state!=="PERSIGUIENDO"?"Molesto por la música 🔊":
   npc.state==="PERSIGUIENDO"||npc.state==="LEVANTANDOSE_FURIOSO"?"¡TE ESTÁ PERSIGUIENDO!":
@@ -10304,7 +10429,7 @@ function resetGame(){
  npc.doorForce=null;V10.alarm.prop=null;
  npc2.active=G.mode==="duo";npc2.x=9.45;npc2.y=2.9;npc2.z=3.5;npc2.yaw=Math.PI/2;
  npc2.state="JUGANDO";npc2.task=null;npc2.carry=null;npc2.patience=100;npc2.sitBlend=1;
- npc2.path=[];npc2.repathTarget=null;npc2.doorForce=null;npc2.doorTarget=null;npc2.knownItem={};npc2.known={};npc2.lastProvoke=-99;npc2.seePlayer=false;npc2.lastKnown=null;npc2.loseT=0;npc2.outfit="normal";
+ npc2.path=[];npc2.repathTarget=null;npc2.doorForce=null;npc2.doorTarget=null;npc2.knownItem={};npc2.known={};npc2.lastProvoke=-99;npc2.angerAt=null;npc2.seePlayer=false;npc2.lastKnown=null;npc2.loseT=0;npc2.outfit="normal";
  npc2.doorWait=0;npc2.phonePlay=false;npc2.idleT=14;npc2.activity=null;
  XBOX2.state="room";XBOX2.x=FRIEND_SPOT.xbox.x;XBOX2.y=FRIEND_SPOT.xbox.y;
  XBOX2.z=FRIEND_SPOT.xbox.z;XBOX2.damage=0;XBOX2.broken=false;XBOX2.thrown=0;
@@ -11979,7 +12104,7 @@ window.__game={
  brokenWindows,damageList,repairQueue,markKnown,startRepair,updateRepairBrain,
  toggleDoorSeguro,doorLockable,startDoorForce,cycleAlarm,pickLine,dialogueCount,LINES,
  colliders,doorMaxOpen,npcGoTo,npcRepath,friendGoTo,taskGo,friendTaskGo,handSpot,inStairZone,fetchToolStep,friendFetchHammer,startTask,rememberSeenItems,SEARCH_POINTS,toolProp,doors,npc2,XBOX2,BLAME,FRIEND_SPOT,friendDoor,duoOn,speakFriend,provoke2,triggerBlame,breakFriendTV,startFriendInterference,segCrossDoor,INV,invPickup,selectSlot,invFits,invCount,updateHotbar,invAudit,wheelInventory,ringDoorbell,steerMove,npcMove,friendMove,CLIMA,startStorm,stormWindowBrain,wakeInCage,goMenuFromPause,speakPlayer,moveEntityStepped,penetrationDepth,collideCircle,floorAt,dropProp,startPowerFixOriginal,startPowerFixFriend,PWR,powerOn,
- JBL,setJbl,updateJbl,STOVE,SMOKE,updateStove,updateSmoke,smokeVentRate,smokePickWindows,drawSmoke,stovePutIn,stoveTakeOut,toggleStove,consolePower,mainsPower,provoke,MEM,remember,lastMemory,memoryLine,friendWindowBrain,shoutGrosero,
+ JBL,setJbl,updateJbl,STOVE,SMOKE,updateStove,updateSmoke,smokeVentRate,smokePickWindows,drawSmoke,stovePutIn,stoveTakeOut,toggleStove,consolePower,mainsPower,provoke,setAnger,angerColor,genDiscuss,MEM,remember,lastMemory,memoryLine,friendWindowBrain,shoutGrosero,
  CLIMA,startStorm,thunderNow,updateWeather,updateStare,setAnim,addCamShake,stunPlayer,toggleFlash,flashStunned,flashAimAt,canSeePlayer,friendCanSeePlayer,noiseEvent,updateProvocations,TRACKS,pickTrack,playTrackStep,sfxSlamDoor,sfxForceDoorHit,arbitrateActions,beginGenDrop,updateGenDrop,resumePendingGen,orderedSearchPoints,pointBlocked,calmAfterDefeat,breakCuadro,wakeInCage,defeat,
  startSleep,wakeByNoise,loudNoiseReact,npcSlamDoorLock,sfxTool,
  executeMischief,blameLevel,friendStartActivity,friendPlayProblem,friendCalm,callFriend,setMode,
