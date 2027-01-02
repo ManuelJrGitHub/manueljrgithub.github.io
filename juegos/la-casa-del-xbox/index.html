@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Paciencia Cero · v16</title>
+<title>Paciencia Cero · v16.1</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#05070d">
 <meta name="mobile-web-app-capable" content="yes">
@@ -150,7 +150,7 @@ details.ctrls summary{cursor:pointer;font-weight:900;color:#fff}
 #patienceBox{padding:6px 9px 7px;border-radius:13px}
 #patienceBox .lab{font-size:10px}
 #pbarWrap{height:8px;margin-top:3px}#pmark{height:13px}#pmark span{display:none}
-#pstate{margin-top:5px;font-size:10px;min-height:11px}
+#pstate{margin-top:13px;font-size:10px;min-height:11px}
 #duoHud{margin-top:4px!important;padding-top:4px!important}
 #pstate2{font-size:10px!important}
 #staminaWrap{height:3px;margin-top:2px}
@@ -430,7 +430,8 @@ body.lock-door #btnLock{display:flex}
 .topbtn{overflow:visible}
 #phoneUI{z-index:30}
 body.phone-open #hotbar,body.phone-open #prompt{visibility:hidden}
-.overlay{background:rgba(3,5,10,.97)}
+.overlay{background:#03050a;z-index:40}
+body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar,body:has(.overlay:not(.hidden)) #joy,body:has(.overlay:not(.hidden)) #joyZone,body:has(.overlay:not(.hidden)) #btns,body:has(.overlay:not(.hidden)) .topbtn,body:has(.overlay:not(.hidden)) #version,body:has(.overlay:not(.hidden)) #prompt,body:has(.overlay:not(.hidden)) #subtitle{visibility:hidden!important}
 .card{animation:none!important;transition:none!important}
 #menu .scroll{scroll-behavior:auto}
 #flashHud{position:fixed;z-index:8;right:12px;top:118px;background:rgba(6,10,20,.72);border:1px solid rgba(255,230,160,.5);border-radius:999px;padding:4px 9px;font-size:11px;color:#ffe9a8;display:none}
@@ -442,7 +443,7 @@ body.phone-open #hotbar,body.phone-open #prompt{visibility:hidden}
 <div id="duoHud" style="display:none;margin-top:6px;border-top:1px solid rgba(255,255,255,.18);padding-top:5px">
  <div class="lab"><span style="color:#ffd166">AMIGO</span><span id="ppct2">100%</span></div>
  <div style="position:relative;height:8px;background:rgba(255,255,255,.15);border-radius:6px;overflow:visible"><div id="pbar2" style="height:100%;width:100%;background:#2ecc71;border-radius:6px"></div><div style="position:absolute;left:50%;top:-2px;width:2px;height:12px;background:#fff"></div><span style="position:absolute;left:50%;top:9px;transform:translateX(-50%);font-size:8px;color:#fff">50%</span></div>
- <div id="pstate2" style="font-size:11px;color:#ffe9b0">Jugando su GameBox X</div>
+ <div id="pstate2" style="font-size:11px;color:#ffe9b0;margin-top:13px">Jugando su GameBox X</div>
 </div><div id="staminaWrap"><div id="stamina"></div></div><div id="hearts" aria-label="Vida"><svg viewBox="0 0 24 24" fill="#ff3b57" stroke="#ffb3c0" stroke-width="1.4" aria-hidden="true"><path d="M12 20.5S3.5 15 3.5 9.3C3.5 6 6 3.8 8.8 3.8c1.4 0 2.6.7 3.2 1.7.6-1 1.8-1.7 3.2-1.7C18 3.8 20.5 6 20.5 9.3c0 5.7-8.5 11.2-8.5 11.2z"/></svg><svg viewBox="0 0 24 24" fill="#ff3b57" stroke="#ffb3c0" stroke-width="1.4" aria-hidden="true"><path d="M12 20.5S3.5 15 3.5 9.3C3.5 6 6 3.8 8.8 3.8c1.4 0 2.6.7 3.2 1.7.6-1 1.8-1.7 3.2-1.7C18 3.8 20.5 6 20.5 9.3c0 5.7-8.5 11.2-8.5 11.2z"/></svg><svg viewBox="0 0 24 24" fill="#ff3b57" stroke="#ffb3c0" stroke-width="1.4" aria-hidden="true"><path d="M12 20.5S3.5 15 3.5 9.3C3.5 6 6 3.8 8.8 3.8c1.4 0 2.6.7 3.2 1.7.6-1 1.8-1.7 3.2-1.7C18 3.8 20.5 6 20.5 9.3c0 5.7-8.5 11.2-8.5 11.2z"/></svg><svg viewBox="0 0 24 24" fill="#ff3b57" stroke="#ffb3c0" stroke-width="1.4" aria-hidden="true"><path d="M12 20.5S3.5 15 3.5 9.3C3.5 6 6 3.8 8.8 3.8c1.4 0 2.6.7 3.2 1.7.6-1 1.8-1.7 3.2-1.7C18 3.8 20.5 6 20.5 9.3c0 5.7-8.5 11.2-8.5 11.2z"/></svg><svg viewBox="0 0 24 24" fill="#ff3b57" stroke="#ffb3c0" stroke-width="1.4" aria-hidden="true"><path d="M12 20.5S3.5 15 3.5 9.3C3.5 6 6 3.8 8.8 3.8c1.4 0 2.6.7 3.2 1.7.6-1 1.8-1.7 3.2-1.7C18 3.8 20.5 6 20.5 9.3c0 5.7-8.5 11.2-8.5 11.2z"/></svg></div></div>
 <div id="dmgVignette"></div>
 <div class="hud" id="cross">+</div><div id="flashHud">🔦 Linterna encendida</div>
@@ -451,7 +452,7 @@ body.phone-open #hotbar,body.phone-open #prompt{visibility:hidden}
 <div class="hud" id="subtitle"></div>
 <div class="hud" id="sysHud">⚡ Luz: sí · 🎮 GameBox: sala</div></div>
 <div class="hud" id="holdWrap"><span id="holdLabel">Desconectando…</span><div id="holdBarWrap"><div id="holdBar"></div></div></div>
-<div class="hud" id="version">Paciencia Cero · v16</div>
+<div class="hud" id="version">Paciencia Cero · v16.1</div>
 <div class="hud" id="keyHints"></div>
 <div class="hud" id="controlToast"></div>
 <div id="lockPrompt" class="hidden"><div class="lockCard">
@@ -504,7 +505,7 @@ body.phone-open #hotbar,body.phone-open #prompt{visibility:hidden}
   <div style="font-size:44px">🎮</div>
   <h1>Paciencia Cero</h1>
   <p>De noche, Original juega GameBox y su amigo su GameBox X. Moléstalos sin que te atrapen: paciencia bajo 50% = persecución. Tienes 5 corazones; si llegas a 0 despiertas en la jaula del sótano.</p>
-  <p><b>v16:</b> defectos vistos jugando arreglados: HUD coherente, puntería, teléfono pausa y cámara sin meterse.</p>
+  <p><b>v16.1:</b> menú opaco sin HUD detrás y marca 50% sin encimar.</p>
   <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick para moverte, arrastra la pantalla para mirar y botones grandes para todo. Mantén <b>Usar</b> 3 s junto al GameBox para desconectarlo sin que sepa si no te ve, y toca <b>⬇ Dejar</b> para soltarlo donde sea. Mantén <b>Lanzar</b> (arriba de Usar, solo con algo en manos) para cargar el tiro. Frente a una puerta cerrada sale el botón <b>Seguro 🔒</b>: manténlo medio segundo (él la fuerza a golpes). <b>Mantén Usar</b> frente al <b>despertador</b> para poner su alarma; el despertador se agarra, se deja donde sea y se esconde. Toca <b>📱</b> arriba para marcarle a él o a los vecinos. Con martillo, Usar golpea (también rompe ventanas); con pinzas, Usar abre cables (orden 1 rojo, 2 amarillo, 3 azul). Puedes salir por la puerta principal a la calle y banqueta, pero no entrar a las casas vecinas.</div>
   <details class="ctrls pcHelp"><summary>⌨️ <b>Controles PC — tecla para cada cosa</b></summary><div class="helpGrid">
     <span><b>WASD / flechas</b> moverse</span><span><b>Ratón</b> mirar (capturado)</span>
