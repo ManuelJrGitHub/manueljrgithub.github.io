@@ -1,10 +1,10 @@
-/* La Casa del Xbox — service worker v14
+/* Paciencia Cero — service worker v14
    Abre rapido desde cache, pero SIEMPRE busca la version nueva al abrir:
    - index.html / navegacion: NETWORK-FIRST (red primero; cache solo si no hay red)
    - assets (texturas/sonidos/icono/manifest): cache-first con revalidacion
    - al activarse una version nueva avisa a la pagina para recargar sola.
    Nunca se queda pegado en una version vieja si hay internet. */
-const CACHE = "casa-xbox-v15.4";
+const CACHE = "paciencia-cero-v15.5";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg",
               "./assets/texturas.js?v=12.1", "./assets/sonidos.js?v=14.2"];
 

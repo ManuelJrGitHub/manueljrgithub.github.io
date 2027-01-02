@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>La Casa del Xbox · v15.4</title>
+<title>Paciencia Cero · v15.5</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#05070d">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="La Casa del Xbox">
+<meta name="apple-mobile-web-app-title" content="Paciencia Cero">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="apple-touch-icon" href="icon.svg">
 <style>
@@ -422,23 +422,23 @@ body.lock-door #btnLock{display:flex}
  #btnLock svg{width:18px;height:18px}
 }
 </style></head><body>
-<canvas id="gl" tabindex="0" aria-label="La Casa del Xbox"></canvas>
+<canvas id="gl" tabindex="0" aria-label="Paciencia Cero"></canvas>
 <div id="hudLeft"><div class="hud" id="patienceBox"><div class="lab"><span>ORIGINAL</span><span id="ppct">100%</span></div>
 <div id="pbarWrap"><div id="pbar"></div><div id="pmark"><span>50%</span></div></div>
-<div id="pstate">Jugando Xbox tranquilo</div>
+<div id="pstate">Jugando GameBox tranquilo</div>
 <div id="duoHud" style="display:none;margin-top:6px;border-top:1px solid rgba(255,255,255,.18);padding-top:5px">
  <div class="lab"><span style="color:#ffd166">AMIGO</span><span id="ppct2">100%</span></div>
  <div style="height:8px;background:rgba(255,255,255,.15);border-radius:6px;overflow:hidden"><div id="pbar2" style="height:100%;width:100%;background:#2ecc71"></div></div>
- <div id="pstate2" style="font-size:11px;color:#ffe9b0">Jugando su Series X</div>
+ <div id="pstate2" style="font-size:11px;color:#ffe9b0">Jugando su GameBox X</div>
 </div><div id="staminaWrap"><div id="stamina"></div></div><div id="hearts" aria-label="Vida"><svg viewBox="0 0 24 24" fill="#ff3b57" stroke="#ffb3c0" stroke-width="1.4" aria-hidden="true"><path d="M12 20.5S3.5 15 3.5 9.3C3.5 6 6 3.8 8.8 3.8c1.4 0 2.6.7 3.2 1.7.6-1 1.8-1.7 3.2-1.7C18 3.8 20.5 6 20.5 9.3c0 5.7-8.5 11.2-8.5 11.2z"/></svg><svg viewBox="0 0 24 24" fill="#ff3b57" stroke="#ffb3c0" stroke-width="1.4" aria-hidden="true"><path d="M12 20.5S3.5 15 3.5 9.3C3.5 6 6 3.8 8.8 3.8c1.4 0 2.6.7 3.2 1.7.6-1 1.8-1.7 3.2-1.7C18 3.8 20.5 6 20.5 9.3c0 5.7-8.5 11.2-8.5 11.2z"/></svg><svg viewBox="0 0 24 24" fill="#ff3b57" stroke="#ffb3c0" stroke-width="1.4" aria-hidden="true"><path d="M12 20.5S3.5 15 3.5 9.3C3.5 6 6 3.8 8.8 3.8c1.4 0 2.6.7 3.2 1.7.6-1 1.8-1.7 3.2-1.7C18 3.8 20.5 6 20.5 9.3c0 5.7-8.5 11.2-8.5 11.2z"/></svg><svg viewBox="0 0 24 24" fill="#ff3b57" stroke="#ffb3c0" stroke-width="1.4" aria-hidden="true"><path d="M12 20.5S3.5 15 3.5 9.3C3.5 6 6 3.8 8.8 3.8c1.4 0 2.6.7 3.2 1.7.6-1 1.8-1.7 3.2-1.7C18 3.8 20.5 6 20.5 9.3c0 5.7-8.5 11.2-8.5 11.2z"/></svg><svg viewBox="0 0 24 24" fill="#ff3b57" stroke="#ffb3c0" stroke-width="1.4" aria-hidden="true"><path d="M12 20.5S3.5 15 3.5 9.3C3.5 6 6 3.8 8.8 3.8c1.4 0 2.6.7 3.2 1.7.6-1 1.8-1.7 3.2-1.7C18 3.8 20.5 6 20.5 9.3c0 5.7-8.5 11.2-8.5 11.2z"/></svg></div></div>
 <div id="dmgVignette"></div>
 <div class="hud" id="cross">·</div>
 <div class="hud" id="chargeWrap"><div id="charge"></div></div>
 <div class="hud" id="prompt"></div>
 <div class="hud" id="subtitle"></div>
-<div class="hud" id="sysHud">⚡ Luz: sí · 🎮 Xbox: sala</div></div>
+<div class="hud" id="sysHud">⚡ Luz: sí · 🎮 GameBox: sala</div></div>
 <div class="hud" id="holdWrap"><span id="holdLabel">Desconectando…</span><div id="holdBarWrap"><div id="holdBar"></div></div></div>
-<div class="hud" id="version">La Casa del Xbox · v15.4</div>
+<div class="hud" id="version">Paciencia Cero · v15.5</div>
 <div class="hud" id="keyHints"></div>
 <div class="hud" id="controlToast"></div>
 <div id="lockPrompt" class="hidden"><div class="lockCard">
@@ -489,16 +489,16 @@ body.lock-door #btnLock{display:flex}
  <div class="card">
   <div class="scroll">
   <div style="font-size:44px">🎮</div>
-  <h1>La Casa del Xbox</h1>
-  <p>De noche, Original juega Xbox y su amigo su Series X. Moléstalos sin que te atrapen: paciencia bajo 50% = persecución. Tienes 5 corazones; si llegas a 0 despiertas en la jaula del sótano.</p>
-  <p><b>v15.4:</b> escaleras sin bucle, objetos sin romperse al recoger rápido, pasar de lado y buscar lo perdido por la casa. Quitado: objetos que caían del inventario.</p>
-  <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick para moverte, arrastra la pantalla para mirar y botones grandes para todo. Mantén <b>Usar</b> 3 s junto al Xbox para desconectarlo sin que sepa si no te ve, y toca <b>⬇ Dejar</b> para soltarlo donde sea. Mantén <b>Lanzar</b> (arriba de Usar, solo con algo en manos) para cargar el tiro. Frente a una puerta cerrada sale el botón <b>Seguro 🔒</b>: un toque y listo (él la fuerza a golpes). <b>Mantén Usar</b> frente al <b>despertador</b> para poner su alarma; el despertador se agarra, se deja donde sea y se esconde. Toca <b>📱</b> arriba para marcarle a él o a los vecinos. Con martillo, Usar golpea (también rompe ventanas); con pinzas, Usar abre cables (orden 1 rojo, 2 amarillo, 3 azul). Puedes salir por la puerta principal a la calle y banqueta, pero no entrar a las casas vecinas.</div>
+  <h1>Paciencia Cero</h1>
+  <p>De noche, Original juega GameBox y su amigo su GameBox X. Moléstalos sin que te atrapen: paciencia bajo 50% = persecución. Tienes 5 corazones; si llegas a 0 despiertas en la jaula del sótano.</p>
+  <p><b>v15.5:</b> nuevo nombre Paciencia Cero, GameBox S/X y bocina Ruidix.</p>
+  <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick para moverte, arrastra la pantalla para mirar y botones grandes para todo. Mantén <b>Usar</b> 3 s junto al GameBox para desconectarlo sin que sepa si no te ve, y toca <b>⬇ Dejar</b> para soltarlo donde sea. Mantén <b>Lanzar</b> (arriba de Usar, solo con algo en manos) para cargar el tiro. Frente a una puerta cerrada sale el botón <b>Seguro 🔒</b>: un toque y listo (él la fuerza a golpes). <b>Mantén Usar</b> frente al <b>despertador</b> para poner su alarma; el despertador se agarra, se deja donde sea y se esconde. Toca <b>📱</b> arriba para marcarle a él o a los vecinos. Con martillo, Usar golpea (también rompe ventanas); con pinzas, Usar abre cables (orden 1 rojo, 2 amarillo, 3 azul). Puedes salir por la puerta principal a la calle y banqueta, pero no entrar a las casas vecinas.</div>
   <details class="ctrls pcHelp"><summary>⌨️ <b>Controles PC — tecla para cada cosa</b></summary><div class="helpGrid">
     <span><b>WASD / flechas</b> moverse</span><span><b>Ratón</b> mirar (capturado)</span>
     <span><b>E / clic izquierdo</b> usar/agarrar</span><span><b>Q/G / clic derecho</b> aventar (mantén: cargar)</span>
     <span><b>Shift</b> correr</span><span><b>C</b> agacharse</span>
     <span><b>Espacio</b> saltar</span><span><b>F</b> linterna</span>
-    <span><b>V</b> soltar/dejar objeto o Xbox</span><span><b>E mantenido 3 s</b> desconectar Xbox</span><span><b>Martillo+ E</b> golpear Xbox/generador</span><span><b>Pinzas+ E</b> cortar cables</span><span><b>Rueda / 1–5</b> inventario</span><span><b>[ ]</b> sensibilidad</span>
+    <span><b>V</b> soltar/dejar objeto o GameBox</span><span><b>E mantenido 3 s</b> desconectar GameBox</span><span><b>Martillo+ E</b> golpear GameBox/generador</span><span><b>Pinzas+ E</b> cortar cables</span><span><b>Rueda / 1–5</b> inventario</span><span><b>[ ]</b> sensibilidad</span>
     <span><b>P</b> pausa · <b>Esc</b> soltar ratón</span><span><b>H</b> ayuda</span>
     <span><b>M</b> silencio · <b>+/-</b> volumen</span><span><b>T</b> subtítulos</span>
     <span><b>Enter</b> confirmar · <b>R</b> timbre (en pausa: reintentar)</span>
@@ -529,14 +529,14 @@ body.lock-door #btnLock{display:flex}
     <span><b>E / clic izquierdo</b> usar/agarrar</span><span><b>Q/G / clic derecho</b> aventar (mantén: cargar)</span>
     <span><b>Shift</b> correr</span><span><b>C</b> agacharse</span>
     <span><b>Espacio</b> saltar</span><span><b>F</b> linterna</span>
-    <span><b>V</b> soltar/dejar objeto o Xbox</span><span><b>E mantenido 3 s</b> desconectar Xbox</span><span><b>Martillo+ E</b> golpear Xbox/generador</span><span><b>Pinzas+ E</b> cortar cables</span><span><b>Rueda / 1–5</b> inventario</span><span><b>[ ]</b> sensibilidad</span>
+    <span><b>V</b> soltar/dejar objeto o GameBox</span><span><b>E mantenido 3 s</b> desconectar GameBox</span><span><b>Martillo+ E</b> golpear GameBox/generador</span><span><b>Pinzas+ E</b> cortar cables</span><span><b>Rueda / 1–5</b> inventario</span><span><b>[ ]</b> sensibilidad</span>
     <span><b>P</b> pausa · <b>Esc</b> soltar ratón</span><span><b>H</b> ayuda</span>
     <span><b>M</b> silencio · <b>+/-</b> volumen</span><span><b>T</b> subtítulos</span>
     <span><b>Enter</b> confirmar · <b>R</b> timbre (en pausa: reintentar)</span>
     <span><b>E</b> usar (1 clic) · <b>mantén E</b> seguro</span><span><b>R</b> timbre · <b>F</b> linterna</span><span><b>E mantenido</b> alarma del despertador</span><span><b>Y</b> teléfono: marcarle a él o vecinos</span><span><b>Control</b> sticks mover/mirar</span><span><b>X usar · RB/RT aventar · A saltar</b></span><span><b>B/LT agachar · R3 dejar</b></span><span><b>Cruceta ◀ teléfono · ▶ seguro · ▲▼ inventario</b></span>
     <span><b>Y linterna · LB correr</b></span><span><b>Start pausa · Back ayuda</b></span>
    </div></details>
-  <div class="ctrls touchHelp">📱 Joystick + arrastrar para mirar; <b>Usar</b> (mantén 3 s = desconectar Xbox), <b>⬇ Dejar</b> suelta donde sea, <b>Lanzar</b> arriba de Usar carga el tiro (solo con algo en manos), botón <b>Seguro</b> frente a puerta, <b>mantén Usar</b> alarma, <b>📱</b> teléfono.</div>
+  <div class="ctrls touchHelp">📱 Joystick + arrastrar para mirar; <b>Usar</b> (mantén 3 s = desconectar GameBox), <b>⬇ Dejar</b> suelta donde sea, <b>Lanzar</b> arriba de Usar carga el tiro (solo con algo en manos), botón <b>Seguro</b> frente a puerta, <b>mantén Usar</b> alarma, <b>📱</b> teléfono.</div>
   <button class="bigbtn" id="btnResume">Seguir jugando (Enter)</button>
   <div class="btnrow"><button class="bigbtn alt" id="btnHelpPause">Ayuda (H)</button><button class="bigbtn alt" id="btnMutePause">Silencio (M)</button></div>
   <button class="bigbtn alt" id="btnRestart">Reiniciar (R)</button>
@@ -562,7 +562,7 @@ body.lock-door #btnLock{display:flex}
     <span><b>E / clic izquierdo</b> usar/agarrar</span><span><b>Q/G / clic derecho</b> aventar (mantén: cargar)</span>
     <span><b>Shift</b> correr</span><span><b>C</b> agacharse</span>
     <span><b>Espacio</b> saltar</span><span><b>F</b> linterna</span>
-    <span><b>V</b> soltar/dejar objeto o Xbox</span><span><b>E mantenido 3 s</b> desconectar Xbox</span><span><b>Martillo+ E</b> golpear Xbox/generador</span><span><b>Pinzas+ E</b> cortar cables</span><span><b>Rueda / 1–5</b> inventario</span><span><b>[ ]</b> sensibilidad</span>
+    <span><b>V</b> soltar/dejar objeto o GameBox</span><span><b>E mantenido 3 s</b> desconectar GameBox</span><span><b>Martillo+ E</b> golpear GameBox/generador</span><span><b>Pinzas+ E</b> cortar cables</span><span><b>Rueda / 1–5</b> inventario</span><span><b>[ ]</b> sensibilidad</span>
     <span><b>P</b> pausa · <b>Esc</b> soltar ratón</span><span><b>H</b> ayuda</span>
     <span><b>M</b> silencio · <b>+/-</b> volumen</span><span><b>T</b> subtítulos</span>
     <span><b>Enter</b> confirmar · <b>R</b> timbre (en pausa: reintentar)</span>
@@ -571,7 +571,7 @@ body.lock-door #btnLock{display:flex}
    </div>
    <p>Al jugar, el ratón queda capturado para mirar en primera persona. <b>Esc</b> lo suelta; haz clic para recapturarlo. Si el navegador no deja capturarlo, puedes arrastrar con el ratón y girar con ←/→.</p>
   </div>
-  <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick, arrastra para mirar, <b>Usar</b> agarrar/abrir (mantén 3 s desconectar Xbox, 2 s reconectar), <b>⬇ Dejar</b> soltar donde sea, <b>Lanzar</b> arriba de Usar cargar el tiro (solo con algo en manos), botón <b>Seguro</b> frente a puerta y <b>mantén Usar</b> alarma del despertador, <b>📱</b> teléfono, Linterna/Correr/Agachar/Saltar y ⛶.</div>
+  <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick, arrastra para mirar, <b>Usar</b> agarrar/abrir (mantén 3 s desconectar GameBox, 2 s reconectar), <b>⬇ Dejar</b> soltar donde sea, <b>Lanzar</b> arriba de Usar cargar el tiro (solo con algo en manos), botón <b>Seguro</b> frente a puerta y <b>mantén Usar</b> alarma del despertador, <b>📱</b> teléfono, Linterna/Correr/Agachar/Saltar y ⛶.</div>
   <button class="bigbtn" id="btnCloseHelp">Cerrar ayuda (H)</button>
  </div>
 </div>
@@ -580,7 +580,7 @@ body.lock-door #btnLock{display:flex}
 <script src="assets/sonidos.js?v=14.2"></script>
 <script>
 "use strict";
-/* ============ LA CASA DEL XBOX v12 — motor WebGL ligero propio ============ */
+/* ============ PACIENCIA CERO v12 — motor WebGL ligero propio ============ */
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t;
 const dist2=(x1,z1,x2,z2)=>{const dx=x2-x1,dz=z2-z1;return Math.hypot(dx,dz)};
@@ -707,7 +707,7 @@ void main(){
  /* v13.2 apagón real: sin energía la casa se oscurece (calle no) */
  {float _house=step(0.0,vW.z)*step(vW.z,9.4)*step(-1.7,vW.x)*step(vW.x,14.6);
   col*=mix(1.0,mix(0.30,1.0,uPower),_house);}
- /* --- FUENTE 2: TV + LED Xbox --- */
+ /* --- FUENTE 2: TV + LED GameBox --- */
  vec3 tvP=uTVPos; vec3 toTV=tvP-vW; float dTV=length(toTV);
  float tvAtt=uTVOn/(1.0+0.32*dTV*dTV);
  col+=base*uTVCol*max(dot(N,toTV/max(dTV,0.001)),0.0)*tvAtt*1.5;
@@ -729,7 +729,7 @@ void main(){
    col+=base*vec3(1.0,0.94,0.84)*max(dot(N,dirF),0.0)*att;
    col+=base*vec3(1.0,0.94,0.84)*0.16/(1.0+0.8*dF*dF); /* rebote cercano */
  }
- /* pantalla TV animada / rota / interferencia por Xbox roto conectado */
+ /* pantalla TV animada / rota / interferencia por GameBox roto conectado */
  if(mat>5.5&&mat<6.5){
    if(uGlitch>0.5&&uBroken<0.5){
      vec2 uv=vec2(vL.z+0.5,vL.y+0.5);
@@ -1287,7 +1287,7 @@ const WALL_EXT=0x9a8f7d, WALL_INT=0xb8ab94, WALL_ACC=0x7d8aa0;
  sBox(0.71,0.28,2.0,0.02,0.34,0.66,0x3a2817,MAT.wood);sBox(0.71,0.28,2.8,0.02,0.34,0.66,0x3a2817,MAT.wood);
  furn(0.42,0.92,2.4,0.06,0.68,1.12,0x11131a,MAT.metal);                 // TV (marco)
  sBox(0.42,0.55,2.4,0.3,0.05,0.5,0x11131a,MAT.metal);
- /* Xbox Series S: dinámico (se dibuja en render, puede moverse/robarse) */
+ /* GameBox S: dinámico (se dibuja en render, puede moverse/robarse) */
  sBox(0.36,0.53,1.86,0.02,0.02,0.14,0x111111,MAT.flat);                 // cable sala
  /* sillón 3 plazas frente a TV */
  furn(3.675,0.24,2.4,0.95,0.48,2.1,0x44506e,MAT.fabric);
@@ -2438,29 +2438,29 @@ function sfxHeartbeat(){playTone(58,0.16,0.32,"sine",40);setTimeout(()=>playTone
 
 /* diálogos de la especificación, por categoría */
 const LINES={
- idle:["A huevo, pinche tiro chingón que me aventé, putos.","¡Pinche lag de mierda, no mames! Puro internet culero.","Órale cabrón, muérete ya... ¡eso, a chingar a su madre!","No mames, estos cabrones puro campero, valen pura verga.","Chale, ya me mató este pinche morro meco... ahorita me las paga el puto.","Ah qué a gusto está el Xbox Series S, ni quien me ande chingando ahorita.","¡Échale huevos, pinche equipo pendejo, yo cargando a todos como siempre!","Toma tu pinche granada en el hocico, cabrón, ¡jaja, a la verga!"],
+ idle:["A huevo, pinche tiro chingón que me aventé, putos.","¡Pinche lag de mierda, no mames! Puro internet culero.","Órale cabrón, muérete ya... ¡eso, a chingar a su madre!","No mames, estos cabrones puro campero, valen pura verga.","Chale, ya me mató este pinche morro meco... ahorita me las paga el puto.","Ah qué a gusto está el GameBox S, ni quien me ande chingando ahorita.","¡Échale huevos, pinche equipo pendejo, yo cargando a todos como siempre!","Toma tu pinche granada en el hocico, cabrón, ¡jaja, a la verga!"],
  warn:["Oye cabrón, ¿qué chingados estás haciendo? Déjame jugar en paz.","¡No mames, güey! Ya deja de estar chingando la madre.","A ver, pinche pendejo, si me haces perder la partida te voy a partir tu madre.","Te estoy avisando, eh... me estás colmando la puta paciencia.","¿Traes ganas de que me pare y te ponga en tu madre o qué chingados?","Bájale de huevos, cabrón, que ya me estás sacando de quicio.","Pinche gente castrosa, ¿no tienes nada mejor que hacer que estar jodiendo?"],
  tvblock:["¡Quítate a la verga de la tele, estorbas un chingo!","¡Hazte a un lado, pinche burro, no eres transparente, cabrón!","¡Mueve tu pinche trasero de la pantalla antes de que me pare!","¡Me están matando por tu culpa, pendejo, quítate de la tele!"],
  flash:["¡Apaga esa pinche linterna de mierda, me estás encandilando, cabrón!","¡Quítame esa luz de la jeta, pinche pendejo, me vas a dejar ciego!","¡Qué chingados traes con la linternita?! ¡Bájala a la verga!"],
- burst:["¡YA ME TIENES HASTA LA PUTA MADRE, CABRÓN! ¡AHORITA VAS A VER!","¡Hijo de tu puta madre, me hiciste valer verga en el Xbox! ¡VEN PARA ACÁ!","¡Chingas a tu madre, ya valiste pura verga, pendejo!","¡Se acabó, pinche castroso! ¡Te voy a agarrar a putazos!","¡Ahora sí me colmaste el plato, perro desgraciado! ¡No te me vas a escapar!"],
- sabotage:["¡NO MAMES! ¡APAGASTE EL XBOX, PINCHE ANIMAL! ¡TE VOY A MATAR, CABRÓN!","¡HIJO DE TU PUTA MADRE, MI PARTIDA! ¡CON EL XBOX NO SE METE NADIE, PENDEJO!","¡¿POR QUÉ VERGAS APAGASTE LA TELE, IMBÉCIL?! ¡YA VALISTE MADRE!"],
+ burst:["¡YA ME TIENES HASTA LA PUTA MADRE, CABRÓN! ¡AHORITA VAS A VER!","¡Hijo de tu puta madre, me hiciste valer verga en el GameBox! ¡VEN PARA ACÁ!","¡Chingas a tu madre, ya valiste pura verga, pendejo!","¡Se acabó, pinche castroso! ¡Te voy a agarrar a putazos!","¡Ahora sí me colmaste el plato, perro desgraciado! ¡No te me vas a escapar!"],
+ sabotage:["¡NO MAMES! ¡APAGASTE EL GAMEBOX, PINCHE ANIMAL! ¡TE VOY A MATAR, CABRÓN!","¡HIJO DE TU PUTA MADRE, MI PARTIDA! ¡CON EL GAMEBOX NO SE METE NADIE, PENDEJO!","¡¿POR QUÉ VERGAS APAGASTE LA TELE, IMBÉCIL?! ¡YA VALISTE MADRE!"],
  chase:["¡No corras, pinche culón! ¡Párate, cabrón!","¡A dónde vergas crees que vas?! ¡Esta es mi puta casa!","¡Ven acá, hijo de la chingada, deja que te alcance!","¡Pinche perro cobarde, corre todo lo que quieras, ahorita te chingo!","¡Te escuché subiendo las escaleras, pendejo! ¡Ahorita voy por ti!","¡Vas a ver cómo te va por andar chingando mientras juego!"],
  door:["¡Abre esa pinche puerta, cabrón, no te escondas como culón!","¡¿Crees que una pinche puerta me va a detener, pendejo?!","¡A la verga la puerta! ¡Sal de ahí, hijo de tu puta madre!"],
  hit:["¡Ayy, hijo de tu puta madre! ¿Por qué vergas me avientas eso?!","¡Puto madrazo! ¡Pinche cabrón, ahora sí valiste pura verga!","¡Deja de estar aventando mis cosas, animal de mierda!"],
  headshot:["¡Ayy, me diste en la pura jeta, pinche pendejo! ¡Te voy a romper el hocico!","¡En la cabeza no, hijo de la chingada! ¡Ahora sí te voy a desmadrear!"],
  noise:["¿Qué vergas fue ese pinche ruido?","¿Quién anda tirando chingaderas por allá?","Pinche susto... a ver qué chingados rompiste allá, cabrón.","Ahorita veo qué madres se cayó..."],
  search:["¿Dónde chingados te metiste, pinche rata?","Sal de ahí, puto cobarde, no te hagas pendejo.","Nomás te encuentro y te vas a arrepentir, cabrón.","Sé que sigues aquí adentro, pinche escondido de mierda..."],
- caught:["¡Ya te chingué, cabrón! ¡Eso te pasa por andar de castroso!","¡Te dije que me dejaras jugar Xbox en paz, pinche pendejo!"],
- calm:["Pinche gente castrosa... ni jugar a gusto en mi casa puedo, chingada madre.","Ya mejor me regreso al Xbox antes de que me saquen por inactivo, pinche pendejo.","A la verga, si vuelves a joder ahora sí no te la acabas, cabrón.","Puro coraje con este imbécil... a ver si no me bajaron de rango."],
+ caught:["¡Ya te chingué, cabrón! ¡Eso te pasa por andar de castroso!","¡Te dije que me dejaras jugar GameBox en paz, pinche pendejo!"],
+ calm:["Pinche gente castrosa... ni jugar a gusto en mi casa puedo, chingada madre.","Ya mejor me regreso al GameBox antes de que me saquen por inactivo, pinche pendejo.","A la verga, si vuelves a joder ahora sí no te la acabas, cabrón.","Puro coraje con este imbécil... a ver si no me bajaron de rango."],
  tvbroken:["¡NO MAMES! ¡ME ROMPISTE LA PINCHE TELE, HIJO DE TU PUTA MADRE!","¡LA TELE NO, CABRÓN! ¡ERA MI TELE, PINCHE ANIMAL! ¡TE VOY A MATAR!","¡HIJO DE LA CHINGADA, ME DEJASTE SIN TELE! ¡VEN PARA ACÁ, PENDEJO!"],
  act_sofa:["Pinche tele toda rota... nomás de verla me da un coraje de la chingada.","A huevo, sin tele por culpa de ese pinche castroso. Qué coraje, neta.","Mirando la pinche pantalla quebrada como pendejo, no mames."],
  act_cocina:["A ver qué chingados hay en el refri, ya me dio hambre de tanto coraje.","Mmm, esto me lo chingo yo solo, que nadie me ande pidiendo.","Pinche hambre... con la tele rota ni modo, a tragar se ha dicho."],
  act_bano:["Me lavo la jeta a ver si se me baja el pinche coraje.","Pinche cara de encabronado traigo, no mames."],
  act_cama:["Me acuesto tantito, total ya no hay ni tele que ver, chingada madre.","A descansar, que ese pinche castroso me dejó sin partida y sin tele."],
- act_ventana:["Nomás mirando pa' afuera como pendejo, sin tele y sin Xbox.","Pinche noche culera... y yo sin mi tele, no mames."]
+ act_ventana:["Nomás mirando pa' afuera como pendejo, sin tele y sin GameBox.","Pinche noche culera... y yo sin mi tele, no mames."]
 };
 /* repertorio ampliado v4: más frases por contexto y enojo por niveles */
-LINES.idle.push("¡Ese tiro ni en tus sueños, cabrón!","Pinche control, ya le fallan los botones de tanto coraje.","Si gano esta me duermo a gusto, a huevo.","¡No mames, me campearon otra vez, pinches ratas!","Échale, échale... ¡eso, a la verga todos!","Mi Xbox y yo contra el mundo, pinche equipo inútil.","Ya casi subo de rango, no me distraigan, cabrones.","¡Qué chingón se ve este juego, no mames!");
+LINES.idle.push("¡Ese tiro ni en tus sueños, cabrón!","Pinche control, ya le fallan los botones de tanto coraje.","Si gano esta me duermo a gusto, a huevo.","¡No mames, me campearon otra vez, pinches ratas!","Échale, échale... ¡eso, a la verga todos!","Mi GameBox y yo contra el mundo, pinche equipo inútil.","Ya casi subo de rango, no me distraigan, cabrones.","¡Qué chingón se ve este juego, no mames!");
 LINES.warn.push("Ya párale, güey, en serio te estoy avisando.","¿Te divierte mucho andar de castroso o qué?","Nomás una más y me paro, eh, nomás una.","Pinche morro latoso, déjame en paz tantito.");
 LINES.tvblock.push("¡Eres de vidrio o qué, cabrón?! ¡Quítate!","¡No veo nada, pinche estorbo con patas!");
 LINES.flash.push("¡Esa linterna métetela por donde te quepa, cabrón!","¡Ya, güey, me vas a dejar ciego de tanto encandilar!");
@@ -2489,31 +2489,31 @@ LINES.wardrobe=["¿En el armario, cabrón? ¡Sal de ahí, pinche escondido!","Te
 LINES.warn_hard=["¡TE DIJE QUE PARARAS, CABRÓN! ¡YA ME TIENES HASTA LA MADRE!","¡Una más y te rompo tu madre, pinche castroso, una más!","¡Ya valiste, pendejo, me colmaste la paciencia!"];
 LINES.chase_fury=["¡TE VOY A MATAR, CABRÓN, DE ESTA NO TE SALVAS!","¡HIJO DE TU PUTA MADRE, VEN PARA ACÁ QUE TE PARTO!","¡AHORA SÍ, PINCHE PENDEJO, YA TE LLEVÓ LA VERGA!"];
 LINES.search_hard=["¡SAL, CABRÓN, QUE TE VOY A ENCONTRAR AUNQUE SEA ABAJO DE LA CAMA!","¡Dónde chingados estás, pinche rata, sal ya!"];
-LINES.xbox_desaparecido=["¿Dónde chingados está mi Xbox, cabrón?!","¡Mi Xbox no está! ¡Pinche rata, devuélvelo!","No mames, ¿quién se llevó mi pinche Xbox?","Lo dejé aquí, güey... ¡alguien me lo robó, a la verga!"];
-LINES.xbox_en_manos=["¡Ese es MI Xbox, pinche rata! ¡Suéltalo ya!","¡Te vi con mi Xbox, cabrón, no te hagas pendejo!","¡Deja mi consola, animal, o te parto tu madre!","¡Con mi Xbox en las manos y todavía corres, culón!"];
-LINES.xbox_roto=["¡ME ROMPISTE EL XBOX, HIJO DE TU PUTA MADRE!","¡No mames, mi Xbox! ¡Te voy a matar, cabrón!","¡Pinche animal, era mi tesoro, a la verga!","¡Ya valiste madre, pendejo, nadie rompe mi Xbox!"];
-LINES.xbox_reconectado_roto=["¡Prende, cabrón, prende! ...No mames, no prende.","Pinche Xbox muerto, ni con el cable derecho jala.","¡Lo conecté bien, güey! ¿Por qué vergas no enciende?","Chingada madre, sí me lo desmadraron de verdad."];
+LINES.xbox_desaparecido=["¿Dónde chingados está mi GameBox, cabrón?!","¡Mi GameBox no está! ¡Pinche rata, devuélvelo!","No mames, ¿quién se llevó mi pinche GameBox?","Lo dejé aquí, güey... ¡alguien me lo robó, a la verga!"];
+LINES.xbox_en_manos=["¡Ese es MI GameBox, pinche rata! ¡Suéltalo ya!","¡Te vi con mi GameBox, cabrón, no te hagas pendejo!","¡Deja mi consola, animal, o te parto tu madre!","¡Con mi GameBox en las manos y todavía corres, culón!"];
+LINES.xbox_roto=["¡ME ROMPISTE EL GAMEBOX, HIJO DE TU PUTA MADRE!","¡No mames, mi GameBox! ¡Te voy a matar, cabrón!","¡Pinche animal, era mi tesoro, a la verga!","¡Ya valiste madre, pendejo, nadie rompe mi GameBox!"];
+LINES.xbox_reconectado_roto=["¡Prende, cabrón, prende! ...No mames, no prende.","Pinche GameBox muerto, ni con el cable derecho jala.","¡Lo conecté bien, güey! ¿Por qué vergas no enciende?","Chingada madre, sí me lo desmadraron de verdad."];
 LINES.sin_luz_jugando=["¡NO MAMES! ¡Se fue la luz en plena partida, cabrón!","¡Mi partida, pinche apagón de mierda!","¿Quién chingados bajó el switch, pendejo?!","A la verga, justo cuando iba ganando, no mames."];
-LINES.sin_luz_queriendo_jugar=["¿Y la luz, cabrón? Yo nomás quiero jugar.","Pinche casa sin luz, ni el Xbox prende, chingada madre.","No mames, sin luz no hay partida, qué coraje.","Alguien se chingó la luz, seguro fue el castroso."];
+LINES.sin_luz_queriendo_jugar=["¿Y la luz, cabrón? Yo nomás quiero jugar.","Pinche casa sin luz, ni el GameBox prende, chingada madre.","No mames, sin luz no hay partida, qué coraje.","Alguien se chingó la luz, seguro fue el castroso."];
 LINES.revisar_breaker=["Voy a revisar el pinche breaker, a ver qué madres.","Seguro se botó la pastilla, pinche instalación culera.","Órale, breaker, no me hagas encabronar más.","Si no es el breaker, alguien va a valer verga."];
 LINES.chispa_cables=["¡Ay, cabrón! ¡Esa pinche chispa casi me fríe!","¡Cortaron los cables, pinche animal desgraciado!","No mames, cables cortados... esto fue a propósito.","¡Huele a quemado, güey! ¡Casi me electrocuto, pendejo!"];
 LINES.buscar_herramientas=["¿Dónde chingados dejé el martillo, cabrón?","Pinches pinzas, siempre se pierden cuando urgen.","A buscar herramienta, ni modo, pinche noche culera.","Martillo, pinzas... ¿dónde madres están?"];
-LINES.reparar_generador=["Órale, pinche generador, arranca a la verga.","Con dos madrazos y queda, a huevo.","Échale, generador culero, no me dejes sin Xbox.","Ya casi, ya casi... ¡prende, cabrón, prende!"];
+LINES.reparar_generador=["Órale, pinche generador, arranca a la verga.","Con dos madrazos y queda, a huevo.","Échale, generador culero, no me dejes sin GameBox.","Ya casi, ya casi... ¡prende, cabrón, prende!"];
 LINES.generador_roto=["¡Pinche generador echando humo, no mames!","Se desmadró esta madre, chingada suerte la mía.","¡Humo, güey! ¡Se va a quemar todo, a la verga!","Ni a madrazos jala ya, pinche fierro inútil."];
 LINES.herramienta_en_manos=["¡Deja mi martillo, cabrón, que lo necesito!","¡Te vi con mis pinzas, pinche rata, suéltalas!","¡Esa herramienta es mía, pendejo, devuélvela!","¡Con mi martillo en la mano no te me escapas, culón!"];
 LINES.taller=["Mi taller, mi reino, pinche desmadre hermoso.","Aquí arreglo todo a madrazos, a huevo.","Huele a aceite y coraje, qué chingón.","Nadie entra a mi taller, cabrones, es sagrado."];
-LINES.xbox_encontrado=["¡Ahí está mi Xbox, cabrón! ¿Quién lo dejó aquí?","¡Mi tesoro! Ven acá, pinche Xbox, te extrañé.","Lo encontré, a huevo. Ahora sí, a jugar.","¿En serio lo escondieron aquí? Pinches castrosos."];
-LINES.generador_ok=["¡ARRANCÓ, CABRÓN! ¡Generador culero, te amo!","¡Luz, a huevo! Ahora sí, de vuelta a la partida.","Con generador y Xbox, que se chingue el apagón."];
+LINES.xbox_encontrado=["¡Ahí está mi GameBox, cabrón! ¿Quién lo dejó aquí?","¡Mi tesoro! Ven acá, pinche GameBox, te extrañé.","Lo encontré, a huevo. Ahora sí, a jugar.","¿En serio lo escondieron aquí? Pinches castrosos."];
+LINES.generador_ok=["¡ARRANCÓ, CABRÓN! ¡Generador culero, te amo!","¡Luz, a huevo! Ahora sí, de vuelta a la partida.","Con generador y GameBox, que se chingue el apagón."];
 LINES.herramienta_encontrada=["¡Aquí estaba el martillo, cabrón!","Pinches pinzas, por fin aparecieron, a huevo.","Ya tengo herramienta, ahora sí a arreglar esta madre."];
-LINES.sin_herramientas=["Sin martillo ni pinzas no arreglo ni madres, cabrón.","Pinche noche: sin luz, sin herramientas y sin Xbox.","Me rindo tantito, pero esto no se queda así, eh."];
-LINES.interferencia=["¡¿QUÉ CHINGADOS ES ESE RUIDO, CABRÓN?! ¡MI XBOX!","¡NO MAMES, LA TELE ESTÁ TODA INTERFERIDA, A LA VERGA!","¡Ese pinche ruido me va a reventar los oídos, cabrón!","¡ALGUIEN ME DESMADRÓ EL XBOX CONECTADO, PINCHE ANIMAL!"];
-LINES.interferencia_corriendo=["¡VOY, CABRÓN, VOY! ¡QUÉ LE HICIERON A MI XBOX?!","¡AHORITA LLEGO, PINCHE RUIDO DE MIERDA!","¡NO TOQUEN MI XBOX, HIJOS DE SU MADRE, YA VOY!"];
+LINES.sin_herramientas=["Sin martillo ni pinzas no arreglo ni madres, cabrón.","Pinche noche: sin luz, sin herramientas y sin GameBox.","Me rindo tantito, pero esto no se queda así, eh."];
+LINES.interferencia=["¡¿QUÉ CHINGADOS ES ESE RUIDO, CABRÓN?! ¡MI GAMEBOX!","¡NO MAMES, LA TELE ESTÁ TODA INTERFERIDA, A LA VERGA!","¡Ese pinche ruido me va a reventar los oídos, cabrón!","¡ALGUIEN ME DESMADRÓ EL GAMEBOX CONECTADO, PINCHE ANIMAL!"];
+LINES.interferencia_corriendo=["¡VOY, CABRÓN, VOY! ¡QUÉ LE HICIERON A MI GAMEBOX?!","¡AHORITA LLEGO, PINCHE RUIDO DE MIERDA!","¡NO TOQUEN MI GAMEBOX, HIJOS DE SU MADRE, YA VOY!"];
 LINES.xbox_glitch=["¿Qué fue eso, güey? La imagen se cortó tantito...","Pinche señal, no me asustes, cabrón.","¿Eh? ¿Por qué parpadeó la tele, no mames?"];
-LINES.sacar_celular=["Ni modo, cabrón: celular y cable HDMI a USB-C, a huevo.","Tele rota, pero mi celular me salva la partida, pendejo.","Órale, cablecito, conéctate al Xbox y a jugar en chiquito.","Nadie me quita el vicio, ni rompiéndome la tele, cabrones."];
-LINES.jugar_celular=["En el celular se ve chiquito, pero se juega, a huevo.","Pinche pantallita, pero mi Xbox manda, cabrón.","Así, pegado al celular como morro, ni modo.","Que se chinguen, yo sigo en la partida aunque sea en miniatura."];
+LINES.sacar_celular=["Ni modo, cabrón: celular y cable HDMI a USB-C, a huevo.","Tele rota, pero mi celular me salva la partida, pendejo.","Órale, cablecito, conéctate al GameBox y a jugar en chiquito.","Nadie me quita el vicio, ni rompiéndome la tele, cabrones."];
+LINES.jugar_celular=["En el celular se ve chiquito, pero se juega, a huevo.","Pinche pantallita, pero mi GameBox manda, cabrón.","Así, pegado al celular como morro, ni modo.","Que se chinguen, yo sigo en la partida aunque sea en miniatura."];
 LINES.guardar_celular=["Guardo mi cable y mi celular en la bolsa, como debe ser.","Cable a la bolsa, celular a la bolsa, nada tirado, cabrón.","Mi celular no se queda tirado, es mi tesoro de emergencia.","Ya, todo guardado. Ahora sí, a lo que sigue."];
 LINES.celular_bateria=["Sin luz, pero mi celular trae batería, a huevo.","El apagón no me gana, pinche celular aguantador.","Batería, no te me acabes ahorita, cabrón, por favor."];
-LINES.celular_sin_bateria=["¡Se acabó la pinche batería, no mames!","Celular muerto, Xbox sin tele... pinche noche culera.","Ni el celular me salvó, chingada madre."];
+LINES.celular_sin_bateria=["¡Se acabó la pinche batería, no mames!","Celular muerto, GameBox sin tele... pinche noche culera.","Ni el celular me salvó, chingada madre."];
 LINES.confundido_detras=["¡AY, CABRÓN! ¿Quién fue? ¿De dónde salió eso?","¿Qué chingados? ¿Quién me aventó eso, güey?","¡No vi a nadie! ¿Fue un fantasma o qué vergas?","¿De dónde salió ese madrazo? ¡Sal, pinche cobarde!"];
 LINES.tele_rota_sin_saber=["¡MI TELE! ¿Quién chingados le aventó eso?!","No mames, la tele rota y ni vi quién fue, cabrón.","¿De dónde salió ese objeto? ¡Nadie se mueve, putos!","Pinche tele desmadrada y el culpable ni se ve, a la verga."];
 /* v8: diálogos nuevos (misma voz, una a la vez, sin repetir seguidos) */
@@ -2526,13 +2526,13 @@ LINES.vidrios=["¡Ay, cabrón, pisé vidrios! ¡Quién rompió esto?!","Pinches 
 LINES.desorden=["Pinche desmadre, todo tirado por culpa del castroso.","Órale, esto va a su lugar, que mi casa no es basurero.","Nomás andan tirando mis cosas, chingada madre."];
 LINES.cables_frente=["¡TE VI, CABRÓN! ¡CORTANDO MIS CABLES EN MI CARA!","¡Con las pinzas en la mano y enfrente de mí, pendejo?! ¡VEN ACÁ!","¡Ahí estás, pinche rata de los cables! ¡Te voy a pegar!"];
 LINES.cables_duda=["¿Qué fue ese ruido, güey? ¿Una chispa o qué madres?","Huele raro... ¿qué chingados pasó por acá?","¿Eh? Algo tronó. A ver, con calma, qué fue eso."];
-LINES.xbox_aventado=["¡MI XBOX, CABRÓN! ¡LO AVENTASTE, ANIMAL!","¡No mames, voló mi Xbox! ¡Te voy a matar, pendejo!","¡El Xbox no se avienta, hijo de tu puta madre!"];
+LINES.xbox_aventado=["¡MI GAMEBOX, CABRÓN! ¡LO AVENTASTE, ANIMAL!","¡No mames, voló mi GameBox! ¡Te voy a matar, pendejo!","¡El GameBox no se avienta, hijo de tu puta madre!"];
 LINES.sin_teles=["Sin teles, sin celular que valga... ni modo, a hacer otra cosa, cabrón.","Las dos teles rotas, chingada madre. Ya ni el celular me salva.","Ni tele ni partida. Pinche noche culera, neta."];
 LINES.frotarse=["Ay, cabrón, cómo duele eso...","Me sobo tantito y te sigo partiendo tu madre, eh."];
 /* v9: diálogos sótano/agua/jaula (misma voz, una a la vez, sin repetir seguidos) */
-LINES.jaula_burla=["Jaja, mira nomás, encerrado en la jaula como perrito, cabrón.","Ahí te quedas tantito, pinche castroso, a ver si aprendes.","¿A gusto en tu jaulita, güey? Yo aquí afuera, bien libre.","Eso te pasa por andar chingando mi Xbox, pendejo."];
+LINES.jaula_burla=["Jaja, mira nomás, encerrado en la jaula como perrito, cabrón.","Ahí te quedas tantito, pinche castroso, a ver si aprendes.","¿A gusto en tu jaulita, güey? Yo aquí afuera, bien libre.","Eso te pasa por andar chingando mi GameBox, pendejo."];
 LINES.jaula_checar=["Bueno, ya te chequé. Nomás no salgas a seguir jodiendo, eh.","Te dejo ahí encerrado y me regreso a jugar, cabrón.","A ver si con la jaula se te baja lo castroso, güey."];
-LINES.ducha_disfruta=["Ahh, qué a gusto el agua calientita, a huevo.","Esto sí es vida, cabrón: baño tranquilo y luego Xbox.","Mmm, regaderazo rico, que nadie me moleste.","A huevo, se me baja todo el coraje con el agua."];
+LINES.ducha_disfruta=["Ahh, qué a gusto el agua calientita, a huevo.","Esto sí es vida, cabrón: baño tranquilo y luego GameBox.","Mmm, regaderazo rico, que nadie me moleste.","A huevo, se me baja todo el coraje con el agua."];
 LINES.ducha_caliente=["¡AY, CABRÓN, ESTÁ HIRVIENDO! ¡Me estoy quemando, no mames!","¡Pinche agua como caldo, güey! ¡Bájale, bájale!","¡Ay ay ay, caliente, caliente! ¿Quién le subió a esta madre?!","¡Me va a salir la piel roja, pinche boiler culero!"];
 LINES.ducha_fria=["Brrr, pinche agua fría, cabrón, se me congela todo.","¿Y el agua caliente, güey? Esto está helado, no mames.","Aguanto, aguanto... pinche frío de la chingada.","Ni modo, baño frío como macho, pero qué coraje."];
 LINES.sin_agua=["¿Eh? ¿Y el agua, cabrón? Nomás salen gotitas, no mames.","¡Se acabó el agua en pleno baño, chingada madre!","Órale, regadera, échale... nada, ni una gota, pinche suerte.","¿Quién chingados cerró el agua, pendejo?!"];
@@ -2548,9 +2548,9 @@ LINES.culpable_agua=["¡TE VI, CABRÓN! ¡TÚ FUISTE EL DEL AGUA, PINCHE RATA!",
 LINES.vecinos_musica=["¡Pinches vecinos castrosos con su música a todo volumen, cabrón!","No mames, esa fiesta se oye hasta mi cuarto, pinche ruido.","¡Bájenle, vecinos culeros, que estoy jugando!","Otra vez la musiquita hasta la madre... me van a encabronar."];
 LINES.vecinos_salir=["¡Ya me encabronaron los vecinos! ¡Voy a callarlos ahorita!","¡A la verga, salgo a decirles que le bajen a esa madre!","¡Pinches vecinos, ahorita van a ver quién manda en la calle!","Se acabó: voy por ellos, que no me dejan jugar en paz."];
 LINES.vecinos_gritar=["¡VECINOS, BÁJENLE A ESA PINCHE MÚSICA, CABRONES!","¡¿QUÉ NO VEN QUE ES DE NOCHE, ANIMALES?! ¡APAGUEN ESA MADRE!","¡OTRA VEZ CON LA FIESTA HASTA LA MADRE! ¡YA BÁJENLE, PUTOS!","¡LES HABLO EN SERIO: O LE BAJAN O LES APAGO LA FIESTA YO!"];
-LINES.vecinos_regreso=["Ya, a la verga la fiesta. Ahora sí, a jugar en paz.","Pinches vecinos, nomás así entienden, a gritos.","Listo, callados. De vuelta a mi Xbox, cabrones.","Que se chinguen los vecinos, mi partida me espera."];
+LINES.vecinos_regreso=["Ya, a la verga la fiesta. Ahora sí, a jugar en paz.","Pinches vecinos, nomás así entienden, a gritos.","Listo, callados. De vuelta a mi GameBox, cabrones.","Que se chinguen los vecinos, mi partida me espera."];
 LINES.vecino_responde=["¡¿Qué traes, güey?! ¡Es fiesta, no funeral, cabrón!","¡Órale, no te enojes, pinche amargado!","¡Ya, ya, le bajamos tantito, no chilles!","¡Échale, vecino, mejor vente a la fiesta, culón!"];
-LINES.vecino_burla=["¡Jaja, el vecino del Xbox otra vez encabronado!","¡Súbele más, que se enoje el pinche amargado!","¡Qué, güey, ¿te despertamos de tu partidita?!","¡A huevo, fiesta hasta que amanezca, cabrones!"];
+LINES.vecino_burla=["¡Jaja, el vecino del GameBox otra vez encabronado!","¡Súbele más, que se enoje el pinche amargado!","¡Qué, güey, ¿te despertamos de tu partidita?!","¡A huevo, fiesta hasta que amanezca, cabrones!"];
 LINES.vecino_apaga=["Ya pues, le bajamos... pinche vecino castroso.","Órale, se acabó la fiesta por hoy, ni modo.","Ya, ya, apagamos. No te pongas así, güey."];
 LINES.vecino_telefono=["¿Bueno? ¡¿Quién chingados es?! ¡Estamos en la fiesta, cabrón!","¡¿Qué quieres, güey?! ¡Súbele, súbele a la música!","¿Bueno? Habla rápido que traigo la fiesta a todo volumen."];
 LINES.telefono_npc=["¿Bueno? ¿Quién chingados me marca ahorita, cabrón?","¿Qué quieres, güey? Estoy en plena partida, no chingues.","¿Bueno? Si es para molestar, valiste madre, pendejo.","Órale, habla rápido que me están matando en el juego."];
@@ -2558,7 +2558,7 @@ LINES.telefono_npc_ocupado=["¡Ahorita no, cabrón, estoy ocupado! ¡No me marqu
 LINES.telefono_npc_ducha=["¡Estoy en la regadera, cabrón! ¿Qué quieres?!","¿Bueno? Me agarraste bañándome, pinche castroso."];
 LINES.telefono_npc_persigue=["¡TE VOY A AGARRAR, CABRÓN, NI POR TELÉFONO TE SALVAS!","¡No me marques, culón, que ahorita te alcanzo!"];
 LINES.telefono_npc_cama=["¿Bueno?... Estaba descansando, cabrón, ¿qué quieres?","Mmm... ¿quién es? Déjame dormir tantito, güey."];
-LINES.xbox_buscar=["¿Dónde chingados lo escondieron? A buscar cuarto por cuarto.","Mi Xbox tiene que estar en algún lado, pinche rata.","Lo dejé aquí... alguien se lo llevó y lo voy a encontrar."];
+LINES.xbox_buscar=["¿Dónde chingados lo escondieron? A buscar cuarto por cuarto.","Mi GameBox tiene que estar en algún lado, pinche rata.","Lo dejé aquí... alguien se lo llevó y lo voy a encontrar."];
 LINES.calle=["Pinche calle oscura, pero por mis vecinos salgo.","Afuera hace frío, cabrón, pero la fiesta me trae loco."];
 LINES.telefono_colgar=["¡¿Me colgaste, cabrón?! ¡Pinche castroso, te voy a partir tu madre!","¡Me pausaste la partida pa' colgarme, pendejo?! ¡Ya valiste!","¡Órale, me marcas y me cuelgas?! ¡Ahorita vas a ver, culón!"];
 LINES.telefono_buzon=["El número que marcó no contesta. Deje su mensaje después del tono.","Buzón de voz: el dueño está ocupado y muy encabronado."];
@@ -2570,7 +2570,7 @@ LINES.alarma_apagar=["Ya, apagado. Pinche alarma de mierda.","Cinco minutos más
 LINES.alarma_posponer=["Cinco minutitos más, a la verga todo...","Pospongo tantito, nomás tantito, cabrón."];
 LINES.ducha_salir=["Ya, me salgo, no aguanto esta agua de mierda.","Se acabó el baño, cabrón, voy a revisar qué pasó."];
 /* v11 repertorio muy ampliado: +1156 frases, bolsa barajada sin repetir */
-// Dialogos v11 - NPC enojon jugando Xbox / vecinos groseros
+// Dialogos v11 - NPC enojon jugando GameBox / vecinos groseros
 (LINES.idle=LINES.idle||[]).push("¡Otra vez me mataron por menso!","Este control responde cuando quiere.","¡Ándale, corre, no te quedes ahí!","Nomás una partida más y ya.","¡Ese vato trae trampa, seguro!","Mi puntería hoy anda de vacaciones.","¡No recargues, ahorita no!","Qué lag tan feo, carajo.","¡Esa jugada sí fue de crack!","Si pierdo otra, apago todo.");
 (LINES.warn=LINES.warn||[]).push("¡Te estoy oyendo, no te hagas!","¡Sal de ahí antes de que me enoje!","¡Último aviso, eh!","¡No me obligues a pararme!","¡Ya te vi la sombra, menso!","¡Deja de esconderte y da la cara!","¡Si tocas algo, te va mal!","¡Te conviene largarte ahorita!","¡No estoy jugando contigo, eh!","¡A la próxima no aviso!");
 (LINES.tvblock=LINES.tvblock||[]).push("¡Quítate de la tele, baboso!","¡No veo nada contigo enfrente!","¡Hazte a un lado, carajo!","¡Estás tapando toda la pantalla!","¡Muévete, que me van a matar!","¡No eres de cristal, quítate!","¡Justo enfrente te tenías que parar!","¡A un lado, a un lado!","¡Me tapaste la jugada, menso!","¡Quítate o te quito yo!");
@@ -2597,11 +2597,11 @@ LINES.ducha_salir=["Ya, me salgo, no aguanto esta agua de mierda.","Se acabó el
 (LINES.control=LINES.control||[]).push("¡¿Dónde quedó mi control?!","¡Mi control estaba aquí!","¡Sin control no puedo jugar!","¡Alguien agarró mi control!","¡Devuélveme el control, menso!","¡Ese control es mío, no tuyo!","¡Ya busqué y no aparece!","¡¿Quién escondió mi control?!","¡Con este control sí juego bien!","¡No toques mi control, carajo!");
 (LINES.sofa=LINES.sofa||[]).push("¡¿Quién movió mi sillón?!","¡Ese sillón va pegado a la pared!","¡Deja mi sillón donde estaba!","¡Mi lugar de juego, carajo!","¡El sillón no se mueve solo!","¡Ya me desacomodaron todo!","¡Regresa ese sillón a su lugar!","¡Ahí me siento a jugar, menso!","¡¿Para qué mueves el sillón?!","¡Mi sillón, mis reglas!");
 (LINES.wardrobe=LINES.wardrobe||[]).push("¡¿Quién abrió el armario?!","¡Sal de ese armario, menso!","¡Ya sé que te escondes ahí!","¡Ese armario estaba cerrado!","¡No es escondite, es mi ropa!","¡Abre, que te vi meterte!","¡Deja mi armario en paz!","¡¿Qué buscas entre mi ropa?!","¡Otra vez el armario abierto!","¡Te voy a sacar de ahí!");
-(LINES.xbox_desaparecido=LINES.xbox_desaparecido||[]).push("¡¿Dónde está mi Xbox?!","¡Mi Xbox estaba aquí, carajo!","¡Alguien se llevó mi Xbox!","¡Devuélvanme mi consola, mensos!","¡Sin Xbox no hay nada!","¡¿Quién escondió mi Xbox?!","¡Esto ya es personal!","¡Busco por todos lados y nada!","¡Mi Xbox no se fue solo!","¡Cuando sepa quién fue, ya verá!");
-(LINES.xbox_en_manos=LINES.xbox_en_manos||[]).push("¡Suelta mi Xbox, desgraciado!","¡Ese Xbox es mío, déjalo!","¡No lo cargues así, se cae!","¡Te vi con mi consola en manos!","¡Bájalo con cuidado, menso!","¡Ni se te ocurra llevártelo!","¡Mi Xbox no se toca!","¡Déjalo donde estaba, ya!","¡Si se te cae, te mato!","¡Manos fuera de mi Xbox!");
-(LINES.xbox_roto=LINES.xbox_roto||[]).push("¡Rompiste mi Xbox, desgraciado!","¡Mi consola ya no prende!","¡Esto no tiene perdón!","¡¿Qué le hiciste a mi Xbox?!","¡Me dejaste sin jugar, carajo!","¡Ese Xbox me costó meses!","¡Ya no jala, ya lo fregaste!","¡Lo pagas o lo pagas!","¡Mi Xbox, mi pobre Xbox!","¡Ahora sí te pasaste, menso!");
+(LINES.xbox_desaparecido=LINES.xbox_desaparecido||[]).push("¡¿Dónde está mi GameBox?!","¡Mi GameBox estaba aquí, carajo!","¡Alguien se llevó mi GameBox!","¡Devuélvanme mi consola, mensos!","¡Sin GameBox no hay nada!","¡¿Quién escondió mi GameBox?!","¡Esto ya es personal!","¡Busco por todos lados y nada!","¡Mi GameBox no se fue solo!","¡Cuando sepa quién fue, ya verá!");
+(LINES.xbox_en_manos=LINES.xbox_en_manos||[]).push("¡Suelta mi GameBox, desgraciado!","¡Ese GameBox es mío, déjalo!","¡No lo cargues así, se cae!","¡Te vi con mi consola en manos!","¡Bájalo con cuidado, menso!","¡Ni se te ocurra llevártelo!","¡Mi GameBox no se toca!","¡Déjalo donde estaba, ya!","¡Si se te cae, te mato!","¡Manos fuera de mi GameBox!");
+(LINES.xbox_roto=LINES.xbox_roto||[]).push("¡Rompiste mi GameBox, desgraciado!","¡Mi consola ya no prende!","¡Esto no tiene perdón!","¡¿Qué le hiciste a mi GameBox?!","¡Me dejaste sin jugar, carajo!","¡Ese GameBox me costó meses!","¡Ya no jala, ya lo fregaste!","¡Lo pagas o lo pagas!","¡Mi GameBox, mi pobre GameBox!","¡Ahora sí te pasaste, menso!");
 (LINES.sin_luz_jugando=LINES.sin_luz_jugando||[]).push("¡Se fue la luz en plena partida!","¡Justo cuando iba ganando!","¡No, no, mi partida!","¡Qué coraje, sin luz otra vez!","¡Se apagó todo, carajo!","¡Mi progreso, desgraciado!","¡Otra vez a oscuras jugando!","¡Esto fue a propósito, seguro!","¡Sin luz no se puede ni ver!","¡Me arruinaron la partida!");
-(LINES.sin_luz_queriendo_jugar=LINES.sin_luz_queriendo_jugar||[]).push("Quiero jugar y no hay luz.","Sin luz ni el Xbox prende.","A oscuras no se juega nada.","¿Cuándo regresa la luz, carajo?","Nomás quiero una partida.","Esta oscuridad me desespera.","Sin electricidad no hay juego.","Ya quiero que vuelva la luz.","Me quedé con las ganas de jugar.","A esperar como menso en lo oscuro.");
+(LINES.sin_luz_queriendo_jugar=LINES.sin_luz_queriendo_jugar||[]).push("Quiero jugar y no hay luz.","Sin luz ni el GameBox prende.","A oscuras no se juega nada.","¿Cuándo regresa la luz, carajo?","Nomás quiero una partida.","Esta oscuridad me desespera.","Sin electricidad no hay juego.","Ya quiero que vuelva la luz.","Me quedé con las ganas de jugar.","A esperar como menso en lo oscuro.");
 (LINES.revisar_breaker=LINES.revisar_breaker||[]).push("Voy a revisar el breaker.","Seguro se botó la pastilla.","A ver el centro de carga.","Ese breaker siempre da lata.","Reviso y regreso a jugar.","A lo mejor nomás es la pastilla.","Voy a checar la luz, ni modo.","Ese tablero está hasta allá.","Si es el breaker, lo subo y ya.","A ver qué se botó ahora.");
 (LINES.chispa_cables=LINES.chispa_cables||[]).push("¡Esos cables están echando chispas!","¡Ay, casi me electrocuto!","¡Esos cables están pelados!","¡Alguien cortó estos cables!","¡Qué peligro, carajo!","¡No toco eso ni loco!","¡Esas chispas no son normales!","¡Mejor apago todo antes!","¡Los cables están hechos un desastre!","¡Esto pudo quemar la casa!");
 (LINES.buscar_herramientas=LINES.buscar_herramientas||[]).push("¿Dónde dejé mis herramientas?","Necesito el martillo y las pinzas.","Voy por la caja de herramientas.","Sin herramientas no reparo nada.","A ver si están en el taller.","Ese desarmador siempre se pierde.","Busco herramientas y regreso.","¿Quién agarró mis pinzas?","Con la herramienta correcta se arregla.","Voy a buscar con qué reparar esto.");
@@ -2609,7 +2609,7 @@ LINES.ducha_salir=["Ya, me salgo, no aguanto esta agua de mierda.","Se acabó el
 (LINES.generador_roto=LINES.generador_roto||[]).push("¡El generador también está roto!","¡Sin generador no hay luz!","¡Alguien descompuso el generador!","¡Esto ya es sabotaje total!","¡Ni el generador se salvó!","¡Qué coraje, todo descompuesto!","¡El generador no arranca, carajo!","¡Me dejaron sin respaldo de luz!","¡Esto lo hizo alguien a propósito!","¡Sin generador, a oscuras me quedo!");
 (LINES.herramienta_en_manos=LINES.herramienta_en_manos||[]).push("Con esta herramienta sí lo arreglo.","Ya traigo con qué reparar.","Martillo en mano, a trabajar.","Estas pinzas me van a servir.","Ya tengo la herramienta, órale.","Con esto queda en un rato.","No suelto esta herramienta.","A ver si con esto se compone.","Herramienta lista, manos a la obra.","Esto me hacía falta, carajo.");
 (LINES.taller=LINES.taller||[]).push("En el taller está todo lo que necesito.","Aquí guardo mis herramientas.","Este taller es mi refugio.","A ver qué encuentro por aquí.","Entre tanto fierro algo servirá.","Mi taller, mis reglas.","Aquí reparo lo que sea.","Qué desorden traigo en el taller.","Busco en el taller y regreso.","Este rincón siempre me salva.");
-(LINES.xbox_encontrado=LINES.xbox_encontrado||[]).push("¡Aquí estaba mi Xbox!","¡Te encontré, mi consola!","¡Ya apareció el Xbox, carajo!","¡Sabía que estaba escondido!","¡Mi Xbox, por fin!","¡Alguien lo escondió aquí!","¡Ya te tengo de vuelta!","¡Qué alivio, apareció!","¡Ahora sí, a jugar otra vez!","¡No te me pierdes otra vez!");
+(LINES.xbox_encontrado=LINES.xbox_encontrado||[]).push("¡Aquí estaba mi GameBox!","¡Te encontré, mi consola!","¡Ya apareció el GameBox, carajo!","¡Sabía que estaba escondido!","¡Mi GameBox, por fin!","¡Alguien lo escondió aquí!","¡Ya te tengo de vuelta!","¡Qué alivio, apareció!","¡Ahora sí, a jugar otra vez!","¡No te me pierdes otra vez!");
 (LINES.generador_ok=LINES.generador_ok||[]).push("¡Ya arrancó el generador!","¡Volvió la luz, por fin!","¡El generador sí jaló!","¡Ahora sí, a jugar!","¡Qué alivio, ya hay electricidad!","¡Lo reparé, soy un crack!","¡Luz de vuelta, carajo!","¡El generador quedó al cien!","¡Ya prende todo otra vez!","¡Se acabó la oscuridad!");
 (LINES.interferencia=LINES.interferencia||[]).push("¡La imagen se está cortando!","¡Qué interferencia tan fea!","¡Se pixelea todo, carajo!","¡Esa señal no sirve!","¡No veo bien la partida!","¡Algo está interfiriendo la tele!","¡La pantalla se congela a cada rato!","¡Ese ruido en la imagen me desespera!","¡Así no se puede jugar!","¡La señal va y viene, menso!");
 (LINES.sacar_celular=LINES.sacar_celular||[]).push("Mejor saco mi celular.","A ver qué hay en el teléfono.","Nomás checo tantito el cel.","Voy a revisar mis mensajes.","Saco el celular mientras tanto.","A ver si alguien me escribió.","Un vistazo rápido al teléfono.","Mi cel siempre me salva del aburrimiento.","Checo la hora en el celular.","Nomás tantito y lo guardo.");
@@ -2617,7 +2617,7 @@ LINES.ducha_salir=["Ya, me salgo, no aguanto esta agua de mierda.","Se acabó el
 (LINES.guardar_celular=LINES.guardar_celular||[]).push("Ya, guardo el celular.","Suficiente teléfono por hoy.","Lo guardo y a lo mío.","Ya chequé lo que quería.","Celular guardado, a jugar en serio.","No más distracciones con el cel.","Lo dejo aquí tantito.","Ya, ya, guardo el teléfono.","A concentrarme en la partida.","Celular a un lado, órale.");
 (LINES.confundido_detras=LINES.confundido_detras||[]).push("¿Eh? ¿Quién está detrás de mí?","Sentí algo a mi espalda...","¿Me hablaron o lo imaginé?","Esa sombra no era mía.","Volteo y no hay nadie, carajo.","¿Qué fue eso detrás de mí?","Me siento observado, qué raro.","Alguien anda a mis espaldas.","¿Eh? ¿Quién anda ahí?","Ese ruido vino de atrás...");
 (LINES.tele_rota_sin_saber=LINES.tele_rota_sin_saber||[]).push("¿Por qué no prende esta tele?","Esta tele ayer sí jalaba.","¿Se descompuso sola o qué?","Le pico y nomás no enciende.","Qué raro, la tele no responde.","¿Será el cable o la pantalla?","Esta tele ya dio lo que tenía que dar.","Nomás parpadea y se apaga.","Algo le pasó a esta tele.","¿Y ahora dónde juego, carajo?");
-(LINES.golpe_jugador=LINES.golpe_jugador||[]).push("¡Toma, por andar fregando!","¡Eso te pasa por metiche!","¡Ahí tienes tu merecido!","¡No te metas conmigo, menso!","¡Te advertí y no hiciste caso!","¡Un golpe y a correr, baboso!","¡Eso es por mi Xbox!","¡Aprende a respetar mi casa!","¡Toma eso, desgraciado!","¡Y la próxima va peor!");
+(LINES.golpe_jugador=LINES.golpe_jugador||[]).push("¡Toma, por andar fregando!","¡Eso te pasa por metiche!","¡Ahí tienes tu merecido!","¡No te metas conmigo, menso!","¡Te advertí y no hiciste caso!","¡Un golpe y a correr, baboso!","¡Eso es por mi GameBox!","¡Aprende a respetar mi casa!","¡Toma eso, desgraciado!","¡Y la próxima va peor!");
 (LINES.aventar_aviso=LINES.aventar_aviso||[]).push("¡No me avientes cosas, eh!","¡A la próxima te la devuelvo!","¡Deja de aventar, menso!","¡Eso casi me pega!","¡Último aviso con tus aventadas!","¡Si me pegas, te va mal!","¡No estoy para tus juegos!","¡Avienta otra y verás!","¡Ya párale a aventar cosas!","¡Te estoy advirtiendo, baboso!");
 (LINES.aventar_duro=LINES.aventar_duro||[]).push("¡Ay! ¡Eso sí dolió, desgraciado!","¡Me pegaste con eso, carajo!","¡Ese golpe fue fuerte, menso!","¡Ahora sí me enojaste!","¡Casi me sacas un ojo!","¡Eso no fue broma, baboso!","¡Me aventaste con todo!","¡Te la cobro, ya verás!","¡Qué golpe tan feo me diste!","¡Eso sí no te lo perdono!");
 (LINES.aventar_burla=LINES.aventar_burla||[]).push("Ja, ni me diste, menso.","¡Qué mala puntería traes!","Avientas como niña, baboso.","Ni cerca pasó eso.","¿Eso fue todo? Qué risa.","Tu puntería da pena, carajo.","Inténtalo otra vez, a ver si atinas.","Ni cosquillas me hiciste.","Qué aventada tan chafa.","Mejor ni avientes, das lástima.");
@@ -2626,7 +2626,7 @@ LINES.ducha_salir=["Ya, me salgo, no aguanto esta agua de mierda.","Se acabó el
 (LINES.desorden=LINES.desorden||[]).push("¡Qué desorden hay en mi casa!","¡Todo tirado por todos lados!","¡Alguien revolvió mis cosas!","¡Esto estaba ordenado, carajo!","¡Qué tiradero tan feo!","¡Mi casa parece campo de batalla!","¡Cada cosa fuera de su lugar!","¡A recoger todo, ni modo!","¡Este desorden no lo hice yo!","¡Ya ni sé dónde está nada!");
 (LINES.cables_frente=LINES.cables_frente||[]).push("¡Esos cables están frente a mí!","¡Ya vi los cables cortados!","¡¿Quién cortó estos cables?!","¡Los cables están a la vista, menso!","¡Esto lo hicieron a propósito!","¡Cables pelados frente a mi cara!","¡Ya descubrí el sabotaje!","¡Esos cables no se cortan solos!","¡Mira nomás qué desastre de cables!","¡Te caché con los cables, baboso!");
 (LINES.cables_duda=LINES.cables_duda||[]).push("¿Esos cables siempre estuvieron así?","Algo raro tienen estos cables...","¿Se cortaron o los cortaron?","Mmm, estos cables se ven movidos.","¿Yo dejé los cables así? No creo.","Algo no cuadra con este cableado.","¿Quién anduvo tocando cables?","Este cable se ve recién cortado.","Dudo que esto sea casualidad.","Aquí hay mano negra, seguro.");
-(LINES.xbox_aventado=LINES.xbox_aventado||[]).push("¡Aventaste mi Xbox, desgraciado!","¡Mi consola en el piso, carajo!","¡¿Cómo se te ocurre aventarlo?!","¡Si se rompió, te mato!","¡Mi Xbox no es pelota, menso!","¡Lo aventaste como si nada!","¡Eso sí no tiene perdón!","¡Recógelo con cuidado, baboso!","¡Mi pobre Xbox tirado!","¡Ahora sí te pasaste de lanza!");
+(LINES.xbox_aventado=LINES.xbox_aventado||[]).push("¡Aventaste mi GameBox, desgraciado!","¡Mi consola en el piso, carajo!","¡¿Cómo se te ocurre aventarlo?!","¡Si se rompió, te mato!","¡Mi GameBox no es pelota, menso!","¡Lo aventaste como si nada!","¡Eso sí no tiene perdón!","¡Recógelo con cuidado, baboso!","¡Mi pobre GameBox tirado!","¡Ahora sí te pasaste de lanza!");
 (LINES.sin_teles=LINES.sin_teles||[]).push("¡Ya no queda ni una tele buena!","¡Todas las teles rotas, carajo!","¡Sin tele no puedo jugar nada!","¡Me dejaron sin pantallas!","¡Esto ya es demasiado, mensos!","¡Ni una tele se salvó!","¡¿Y ahora dónde juego?!","¡Rompieron todas mis teles!","¡Sin teles, sin juego, sin nada!","¡Qué coraje tan grande traigo!");
 (LINES.jaula_burla=LINES.jaula_burla||[]).push("Ja, ¿esa jaula es para mí? Ni loco.","¿Creen que caigo en esa jaulita?","Qué trampa tan chafa, mensos.","Esa jaula no me atrapa ni dormido.","Mejor ni me acerco a eso.","¿Jaula para mí? Qué risa.","No soy ratón, babosos.","Esa trampa se ve a leguas.","Ni que fuera tan menso.","Guarden su jaula, no caigo.");
 (LINES.jaula_checar=LINES.jaula_checar||[]).push("A ver esta jaula, ¿qué hace aquí?","Mmm, esta jaula se ve sospechosa.","¿Quién puso esta jaula aquí?","Checo de lejos, no vaya a ser.","Esta jaula no estaba antes.","Algo raro tiene este fierro.","Me acerco tantito a ver...","¿Esto es una trampa o qué?","Reviso la jaula con cuidado.","No me fío de esta cosa.");
@@ -2678,7 +2678,7 @@ LINES.ducha_salir=["Ya, me salgo, no aguanto esta agua de mierda.","Se acabó el
 (LINES.despertar=LINES.despertar||[]).push("¿Eh? ¿Qué hora es?","Ya desperté, carajo.","Qué sueño tan pesado traía.","A ver, a ver, ya me levanto.","Desperté de golpe, qué susto.","¿Quién me despertó a esta hora?","Ya, ya, estoy despierto.","Me tallo los ojos y a jugar.","Qué flojera levantarme ahorita.","Desperté con ganas de partida.","¿Ya amaneció o qué?","Arriba, arriba, a lo mío.");
 (LINES.esconderse=LINES.esconderse||[]).push("¿Te escondes de mí, menso?","Sé que estás escondido por aquí.","Sal de tu escondite, baboso.","Escondido no vas a durar mucho.","Te voy a sacar de donde estés.","Ese escondite ya lo conozco.","No te escondas, da la cara.","Reviso cada rincón hasta hallarte.","Esconderse es de cobardes, eh.","Ya casi te encuentro, desgraciado.","Tu escondite no es tan bueno.","Sal ya, que te estoy oyendo.");
 (LINES.linterna_lejos=LINES.linterna_lejos||[]).push("Esa lucecita se ve a lo lejos.","¿Quién trae linterna por allá?","Esa luz lejana no es normal.","A lo lejos se mueve una luz.","Esa linterna anda rondando mi casa.","Veo una luz entre lo oscuro.","¿Quién anda con linterna allá?","Esa lucecita me pone nervioso.","Alguien se acerca con linterna.","Esa luz se mueve sospechoso.","De lejos se ve tu linterna, menso.","Ya te vi la luz, no te escondas.");
-(LINES.vecino_grosero_extra=LINES.vecino_grosero_extra||[]).push("¡Cállate ya, vecino amargado!","¡Tu jueguito nos tiene hartos!","¡Vecino, mejor vete a dormir!","¡Qué carácter tan feo traes!","¡Nomás sabes gritar, vecino!","¡Tu Xbox ni se oye, relájate!","¡Vecino enojón, ya cálmate!","¡A nosotros déjanos en paz!","¡No seas metiche, vecino!","¡Tu casa, tu problema, vecino!","¡Ja, el vecino otra vez de malas!","¡Vecino, cómprate una vida!");
+(LINES.vecino_grosero_extra=LINES.vecino_grosero_extra||[]).push("¡Cállate ya, vecino amargado!","¡Tu jueguito nos tiene hartos!","¡Vecino, mejor vete a dormir!","¡Qué carácter tan feo traes!","¡Nomás sabes gritar, vecino!","¡Tu GameBox ni se oye, relájate!","¡Vecino enojón, ya cálmate!","¡A nosotros déjanos en paz!","¡No seas metiche, vecino!","¡Tu casa, tu problema, vecino!","¡Ja, el vecino otra vez de malas!","¡Vecino, cómprate una vida!");
 
 /* v12 diálogos Dúo/culpa/pelea (ambas voces, sin repetir: bolsa barajada) */
 (LINES.amigo_idle=LINES.amigo_idle||[]).push("A ver si hoy sí gano una, carajo.","Este control ya se siente flojo, güey.","No mames, otra vez el mismo mapa.","Yo nomás vine por las papas, eh.","Si pierdo, le echo la culpa al lag.","¿Ya pagaste la renta o te haces güey?","Este sillón ya tiene mi forma, cabrón.","Ahorita juego, nomás déjame respirar.","Pinche partida eterna, ya me aburrí.","No toques mi consola, compa, en serio.","¿Dónde quedó mi cargador, otra vez?","Hoy sí duermo temprano, lo juro, güey.");
@@ -2726,8 +2726,8 @@ LINES.ducha_salir=["Ya, me salgo, no aguanto esta agua de mierda.","Se acabó el
 LINES.grito=["¡¡¡YA ESTOY HARTO, CABRÓN!!!","¡¡¡A LA VERGA TODO, PINCHE CASTROSO!!!","¡¡¡NO MAMES, ME TIENEN HASTA LA MADRE!!!"];
 LINES.original_menso=["¡Original menso, pinche pendejo, otra vez la cagué!","¡Soy un pinche menso, carajo, cómo no me fijé!","¡Original menso de mierda, todo lo hago mal, cabrón!","¡A la verga conmigo, pinche burro, ya párale!","¡Me lleva la chingada, soy el más menso de la casa!","¡Original, pinche menso, piensa tantito, desgraciado!"];
 LINES.amigo_menso=["¡Pinche menso soy, carajo, otra vez la regué!","¡Soy un pendejo, güey, cómo se me fue eso!","¡Menso, menso, menso! ¡Me lleva la verga!","¡Carajo conmigo, pinche burro descuidado!","¡Otra vez yo, pinche menso de mierda!","¡Ya párale, menso, que todo lo friegas, cabrón!"];
-LINES.generador_cargar=["¡Pesa un chingo esta madre, cabrón, ayúdame!","¡Con todas mis fuerzas, pinche generador culero!","¡Ugh! ¡Casi se me cae, desgraciado, agárralo bien!","¡A la verga, cómo pesa! ¡Pero lo llevo hasta mi consola!","¡Échale, cabrón, que ya casi llegamos con esta madre!","¡Mis brazos, pinche generador, pero ahorita juegas, Xbox!"];
-LINES.amigo_generador_cargar=["¡Pesa un chingo, Original, ayúdame tantito, cabrón!","¡Con todas mis fuerzas, pinche generador de mierda!","¡Ugh, casi se me cae, güey! ¡Agárralo de tu lado!","¡Cómo pesa esta madre, pero va hasta mi Series X!","¡Échale, compa, que ya casi llegamos, carajo!","¡Mis brazos ya no pueden, pinche generador culero!"];
+LINES.generador_cargar=["¡Pesa un chingo esta madre, cabrón, ayúdame!","¡Con todas mis fuerzas, pinche generador culero!","¡Ugh! ¡Casi se me cae, desgraciado, agárralo bien!","¡A la verga, cómo pesa! ¡Pero lo llevo hasta mi consola!","¡Échale, cabrón, que ya casi llegamos con esta madre!","¡Mis brazos, pinche generador, pero ahorita juegas, GameBox!"];
+LINES.amigo_generador_cargar=["¡Pesa un chingo, Original, ayúdame tantito, cabrón!","¡Con todas mis fuerzas, pinche generador de mierda!","¡Ugh, casi se me cae, güey! ¡Agárralo de tu lado!","¡Cómo pesa esta madre, pero va hasta mi GameBox X!","¡Échale, compa, que ya casi llegamos, carajo!","¡Mis brazos ya no pueden, pinche generador culero!"];
 LINES.grito_amigo=["¡¡¡YA BASTA, MENSO, ESTOY HARTO!!!","¡¡¡CARAJO, DÉJENME JUGAR EN PAZ!!!","¡¡¡NO MAMES, QUÉ CORAJE TRAIGO!!!"];
 LINES.ventana_frio_amigo=["¡Cierra esa ventana, menso, entra un frío de la chingada!","¡Me estoy congelando, carajo, quién abrió?!","¡Pásame un suéter o cierra, güey!"];
 LINES.sueter=["Me pongo el suéter, pinche frío culero.","Con suéter se aguanta, cabrón."];
@@ -2746,7 +2746,7 @@ LINES.escandalo_vecino=["¡Cállense, vecinos, que ni la fiesta hace tanto escá
 (LINES.control=LINES.control||[]).push("¡Mi control! Devuélvelo, pinche rata.","Sin control no juego, no seas así, güey.");
 (LINES.flash=LINES.flash||[]).push("¡La linterna a los ojos no, cabrón!","Me dejaste ciego, pinche menso.");
 (LINES.tvblock=LINES.tvblock||[]).push("¡Quítate de la tele, no veo nada!","A un lado, cabrón, tapas toda la pantalla.");
-(LINES.amigo_idle=LINES.amigo_idle||[]).push("Hoy sí subo de rango, compa, vas a ver.","Este sillón y yo ya somos uno, güey.","¿Alguien vio mis audífonos? Otra vez perdidos.","Nomás termino esta y a dormir, lo juro.","La neta hoy ando en modo pro, cabrón.","Que el de al lado no empiece con su fiesta.","Mi Series X ronronea bonito, ¿verdad?","A ver si mañana sí pago mi parte de la renta.");
+(LINES.amigo_idle=LINES.amigo_idle||[]).push("Hoy sí subo de rango, compa, vas a ver.","Este sillón y yo ya somos uno, güey.","¿Alguien vio mis audífonos? Otra vez perdidos.","Nomás termino esta y a dormir, lo juro.","La neta hoy ando en modo pro, cabrón.","Que el de al lado no empiece con su fiesta.","Mi GameBox X ronronea bonito, ¿verdad?","A ver si mañana sí pago mi parte de la renta.");
 (LINES.amigo_warn=LINES.amigo_warn||[]).push("Ey, compa, ¿qué andas tramando ahí?","Te vi, güey, no finjas que no.","Lejos de mi consola, por las buenas.","Una más y se acaba la amistad, eh.","No me distraigas, voy ganando, cabrón.","¿Otra vez en mi cuarto? Ya, porfa.");
 (LINES.amigo_chase=LINES.amigo_chase||[]).push("¡Corre, güey, que ya te traigo cerquita!","¡No te escondas, sal y da la cara!","¡Hoy sí te cobro todas, desgraciado!","¡Párate tantito, nomás quiero hablar, ajá!");
 (LINES.amigo_radio=LINES.amigo_radio||[]).push("¡Esa radio me desconcentra, apágala, güey!","¿Quién prendió la radio? Estoy en partida.");
@@ -2757,7 +2757,7 @@ LINES.escandalo_vecino=["¡Cállense, vecinos, que ni la fiesta hace tanto escá
 (LINES.amigo_linterna=LINES.amigo_linterna||[]).push("¡La linterna a la cara no, compa!","Me encandilaste todo, pinche menso.");
 (LINES.amigo_tele_tapada=LINES.amigo_tele_tapada||[]).push("¡Quítate de mi tele, no veo la partida!","A un lado, güey, tapas toda la pantalla.");
 (LINES.amigo_ruido=LINES.amigo_ruido||[]).push("¿Qué fue ese ruido, compa?","Algo se cayó por allá, voy a ver.","Ese golpe se oyó clarito, güey.","¿Quién anda haciendo escándalo, eh?");
-/* v13 muchos más diálogos: estilo chavo, más groseros, memoria y JBL */
+/* v13 muchos más diálogos: estilo chavo, más groseros, memoria y Ruidix */
 (LINES.memoria=LINES.memoria||[]).push(
  "¡Todavía me acuerdo que {evento}, cabrón!{veces}",
  "¡No se me olvida que {evento}, pinche menso!{veces}",
@@ -2784,7 +2784,7 @@ LINES.escandalo_vecino=["¡Cállense, vecinos, que ni la fiesta hace tanto escá
  "¡Súbele, súbele! Mi bocina, mis reglas, güey.",
  "¡A huevo, música pa' jugar como se debe, compa!",
  "¡Que retumbe el cuarto, pinche silencio culero!",
- "¡JBL prendida, modo fiesta activado, no mames!",
+ "¡Ruidix prendida, modo fiesta activado, no mames!",
  "¡Esto sí es vida: consola, música y a la verga todo!");
 (LINES.amigo_jbl_off=LINES.amigo_jbl_off||[]).push(
  "Ya, le bajo tantito, no chilles, güey.",
@@ -2796,26 +2796,26 @@ LINES.escandalo_vecino=["¡Cállense, vecinos, que ni la fiesta hace tanto escá
  "¡Si no te gusta, ponte tapones, menso, no mames!",
  "¡Mi cuarto, mi bocina, mi desmadre, güey!",
  "¡Déjame en paz, Original, nomás es tantita música!",
- "¡Tú y tu pinche Xbox en silencio, qué hueva, cabrón!");
+ "¡Tú y tu pinche GameBox en silencio, qué hueva, cabrón!");
 (LINES.amigo_jbl_enojo=LINES.amigo_jbl_enojo||[]).push(
- "¡¿QUIÉN CHINGADOS ME APAGÓ LA JBL, CABRÓN?!",
+ "¡¿QUIÉN CHINGADOS ME APAGÓ ESA CHINGADERA, CABRÓN?!",
  "¡NO MAMES, ORIGINAL, MI MÚSICA, PINCHE CULERO!",
- "¡TE PASASTE DE VERGA, GÜEY, ERA MI JBL!",
+ "¡TE PASASTE DE VERGA, GÜEY, ERA MI Ruidix!",
  "¡AHORA VAS A VER, DESGRACIADO, ESO NO SE HACE!",
  "¡ME APAGASTE LA FIESTA, PINCHE AMARGADO DE MIERDA!");
 (LINES.original_jbl_reclamo=LINES.original_jbl_reclamo||[]).push(
- "¡BÁJALE A ESA PINCHE JBL, CABRÓN, NO OIGO MI JUEGO!",
+ "¡BÁJALE A ESA PINCHE CHINGADERA, CABRÓN, NO OIGO MI JUEGO!",
  "¡OTRA VEZ TU MUSIQUITA DE MIERDA, CULERO, APÁGALA!",
  "¡ME TIENES HASTA LA MADRE CON ESA BOCINA, MENSO!",
  "¡SI NO LE BAJAS VOY Y TE LA APAGO YO, DESGRACIADO!",
  "¡PINCHE RUIDO CASTROSO, NO MAMES, YA ESTUVO!",
- "¡TU JBL Y LOS VECINOS ME VAN A VOLVER LOCO, CABRÓN!");
+ "¡ESA CHINGADERA Y LOS VECINOS ME VAN A VOLVER LOCO, CABRÓN!");
 (LINES.original_jbl_leve=LINES.original_jbl_leve||[]).push(
  "Órale, bájale tantito a tu JBL, güey, estoy jugando.",
  "Esa musiquita bajita todavía se oye, cabrón, bájale.",
  "No mames, otra vez tu bocina... tantito menos, ¿no?");
 (LINES.original_jbl_apaga=LINES.original_jbl_apaga||[]).push(
- "¡YA, A LA VERGA TU JBL! ¡AHORA SÍ, SILENCIO, CABRÓN!",
+ "¡YA, A LA VERGA ESA CHINGADERA! ¡AHORA SÍ, SILENCIO, CABRÓN!",
  "¡TE DIJE QUE LE BAJARAS, CULERO! ¡APAGADA Y A CHINGAR A SU MADRE!",
  "¡SE ACABÓ TU FIESTITA, MENSO! ¡MI CASA, MIS REGLAS!");
 (LINES.amigo_marca_vecinos=LINES.amigo_marca_vecinos||[]).push(
@@ -2826,7 +2826,7 @@ LINES.escandalo_vecino=["¡Cállense, vecinos, que ni la fiesta hace tanto escá
 (LINES.original_vecinos_enojo=LINES.original_vecinos_enojo||[]).push(
  "¡¿LES MARCASTE PARA QUE LE SUBAN, PINCHE CULERO?!",
  "¡NO MAMES, CABRÓN, TÚ Y LOS VECINOS ME TRAEN LOCO!",
- "¡TE VOY A APAGAR TU JBL Y LA FIESTA, DESGRACIADO!",
+ "¡TE VOY A APAGAR ESA CHINGADERA Y LA FIESTA, DESGRACIADO!",
  "¡ERES UN PINCHE TRAIDOR, GÜEY, EN VEZ DE AYUDARME!");
 (LINES.grito_grosero=LINES.grito_grosero||[]).push(
  "¡CABRÓN, YA ME TIENES HASTA LA MADRE, NO MAMES!",
@@ -2842,7 +2842,7 @@ LINES.escandalo_vecino=["¡Cállense, vecinos, que ni la fiesta hace tanto escá
  "¡ME ENCABRONASTE, COMPITA, AGUÁNTATE EL PEDO!");
 (LINES.idle=LINES.idle||[]).push(
  "Este pinche mapa ya me lo paso con los ojos cerrados, cabrón.",
- "Nomás una partida más y a mimir, lo juro por mi Xbox.",
+ "Nomás una partida más y a mimir, lo juro por mi GameBox.",
  "¿Quién se chingó mis papas, eh? Confiesen, culeros.",
  "Hoy ando fino, fino, nadie me para, a huevo.",
  "Ese pinche control ya truena más que mis rodillas, güey.",
@@ -2861,7 +2861,7 @@ LINES.escandalo_vecino=["¡Cállense, vecinos, que ni la fiesta hace tanto escá
  "No me pruebes la paciencia, pinche menso, ya va baja.",
  "Te estoy dando chance, culero, aprovéchala.");
 (LINES.amigo_idle=LINES.amigo_idle||[]).push(
- "Mi Series X y yo contra el mundo, a huevo, compa.",
+ "Mi GameBox X y yo contra el mundo, a huevo, compa.",
  "Nomás una partidita más y a mimir, lo juro, güey.",
  "¿Quién se comió mi pizza, cabrones? Confiesen.",
  "Hoy ando en modo bestia, nadie me gana, no mames.",
@@ -2882,16 +2882,16 @@ LINES.escandalo_vecino=["¡Cállense, vecinos, que ni la fiesta hace tanto escá
  "¡CONTIGO NO SE PUEDE VIVIR, DESGRACIADO!");
 (LINES.pelea_verbal_amigo=LINES.pelea_verbal_amigo||[]).push(
  "¡TÚ ERES EL PINCHE CULERO, ORIGINAL, NO MAMES!",
- "¡YA CÁLLATE, CABRÓN, SIEMPRE TÚ Y TU XBOX!",
+ "¡YA CÁLLATE, CABRÓN, SIEMPRE TÚ Y TU GAMEBOX!",
  "¡CONTIGO NO SE PUEDE, PINCHE AMARGADO!");
 
 /* v13.2 diálogos nuevos por mecánica */
-LINES.cables_apagon=["¡NO MAMES, CORTARON LOS CABLES! ¡APAGÓN TOTAL, CABRÓN!","¡Los tres cables, pinche rata! ¡Nos dejaron sin luz, güey!","¡Eso no fue el switch, desgraciado, fueron los cables!","¡Sin luz por tu culpa, cabrón! ¡A poner el generador ya!","¡Cables cortados y casa oscura, qué pinche coraje!","¡Ni la tele ni el Xbox, todo apagado, no mames!"];
+LINES.cables_apagon=["¡NO MAMES, CORTARON LOS CABLES! ¡APAGÓN TOTAL, CABRÓN!","¡Los tres cables, pinche rata! ¡Nos dejaron sin luz, güey!","¡Eso no fue el switch, desgraciado, fueron los cables!","¡Sin luz por tu culpa, cabrón! ¡A poner el generador ya!","¡Cables cortados y casa oscura, qué pinche coraje!","¡Ni la tele ni el GameBox, todo apagado, no mames!"];
 LINES.generador_urgente=["¡CÓRRELE AL GENERADOR, CABRÓN, QUE NO HAY LUZ!","¡Yo lo pongo, güey, nomás hay uno y urge!","¡Al taller en chinga, pinche generador, arranca!","¡Muévete, desgraciado, que quiero jugar ya!","¡Generador o nada, cabrón, no hay otra!","¡En chinga con el generador, que la partida me espera!"];
 LINES.generador_quiero_usarlo=["¡Yo quiero usar el generador, güey, déjamelo a mí!","¡Ese generador también es mío, cabrón, no te lo adueñes!","¡Si no lo pones tú, lo pongo yo, pero ya!","¡Nomás hay uno, pinche egoísta, turnémonos!","¡Yo lo prendo, tú nomás estorbas, menso!","¡Quítate, yo sé prender esa madre más rápido!"];
 LINES.generador_ayuda=["¡Échale, cabrón, yo te ayudo con las pinzas!","¡Córrele, güey, yo te paso el martillo!","¡Entre los dos sale, pinche generador culero!","¡Tú dale, yo te alumbro, desgraciado!"];
-LINES.amigo_cables_apagon=["¡CORTARON LOS CABLES, GÜEY! ¡TODO OSCURO, NO MAMES!","¡Mi Series X se apagó, pinche rata desgraciada!","¡Eso no es el switch, cabrón, cortaron todo!","¡Sin luz ni JBL ni nada, qué coraje, compa!","¡Apagón total por un pinche castroso!","¡Ni mi tele prende, güey, esto fue a propósito!"];
-LINES.amigo_generador_urgente=["¡CÓRRELE AL GENERADOR, ORIGINAL, QUE URGE, CABRÓN!","¡Yo lo pongo, güey, nomás hay uno y lo necesito ya!","¡Al taller en chinga, pinche apagón de mierda!","¡Muévete, desgraciado, quiero mi Series X ya!","¡Generador o a oscuras, cabrón, tú decides!","¡Préndelo ya, compa, que me da un coraje!"];
+LINES.amigo_cables_apagon=["¡CORTARON LOS CABLES, GÜEY! ¡TODO OSCURO, NO MAMES!","¡Mi GameBox X se apagó, pinche rata desgraciada!","¡Eso no es el switch, cabrón, cortaron todo!","¡Sin luz ni Ruidix ni nada, qué coraje, compa!","¡Apagón total por un pinche castroso!","¡Ni mi tele prende, güey, esto fue a propósito!"];
+LINES.amigo_generador_urgente=["¡CÓRRELE AL GENERADOR, ORIGINAL, QUE URGE, CABRÓN!","¡Yo lo pongo, güey, nomás hay uno y lo necesito ya!","¡Al taller en chinga, pinche apagón de mierda!","¡Muévete, desgraciado, quiero mi GameBox X ya!","¡Generador o a oscuras, cabrón, tú decides!","¡Préndelo ya, compa, que me da un coraje!"];
 LINES.amigo_generador_quiero_usarlo=["¡Yo quiero usar el generador, güey, también es mío!","¡Déjamelo a mí, cabrón, yo lo prendo más rápido!","¡Nomás hay uno, pinche egoísta, no te lo quedes!","¡Si tardas, lo pongo yo, desgraciado!","¡Mi cuarto también necesita luz, menso!","¡Quítate tantito, yo le sé a esa madre!"];
 LINES.amigo_generador_ayuda=["¡Échale, compa, yo te ayudo y sale en chinga!","¡Yo te paso la herramienta, tú dale, cabrón!","¡Entre los dos prendemos esta madre, güey!","¡Córrele, yo te cubro, pinche apagón!"];
 LINES.puerta_alterna=["¡Seguro, cabrón! Mejor entro por la otra puerta, menso.","¡No voy a tumbarla si hay otro camino, desgraciado!","¡Por el otro lado, güey, no me vas a encerrar!","¡Pinche seguro, pero conozco mi casa, cabrón!","¡Rodeo tantito y entro igual, pinche castroso!","¡Otra puerta y listo, no necesito forzar nada!"];
@@ -2907,8 +2907,8 @@ LINES.almohada_tirada=["¡Eh, no tires la almohada, cabrón!","¡El cojín no va
 LINES.amigo_almohada_tirada=["¡Eh, güey, no tires la almohada!","¡El cojín no va en el piso, compa!","¡Ya vas a dejar todo tirado, cabrón?","¡No avientes las almohadas, menso!"];
 LINES.amigo_puerta_alterna_cerrada=["¡También cerrada, cabrón! Ahora sí la tumbo a golpes.","¡Las dos con seguro, no mames! ¡A forzar, güey!","¡Sin otro camino, desgraciado, esta puerta valió!","¡Me encerraron por todos lados, pinche rata!"];
 LINES.amigo_tele_martillo=["¡MI TELE, CABRÓN! ¡LA ESTRELLASTE A MARTILLAZOS!","¡Pinche animal, mi pantalla, no mames!","¡Eso costó un dineral, desgraciado!","¡Te vi con el martillo, rata, ven acá!"];
-LINES.amigo_interferencia=["¿Qué madres es esa interferencia, güey? ¡Mi Series X!","¡La imagen se está cortando, cabrón, no me asustes!","¡Pinche señal culera, algo le hicieron a mi consola!","¡No mames, puro ruido en mi tele, desgraciado!"];
-LINES.amigo_celular_hdmi=["Ni modo, compa: celular y cable HDMI a USB-C, a jugar en chiquito.","Tele rota, pero mi celular me salva, pinche castroso.","Órale, cablecito, conéctate a la Series X, güey.","Nadie me quita el vicio, ni rompiéndome la tele, cabrón."];
+LINES.amigo_interferencia=["¿Qué madres es esa interferencia, güey? ¡Mi GameBox X!","¡La imagen se está cortando, cabrón, no me asustes!","¡Pinche señal culera, algo le hicieron a mi consola!","¡No mames, puro ruido en mi tele, desgraciado!"];
+LINES.amigo_celular_hdmi=["Ni modo, compa: celular y cable HDMI a USB-C, a jugar en chiquito.","Tele rota, pero mi celular me salva, pinche castroso.","Órale, cablecito, conéctate a la GameBox X, güey.","Nadie me quita el vicio, ni rompiéndome la tele, cabrón."];
 LINES.tele_amigo_rota_original=["¡Le rompieron la tele al compa, no mames!","¡Esa tele también costó, pinche rata!","¡Ya ni al amigo respetan, desgraciados!"];
 
 /* ===== v14 dialogos nuevos: mirada, tele, clima, dormir, ruido, azotar ===== */
@@ -2917,18 +2917,18 @@ LINES.tele_amigo_rota_original=["¡Le rompieron la tele al compa, no mames!","¡
 (LINES.amigo_mirada=LINES.amigo_mirada||[]).push("¿Qué me ves, güey? ¿Traigo moco o qué pedo?","¿Qué me ves, compa? Ya me dio cosa, no mames.","Órale, ¿qué tanto me miras, cabrón? Ni que estuviera guapo.","¿Qué me ves, desgraciado? Parpadea, pinche estatua.","Ya, güey, deja de verme así, pareces cámara de seguridad.","¿Se te cayó algo en mi cara, menso? ¿Qué me ves?","No me veas así, pinche raro, me incomodas un chingo.","¿Qué vergas me ves? ¿Quieres que te firme o qué?");
 (LINES.amigo_mirada_fuerte=LINES.amigo_mirada_fuerte||[]).push("¡YA, GÜEY! ¡Deja de verme o te reviento, pinche mirón!","¡Te dije que qué me ves, cabrón! ¡Sigue y te parto tu madre!","¡Pinche loco! ¡Quítame esa mirada o vales verga, desgraciado!","¡Última advertencia, pendejo! ¡Deja de verme o hay putazos!","¡Me encabronaste con tu miradita, hijo de la chingada!","¡Sigue viéndome, cabrón, y ahorita te enseño a respetar!");
 (LINES.tvblock=LINES.tvblock||[]).push("¡Hazte a un lado, cabrón, que no veo ni madres de la partida!","¡Quítate de enfrente, pinche poste con patas!","¡Me tapas toda la tele, desgraciado! ¡Muévete a la verga!","¡Otra vez tapándome, pendejo! ¡Ya me mataron por tu culpa!","¡No eres de cristal, menso! ¡Hazte pa' allá!","¡Estorbas más que un mueble, cabrón, quítate de la pantalla!","¡Si querías salir en la tele, hubieras nacido actor, pinche burro!","¡Quítate, güey, que traigo la partida de mi vida!");
-(LINES.amigo_tele_tapada=LINES.amigo_tele_tapada||[]).push("¡Hazte a un lado, güey, no veo mi Series X!","¡Quítate de enfrente, pinche poste, me tapas todo!","¡Me tapas la tele, cabrón! ¡Muévete a la verga!","¡Otra vez, desgraciado! ¡Ya me mataron por tu culpa!","¡No eres transparente, menso! ¡Hazte pa' allá!","¡Estorbas un chingo, compa, quítate de la pantalla!","¡Si querías salir en la tele, prende tu cámara, pinche burro!","¡Quítate, cabrón, que voy ganando la partida!");
-(LINES.lluvia=LINES.lluvia||[]).push("Pinche lluvia, nomás que no se vaya la luz, cabrón.","Se oye bonito la lluvia, pero que no truene, güey.","A ver si no se mete el agua por la ventana, desgraciado.","Lluvia y Xbox: plan perfecto, nomás no me jodan.","Pinche aguacero, hasta se antoja un café, cabrón.","Que llueva lo que quiera, yo aquí jugando a gusto.");
-(LINES.amigo_lluvia=LINES.amigo_lluvia||[]).push("Pinche lluvia, compa, nomás que no se vaya la luz.","Se oye chido el aguacero, güey, a jugar a gusto.","A ver si no se mete el agua a mi cuarto, cabrón.","Lluvia, Series X y cero pedos: plan perfecto.","Pinche tormentita, hasta da sueño, desgraciado.","Que llueva, yo ni salgo, aquí estoy clavado.");
+(LINES.amigo_tele_tapada=LINES.amigo_tele_tapada||[]).push("¡Hazte a un lado, güey, no veo mi GameBox X!","¡Quítate de enfrente, pinche poste, me tapas todo!","¡Me tapas la tele, cabrón! ¡Muévete a la verga!","¡Otra vez, desgraciado! ¡Ya me mataron por tu culpa!","¡No eres transparente, menso! ¡Hazte pa' allá!","¡Estorbas un chingo, compa, quítate de la pantalla!","¡Si querías salir en la tele, prende tu cámara, pinche burro!","¡Quítate, cabrón, que voy ganando la partida!");
+(LINES.lluvia=LINES.lluvia||[]).push("Pinche lluvia, nomás que no se vaya la luz, cabrón.","Se oye bonito la lluvia, pero que no truene, güey.","A ver si no se mete el agua por la ventana, desgraciado.","Lluvia y GameBox: plan perfecto, nomás no me jodan.","Pinche aguacero, hasta se antoja un café, cabrón.","Que llueva lo que quiera, yo aquí jugando a gusto.");
+(LINES.amigo_lluvia=LINES.amigo_lluvia||[]).push("Pinche lluvia, compa, nomás que no se vaya la luz.","Se oye chido el aguacero, güey, a jugar a gusto.","A ver si no se mete el agua a mi cuarto, cabrón.","Lluvia, GameBox X y cero pedos: plan perfecto.","Pinche tormentita, hasta da sueño, desgraciado.","Que llueva, yo ni salgo, aquí estoy clavado.");
 (LINES.tormenta=LINES.tormenta||[]).push("¡No mames, qué pinche tormenta! ¡Se va a ir la luz, cabrón!","¡Pinche aguacero de mierda, no se oye ni la tele!","¡Cierren las ventanas, desgraciados, que se mete el agua!","¡Qué ruido tan culero, no puedo concentrarme en la partida!","¡Esta tormenta me está encabronando, güey, puro ruido!","¡A la verga, parece que se cae el cielo, cabrón!");
-(LINES.amigo_tormenta=LINES.amigo_tormenta||[]).push("¡No mames, compa, qué pinche tormenta se soltó!","¡Pinche aguacero, no se oye ni mi Series X, güey!","¡Cierra la ventana, cabrón, que se mete el agua!","¡Qué ruido tan culero, no me concentro, desgraciado!","¡Esta tormenta me trae hasta la madre, puro escándalo!","¡A la verga, parece fin del mundo, compa!");
+(LINES.amigo_tormenta=LINES.amigo_tormenta||[]).push("¡No mames, compa, qué pinche tormenta se soltó!","¡Pinche aguacero, no se oye ni mi GameBox X, güey!","¡Cierra la ventana, cabrón, que se mete el agua!","¡Qué ruido tan culero, no me concentro, desgraciado!","¡Esta tormenta me trae hasta la madre, puro escándalo!","¡A la verga, parece fin del mundo, compa!");
 (LINES.granizo=LINES.granizo||[]).push("¡GRANIZO, CABRÓN! ¡Está golpeando todo el techo, no mames!","¡Pinche granizada de mierda, parece que tiran piedras!","¡Escucha eso, desgraciado! ¡Nos va a romper las ventanas!","¡Qué escándalo con el granizo, no puedo jugar así, güey!","¡A la verga, granizo a esta hora, pinche clima culero!","¡TAS TAS TAS el granizo en el techo, ya me encabroné!");
 (LINES.amigo_granizo=LINES.amigo_granizo||[]).push("¡GRANIZO, GÜEY! ¡Está apedreando el techo, no mames!","¡Pinche granizada, parece que nos tiran piedras, compa!","¡Escucha eso, cabrón! ¡Va a romper mi ventana!","¡Qué escándalo, desgraciado, no me concentro!","¡Granizo a esta hora, pinche clima de mierda!","¡TAS TAS en el techo, ya me hartó este ruido, güey!");
-(LINES.trueno=LINES.trueno||[]).push("¡A LA VERGA, QUÉ TRUENO! ¡Casi me cago del susto, cabrón!","¡Pinche trueno de mierda, retumbó toda la casa!","¡No mames, ese rayo cayó cerquita, desgraciado!","¡Qué susto, güey! ¡Que no se vaya la luz, por favor!","¡Otro trueno así y me da un infarto, pinche tormenta!","¡Retumbó hasta el Xbox, cabrón, qué pedo!");
-(LINES.amigo_trueno=LINES.amigo_trueno||[]).push("¡A LA VERGA, QUÉ TRUENO, COMPA! ¡Casi me cago!","¡Pinche trueno, retumbó todo mi cuarto, güey!","¡No mames, ese rayo cayó aquí cerquita, cabrón!","¡Qué susto, desgraciado! ¡Que no se vaya la luz!","¡Otro trueno así y valgo verga del susto!","¡Hasta mi Series X tembló, compa, qué pedo!");
-(LINES.dormir=LINES.dormir||[]).push("Ya me voy a dormir un rato, no hagan ruido, cabrones.","Cinco minutos en el sillón y revivo, güey.","Estoy muerto de sueño, desgraciados, no me despierten.","Si ronco, ni modo, pinche desvelo culero.","Me echo una siesta y sigo en el Xbox, compa.","Cierro los ojos tantito, no me estén chingando.");
-(LINES.despertar=LINES.despertar||[]).push("Ya desperté, cabrones, ¿cuánto dormí?","Pinche siesta rica, ahora sí al Xbox, güey.","Me levanto todo madreado, pero ya reviví.","Órale, ya descansé, a seguir la partida, desgraciados.","Qué rico dormí, ni los vecinos me despertaron.");
-(LINES.amigo_despertar=LINES.amigo_despertar||[]).push("Ya desperté, compa, ¿cuánto dormí, güey?","Pinche siesta rica, ahora sí a mi Series X.","Me levanto todo madreado, pero ya reviví, cabrón.","Órale, ya descansé, a seguir jugando, desgraciados.","Qué rico dormí, ni la fiesta me despertó, güey.");
+(LINES.trueno=LINES.trueno||[]).push("¡A LA VERGA, QUÉ TRUENO! ¡Casi me cago del susto, cabrón!","¡Pinche trueno de mierda, retumbó toda la casa!","¡No mames, ese rayo cayó cerquita, desgraciado!","¡Qué susto, güey! ¡Que no se vaya la luz, por favor!","¡Otro trueno así y me da un infarto, pinche tormenta!","¡Retumbó hasta el GameBox, cabrón, qué pedo!");
+(LINES.amigo_trueno=LINES.amigo_trueno||[]).push("¡A LA VERGA, QUÉ TRUENO, COMPA! ¡Casi me cago!","¡Pinche trueno, retumbó todo mi cuarto, güey!","¡No mames, ese rayo cayó aquí cerquita, cabrón!","¡Qué susto, desgraciado! ¡Que no se vaya la luz!","¡Otro trueno así y valgo verga del susto!","¡Hasta mi GameBox X tembló, compa, qué pedo!");
+(LINES.dormir=LINES.dormir||[]).push("Ya me voy a dormir un rato, no hagan ruido, cabrones.","Cinco minutos en el sillón y revivo, güey.","Estoy muerto de sueño, desgraciados, no me despierten.","Si ronco, ni modo, pinche desvelo culero.","Me echo una siesta y sigo en el GameBox, compa.","Cierro los ojos tantito, no me estén chingando.");
+(LINES.despertar=LINES.despertar||[]).push("Ya desperté, cabrones, ¿cuánto dormí?","Pinche siesta rica, ahora sí al GameBox, güey.","Me levanto todo madreado, pero ya reviví.","Órale, ya descansé, a seguir la partida, desgraciados.","Qué rico dormí, ni los vecinos me despertaron.");
+(LINES.amigo_despertar=LINES.amigo_despertar||[]).push("Ya desperté, compa, ¿cuánto dormí, güey?","Pinche siesta rica, ahora sí a mi GameBox X.","Me levanto todo madreado, pero ya reviví, cabrón.","Órale, ya descansé, a seguir jugando, desgraciados.","Qué rico dormí, ni la fiesta me despertó, güey.");
 (LINES.despertar_ruido=LINES.despertar_ruido||[]).push("¡¿QUIÉN CHINGADOS HIZO ESE RUIDO?! ¡Estaba dormido, cabrón!","¡Me despertaste, pinche desgraciado! ¡Te voy a partir tu madre!","¡No mames, qué escándalo! ¡Ni dormir dejan en esta casa!","¡A la verga, qué susto! ¡Quién anda haciendo ruido, pendejo!","¡Estaba en mi siesta, hijo de la chingada! ¡Ahora sí valiste!","¡Pinche ruido de mierda, me sacaste del sueño, cabrón!");
 (LINES.amigo_despertar_ruido=LINES.amigo_despertar_ruido||[]).push("¡¿QUIÉN HIZO ESE RUIDO, GÜEY?! ¡Estaba dormido, cabrón!","¡Me despertaste, desgraciado! ¡Te voy a desmadrar!","¡No mames, qué escándalo! ¡Ni dormir dejan, compa!","¡A la verga, qué susto! ¡Quién anda ahí, pendejo!","¡Estaba en mi siesta, hijo de la chingada! ¡Valiste verga!","¡Pinche ruido culero, me sacaste del sueño, güey!");
 (LINES.dormir_ruido_leve=LINES.dormir_ruido_leve||[]).push("Mmm… cállense tantito, cabrones, estoy dormido…","Shhh, güey, déjenme dormir otro ratito…","Pinche ruido… cinco minutos más, desgraciados…");
@@ -2937,8 +2937,8 @@ LINES.tele_amigo_rota_original=["¡Le rompieron la tele al compa, no mames!","¡
 (LINES.amigo_ruido_fuerte=LINES.amigo_ruido_fuerte||[]).push("¡YA BÁJENLE AL RUIDO, GÜEY, QUE NO OIGO MI PARTIDA!","¡Estoy hasta la madre del escándalo, cabrones!","¡Otro ruido así y azoto mi puerta con seguro, compa!","¡Pinche ruido culero, me encabrona un chingo!","¡Cállense a la verga o hay pleito, desgraciados!","¡No puedo jugar con este escándalo, hijos de la chingada!");
 (LINES.pelea_ruido=LINES.pelea_ruido||[]).push("¡VEN PARA ACÁ, CABRÓN! ¡Tu pinche ruido me tiene hasta la madre!","¡Ya te dije que le bajaras, desgraciado! ¡Ahora a putazos!","¡Pinche escandaloso de mierda, ahorita te callo a golpes!","¡Tu ruido o tu madre, güey, escoge! ¡Ven acá!","¡Estoy harto de tu escándalo, hijo de la chingada!");
 (LINES.amigo_pelea_ruido=LINES.amigo_pelea_ruido||[]).push("¡VEN PARA ACÁ, GÜEY! ¡Tu pinche ruido me hartó!","¡Ya te dije que le bajaras, cabrón! ¡Ahora a putazos!","¡Pinche escandaloso, ahorita te callo a golpes, compa!","¡Tu ruido o tu madre, desgraciado, escoge!","¡Estoy hasta la madre de tu escándalo, hijo de la chingada!");
-(LINES.herramienta_ruido=LINES.herramienta_ruido||[]).push("TAS TAS TAS, así se arregla esta madre, cabrón.","Pinche martillo ruidoso, pero queda porque queda, güey.","A martillazos se compone todo en esta casa, desgraciado.","Escucha ese TAS TAS: eso es trabajo bien hecho, compa.","Ni modo, ruido de taller, pero mi Xbox lo vale.");
-(LINES.amigo_herramienta_ruido=LINES.amigo_herramienta_ruido||[]).push("TAS TAS TAS, así se arregla mi Series X, güey.","Pinche martillo escandaloso, pero queda, cabrón.","A martillazos se compone todo, compa, ni modo.","Escucha ese TAS TAS: trabajo bien hecho, desgraciado.","Ruido de taller, pero mi consola lo vale, güey.");
+(LINES.herramienta_ruido=LINES.herramienta_ruido||[]).push("TAS TAS TAS, así se arregla esta madre, cabrón.","Pinche martillo ruidoso, pero queda porque queda, güey.","A martillazos se compone todo en esta casa, desgraciado.","Escucha ese TAS TAS: eso es trabajo bien hecho, compa.","Ni modo, ruido de taller, pero mi GameBox lo vale.");
+(LINES.amigo_herramienta_ruido=LINES.amigo_herramienta_ruido||[]).push("TAS TAS TAS, así se arregla mi GameBox X, güey.","Pinche martillo escandaloso, pero queda, cabrón.","A martillazos se compone todo, compa, ni modo.","Escucha ese TAS TAS: trabajo bien hecho, desgraciado.","Ruido de taller, pero mi consola lo vale, güey.");
 (LINES.azotar=LINES.azotar||[]).push("¡¿QUIÉN AZOTÓ LA PUERTA, CABRÓN?! ¡Casi se cae la casa!","¡Pinche portazo de mierda, me sacaste un susto, desgraciado!","¡No azotes la puerta, pendejo, que no es de fierro!","¡A la verga, qué portazo! ¡Quién fue, hijo de la chingada!","¡Otra vez azotando puertas, cabrón? ¡Te voy a desmadrar!","¡Ese portazo me encabronó un chingo, güey!");
 (LINES.azotar_cara=LINES.azotar_cara||[]).push("¡ME AZOTASTE LA PUERTA EN LA CARA, HIJO DE TU PUTA MADRE!","¡Casi me rompes la nariz con la puerta, pinche animal!","¡EN LA CARA, CABRÓN! ¡Ahorita te parto tu madre!","¡Pinche portazo en la jeta, desgraciado! ¡Ven para acá!","¡Me la cerraste en la cara, pendejo! ¡Valiste pura verga!","¡A la verga, casi me dejas sin dientes, hijo de la chingada!");
 (LINES.amigo_azotar=LINES.amigo_azotar||[]).push("¡¿QUIÉN AZOTÓ LA PUERTA, GÜEY?! ¡Retumbó todo!","¡Pinche portazo, compa, me sacaste un susto!","¡No azotes la puerta, cabrón, que se cae la casa!","¡A la verga, qué portazo! ¡Quién fue, desgraciado!","¡Otra vez azotando, pendejo? ¡Te voy a desmadrar!","¡Ese portazo me encabronó un chingo, güey!");
@@ -3825,7 +3825,7 @@ function breakFriendTV(unseen,byHammer){
  return true;
 }
 function startFriendInterference(){
- /* v13.2 Series X rota conectada: interferencia en su tele y viene a ver */
+ /* v13.2 GameBox X rota conectada: interferencia en su tele y viene a ver */
  if(!duoOn()||G.tvFriendBroken||!powerOn())return;
  G.glitchFriendUntil=G.time+16;
  speakFriend("amigo_interferencia",5);
@@ -3896,7 +3896,7 @@ function noiseEvent(x,y,z,radius,fromThrow,opts){
 
 /* v14.1 MUSICA SIN COPYRIGHT: pistas COMPLETAS originales generadas en el
    juego (banda/cumbia/dembow/nortena/tribal), aleatorias como radio en la
-   bocina de los vecinos y en la JBL del amigo, con sonido espacial.
+   bocina de los vecinos y en la Ruidix del amigo, con sonido espacial.
    Nada comercial: no se sube ningun MP3 con derechos a GitHub.
    Se buscaron pistas CC0 en Freesound, pero el audio real completo pesaria
    demasiado para el celular; estas pesan 0 y suenan fuerte/escandalosas. */
@@ -4064,7 +4064,7 @@ function scheduleJbl(){
   playTrackStep(jblNote,jblNoise,tr,JBL.step,t,spb);
   JBL.step++;JBL.nextStep+=spb;
   if(JBL.step>=TRACK_LEN){const nt=pickTrack(JBL,[2,4,1,0,5]);
-   controlToast("🎵 JBL: "+nt.name+" (sin copyright)");break}
+   controlToast("🎵 Ruidix: "+nt.name+" (sin copyright)");break}
  }
 }
 function setJbl(on,by){
@@ -4072,7 +4072,7 @@ function setJbl(on,by){
  JBL.on=!!on;
  if(JBL.on){JBL.until=G.time+rnd(90,180);const nt=pickTrack(JBL,[2,4,1,0,5]);
   speakFriend("amigo_jbl_on",4);
-  controlToast("🔊 JBL del amigo: "+nt.name+" (música sin copyright)")}
+  controlToast("🔊 Ruidix del amigo: "+nt.name+" (música sin copyright)")}
  else{speakFriend("amigo_jbl_off",4)}
  updateSysHud();
 }
@@ -4087,10 +4087,10 @@ function updateJbl(dt){
  if(JBL.on&&G.time>=JBL.until){JBL.on=false;JBL.nextAt=G.time+rnd(70,180);updateSysHud()}
  /* a Original le molesta: paciencia baja y reclama muy enojado */
  if(JBL.on&&npc.z>-0.4){
-  if(G.patience>52){G.patience=Math.max(52,G.patience-dt*0.35);G.lastProvoke=G.time;updatePatienceHUD()} /* v13 la JBL sí le baja la paciencia */
+  if(G.patience>52){G.patience=Math.max(52,G.patience-dt*0.35);G.lastProvoke=G.time;updatePatienceHUD()} /* v13 la Ruidix sí le baja la paciencia */
   JBL.reclamoT=(JBL.reclamoT||0)-dt;
   if(JBL.reclamoT<=0){JBL.reclamoT=rnd(14,24);
-   /* orden: JBL bajita = queja leve; subirle/marcar vecinos = reclamo fuerte */
+   /* orden: Ruidix bajita = queja leve; subirle/marcar vecinos = reclamo fuerte */
    if(JBL.vol<0.55)speak("original_jbl_leve",4);
    else{speak("original_jbl_reclamo",6);shoutGrosero("main")}
    setTimeout(()=>{if(duoOn()&&JBL.on)speakFriend("amigo_jbl_defiende",5)},1700);
@@ -4138,7 +4138,7 @@ function startNeighborsTask(){
 function updateNeighbors(dt){
  const N=V10.neighbors;
  scheduleFiesta();
- if(typeof updateJbl==="function")updateJbl(dt); /* v13 JBL del amigo */
+ if(typeof updateJbl==="function")updateJbl(dt); /* v13 Ruidix del amigo */
  if(!G.started||G.paused||G.caught)return;
  if(N.boost>0)N.boost=Math.max(0,N.boost-dt*0.012);
  if(!N.musicOn){
@@ -4273,7 +4273,7 @@ function updatePhone(dt){
  }
  if(P.call==="friend"&&npc2.state==="JUGANDO"&&!P.npcPaused&&P.t>1.1){
   P.npcPaused=true;npc2.gestureT=1.2;
-  phoneStatus("⏸️ El amigo pausó su Series X","Contestando con su voz distinta.");
+  phoneStatus("⏸️ El amigo pausó su GameBox X","Contestando con su voz distinta.");
  }
  if(P.call==="npc"&&P.state==="ringing"&&P.t>P.answerDelay&&!P.willAnswer){
   P.state="voicemail";P.t=0;hangupSound();
@@ -4382,7 +4382,7 @@ function alarmTask(t,dt){
  }
 }
 
-/* ---------- v5: Xbox movible, energía, taller, generador ---------- */
+/* ---------- v5: GameBox movible, energía, taller, generador ---------- */
 /* v15.4 buscar cuarto por cuarto por TODA la casa, sin saber dónde está:
    sala, cocina, galería, oficina, taller, despensa, recámara, bodega,
    baño, lavado, cuarto del amigo, visitas, pasillo, descanso y sótano */
@@ -4415,10 +4415,10 @@ function updateSysHud(){
   if(V10.alarm.ringing)t+="\n⏰ ¡ALARMA SONANDO!";
  }
  if(duoOn()){
-  t+="\n👥 Amigo: "+(XBOX2.broken?"Series X rota 🔥":XBOX2.state==="player"?"Series X en tus manos 🤫":
-   XBOX2.state==="floor"?"Series X tirada/escondida":"Series X en su cuarto")+
+  t+="\n👥 Amigo: "+(XBOX2.broken?"GameBox X rota 🔥":XBOX2.state==="player"?"GameBox X en tus manos 🤫":
+   XBOX2.state==="floor"?"GameBox X tirada/escondida":"GameBox X en su cuarto")+
    (BLAME.level>0?" · pelea nivel "+BLAME.level:"")+
-   (typeof JBL!=="undefined"&&JBL.on?"\n🔊 JBL del amigo: prendida":"");
+   (typeof Ruidix!=="undefined"&&JBL.on?"\n🔊 Ruidix del amigo: prendida":"");
  }
  if(typeof repairQueue==="function"){
   const q=repairQueue();
@@ -4465,7 +4465,7 @@ function startPhonePlay(){
  speak("sacar_celular",4);updatePatienceHUD();updateSysHud();
 }
 function glitchActive(){return G.time<glitchUntil&&glitchSpot&&xboxAtSpot(glitchSpot)&&(XBOX.broken||XBOX.damage>0)&&
- powerOn()&&G.tvOn&&G.xboxOn&&!tvBrokenAt(glitchSpot)} /* v9: sin luz/Xbox/TV = silencio inmediato */
+ powerOn()&&G.tvOn&&G.xboxOn&&!tvBrokenAt(glitchSpot)} /* v9: sin luz/GameBox/TV = silencio inmediato */
 function audioPowerAudit(){
  const playing=G.started&&!G.paused&&!G.caught;
  if(!playing||!powerOn())setLoop("radio",false);
@@ -4480,7 +4480,7 @@ function startInterference(spot,unseen){
  if(gaming){
   glitchUntil=G.time+3.4;
   G.patience=Math.min(G.patience,15);G.lastProvoke=G.time;
-  /* el caso JUGANDO detecta Xbox roto, se levanta y resuelve (guarda celular si aplica) */
+  /* el caso JUGANDO detecta GameBox roto, se levanta y resuelve (guarda celular si aplica) */
  }else{
   G.patience=Math.min(G.patience,30);G.lastProvoke=G.time;
   if(npc.state!=="PERSIGUIENDO"&&npc.state!=="LEVANTANDOSE_FURIOSO"&&!G.caught){
@@ -4749,7 +4749,7 @@ function waterDamage(){
 function damageList(){
  const out=[];
  if(!powerOn())out.push({id:"power",pri:1,label:"sin luz / generador"});
- if(XBOX.broken&&XBOX.state!=="player")out.push({id:"xbox",pri:2,label:"Xbox roto"});
+ if(XBOX.broken&&XBOX.state!=="player")out.push({id:"xbox",pri:2,label:"GameBox roto"});
  for(const sp of["sala","cuarto"])if(tvBrokenAt(sp))out.push({id:"tv:"+sp,pri:3,label:"tele "+sp+" rota"});
  const wd=waterDamage();
  if(wd)out.push({id:"water",pri:4,label:"agua ("+wd+")"});
@@ -5860,7 +5860,7 @@ function npcThrowUpdate(dt){
    sus pleitos entre ellos (culpa/maldades). No romper el espejo.
    Misma filosofía que el principal (paciencia, consola, actividades, baño,
    dormir, reparar, buscar, perseguir/aventar, vecinos, teléfono) adaptada
-   a su cuarto nuevo y su Series X negra. Voz distinta y humana:
+   a su cuarto nuevo y su GameBox X negra. Voz distinta y humana:
    Luciano (masculina mexicana) a ritmo natural + subtítulo
    "Amigo:" en amarillo; una sola voz a la vez entre los dos (cola speak). */
 const FRIEND_SPOT={seat:{x:9.35,z:3.5,y:2.9,yaw:Math.PI/2},stand:{x:10.05,z:3.5,y:2.9},
@@ -5874,23 +5874,23 @@ const npc2={isNPC:true,friend:true,active:false,x:9.45,y:2.9,z:3.5,yaw:Math.PI/2
  doorWait:0,doorTarget:null,doorOpened:false,doorExit:null,doorPhase:0,doorPhaseT:0,
  outfit:"normal",coverEyes:0,rubT:0,glassCd:0,phonePlay:false,known:{},rescues:0};
 const BLAME={score:0,level:0,memory:[],pending:null,cd:0,decayT:0,lastEvent:""};
-/* v13 JBL del amigo en su cuarto: le gusta la música, la prende cuando
+/* v13 Ruidix del amigo en su cuarto: le gusta la música, la prende cuando
    quiere con probabilidad algo baja; a Original le molesta y reclama */
 const JBL={x:11.15,y:3.62,z:2.35,on:false,vol:0.8,nextAt:rnd(70,170),until:0,
  gain:null,filter:null,pan:null,nextStep:0,step:0,level:0,callCd:rnd(60,140)};
 /* v13 MEMORIA ALTA: recuerdan lo que les hiciste (provocaciones, robos,
    roturas, culpas) y lo que se hacen entre ellos (maldades, romper
-   consola, apagar la JBL/música, pleitos). Afecta rencor/reconciliación
+   consola, apagar la Ruidix/música, pleitos). Afecta rencor/reconciliación
    y lo mencionan en diálogos con {evento}. */
 const MEM={main:[],friend:[],between:[],counts:{},grudge:0,lastMention:0};
 const MEM_LABEL={ventana:"rompiste una ventana",ventana_rota:"rompiste una ventana",
- amigo_ventana:"rompiste una ventana",xbox:"le robaste o rompiste el Xbox",
+ amigo_ventana:"rompiste una ventana",xbox:"le robaste o rompiste el GameBox",
  consola:"le rompiste la consola",tele:"le rompiste la tele",luz:"le cortaste la luz",
  switch:"le bajaste el switch",control:"le escondiste el control",
  pausa:"le pausaste el juego",seguro:"le cerraste la puerta con seguro",
  alarma:"le pusiste la alarma",radio:"le prendiste la radio",agua:"le dejaste el agua abierta",
  timbre:"tocaste el timbre a lo menso",sillon:"le moviste el sillón",
- linterna:"le alumbraste la cara",jbl:"le apagaste la JBL",musica:"le apagaste la música",
+ linterna:"le alumbraste la cara",jbl:"le apagaste la Ruidix",musica:"le apagaste la música",
  vecinos:"les marcaste a los vecinos",culpa:"lo culpaste de algo que no hizo",
  maldad:"le hiciste una maldad",aventar:"le aventaste algo",telefono:"le marcaste y le colgaste",
  puerta:"le diste un portazo",herramienta:"le escondiste la herramienta"};
@@ -6431,7 +6431,7 @@ function updateFriendTask(dt){
   }
   break}
  case "breakMain":{
-  /* enojo muy fuerte: rompe la Series S del principal con martillo */
+  /* enojo muy fuerte: rompe la GameBox S del principal con martillo */
   if(t.phase==="fetchTool"){
    if(friendFetchHammer(t,dt)==="done"){t.phase="goXbox";t.t=0;npc2.path=[];npc2.repathTarget=null}
   }else if(t.phase==="goXbox"){
@@ -6600,12 +6600,12 @@ function updateDuoHud(){
  bar.style.background=npc2.patience>=75?"#2ecc71":npc2.patience>=50?"#f39c12":"#e74c3c";
  $("pstate2").textContent=
   npc2.state==="PERSIGUIENDO"?"¡El amigo te persigue!":
-  npc2.state==="TAREA"?(npc2.task&&npc2.task.kind==="repairConsole"?"Reparando su Series X…":
-   npc2.task&&npc2.task.kind==="findConsole"?"Buscando su Series X…":
+  npc2.state==="TAREA"?(npc2.task&&npc2.task.kind==="repairConsole"?"Reparando su GameBox X…":
+   npc2.task&&npc2.task.kind==="findConsole"?"Buscando su GameBox X…":
    npc2.task&&npc2.task.kind==="neighbors"?"Salió a callar vecinos":"Anda en sus cosas"):
   npc2.state==="ACTIVIDAD"?(npc2.activity?npc2.activity.label:"En sus cosas"):
   npc2.phonePlay?"Jugando en su celular 📱":
-  "Jugando su Series X"+(XBOX2.broken?" (rota)":"")+
+  "Jugando su GameBox X"+(XBOX2.broken?" (rota)":"")+
   (BLAME.level>0?" · pelea nivel "+BLAME.level:"");
 }
 /* ---------- sistema de culpa y pelea entre roommates ---------- */
@@ -7311,13 +7311,13 @@ function updatePatienceHUD(){
   npc.state==="PERSIGUIENDO"||npc.state==="LEVANTANDOSE_FURIOSO"?"¡TE ESTÁ PERSIGUIENDO!":
   npc.state==="BUSCANDO"?"Te está buscando… escóndete":
   npc.state==="DISTRAIDO_INVESTIGANDO"?"Distraído por el ruido":
-  npc.state==="REGRESANDO_AL_XBOX"?"Se calmó, regresa al Xbox":
+  npc.state==="REGRESANDO_AL_XBOX"?"Se calmó, regresa al GameBox":
   npc.state==="TAREA"?(npc.task&&npc.task.kind==="generator"?"Arreglando el generador…":
-   npc.task&&npc.task.kind==="findXbox"?"Buscando su Xbox…":
-   npc.task&&npc.task.kind==="returnXbox"?"Regresando su Xbox a su lugar…":
-   npc.task&&npc.task.kind==="power"?"Revisando la luz…":   npc.task&&npc.task.kind==="repairTV"?"Reparando su tele…":   npc.task&&npc.task.kind==="repairWindow"?"Tapando la ventana con tablas…":   npc.task&&npc.task.kind==="repairDoor"?"Reparando la puerta…":   npc.task&&npc.task.kind==="waterFix"?"Reparando el agua…":   npc.task&&npc.task.kind==="repairXbox"?"Reparando su Xbox…":   npc.task&&npc.task.kind==="neighbors"?"¡Salió a callar a los vecinos!":"Anda en sus cosas"):
+   npc.task&&npc.task.kind==="findXbox"?"Buscando su GameBox…":
+   npc.task&&npc.task.kind==="returnXbox"?"Regresando su GameBox a su lugar…":
+   npc.task&&npc.task.kind==="power"?"Revisando la luz…":   npc.task&&npc.task.kind==="repairTV"?"Reparando su tele…":   npc.task&&npc.task.kind==="repairWindow"?"Tapando la ventana con tablas…":   npc.task&&npc.task.kind==="repairDoor"?"Reparando la puerta…":   npc.task&&npc.task.kind==="waterFix"?"Reparando el agua…":   npc.task&&npc.task.kind==="repairXbox"?"Reparando su GameBox…":   npc.task&&npc.task.kind==="neighbors"?"¡Salió a callar a los vecinos!":"Anda en sus cosas"):
   npc.state==="ACTIVIDAD"?(npc.actPhase==="do"&&npc.activity?npc.activity.label:"Se calmó, anda en sus cosas"):
-  G.patience>=75?("Jugando Xbox tranquilo"+(G.playSpot==="cuarto"?" (arriba)":"")):"Molesto… te está advirtiendo";
+  G.patience>=75?("Jugando GameBox tranquilo"+(G.playSpot==="cuarto"?" (arriba)":"")):"Molesto… te está advirtiendo";
  st.style.color=G.patience<50?"#ffb3ab":"#cfe3ff";
 }
 /* provocaciones continuas */
@@ -7461,7 +7461,7 @@ function updateWeather(dt){
  if(CLIMA.lineCd<=0){CLIMA.lineCd=rnd(55,120);
   if(!CLIMA.storm&&Math.random()<0.6&&!npc.sleeping)speak("lluvia",2);
   else if(duoOn()&&!npc2.sleeping)speakFriend("amigo_lluvia",2)}
- /* escaneo de ruido fuerte sostenido: vecinos / JBL / radio / alarma */
+ /* escaneo de ruido fuerte sostenido: vecinos / Ruidix / radio / alarma */
  CLIMA.scanT-=dt;
  if(CLIMA.scanT<=0){CLIMA.scanT=2;
   const N=V10.neighbors;
@@ -7613,7 +7613,7 @@ function loudNoiseReact(source,strength,x,z){
    if(neighborsCanInterrupt()){setAnim(npc,"fight",1.6);startNeighborsTask()}
    else npcSlamDoorLock(npc);
   }else if(source==="amigo"&&duoOn()&&strength>=7.5){
-   /* solo pelea con el amigo si el amigo hace MUCHO ruido (JBL alta) */
+   /* solo pelea con el amigo si el amigo hace MUCHO ruido (Ruidix alta) */
    npc.loudCd=now+50;
    if(d<7)fightOverNoise("friend");
    else if(!npcSlamDoorLock(npc)){speak("ruido_fuerte",5);setAnim(npc,"storm",1)}
@@ -8060,7 +8060,7 @@ function updateProps(dt){
     break;
    }
   }
-  /* objeto aventado contra el Xbox (conectado o no): pesado y rápido lo daña ahí mismo */
+  /* objeto aventado contra el GameBox (conectado o no): pesado y rápido lo daña ahí mismo */
   if(p.thrown>0&&XBOX.state!=="npc"&&XBOX.state!=="player"&&
      Math.hypot(p.x-XBOX.x,p.y-XBOX.y,p.z-XBOX.z)<0.42){
    const speed=Math.hypot(p.vx,p.vy,p.vz);
@@ -8239,7 +8239,7 @@ function nearestInteract(){
  const curW=currentWardrobe();
  if(curW)return{kind:"wardrobe",wardrobe:curW,
   label:wardrobeClosed(curW)?"Salir del armario":"Cerrar y esconderte"};
- // Teles, Xbox, taller
+ // Teles, GameBox, taller
  let d=1e9;
  for(const spotId of["sala","cuarto"]){
   const sp=SPOTS[spotId];
@@ -8251,29 +8251,29 @@ function nearestInteract(){
   if(xboxAtSpot(spotId)&&!player.heldXbox){
    d=aim(XBOX.x,XBOX.y,XBOX.z,2.1);
    if(d>0&&d-1<bd){bd=d-1;best={kind:"xboxHold",spot:spotId,
-    label:XBOX.broken?"Xbox roto: mantén Usar 3 s para llevártelo":
-     "Mantén Usar 3 s para desconectar y robar el Xbox"}}
+    label:XBOX.broken?"GameBox roto: mantén Usar 3 s para llevártelo":
+     "Mantén Usar 3 s para desconectar y robar el GameBox"}}
   }
   if(player.heldXbox&&XBOX.state==="player"&&!xboxAtSpot(spotId)){
    d=aim(sp.xbox.x,sp.xbox.y,sp.xbox.z,2.2);
    if(d>0&&d-1<bd){bd=d-1;best={kind:"xboxConnect",spot:spotId,
-    label:XBOX.broken?"Mantén Usar para conectarle el Xbox destruido":"Mantén Usar para conectar el Xbox aquí"}}
+    label:XBOX.broken?"Mantén Usar para conectarle el GameBox destruido":"Mantén Usar para conectar el GameBox aquí"}}
   }
  }
  if(duoOn()){
   d=aim(FRIEND_SPOT.tv.x,FRIEND_SPOT.tv.y,FRIEND_SPOT.tv.z,2.3);
   if(d>0&&d<bd){bd=d;best={kind:"tvFriend",
-   label:G.tvFriendBroken?"Tele del amigo rota":!powerOn()?"Tele del amigo sin luz":"Tele del amigo (Series X)"}}
+   label:G.tvFriendBroken?"Tele del amigo rota":!powerOn()?"Tele del amigo sin luz":"Tele del amigo (GameBox X)"}}
   if(XBOX2.state==="room"&&!player.heldXbox2){
    d=aim(XBOX2.x,XBOX2.y,XBOX2.z,2.1);
    if(d>0&&d-1<bd){bd=d-1;best={kind:"xbox2Hold",
-    label:XBOX2.broken?"Series X rota: mantén Usar 3 s para llevártela":
-     "Mantén Usar 3 s para desconectar y robar la Series X del amigo"}}
+    label:XBOX2.broken?"GameBox X rota: mantén Usar 3 s para llevártela":
+     "Mantén Usar 3 s para desconectar y robar la GameBox X del amigo"}}
   }
   if(player.heldXbox2){
    d=aim(FRIEND_SPOT.xbox.x,FRIEND_SPOT.xbox.y,FRIEND_SPOT.xbox.z,2.2);
    if(d>0&&d-1<bd){bd=d-1;best={kind:"xbox2Connect",
-    label:XBOX2.broken?"Mantén Usar para conectarle la Series X destruida":"Mantén Usar para conectar la Series X aquí"}}
+    label:XBOX2.broken?"Mantén Usar para conectarle la GameBox X destruida":"Mantén Usar para conectar la GameBox X aquí"}}
   }
   if(player.held&&player.held.kind==="hammer"&&!G.tvFriendBroken){
    d=aim(FRIEND_SPOT.tv.x,FRIEND_SPOT.tv.y,FRIEND_SPOT.tv.z,2.3);
@@ -8283,18 +8283,18 @@ function nearestInteract(){
   if(XBOX2.state==="floor"&&!player.heldXbox2){
    d=aim(XBOX2.x,XBOX2.y,XBOX2.z,2.6,null,0.5);
    if(d>0&&d-1.5<bd){bd=d-1.5;best={kind:"xbox2Take",
-    label:XBOX2.broken?"Agarrar la Series X rota":"Agarrar la Series X del amigo"}}
+    label:XBOX2.broken?"Agarrar la GameBox X rota":"Agarrar la GameBox X del amigo"}}
   }
   if(player.held&&player.held.kind==="hammer"){
    d=aim(XBOX2.x,XBOX2.y,XBOX2.z,2.3);
    if(d>0&&XBOX2.state!=="player"&&d-2.2<bd){bd=d-2.2;best={kind:"hammerXbox2",
-    label:XBOX2.broken?"Series X ya destruida":"¡Martillar la Series X del amigo!"}}
+    label:XBOX2.broken?"GameBox X ya destruida":"¡Martillar la GameBox X del amigo!"}}
   }
  }
  if(XBOX.state==="floor"&&!player.heldXbox){
   d=aim(XBOX.x,XBOX.y,XBOX.z,2.6,null,0.5);
   if(d>0&&d-1.5<bd){bd=d-1.5;best={kind:"xboxTake",
-   label:XBOX.broken?"Agarrar el Xbox roto":"Agarrar el Xbox"}}
+   label:XBOX.broken?"Agarrar el GameBox roto":"Agarrar el GameBox"}}
  }
  d=aim(11.78,1.55,3.8,2.3);
  if(d>0&&d<bd){bd=d;best={kind:"breaker",
@@ -8311,7 +8311,7 @@ function nearestInteract(){
  if(player.held&&player.held.kind==="hammer"){
   d=aim(XBOX.x,XBOX.y,XBOX.z,2.3);
   if(d>0&&XBOX.state!=="player"&&d-2.2<bd){bd=d-2.2;best={kind:"hammerXbox",
-   label:XBOX.broken?"Xbox ya destruido":"¡Martillar el Xbox!"}}
+   label:XBOX.broken?"GameBox ya destruido":"¡Martillar el GameBox!"}}
  }
  /* v9 sótano/agua */
  if(player.y<-1.2){
@@ -8404,14 +8404,14 @@ function nearestInteract(){
  }
  /* v11: el despertador es un prop normal: se agarra, se deja, se esconde;
     mantén Usar sobre él (o llevándolo) para poner su alarma 15/30/60 s */
- if(player.heldXbox&&!best)best={kind:"heldXbox",label:inputMode==="touch"?"Llevas el Xbox · ⬇ Dejar suave o mantén Lanzar":"Llevas el Xbox · V dejar suave · Q/clic der. aventar"};
- if(player.heldXbox2&&!best)best={kind:"heldXbox2",label:inputMode==="touch"?"Llevas la Series X del amigo · ⬇ Dejar suave o mantén Lanzar":"Llevas la Series X del amigo · V dejar suave · Q/clic der. aventar"};
+ if(player.heldXbox&&!best)best={kind:"heldXbox",label:inputMode==="touch"?"Llevas el GameBox · ⬇ Dejar suave o mantén Lanzar":"Llevas el GameBox · V dejar suave · Q/clic der. aventar"};
+ if(player.heldXbox2&&!best)best={kind:"heldXbox2",label:inputMode==="touch"?"Llevas la GameBox X del amigo · ⬇ Dejar suave o mantén Lanzar":"Llevas la GameBox X del amigo · V dejar suave · Q/clic der. aventar"};
  if(player.held&&!best)best={kind:"held",label:player.held.name==="despertador"
    ?"⏰ Despertador en mano: mantén Usar = alarma 15/30/60 s · ⬇ Dejar donde sea"
    :inputMode==="touch"?"Toca Lanzar arriba de Usar (mantén para cargar) o ⬇ Dejar el "+player.held.name:"Lanzar "+player.held.name+" (mantén para cargar)"};
  return best;
 }
-/* ---------- v5: desconectar/robar Xbox, martillo, pinzas, breaker ---------- */
+/* ---------- v5: desconectar/robar GameBox, martillo, pinzas, breaker ---------- */
 let holdAction=null,hammerCd=0;
 const WIRE={active:false,target:null,idx:0,pos:0.5,dir:1,speed:0.42,targets:[],done:[],zone:0.11,wrong:0,pauseT:0,wasInZone:false};
 const WIRE_ORDER=["rojo","amarillo","azul"];
@@ -8454,16 +8454,16 @@ function findDropSpot(r){
  return{x:player.x,z:player.z,top:floorAt(player.x,player.z,player.y)};
 }
 function xboxImpactDamage(speed,where){
- /* v8: el Xbox se rompe por impacto fuerte según la fuerza del aventón */
+ /* v8: el GameBox se rompe por impacto fuerte según la fuerza del aventón */
  let dmg=0;
  if(speed>=9.5)dmg=3;else if(speed>=7)dmg=2;else if(speed>=5.5)dmg=1;
  if(dmg>0&&!XBOX.broken){
   XBOX.damage+=dmg;
   if(XBOX.damage>=3){
    XBOX.broken=true;XBOX.smokeUntil=G.time+4;sparkAt(XBOX.x,XBOX.y+0.08,XBOX.z,true);
-   controlToast("💥 ¡El Xbox se rompió del golpe contra "+where+"!");
+   controlToast("💥 ¡El GameBox se rompió del golpe contra "+where+"!");
    if(XBOX.seenThrown){G.patience=Math.min(G.patience,12);speak("xbox_roto",5);triggerFury()}
-  }else controlToast("🎮 El Xbox se dañó del golpe ("+XBOX.damage+"/3)");
+  }else controlToast("🎮 El GameBox se dañó del golpe ("+XBOX.damage+"/3)");
  }
  noiseEvent(XBOX.x,XBOX.y,XBOX.z,clamp(4+speed,5,13),true,{unseen:!XBOX.seenThrown});
  updateSysHud();
@@ -8504,7 +8504,7 @@ function dropXboxPlayer(throwIt,charge){
  player.heldXbox=false;
  XBOX.state="floor";
  if(throwIt){
-  /* v8: aventar el Xbox con carga de fuerza (botón Aventar / Q / G / clic derecho) */
+  /* v8: aventar el GameBox con carga de fuerza (botón Aventar / Q / G / clic derecho) */
   const e=playerEye();
   const fx=Math.sin(player.yaw)*Math.cos(player.pitch),fy=Math.sin(player.pitch),fz=Math.cos(player.yaw)*Math.cos(player.pitch);
   const power=lerp(7,13.5,charge||0);
@@ -8570,11 +8570,11 @@ function updateXbox2Physics(dt){
     XBOX2.damage+=dmg;
     if(XBOX2.damage>=3){XBOX2.broken=true;XBOX2.smokeUntil=G.time+4;
      sparkAt(XBOX2.x,XBOX2.y+0.08,XBOX2.z,true);
-     controlToast("💥 ¡La Series X se rompió del golpe!");
+     controlToast("💥 ¡La GameBox X se rompió del golpe!");
      if(XBOX2.seenThrown){npc2.patience=Math.min(npc2.patience,12);
       speakFriend("amigo_consola_rota",5);npc2.state="PERSIGUIENDO"}
      else triggerBlame("consola",false,false);
-    }else controlToast("🎮 La Series X se dañó ("+XBOX2.damage+"/3)");
+    }else controlToast("🎮 La GameBox X se dañó ("+XBOX2.damage+"/3)");
    }
    XBOX2.vy=impact*0.32;XBOX2.vx*=0.6;XBOX2.vz*=0.6;XBOX2.spinV*=0.5;
    if(XBOX2.vy<0.8)XBOX2.vy=0;
@@ -8759,7 +8759,7 @@ function updateHold(dt){
    const wasGaming=(npc.state==="JUGANDO_XBOX"||npc.state==="MOLESTIA_ADVERTENCIA")&&G.playSpot===h.spot;
    playerTakeXbox();sfxClick();
    if(npc.seePlayer){G.patience=Math.min(G.patience,15);G.lastProvoke=G.time;updatePatienceHUD();speak("xbox_en_manos",5);triggerFury()}
-   else if(wasGaming){/* v14.7 estaba jugando: encuentra que falta su Xbox y SÍ le baja
+   else if(wasGaming){/* v14.7 estaba jugando: encuentra que falta su GameBox y SÍ le baja
        la paciencia (sin saber dónde está ni quién fue) */
     G.patience=Math.min(G.patience,38);G.lastProvoke=G.time;updatePatienceHUD();
     speak("xbox_buscar",5);
@@ -8813,19 +8813,19 @@ function interactDown(){
   return;
  }
  if(it.kind==="xboxHold"){
-  holdAction={kind:"xboxHold",spot:it.spot,t:0,dur:3,label:"Desconectando el Xbox… no sueltes"};
+  holdAction={kind:"xboxHold",spot:it.spot,t:0,dur:3,label:"Desconectando el GameBox… no sueltes"};
   return;
  }
  if(it.kind==="xboxConnect"){
-  holdAction={kind:"xboxConnect",spot:it.spot,t:0,dur:2,label:"Conectando el Xbox…"};
+  holdAction={kind:"xboxConnect",spot:it.spot,t:0,dur:2,label:"Conectando el GameBox…"};
   return;
  }
  if(it.kind==="xbox2Hold"){
-  holdAction={kind:"xbox2Hold",t:0,dur:3,label:"Desconectando la Series X… no sueltes"};
+  holdAction={kind:"xbox2Hold",t:0,dur:3,label:"Desconectando la GameBox X… no sueltes"};
   return;
  }
  if(it.kind==="xbox2Connect"){
-  holdAction={kind:"xbox2Connect",t:0,dur:2,label:"Conectando la Series X…"};
+  holdAction={kind:"xbox2Connect",t:0,dur:2,label:"Conectando la GameBox X…"};
   return;
  }
  interact();
@@ -9099,7 +9099,7 @@ function resetGame(){
  PWR.genSmokeUntil=-9;PWR.sparkUntil=-9;PWR.genCooldown=0;holdAction=null;hammerCd=0;
  PHONE.state="bolsa";PHONE.t=0;PHONE.battery=100;PHONE.play=false;G.phonePlay=false;
  glitchSpot=null;glitchUntil=-9;stealthHits=[];npc.packNext=null;
- if(typeof JBL!=="undefined"){JBL.on=false;JBL.vol=0.8;JBL.nextAt=G.time+rnd(70,170);JBL.callCd=rnd(60,140)}
+ if(typeof Ruidix!=="undefined"){JBL.on=false;JBL.vol=0.8;JBL.nextAt=G.time+rnd(70,170);JBL.callCd=rnd(60,140)}
  if(typeof MEM!=="undefined"){MEM.main.length=0;MEM.friend.length=0;MEM.between.length=0;MEM.counts={};MEM.grudge=0}
  V10.neighbors.musicOn=true;V10.neighbors.volume=rnd(0.9,1.15);V10.neighbors.boost=0;
  V10.neighbors.anger=0;V10.neighbors.threshold=rnd(58,102);V10.neighbors.cycles=0;
@@ -9329,7 +9329,7 @@ function drawNPC(who){
   }
  }
  if(pose==="eat")part(unitBox,0.2,0.66+Math.sin(G.time*2.6)*0.09,0.36,0.13,0.05,0.13,0xd8b46a,MAT.paper,-0.4); // comida en la mano
- // control blanco Xbox en las manos (o sobre el sillón si se levantó)
+ // control blanco GameBox en las manos (o sobre el sillón si se levantó)
  if(sit>0.5&&gaming){
   part(unitBox,0,0.28,0.42,0.16,0.055,0.11,0xf2f2f0,MAT.flat,-0.5);
   part(unitCyl,-0.04,0.315,0.45,0.028,0.03,0.028,0x22242a,MAT.flat);
@@ -9349,7 +9349,7 @@ function drawNPC(who){
  /* bolsa en la cadera: ahí guarda siempre cable y celular */
  part(unitBox,0.3,0.02,0.02,0.13,0.22,0.2,0x4a3420,MAT.fabric,0,0,0.1);
  if(PHONE.state!=="bolsa"){
-  /* celular en las manos + cable HDMI a USB-C hacia el Xbox de su cuarto */
+  /* celular en las manos + cable HDMI a USB-C hacia el GameBox de su cuarto */
   const lift=PHONE.state==="sacando"?clamp(PHONE.t/2.2,0,1):
              PHONE.state==="guardando"?1-clamp(PHONE.t/1.7,0,1):1;
   const py=lerp(0.05,0.42,lift),pz=lerp(0.18,0.44,lift);
@@ -9361,7 +9361,7 @@ function drawNPC(who){
   gl.uniform1f(U.uBroken,0);
   part(unitBox,0,py+0.012,pz-0.012,0.15,0.085,0.006,0xffffff,MAT.screen,-0.45);
   gl.uniform1f(U.uScreen,0);gl.uniform1f(U.uGlitch,0);
-  if(lift>0.45){ /* cable del celular hacia el Xbox (segmentos) */
+  if(lift>0.45){ /* cable del celular hacia el GameBox (segmentos) */
    for(let i=0;i<4;i++){
     const tt=i/3;
     part(unitBox,lerp(0.08,0.55,tt),lerp(py-0.03,0.18,tt)-Math.sin(tt*Math.PI)*0.09,
@@ -9654,7 +9654,7 @@ function render(){
   drawBox(sp.screenX,sp.tv.y,sp.tv.z,0.02,0.6,1.04,0xffffff,MAT.screen,0);
  }
  gl.uniform1f(U.uBroken,0);gl.uniform1f(U.uScreen,0);gl.uniform1f(U.uGlitch,0);
- /* Xbox dinámico */
+ /* GameBox dinámico */
  if(XBOX.state!=="npc"){
   let xx=XBOX.x,xy=XBOX.y,xz=XBOX.z,xyaw=XBOX.yaw;
   if(XBOX.state==="player"){
@@ -9713,7 +9713,7 @@ function render(){
   gl.uniform1f(U.uScreen,powerOn()&&XBOX2.state==="room"&&!XBOX2.broken&&!G.tvFriendBroken?1:0);
   drawBox(FRIEND_SPOT.screenX,FRIEND_SPOT.tv.y,FRIEND_SPOT.tv.z,0.02,0.6,1.04,0xffffff,MAT.screen,0);
   gl.uniform1f(U.uBroken,0);gl.uniform1f(U.uScreen,0);
-  /* Series X negra, más grande que la S blanca */
+  /* GameBox X negra, más grande que la S blanca */
   if(XBOX2.state!=="npc2"){
    let xx=XBOX2.x,xy=XBOX2.y,xz=XBOX2.z,xyaw=XBOX2.yaw;
    if(XBOX2.state==="player"){
@@ -9734,7 +9734,7 @@ function render(){
    drawBox(npc2.x+Math.sin(npc2.yaw)*0.42,npc2.y+0.95,npc2.z+Math.cos(npc2.yaw)*0.42,
     0.34,0.11,0.34,0x0c0c0e,MAT.flat,0,npc2.yaw);
   }
-  /* v13 JBL del amigo sobre su mueble, con luz y bocina que late */
+  /* v13 Ruidix del amigo sobre su mueble, con luz y bocina que late */
   {
    const pulse=JBL.on?1+Math.sin(G.time*9)*0.05:1;
    drawBox(JBL.x,JBL.y,JBL.z,0.42,0.2,0.2,0x14161c,MAT.metal,0,0.25);
@@ -9859,7 +9859,7 @@ function playWithoutCapture(){
  updateLockPrompt();controlToast("Arrastra el ratón para mirar · ←/→ giran");
  if(canvas.focus)canvas.focus();
 }
-/* v14.2 LINTERNA FLASH tipo Foxy: apagar/prender muy rapido a la cara
+/* v14.2 LINTERNA FLASH tipo zorro: apagar/prender muy rapido a la cara
    (4 destellos en 1.6 s, cerca y con vista libre) lo aturde unos segundos:
    se tapa los ojos, se tambalea y no avanza ni pega. Cooldown 20 s por
    personaje para no abusar infinito. Aplica a Original y amigo; el boton
@@ -10250,7 +10250,7 @@ function bindBtn(id,down,up){
 let _dropSpan=null;
 
 /* ===== v13.2 inventario rápido tipo Minecraft: 5 espacios =====
-   Cosas chicas (herramientas, vaso, control…) se guardan; Xbox/Series X
+   Cosas chicas (herramientas, vaso, control…) se guardan; GameBox/GameBox X
    y objetos grandes (>0.62 m o >4 kg) NO caben: se llevan en manos. */
 const INV={slots:[null,null,null,null,null],sel:0};
 const PROP_ICON={hammer:"🔨",pliers:"✂️","control remoto":"🎮",vaso:"🥤",taza:"☕",lata:"🥫",
@@ -10356,7 +10356,7 @@ function updateDropBtn(){
  if(document.body&&document.body.classList)document.body.classList.toggle("has-held",!!carrying); /* v14.4 Lanzar solo con algo en manos */
  const b=$("btnDrop");if(!b)return;
  b.classList.toggle("dim",!carrying);
- const _sp=_dropSpan||(_dropSpan=b.querySelector?b.querySelector("span"):null);if(_sp)_sp.textContent=player.heldXbox2?"Dejar Series X":player.heldXbox?"Dejar Xbox":player.held?"Dejar "+player.held.name:"Dejar";
+ const _sp=_dropSpan||(_dropSpan=b.querySelector?b.querySelector("span"):null);if(_sp)_sp.textContent=player.heldXbox2?"Dejar GameBox X":player.heldXbox?"Dejar GameBox":player.held?"Dejar "+player.held.name:"Dejar";
 }
 bindBtn("btnDrop",()=>{if(isPlaying()&&(player.heldXbox||player.heldXbox2||player.held)){dropProp(false);controlToast("Dejado ahí")} });
 bindBtn("btnInteract",()=>{if(isPlaying())interactDown()},()=>interactUp());
@@ -10625,7 +10625,7 @@ window.__game={
   charging,chargeSource}},
  setInputMode,requestMouseLock,playWithoutCapture,toggleHelp,setSensitivity,setQuality,toggleMute,pollGamepad,
  stairs:{left:{x:-0.82,zBottom:1.0,zTop:5.48},right:{x:8.18,zBottom:2.6,zTop:7.08}},
- XBOX,PWR,GEN,SPOTS,hammerProp,pliersProp,powerOn,canPlayAt,playSpotReady,
+ GAMEBOX,PWR,GEN,SPOTS,hammerProp,pliersProp,powerOn,canPlayAt,playSpotReady,
  returnXbox(){startTask("returnXbox",{phase:"carry"})},
  stealXbox(){if(XBOX.state==="sala"||XBOX.state==="cuarto")playerTakeXbox()},
  dropXbox(){dropXboxPlayer(false)},dropHeld(){dropProp(false)},findDropSpot,updateDropBtn,

@@ -10,7 +10,7 @@
   <!-- puerta -->
   <rect x="282" y="286" width="66" height="110" rx="8" fill="#3a2a18"/>
   <circle cx="334" cy="344" r="7" fill="#ffd166"/>
-  <!-- control Xbox -->
+  <!-- control GameBox -->
   <g transform="translate(256 424)">
     <path d="M-92 -26 Q-118 -30 -126 8 Q-130 34 -104 30 Q-82 26 -64 6 L64 6 Q82 26 104 30 Q130 34 126 8 Q118 -30 92 -26 Q40 -38 -92 -26 Z" fill="#f2f2f0"/>
     <circle cx="-52" cy="-8" r="13" fill="#22242a"/>
