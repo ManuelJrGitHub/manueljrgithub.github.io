@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Paciencia Cero · v18.19</title>
+<title>Paciencia Cero · v18.20</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#05070d">
 <meta name="mobile-web-app-capable" content="yes">
@@ -596,7 +596,7 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
 <div class="hud" id="subtitle"></div>
 <div class="hud" id="sysHud">⚡ Luz: sí · 🎮 GameBox: sala</div></div>
 <div class="hud" id="holdWrap"><span id="holdLabel">Desconectando…</span><div id="holdBarWrap"><div id="holdBar"></div></div></div>
-<div class="hud" id="version">Paciencia Cero · v18.19</div>
+<div class="hud" id="version">Paciencia Cero · v18.20</div>
 <div class="hud" id="keyHints"></div>
 <div class="hud" id="controlToast"></div>
 <div id="lockPrompt" class="hidden"><div class="lockCard">
@@ -649,7 +649,7 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
   <div style="font-size:44px">🎮</div>
   <h1>Paciencia Cero</h1>
   <p>De noche, Original juega GameBox y su amigo su GameBox X. Moléstalos sin que te atrapen: paciencia bajo 50% = persecución. Tienes 5 corazones; si llegas a 0 despiertas en la jaula del sótano.</p>
-  <p><b>v18.19:</b> Golpe solo visual; tele apagada sin sonido.</p>
+  <p><b>v18.20:</b> Sonido de juego solo jugando sentado; con seguro no abre, fuerza.</p>
   <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick para moverte, arrastra la pantalla para mirar y botones grandes para todo. Mantén <b>Usar</b> 3 s junto al GameBox para desconectarlo sin que sepa si no te ve, y toca <b>⬇ Dejar</b> para soltarlo donde sea. Mantén <b>Lanzar</b> (arriba de Usar, solo con algo en manos) para cargar el tiro. Frente a una puerta cerrada sale el botón <b>Seguro 🔒</b>: manténlo medio segundo (él la fuerza a golpes). <b>Mantén Usar</b> frente al <b>despertador</b> para poner su alarma; el despertador se agarra, se deja donde sea y se esconde. Toca <b>📱</b> arriba para marcarle a él o a los vecinos. Con martillo, Usar golpea (también rompe ventanas); con pinzas, Usar abre cables (orden 1 rojo, 2 amarillo, 3 azul). Puedes salir por la puerta principal a la calle y banqueta, pero no entrar a las casas vecinas.</div>
   <details class="ctrls pcHelp"><summary>⌨️ <b>Controles PC — tecla para cada cosa</b></summary><div class="helpGrid">
     <span><b>WASD / flechas</b> moverse</span><span><b>Ratón</b> mirar (capturado)</span>
@@ -725,8 +725,8 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
  </div>
 </div>
 
-<script src="assets/texturas.js?v=18.19"></script>
-<script src="assets/sonidos.js?v=18.19"></script>
+<script src="assets/texturas.js?v=18.20"></script>
+<script src="assets/sonidos.js?v=18.20"></script>
 <script>
 "use strict";
 /* ============ PACIENCIA CERO v12 — motor WebGL ligero propio ============ */
@@ -5452,6 +5452,9 @@ function toggleDoorSeguro(d){
  if(!doorLockable(d))return false;
  if(d.angle>0.35||d.target>0.5){controlToast("Cierra la puerta primero para ponerle seguro");sfxClick();return false}
  d.seguro=!d.seguro;
+ if(d.seguro){d.target=0; /* v18.20 seguro en su cara: cancela la apertura que traía */
+  for(const w of[npc,(typeof npc2!=="undefined"?npc2:null)]){
+   if(w&&w.doorTarget===d){w.doorTarget=null;w.doorOpened=false;w.doorWait=0;w.doorExit=null;w.path=[];w.repathTarget=null}}}
  /* v14.8 clic de cerradura: pestillo metalico + golpe seco del seguro */
  playNoise(0.045,4200,0.32,"highpass");playTone(d.seguro?1180:760,0.055,0.28,"square");
  setTimeout(()=>{playNoise(0.06,1800,0.3,"bandpass");playTone(d.seguro?620:430,0.09,0.34,"triangle")},55);
@@ -6033,7 +6036,7 @@ function npcGoTo(x,z,y,speed,dt){
   const crossing=npcSide*wpSide<0||Math.abs(wpSide)<0.25;
   if(door===npc.doorTarget&&door.target>=DOOR_OPEN&&door.angle>0.8){
    /* ya está cruzando por la salida calculada */
-  }else if(crossing&&dc<1.12&&door.seguro&&door.angle<0.35&&dist2(wp.x,wp.z,c[0],c[1])>0.12){
+  }else if(crossing&&dc<1.12&&door.seguro&&door.angle<0.95&&dist2(wp.x,wp.z,c[0],c[1])>0.12){
    /* v13.2 primero busca otra puerta que lleve ahí; solo fuerza si
       la alterna también está cerrada con seguro / no hay ruta */
    const tgt=npc.repathTarget||npc.path[npc.path.length-1];
@@ -6340,7 +6343,8 @@ function friendGoTo(x,z,y,speed,dt){
   const d=npc2.doorTarget;
   if(d){
    npc2.yaw+=angDiff(Math.atan2(d.cx-npc2.x,d.cz-npc2.z),npc2.yaw)*clamp(dt*6,0,1);
-   if(npc2.doorWait<=0.24&&!npc2.doorOpened){
+   if(d.seguro){npc2.doorWait=0;npc2.doorTarget=null;npc2.doorOpened=false;npc2.path=[];npc2.repathTarget=null} /* v18.20 con seguro no abre */
+   else if(npc2.doorWait<=0.24&&!npc2.doorOpened){
     npc2.doorOpened=true;d.target=DOOR_OPEN;d.speed=DOOR_SPEED;d.lastToggle=G.time;sfxDoor(true);
    }
   }
@@ -6384,7 +6388,7 @@ function friendGoTo(x,z,y,speed,dt){
   const side=(npc2.x-door.cx)*nn[0]+(npc2.z-door.cz)*nn[1];
   const wpSide=(wp.x-door.cx)*nn[0]+(wp.z-door.cz)*nn[1];
   if(!(side*wpSide<0||Math.abs(wpSide)<0.25))continue;
-  if(door.seguro&&door.angle<0.35){
+  if(door.seguro&&door.angle<0.95){
    /* v13.2 primero otra puerta; solo fuerza si no hay ruta alterna */
    const alt=findPath(npc2.x,npc2.z,npc2.y,x,z,y,true);
    if(alt&&alt.length){
@@ -7410,7 +7414,8 @@ function updateNPC(dt){
     if(dd<0.72&&dd>0.01){const bx=npc.x+dx/dd*1.9*dt,bz=npc.z+dz/dd*1.9*dt;
      if(!pointBlocked(bx,bz,npc.y,0.2)){npc.x=bx;npc.z=bz}collideCircle(npc,0.2)}
    }
-   if(npc.doorWait<=0.24&&!npc.doorOpened){
+   if(d.seguro){npc.doorWait=0;npc.doorTarget=null;npc.doorOpened=false;npc.doorExit=null;npc.path=[];npc.repathTarget=null} /* v18.20 con seguro no abre: reruta o fuerza */
+   else if(npc.doorWait<=0.24&&!npc.doorOpened){
     npc.doorOpened=true;d.target=DOOR_OPEN;d.speed=DOOR_SPEED;d.lastToggle=G.time;sfxDoor(true);
    }
   }
@@ -9519,6 +9524,7 @@ function doorMaxOpen(d){
 }
 function updateDoors(dt){
  for(const d of doors){
+  if(d.seguro&&!d.bars)d.target=0; /* v18.20 con seguro la hoja no abre, solo forzando */
   if(d.target>0)d.target=Math.min(d.target,doorMaxOpen(d));
   if(d.angle>doorMaxOpen(d))d.angle=doorMaxOpen(d);
   /* v14.1 si te están correteando y azotan/cierran la puerta, la hoja
@@ -10985,19 +10991,19 @@ function updateAmbience(dt){
    if(!G.started||G.paused||G.caught||!powerOn())return false;
    if(owner==="original"){
     if(!G.tvOn||!G.xboxOn||!xboxAtSpot(G.playSpot)||tvBrokenAt(G.playSpot)||XBOX.broken)return false;
-    if(npc.state!=="JUGANDO_XBOX"||npc.sitBlend<0.5)return false;
-    const st=SPOTS[G.playSpot].stand;
-    return Math.abs(npc.y-st.y)<1.2&&dist2(npc.x,npc.z,st.x,st.z)<1.6;
+    if(npc.state!=="JUGANDO_XBOX"||npc.sitBlend<0.85)return false; /* v18.20 solo jugando SENTADO */
+    const st=SPOTS[G.playSpot].seat;
+    return Math.abs(npc.y-st.y)<0.7&&dist2(npc.x,npc.z,st.x,st.z)<0.45;
    }
    if(!duoOn()||!G.tvFriendOn||XBOX2.state!=="room"||XBOX2.broken||G.tvFriendBroken)return false;
-   if(npc2.state!=="JUGANDO"||npc2.sitBlend<0.5||npc2.phonePlay)return false;
-   return Math.abs(npc2.y-FRIEND_SPOT.stand.y)<1.2&&dist2(npc2.x,npc2.z,FRIEND_SPOT.stand.x,FRIEND_SPOT.stand.z)<1.6;
+   if(npc2.state!=="JUGANDO"||npc2.sitBlend<0.85||npc2.phonePlay)return false; /* v18.20 solo jugando SENTADO */
+   return Math.abs(npc2.y-FRIEND_SPOT.seat.y)<0.7&&dist2(npc2.x,npc2.z,FRIEND_SPOT.seat.x,FRIEND_SPOT.seat.z)<0.45;
   };
   if(_consoleOn("original"))_tvSfx("original",SPOTS[G.playSpot].tv);
   if(_consoleOn("friend"))_tvSfx("friend",FRIEND_SPOT.tv);
   /* celular HDMI: solo si de verdad está sentado jugando en él */
   if(AC&&G.tvOn&&G.phonePlay&&!XBOX.broken&&G.started&&!G.paused&&!G.caught&&
-     npc.state==="JUGANDO_XBOX"&&npc.sitBlend>0.5&&G.playSpot==="cuarto"){
+     npc.state==="JUGANDO_XBOX"&&npc.sitBlend>0.85&&G.playSpot==="cuarto"&&dist2(npc.x,npc.z,SPOTS.cuarto.seat.x,SPOTS.cuarto.seat.z)<0.45){
    const d2=dist2(player.x,player.z,npc.x,npc.z);
    if(d2<4&&Math.random()<0.6){tvGameSfxCount.original++;
     playTone(rnd(500,900),0.05,0.018/(1+d2*0.4),"square")}}
