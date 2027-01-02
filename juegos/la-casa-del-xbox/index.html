@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Paciencia Cero · v18.23</title>
+<title>Paciencia Cero · v18.24</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#05070d">
 <meta name="mobile-web-app-capable" content="yes">
@@ -593,7 +593,7 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
 <div class="hud" id="subtitle"></div>
 <div class="hud" id="sysHud">⚡ Luz: sí · 🎮 GameBox: sala</div></div>
 <div class="hud" id="holdWrap"><span id="holdLabel">Desconectando…</span><div id="holdBarWrap"><div id="holdBar"></div></div></div>
-<div class="hud" id="version">Paciencia Cero · v18.23</div>
+<div class="hud" id="version">Paciencia Cero · v18.24</div>
 <div class="hud" id="keyHints"></div>
 <div class="hud" id="controlToast"></div>
 <div id="updateToast"></div>
@@ -645,7 +645,7 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
   <div style="font-size:44px">🎮</div>
   <h1>Paciencia Cero</h1>
   <p>De noche, Original juega GameBox y su amigo su GameBox X. Moléstalos sin que te atrapen: paciencia bajo 50% = persecución. Tienes 5 corazones; si llegas a 0 despiertas en la jaula del sótano.</p>
-  <p><b>v18.23:</b> Sin piu de disparo al caminar; captura automática en PC y botón Jugar hasta arriba.</p>
+  <p><b>v18.24:</b> Música normal de consola solo jugando sentado con tele prendida; sin piu al caminar ni apagada.</p>
   <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick para moverte, arrastra la pantalla para mirar y botones grandes para todo. Mantén <b>Usar</b> 3 s junto al GameBox para desconectarlo sin que sepa si no te ve, y toca <b>⬇ Dejar</b> para soltarlo donde sea. Mantén <b>Lanzar</b> (arriba de Usar, solo con algo en manos) para cargar el tiro. Frente a una puerta cerrada sale el botón <b>Seguro 🔒</b>: manténlo medio segundo (él la fuerza a golpes). <b>Mantén Usar</b> frente al <b>despertador</b> para poner su alarma; el despertador se agarra, se deja donde sea y se esconde. Toca <b>📱</b> arriba para marcarle a él o a los vecinos. Con martillo, Usar golpea (también rompe ventanas); con pinzas, Usar abre cables (orden 1 rojo, 2 amarillo, 3 azul). Puedes salir por la puerta principal a la calle y banqueta, pero no entrar a las casas vecinas.</div>
   <details class="ctrls pcHelp"><summary>⌨️ <b>Controles PC — tecla para cada cosa</b></summary><div class="helpGrid">
     <span><b>WASD / flechas</b> moverse</span><span><b>Ratón</b> mirar (capturado)</span>
@@ -716,8 +716,8 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
  </div>
 </div>
 
-<script src="assets/texturas.js?v=18.23"></script>
-<script src="assets/sonidos.js?v=18.23"></script>
+<script src="assets/texturas.js?v=18.24"></script>
+<script src="assets/sonidos.js?v=18.24"></script>
 <script>
 "use strict";
 /* ============ PACIENCIA CERO v12 — motor WebGL ligero propio ============ */
@@ -2494,10 +2494,9 @@ function spatialAudio(x,y,z){
  return{d,gain,cutoff,clear,floors,pan};
 }
 function sfxStep(run,crouch){
+ /* v18.24 pasos solo ruido suave de pisada, sin tono ni muestra */
  const surf=stepSurface(player.x,player.z,player.y);
- const name=surf==="loseta"||surf==="concreto"?"pasos_loseta":"pasos_madera";
- if(playSfx(name,{vol:crouch?0.12:run?0.55:0.32}))return;
- playNoise(0.09,crouch?500:900,crouch?0.015:run?0.09:0.045);
+ playNoise(0.07,surf==="madera"?420:560,crouch?0.008:run?0.035:0.02,"lowpass");
 }
 let npcStepAcc=0;
 function sfxNpcSteps(dt){
@@ -2505,8 +2504,8 @@ function sfxNpcSteps(dt){
  npcStepAcc+=npc.animSpeed*dt;
  if(npcStepAcc>2.1){npcStepAcc=0;
   const surf=stepSurface(npc.x,npc.z,npc.y);
-  playSfx(surf==="madera"?"pasos_madera":"pasos_loseta",
-   {vol:npc.animSpeed>3.4?0.8:0.5,x:npc.x,y:npc.y+0.2,z:npc.z});
+  const sp=spatialAudio(npc.x,npc.y+0.2,npc.z);
+  playNoise(0.07,surf==="madera"?420:560,(npc.animSpeed>3.4?0.04:0.025)*sp.gain,"lowpass");
  }
 }
 let _doorSfxAt=-9;
@@ -4878,17 +4877,7 @@ function updateGlitch(dt){
  if(G.caught||dist2(npc.x,npc.z,sp.tv.x,sp.tv.z)<1.6&&Math.abs(npc.y-sp.tv.y)<1.8){
   glitchUntil=0;G.xboxOn=false;updateSysHud();return;
  }
- glitchSfxT-=dt;
- if(glitchSfxT<=0){
-  glitchSfxT=0.14;
-  const tv=SPOTS[glitchSpot].tv;
-  const d=Math.hypot(player.x-tv.x,player.z-tv.z)+Math.abs(player.y-tv.y)*1.4;
-  const att=clamp(2.6/(1+d*0.55),0.12,1);
-  /* ruido de señal interferida MUY fuerte cerca, audible en la casa */
-  playNoise(0.17,6800,0.55*att,"highpass");
-  playNoise(0.15,2400,0.34*att,"bandpass");
-  playTone(rnd(900,2600),0.12,0.16*att,"sawtooth",rnd(300,700));
- }
+ /* v18.24 interferencia solo visual: la consola/tele no emite sonido nunca */
 }
 function setXboxSpot(spot){
  const s=SPOTS[spot];XBOX.state=spot;XBOX.spot=spot;
@@ -10973,45 +10962,32 @@ updateKeyHints();
 function updateAmbience(dt){
  setLoop("grillos",!!(AC&&G.started&&!G.paused),{vol:0.16});
  cricketT-=dt;
- if(cricketT<=0){cricketT=rnd(1.2,3.2);
-  if(AC&&!sfxBufs.grillos)for(let i=0;i<3;i++)setTimeout(()=>playTone(4200,0.05,0.012,"sine"),i*110);}
+ if(cricketT<=0){cricketT=rnd(1.2,3.2);} /* v18.24 sin tono agudo de grillos */
  tvSfxT-=dt;
- if(tvSfxT<=0){tvSfxT=rnd(0.4,1.1);
-  /* v18.14 sonido de juego SOLO con la tele de su dueño encendida y
-     ocluido por paredes/piso: la otra tele ya no se oye a través de la casa */
-  const _tvSfx=(owner,tv)=>{
-   if(owner==="original"&&!G.tvOn)return; /* v18.19 tele apagada: no emitir sonido y ya */
-   if(owner==="friend"&&!G.tvFriendOn)return;
+ if(tvSfxT<=0){tvSfxT=0.32;
+  /* v18.24 música normal de consola SOLO jugando sentado con tele
+     prendida; apagada/de pie/caminando él = silencio. Sin piu/disparo. */
+  const _music=(owner,tv)=>{
    const sp=spatialAudio(tv.x,tv.y,tv.z);
-   const g=0.10*sp.gain;
-   if(g<0.012)return; /* tras piso/pared lejana ya no se oye */
+   const g=0.028*sp.gain; if(g<0.004)return;
+   const notes=[262,330,392,330,294,370,440,370];
    tvGameSfxCount[owner]++;
-   playNoise(0.07,Math.min(2600,sp.cutoff),g,"bandpass"); /* v18.23 sin piu de disparo */
+   playTone(notes[(tvGameSfxCount[owner])%notes.length],0.3,g,"triangle",null,Math.min(1400,sp.cutoff));
   };
-  /* v18.19 auditoría total de audio de consola: TODA musiquita/pew pasa
-     por esta puerta única. Silencio si: tele apagada, sin luz, consola
-     rota/ausente, pausa, NPC no está jugando de verdad o no está sentado
-     en su sitio (estado viejo de lejos ya no suena). */
-  const _consoleOn=(owner)=>{
+  const _playing=(owner)=>{
    if(!G.started||G.paused||G.caught||!powerOn())return false;
    if(owner==="original"){
     if(!G.tvOn||!G.xboxOn||!xboxAtSpot(G.playSpot)||tvBrokenAt(G.playSpot)||XBOX.broken)return false;
-    if(npc.state!=="JUGANDO_XBOX"||npc.sitBlend<0.85)return false; /* v18.21 solo jugando SENTADO */
+    if(npc.state!=="JUGANDO_XBOX"||npc.sitBlend<0.85)return false;
     const st=SPOTS[G.playSpot].seat;
     return Math.abs(npc.y-st.y)<0.7&&dist2(npc.x,npc.z,st.x,st.z)<0.45;
    }
    if(!duoOn()||!G.tvFriendOn||XBOX2.state!=="room"||XBOX2.broken||G.tvFriendBroken)return false;
-   if(npc2.state!=="JUGANDO"||npc2.sitBlend<0.85||npc2.phonePlay)return false; /* v18.21 solo jugando SENTADO */
+   if(npc2.state!=="JUGANDO"||npc2.sitBlend<0.85||npc2.phonePlay)return false;
    return Math.abs(npc2.y-FRIEND_SPOT.seat.y)<0.7&&dist2(npc2.x,npc2.z,FRIEND_SPOT.seat.x,FRIEND_SPOT.seat.z)<0.45;
   };
-  if(_consoleOn("original"))_tvSfx("original",SPOTS[G.playSpot].tv);
-  if(_consoleOn("friend"))_tvSfx("friend",FRIEND_SPOT.tv);
-  /* celular HDMI: solo si de verdad está sentado jugando en él */
-  if(AC&&G.tvOn&&G.phonePlay&&!XBOX.broken&&G.started&&!G.paused&&!G.caught&&
-     npc.state==="JUGANDO_XBOX"&&npc.sitBlend>0.85&&G.playSpot==="cuarto"&&dist2(npc.x,npc.z,SPOTS.cuarto.seat.x,SPOTS.cuarto.seat.z)<0.45){
-   const d2=dist2(player.x,player.z,npc.x,npc.z);
-   if(d2<4&&Math.random()<0.6){tvGameSfxCount.original++;
-    playNoise(0.05,1800,0.018/(1+d2*0.4),"bandpass")}} /* v18.23 sin piu */
+  if(_playing("original"))_music("original",SPOTS[G.playSpot].tv);
+  if(_playing("friend"))_music("friend",FRIEND_SPOT.tv);
   // zumbido refrigerador
   if(AC&&powerOn()&&dist2(player.x,player.z,3.57,7.42)<3.5)playTone(110,0.5,0.012,"sine");
    if(AC&&PWR.gen==="ok"&&dist2(player.x,player.z,GEN.x,GEN.z)<9){
