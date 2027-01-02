@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Paciencia Cero · v18.18</title>
+<title>Paciencia Cero · v18.19</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#05070d">
 <meta name="mobile-web-app-capable" content="yes">
@@ -596,7 +596,7 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
 <div class="hud" id="subtitle"></div>
 <div class="hud" id="sysHud">⚡ Luz: sí · 🎮 GameBox: sala</div></div>
 <div class="hud" id="holdWrap"><span id="holdLabel">Desconectando…</span><div id="holdBarWrap"><div id="holdBar"></div></div></div>
-<div class="hud" id="version">Paciencia Cero · v18.18</div>
+<div class="hud" id="version">Paciencia Cero · v18.19</div>
 <div class="hud" id="keyHints"></div>
 <div class="hud" id="controlToast"></div>
 <div id="lockPrompt" class="hidden"><div class="lockCard">
@@ -649,7 +649,7 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
   <div style="font-size:44px">🎮</div>
   <h1>Paciencia Cero</h1>
   <p>De noche, Original juega GameBox y su amigo su GameBox X. Moléstalos sin que te atrapen: paciencia bajo 50% = persecución. Tienes 5 corazones; si llegas a 0 despiertas en la jaula del sótano.</p>
-  <p><b>v18.18:</b> Puertas abren completas sin traspasar cosas.</p>
+  <p><b>v18.19:</b> Golpe solo visual; tele apagada sin sonido.</p>
   <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick para moverte, arrastra la pantalla para mirar y botones grandes para todo. Mantén <b>Usar</b> 3 s junto al GameBox para desconectarlo sin que sepa si no te ve, y toca <b>⬇ Dejar</b> para soltarlo donde sea. Mantén <b>Lanzar</b> (arriba de Usar, solo con algo en manos) para cargar el tiro. Frente a una puerta cerrada sale el botón <b>Seguro 🔒</b>: manténlo medio segundo (él la fuerza a golpes). <b>Mantén Usar</b> frente al <b>despertador</b> para poner su alarma; el despertador se agarra, se deja donde sea y se esconde. Toca <b>📱</b> arriba para marcarle a él o a los vecinos. Con martillo, Usar golpea (también rompe ventanas); con pinzas, Usar abre cables (orden 1 rojo, 2 amarillo, 3 azul). Puedes salir por la puerta principal a la calle y banqueta, pero no entrar a las casas vecinas.</div>
   <details class="ctrls pcHelp"><summary>⌨️ <b>Controles PC — tecla para cada cosa</b></summary><div class="helpGrid">
     <span><b>WASD / flechas</b> moverse</span><span><b>Ratón</b> mirar (capturado)</span>
@@ -725,8 +725,8 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
  </div>
 </div>
 
-<script src="assets/texturas.js?v=18.18"></script>
-<script src="assets/sonidos.js?v=18.18"></script>
+<script src="assets/texturas.js?v=18.19"></script>
+<script src="assets/sonidos.js?v=18.19"></script>
 <script>
 "use strict";
 /* ============ PACIENCIA CERO v12 — motor WebGL ligero propio ============ */
@@ -1571,7 +1571,7 @@ const WALL_EXT=0x9a8f7d, WALL_INT=0xb8ab94, WALL_ACC=0x7d8aa0;
  addSurf(-1.5,5.7,-1.12,6.9,0.57);addSurf(-1.5,5.7,-1.12,6.9,1.12);addSurf(-1.5,5.7,-1.12,6.9,1.67);
  sBox(-1.32,0.78,6.0,0.3,0.42,0.45,0x9a7d55,MAT.paper);sBox(-1.32,0.78,6.6,0.3,0.42,0.45,0x7d8a9a,MAT.paper);
  sBox(-1.32,1.32,6.3,0.3,0.36,0.6,0x8a6a4a,MAT.paper);
- furn(-0.35,0.25,5.9,0.5,0.5,0.5,0x7a6248,MAT.wood);                   // v18.18 caja despensa fuera del barrido de puertas
+ furn(-0.35,0.25,5.9,0.5,0.5,0.5,0x7a6248,MAT.wood);                   // v18.19 caja despensa fuera del barrido de puertas
  /* descanso superior izquierdo: librero y banca */
  furn(-1.32,3.8,5.59,0.36,1.8,0.08,0x5d422a,MAT.wood);furn(-1.32,3.8,6.61,0.36,1.8,0.08,0x5d422a,MAT.wood);
  sBox(-1.48,3.8,6.1,0.05,1.8,1.1,0x4a3420,MAT.wood);
@@ -8031,7 +8031,7 @@ function updateSleepAnim(dt){
 }
 /* ---------- ruido fuerte: azota con seguro o pelea ---------- */
 function npcSlamDoorLock(w){
- /* v18.18 sin azotón fantasma: solo si está DE PIE pegado a esa puerta.
+ /* v18.19 sin azotón fantasma: solo si está DE PIE pegado a esa puerta.
     Sentado jugando (cuadro aventado/ruido) ya no azota una puerta lejana
     donde no está nadie; solo reclama con diálogo. */
  if(w.sitBlend>0.5||w.sleeping)return false;
@@ -8276,9 +8276,8 @@ function damagePlayer(n,srcX,srcZ,cat){
  playTone(110,0.22,0.4,"triangle",55);playNoise(0.18,500,0.3);
  if(cat)speak(cat,5);
  controlToast(n>=3?"💔 ¡Objeto duro! −3 corazones ("+player.hearts+"/5)":"💔 −1 corazón ("+player.hearts+"/5)");
- /* empujón alejándose de la fuente */
- const dx=player.x-srcX,dz=player.z-srcZ,d=Math.hypot(dx,dz)||1;
- moveEntityStepped(player,dx/d*0.85,dz/d*0.85,0.26); /* v9: empujón con colisión, sin teletransporte */
+ /* v18.19 golpe SOLO visual: no mueve al jugador del lugar
+    (en la escalera el empujón lo mandaba al sótano) */
  if(player.hearts<=0)defeat();
  return true;
 }
@@ -9497,7 +9496,7 @@ function dropProp(throwIt,charge){
  }
  updateDropBtn();
 }
-/* v18.18 ninguna puerta traspasa cosas fijas: cada hoja abre hasta lo
+/* v18.19 ninguna puerta traspasa cosas fijas: cada hoja abre hasta lo
    máximo que deja el objeto fijo (pared/mueble fijo) y ahí se queda,
    completa y visible, sin meterse en la pared. Lo agarrable no cuenta. */
 let _doorMaxDone=false;
@@ -9532,10 +9531,7 @@ function updateDoors(dt){
    const l=doorLeaf(d);
    if(segPointDist(player.x,player.z,l.x1,l.z1,l.x2,l.z2)<0.5){
     const who=d.slamBy||(npc2.state==="PERSIGUIENDO"&&npc.state!=="PERSIGUIENDO"?"friend":"main");
-    if(stunPlayer(2.6,who)){d.slamBy=null;
-     const dx=player.x-d.cx,dz=player.z-d.cz,dd=Math.hypot(dx,dz)||1;
-     moveEntityStepped(player,dx/dd*0.55,dz/dd*0.55,0.26); /* empujón del golpe */
-    }
+    if(stunPlayer(2.6,who))d.slamBy=null; /* v18.19 solo visual, sin empujón */
    }
   }
   if(d.slamBy&&G.time-(d.slamAt||0)>1.5)d.slamBy=null;
@@ -10972,6 +10968,8 @@ function updateAmbience(dt){
   /* v18.14 sonido de juego SOLO con la tele de su dueño encendida y
      ocluido por paredes/piso: la otra tele ya no se oye a través de la casa */
   const _tvSfx=(owner,tv)=>{
+   if(owner==="original"&&!G.tvOn)return; /* v18.19 tele apagada: no emitir sonido y ya */
+   if(owner==="friend"&&!G.tvFriendOn)return;
    const sp=spatialAudio(tv.x,tv.y,tv.z);
    const g=0.10*sp.gain;
    if(g<0.012)return; /* tras piso/pared lejana ya no se oye */
@@ -10979,7 +10977,7 @@ function updateAmbience(dt){
    if(Math.random()<0.5)playNoise(0.07,Math.min(2600,sp.cutoff),g,"bandpass");
    else playTone(owner==="friend"?rnd(350,800):rnd(300,700),0.08,g*0.7,"square",null,sp.cutoff);
   };
-  /* v18.18 auditoría total de audio de consola: TODA musiquita/pew pasa
+  /* v18.19 auditoría total de audio de consola: TODA musiquita/pew pasa
      por esta puerta única. Silencio si: tele apagada, sin luz, consola
      rota/ausente, pausa, NPC no está jugando de verdad o no está sentado
      en su sitio (estado viejo de lejos ya no suena). */
@@ -10998,7 +10996,7 @@ function updateAmbience(dt){
   if(_consoleOn("original"))_tvSfx("original",SPOTS[G.playSpot].tv);
   if(_consoleOn("friend"))_tvSfx("friend",FRIEND_SPOT.tv);
   /* celular HDMI: solo si de verdad está sentado jugando en él */
-  if(AC&&G.phonePlay&&!XBOX.broken&&G.started&&!G.paused&&!G.caught&&
+  if(AC&&G.tvOn&&G.phonePlay&&!XBOX.broken&&G.started&&!G.paused&&!G.caught&&
      npc.state==="JUGANDO_XBOX"&&npc.sitBlend>0.5&&G.playSpot==="cuarto"){
    const d2=dist2(player.x,player.z,npc.x,npc.z);
    if(d2<4&&Math.random()<0.6){tvGameSfxCount.original++;
