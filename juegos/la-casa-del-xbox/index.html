@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Paciencia Cero · v18.2</title>
+<title>Paciencia Cero · v18.3</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#05070d">
 <meta name="mobile-web-app-capable" content="yes">
@@ -489,6 +489,46 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
  #btnDrop{width:92px;height:45px;font-size:12.5px;
   right:calc(env(safe-area-inset-right) + 96px);bottom:calc(env(safe-area-inset-bottom) + 31px)}
 }
+
+/* ===== v18.3: Usar grande normal abajo a la derecha (no gigante) ===== */
+#btnInteract{width:124px;height:124px;right:calc(env(safe-area-inset-right) + 12px);
+ bottom:calc(env(safe-area-inset-bottom) + 12px);font-size:18px}
+#btnInteract svg{width:44px;height:44px}
+#btnThrow{width:124px;height:52px;right:calc(env(safe-area-inset-right) + 12px);
+ bottom:calc(env(safe-area-inset-bottom) + 148px)}
+#btnLock{width:96px;height:48px;right:calc(env(safe-area-inset-right) + 26px);
+ bottom:calc(env(safe-area-inset-bottom) + 208px)}
+#btnDrop{right:calc(env(safe-area-inset-right) + 148px);
+ bottom:calc(env(safe-area-inset-bottom) + 49px)}
+@media (orientation:landscape) and (max-height:600px){
+ #btnInteract{width:clamp(112px,32dvh,124px);height:clamp(112px,32dvh,124px);
+  right:calc(env(safe-area-inset-right) + 10px);bottom:calc(env(safe-area-inset-bottom) + 10px)}
+ #btnThrow{width:clamp(112px,32dvh,124px);height:48px;right:calc(env(safe-area-inset-right) + 10px);
+  bottom:calc(env(safe-area-inset-bottom) + 22px + clamp(112px,32dvh,124px))}
+ #btnLock{width:88px;height:44px;right:calc(env(safe-area-inset-right) + 24px);
+  bottom:calc(env(safe-area-inset-bottom) + 78px + clamp(112px,32dvh,124px))}
+ #btnDrop{right:calc(env(safe-area-inset-right) + 22px + clamp(112px,32dvh,124px));
+  bottom:calc(env(safe-area-inset-bottom) + 42px)}
+}
+@media (orientation:portrait){
+ #btns{margin-left:-168px}
+ #btnInteract{width:118px;height:118px;right:calc(env(safe-area-inset-right) + 10px);
+  bottom:calc(env(safe-area-inset-bottom) + 12px)}
+ #btnThrow{width:118px;height:50px;right:calc(env(safe-area-inset-right) + 10px);
+  bottom:calc(env(safe-area-inset-bottom) + 142px)}
+ #btnLock{width:90px;height:46px;right:calc(env(safe-area-inset-right) + 24px);
+  bottom:calc(env(safe-area-inset-bottom) + 200px)}
+ #btnDrop{right:calc(env(safe-area-inset-right) + 138px);
+  bottom:calc(env(safe-area-inset-bottom) + 47px)}
+}
+@media (orientation:portrait) and (max-width:340px){
+ #btns{margin-left:-148px}
+ #btnInteract{width:104px;height:104px}
+ #btnThrow{width:104px;height:46px;bottom:calc(env(safe-area-inset-bottom) + 126px)}
+ #btnLock{width:82px;height:44px;bottom:calc(env(safe-area-inset-bottom) + 180px)}
+ #btnDrop{width:92px;right:calc(env(safe-area-inset-right) + 122px);
+  bottom:calc(env(safe-area-inset-bottom) + 41px)}
+}
 #flashHud{position:fixed;z-index:8;right:12px;top:118px;background:rgba(6,10,20,.72);border:1px solid rgba(255,230,160,.5);border-radius:999px;padding:4px 9px;font-size:11px;color:#ffe9a8;display:none}
 </style></head><body>
 <canvas id="gl" tabindex="0" aria-label="Paciencia Cero"></canvas>
@@ -507,7 +547,7 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
 <div class="hud" id="subtitle"></div>
 <div class="hud" id="sysHud">⚡ Luz: sí · 🎮 GameBox: sala</div></div>
 <div class="hud" id="holdWrap"><span id="holdLabel">Desconectando…</span><div id="holdBarWrap"><div id="holdBar"></div></div></div>
-<div class="hud" id="version">Paciencia Cero · v18.2</div>
+<div class="hud" id="version">Paciencia Cero · v18.3</div>
 <div class="hud" id="keyHints"></div>
 <div class="hud" id="controlToast"></div>
 <div id="lockPrompt" class="hidden"><div class="lockCard">
@@ -560,7 +600,7 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
   <div style="font-size:44px">🎮</div>
   <h1>Paciencia Cero</h1>
   <p>De noche, Original juega GameBox y su amigo su GameBox X. Moléstalos sin que te atrapen: paciencia bajo 50% = persecución. Tienes 5 corazones; si llegas a 0 despiertas en la jaula del sótano.</p>
-  <p><b>v18.2:</b> regreso a la versión antes de las texturas nuevas.</p>
+  <p><b>v18.3:</b> botón Usar grande abajo a la derecha.</p>
   <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick para moverte, arrastra la pantalla para mirar y botones grandes para todo. Mantén <b>Usar</b> 3 s junto al GameBox para desconectarlo sin que sepa si no te ve, y toca <b>⬇ Dejar</b> para soltarlo donde sea. Mantén <b>Lanzar</b> (arriba de Usar, solo con algo en manos) para cargar el tiro. Frente a una puerta cerrada sale el botón <b>Seguro 🔒</b>: manténlo medio segundo (él la fuerza a golpes). <b>Mantén Usar</b> frente al <b>despertador</b> para poner su alarma; el despertador se agarra, se deja donde sea y se esconde. Toca <b>📱</b> arriba para marcarle a él o a los vecinos. Con martillo, Usar golpea (también rompe ventanas); con pinzas, Usar abre cables (orden 1 rojo, 2 amarillo, 3 azul). Puedes salir por la puerta principal a la calle y banqueta, pero no entrar a las casas vecinas.</div>
   <details class="ctrls pcHelp"><summary>⌨️ <b>Controles PC — tecla para cada cosa</b></summary><div class="helpGrid">
     <span><b>WASD / flechas</b> moverse</span><span><b>Ratón</b> mirar (capturado)</span>
@@ -645,8 +685,8 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
  </div>
 </div>
 
-<script src="assets/texturas.js?v=18.2"></script>
-<script src="assets/sonidos.js?v=18.2"></script>
+<script src="assets/texturas.js?v=18.3"></script>
+<script src="assets/sonidos.js?v=18.3"></script>
 <script>
 "use strict";
 /* ============ PACIENCIA CERO v12 — motor WebGL ligero propio ============ */
