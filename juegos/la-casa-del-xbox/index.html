@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Paciencia Cero · v17</title>
+<title>Paciencia Cero · v17.1</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#05070d">
 <meta name="mobile-web-app-capable" content="yes">
@@ -425,6 +425,7 @@ body.lock-door #btnLock{display:flex}
 /* v16 defectos jugando */
 #keyHints{display:none!important}
 #cross{font-size:22px;font-weight:300;text-shadow:0 1px 3px #000}
+#cross.on{color:#3dff7a;font-weight:800;text-shadow:0 0 8px rgba(61,255,122,.9),0 1px 3px #000}
 #hearts::after{content:" vida";font-size:10px;color:#ffd7dd;vertical-align:middle}
 .topbtn::after{content:attr(data-label);position:absolute;left:50%;transform:translateX(-50%);bottom:-13px;font-size:9px;color:#dbeafe;text-shadow:0 1px 2px #000;pointer-events:none}
 .topbtn{overflow:visible}
@@ -452,7 +453,7 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
 <div class="hud" id="subtitle"></div>
 <div class="hud" id="sysHud">⚡ Luz: sí · 🎮 GameBox: sala</div></div>
 <div class="hud" id="holdWrap"><span id="holdLabel">Desconectando…</span><div id="holdBarWrap"><div id="holdBar"></div></div></div>
-<div class="hud" id="version">Paciencia Cero · v17</div>
+<div class="hud" id="version">Paciencia Cero · v17.1</div>
 <div class="hud" id="keyHints"></div>
 <div class="hud" id="controlToast"></div>
 <div id="lockPrompt" class="hidden"><div class="lockCard">
@@ -505,7 +506,7 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
   <div style="font-size:44px">🎮</div>
   <h1>Paciencia Cero</h1>
   <p>De noche, Original juega GameBox y su amigo su GameBox X. Moléstalos sin que te atrapen: paciencia bajo 50% = persecución. Tienes 5 corazones; si llegas a 0 despiertas en la jaula del sótano.</p>
-  <p><b>v17:</b> vecinos con música y a veces reunión en la calle con carro, apagar teles llegando, cruz exacta para interactuar, NPCs más lentos que tú y sonidos por material.</p>
+  <p><b>v17.1:</b> cruz verde al apuntar bien, sin timbre ni pilar en la sala, y no te ven a través de paredes ni pisos.</p>
   <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick para moverte, arrastra la pantalla para mirar y botones grandes para todo. Mantén <b>Usar</b> 3 s junto al GameBox para desconectarlo sin que sepa si no te ve, y toca <b>⬇ Dejar</b> para soltarlo donde sea. Mantén <b>Lanzar</b> (arriba de Usar, solo con algo en manos) para cargar el tiro. Frente a una puerta cerrada sale el botón <b>Seguro 🔒</b>: manténlo medio segundo (él la fuerza a golpes). <b>Mantén Usar</b> frente al <b>despertador</b> para poner su alarma; el despertador se agarra, se deja donde sea y se esconde. Toca <b>📱</b> arriba para marcarle a él o a los vecinos. Con martillo, Usar golpea (también rompe ventanas); con pinzas, Usar abre cables (orden 1 rojo, 2 amarillo, 3 azul). Puedes salir por la puerta principal a la calle y banqueta, pero no entrar a las casas vecinas.</div>
   <details class="ctrls pcHelp"><summary>⌨️ <b>Controles PC — tecla para cada cosa</b></summary><div class="helpGrid">
     <span><b>WASD / flechas</b> moverse</span><span><b>Ratón</b> mirar (capturado)</span>
@@ -515,8 +516,8 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
     <span><b>V</b> soltar/dejar objeto o GameBox</span><span><b>E mantenido 3 s</b> desconectar GameBox</span><span><b>Martillo+ E</b> golpear GameBox/generador</span><span><b>Pinzas+ E</b> cortar cables</span><span><b>Rueda / 1–5</b> inventario</span><span><b>[ ]</b> sensibilidad</span>
     <span><b>P</b> pausa · <b>Esc</b> soltar ratón</span><span><b>H</b> ayuda</span>
     <span><b>M</b> silencio · <b>+/-</b> volumen</span><span><b>T</b> subtítulos</span>
-    <span><b>Enter</b> confirmar · <b>R</b> timbre (en pausa: reintentar)</span>
-    <span><b>E</b> usar (1 clic) · <b>mantén E 0.5 s</b> seguro (solo E)</span><span><b>R</b> timbre · <b>F</b> linterna</span><span><b>E mantenido</b> alarma del despertador</span><span><b>Y</b> teléfono: marcarle a él o vecinos</span><span><b>Control</b> sticks mover/mirar</span><span><b>X usar · RB/RT aventar · A saltar</b></span><span><b>B/LT agachar · R3 dejar</b></span><span><b>Cruceta ◀ teléfono · ▲▼ inventario</b></span>
+    <span><b>Enter</b> confirmar · <b>R</b> reintentar en pausa</span>
+    <span><b>E</b> usar (1 clic) · <b>mantén E 0.5 s</b> seguro (solo E)</span><span><b>F</b> linterna</span><span><b>E mantenido</b> alarma del despertador</span><span><b>Y</b> teléfono: marcarle a él o vecinos</span><span><b>Control</b> sticks mover/mirar</span><span><b>X usar · RB/RT aventar · A saltar</b></span><span><b>B/LT agachar · R3 dejar</b></span><span><b>Cruceta ◀ teléfono · ▲▼ inventario</b></span>
     <span><b>Y linterna · LB correr</b></span><span><b>Start pausa · Back ayuda</b></span>
    </div></details>
   </div>
@@ -546,8 +547,8 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
     <span><b>V</b> soltar/dejar objeto o GameBox</span><span><b>E mantenido 3 s</b> desconectar GameBox</span><span><b>Martillo+ E</b> golpear GameBox/generador</span><span><b>Pinzas+ E</b> cortar cables</span><span><b>Rueda / 1–5</b> inventario</span><span><b>[ ]</b> sensibilidad</span>
     <span><b>P</b> pausa · <b>Esc</b> soltar ratón</span><span><b>H</b> ayuda</span>
     <span><b>M</b> silencio · <b>+/-</b> volumen</span><span><b>T</b> subtítulos</span>
-    <span><b>Enter</b> confirmar · <b>R</b> timbre (en pausa: reintentar)</span>
-    <span><b>E</b> usar (1 clic) · <b>mantén E 0.5 s</b> seguro (solo E)</span><span><b>R</b> timbre · <b>F</b> linterna</span><span><b>E mantenido</b> alarma del despertador</span><span><b>Y</b> teléfono: marcarle a él o vecinos</span><span><b>Control</b> sticks mover/mirar</span><span><b>X usar · RB/RT aventar · A saltar</b></span><span><b>B/LT agachar · R3 dejar</b></span><span><b>Cruceta ◀ teléfono · ▲▼ inventario</b></span>
+    <span><b>Enter</b> confirmar · <b>R</b> reintentar en pausa</span>
+    <span><b>E</b> usar (1 clic) · <b>mantén E 0.5 s</b> seguro (solo E)</span><span><b>F</b> linterna</span><span><b>E mantenido</b> alarma del despertador</span><span><b>Y</b> teléfono: marcarle a él o vecinos</span><span><b>Control</b> sticks mover/mirar</span><span><b>X usar · RB/RT aventar · A saltar</b></span><span><b>B/LT agachar · R3 dejar</b></span><span><b>Cruceta ◀ teléfono · ▲▼ inventario</b></span>
     <span><b>Y linterna · LB correr</b></span><span><b>Start pausa · Back ayuda</b></span>
    </div></details>
   <div class="ctrls touchHelp">📱 Joystick + arrastrar para mirar; <b>Usar</b> (mantén 3 s = desconectar GameBox), <b>⬇ Dejar</b> suelta donde sea, <b>Lanzar</b> arriba de Usar carga el tiro (solo con algo en manos), botón <b>Seguro</b> mantén 0.5 s frente a puerta, <b>mantén Usar</b> alarma, <b>📱</b> teléfono.</div>
@@ -579,8 +580,8 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
     <span><b>V</b> soltar/dejar objeto o GameBox</span><span><b>E mantenido 3 s</b> desconectar GameBox</span><span><b>Martillo+ E</b> golpear GameBox/generador</span><span><b>Pinzas+ E</b> cortar cables</span><span><b>Rueda / 1–5</b> inventario</span><span><b>[ ]</b> sensibilidad</span>
     <span><b>P</b> pausa · <b>Esc</b> soltar ratón</span><span><b>H</b> ayuda</span>
     <span><b>M</b> silencio · <b>+/-</b> volumen</span><span><b>T</b> subtítulos</span>
-    <span><b>Enter</b> confirmar · <b>R</b> timbre (en pausa: reintentar)</span>
-    <span><b>E</b> usar (1 clic) · <b>mantén E 0.5 s</b> seguro (solo E)</span><span><b>R</b> timbre · <b>F</b> linterna</span><span><b>E mantenido</b> alarma del despertador</span><span><b>Y</b> teléfono: marcarle a él o vecinos</span><span><b>Control</b> sticks mover/mirar</span><span><b>X usar · RB/RT aventar · A saltar</b></span><span><b>B/LT agachar · R3 dejar</b></span><span><b>Cruceta ◀ teléfono · ▲▼ inventario</b></span>
+    <span><b>Enter</b> confirmar · <b>R</b> reintentar en pausa</span>
+    <span><b>E</b> usar (1 clic) · <b>mantén E 0.5 s</b> seguro (solo E)</span><span><b>F</b> linterna</span><span><b>E mantenido</b> alarma del despertador</span><span><b>Y</b> teléfono: marcarle a él o vecinos</span><span><b>Control</b> sticks mover/mirar</span><span><b>X usar · RB/RT aventar · A saltar</b></span><span><b>B/LT agachar · R3 dejar</b></span><span><b>Cruceta ◀ teléfono · ▲▼ inventario</b></span>
     <span><b>Y linterna · LB correr</b></span><span><b>Start pausa · Back ayuda</b></span>
    </div>
    <p>Al jugar, el ratón queda capturado para mirar en primera persona. <b>Esc</b> lo suelta; haz clic para recapturarlo. Si el navegador no deja capturarlo, puedes arrastrar con el ratón y girar con ←/→.</p>
@@ -1316,8 +1317,7 @@ const WALL_EXT=0x9a8f7d, WALL_INT=0xb8ab94, WALL_ACC=0x7d8aa0;
  furn(2.2,0.21,2.4,0.7,0.42,1.0,0x5d422a,MAT.wood);                     // mesita centro
  sBox(2.2,0.04,2.4,2.6,0.02,2.0,0x5e2f3a,MAT.rug);                    // alfombra
  furn(0.8,0.39,4.32,0.9,0.78,0.4,0x5d422a,MAT.wood);                    // repisa norte sala
- furn(4.45,0.85,3.78,0.3,1.7,0.3,0x2c2c30,MAT.metal);                   // v15.4 lámpara pie en esquina junto al sillón, fuera del paso
- S.cyl(4.45,1.62,3.78,0.17,0.26,0xd8cdb4,MAT.fabric,0,"y",12);
+ /* v17.1 quitada la cosa oscura de en medio de la sala (foto de Jose) */
  /* cuadro y reloj sala */
  sBox(2.6,1.7,4.58,1.0,0.7,0.04,0x7a4a2a,MAT.wood);sBox(2.6,1.7,4.55,0.88,0.58,0.02,0x87b8d8,MAT.flat,0.08);sBox(2.35,1.82,4.53,0.18,0.18,0.015,0xffd166,MAT.flat,0.3);sBox(2.6,1.52,4.53,0.8,0.22,0.015,0x3a7a4a,MAT.flat);
  S.cyl(6.6,2.0,0.22,0.19,0.04,0xe8e2d4,MAT.flat,0,"z",18);
@@ -1955,7 +1955,8 @@ function moveEntityStepped(e,dx,dz,r){
  return moved;
 }
 function losClear(x1,y1,z1,x2,y2,z2){
- /* v10: losas entre pisos/sótano tapan la vista salvo huecos de escalera */
+ /* v17.1 paredes son paredes: intersección exacta segmento-caja,
+    sin muestreo que salte muros delgados ni pisos/techos */
  const slab=(level,open)=>{
   if((y1-level)*(y2-level)>=0)return true;
   const t=(level-y1)/(y2-y1),x=lerp(x1,x2,t),z=lerp(z1,z2,t);
@@ -1963,17 +1964,34 @@ function losClear(x1,y1,z1,x2,y2,z2){
  };
  if(!slab(2.9,(x,z)=>z<0||z>9.4||x<-1.6||x>14.6||(x>7.43&&x<8.9&&z>2.5&&z<7.12)||(x>-1.55&&x<-0.05&&z>0.9&&z<5.55)))return false;
  if(!slab(0,(x,z)=>z<1.55||z>7.97||x<7.45||x>14.5||(x>7.5&&x<8.87&&z>2.55&&z<7.12)))return false;
- const steps=Math.max(4,Math.ceil(Math.hypot(x2-x1,z2-z1)/0.14));
- for(let i=1;i<steps;i++){const t=i/steps;
-  const x=lerp(x1,x2,t),z=lerp(z1,z2,t),y=lerp(y1,y2,t);
-  for(const c of collidersNear(x,z,0.01,_nearC)){ /* v12.3 */
-   if(c.seeThrough)continue;
-   if(x>c.x1&&x<c.x2&&z>c.z1&&z<c.z2&&y>c.y1+0.03&&y<c.y2-0.03)return false;
+ const dx=x2-x1,dy=y2-y1,dz=z2-z1;
+ const segBox=(c)=>{
+  let t0=0.02,t1=0.98;
+  const axes=[[x1,dx,c.x1,c.x2],[y1,dy,c.y1+0.02,c.y2-0.02],[z1,dz,c.z1,c.z2]];
+  for(const[o,d,lo,hi]of axes){
+   if(Math.abs(d)<1e-9){if(o<lo||o>hi)return false}
+   else{let ta=(lo-o)/d,tb=(hi-o)/d;if(ta>tb)[ta,tb]=[tb,ta];
+    t0=Math.max(t0,ta);t1=Math.min(t1,tb);if(t0>t1)return false}
   }
-  for(const d of doors){
-   if(d.seeThrough||d.angle>0.5||y<d.yBase-0.1||y>d.yBase+2.1)continue;
-   const l=doorLeaf(d);
-   if(segPointDist(x,z,l.x1,l.z1,l.x2,l.z2)<0.06)return false;
+  return true;
+ };
+ const steps=Math.max(2,Math.ceil(Math.hypot(dx,dz)/1.2));
+ const seen=new Set();
+ for(let i=0;i<=steps;i++){const t=i/steps;
+  for(const c of collidersNear(lerp(x1,x2,t),lerp(z1,z2,t),0.7,_nearC)){
+   if(c.seeThrough||seen.has(c))continue;seen.add(c);
+   if(segBox(c))return false;
+  }
+ }
+ for(const d of doors){
+  if(d.seeThrough||d.angle>0.5)continue;
+  const l=doorLeaf(d),vx=l.x2-l.x1,vz=l.z2-l.z1;
+  const den=dx*vz-dz*vx;if(Math.abs(den)<1e-9)continue;
+  const t=((l.x1-x1)*vz-(l.z1-z1)*vx)/den;
+  const u=((l.x1-x1)*dz-(l.z1-z1)*dx)/den;
+  if(t>0.02&&t<0.98&&u>=-0.02&&u<=1.02){
+   const y=y1+dy*t;
+   if(y>d.yBase-0.05&&y<d.yBase+2.05)return false;
   }
  }
  return true;
@@ -3877,7 +3895,7 @@ function canSeePlayer(){
  if(!player.flash&&G.tvOn&&powerOn()&&xboxAtSpot(G.playSpot)&&!tvBrokenAt(G.playSpot))range=Math.max(range,10);
  if(d>range)return false;
  const angTo=Math.atan2(e.x-h.x,e.z-h.z);
- const fov=(d<2.2?2.8:2.0)/2;
+ const fov=(d<2.2?2.0:1.9)/2; /* v17.1 no ve de reojo trasero */
  if(Math.abs(angDiff(angTo,npc.yaw))>fov&&npc.sitBlend<0.5)return false;
  if(npc.sitBlend>=0.5&&Math.abs(angDiff(angTo,npc.yaw))>1.35)return false;
  return losClear(h.x,h.y,h.z,e.x,e.y-0.35,e.z);
@@ -5288,11 +5306,13 @@ function nearestLockDoor(){
   const l=doorLeaf(d),vx=l.x2-l.x1,vz=l.z2-l.z1,vv=vx*vx+vz*vz||1;
   let tt=((e.x-l.x1)*vx+(e.z-l.z1)*vz)/vv;tt=clamp(tt,0,1);
   const px=l.x1+vx*tt,pz=l.z1+vz*tt;
-  const py=clamp(e.y+Math.hypot(px-e.x,pz-e.z)*(fy/Math.max(0.2,Math.hypot(fx,fz))),d.yBase+0.15,d.yBase+1.95);
+  const py=e.y+Math.hypot(px-e.x,pz-e.z)*(fy/Math.max(0.2,Math.hypot(fx,fz)));
+  if(py<d.yBase+0.08||py>d.yBase+2.02)continue; /* v17.1 cruz dentro de la hoja */
   const dx=px-e.x,dy=py-e.y,dz=pz-e.z;
   const dist=Math.hypot(dx,dy,dz);if(dist>2.25)continue;
   const dot=(dx*fx+dy*fy+dz*fz)/Math.max(dist,0.001);
-  if(dot<Math.cos(Math.atan2(0.22,Math.max(dist,0.05))))continue;
+  if(dot<Math.cos(Math.atan2(0.14,Math.max(dist,0.05))))continue;
+  if(!losClear(e.x,e.y,e.z,px,py,pz))continue;
   const score=dist-(dot-0.9)*2.2;
   if(score<bd){bd=score;best=d}
  }
@@ -8422,9 +8442,9 @@ function nearestInteract(){
  const e=playerEye();
  const fx=Math.sin(player.yaw)*Math.cos(player.pitch),fy=Math.sin(player.pitch),fz=Math.cos(player.yaw)*Math.cos(player.pitch);
  const losTo=(x,y,z,ignore)=>{
-  const d=Math.hypot(x-e.x,y-e.y,z-e.z),steps=Math.max(4,Math.ceil(d/0.12));
+  const d=Math.hypot(x-e.x,y-e.y,z-e.z),steps=Math.max(4,Math.ceil(d/0.05));
   for(let i=1;i<steps;i++){const t=i/steps;
-   if(d*(1-t)<0.32)break; // no contar el propio objeto/mueble destino
+   if(d*(1-t)<0.07)break; /* v17.1 oclusión hasta casi la textura */
    const px=lerp(e.x,x,t),py=lerp(e.y,y,t),pz=lerp(e.z,z,t);
    if(py<-0.05&&e.y>0.4)return false; /* losa PB tapa el sótano */
    if(py>2.95&&e.y<2.4)return false;                    /* entrepiso tapa la planta alta */
@@ -8450,7 +8470,7 @@ function nearestInteract(){
   const dx=x-e.x,dy=y-e.y,dz=z-e.z,d=Math.hypot(dx,dy,dz);
   if(d>maxD)return -1;
   const dot=(dx*fx+dy*fy+dz*fz)/Math.max(d,0.001);
-  const r=radius||0.36;
+  const r=(radius||0.36)*0.78; /* v17.1 cruz en la textura, no cerca */
   const need=Math.cos(Math.atan2(r,Math.max(d,0.05)));
   if(dot<need)return -1;
   return losTo(x,y,z,ignore)?d-(dot-need)*2.4:-1;
@@ -8461,8 +8481,9 @@ function nearestInteract(){
   const vx=l.x2-l.x1,vz=l.z2-l.z1,vv=vx*vx+vz*vz||1;
   let t=((e.x-l.x1)*vx+(e.z-l.z1)*vz)/vv;t=clamp(t,0,1);
   const px=l.x1+vx*t,pz=l.z1+vz*t;
-  const py=clamp(e.y+ (Math.hypot(px-e.x,pz-e.z))* (fy/Math.max(0.2,Math.hypot(fx,fz))),door.yBase+0.15,door.yBase+1.95);
-  return aim(px,py,pz,2.2,door,null,0.22);
+  const py=e.y+(Math.hypot(px-e.x,pz-e.z))*(fy/Math.max(0.2,Math.hypot(fx,fz)));
+  if(py<door.yBase+0.08||py>door.yBase+2.02)return -1; /* v17.1 cruz dentro de la hoja */
+  return aim(px,py,pz,2.2,door,null,0.16);
  };
  let best=null,bd=1e9;
  const curW=currentWardrobe();
@@ -8613,7 +8634,6 @@ function nearestInteract(){
  }
  /* provocaciones nuevas */
  const specials=[
-  {kind:"doorbell",x:7.85,y:1.35,z:0.28,label:inputMode==="touch"?"Tocar el timbre":"[R] Tocar el timbre"},
   {kind:"radio",x:11.05,y:1.0,z:3.35,label:G.radioOn?"Apagar la radio":"Prender la radio a todo volumen"},
   {kind:"water",x:1.8,y:1.0,z:7.45,label:G.waterOn?"Cerrar la llave del agua":"Abrir la llave del agua"},
   {kind:"sofa",x:3.55,y:0.75,z:3.33,label:"Moverle el sillón"},
@@ -9067,15 +9087,7 @@ function interactUp(){
  }
 }
 
-function ringDoorbell(){ /* v15 tecla R junto a la puerta principal */
- const d=Math.hypot(player.x-7.85,player.z-0.28);
- if(Math.abs(player.y)>1.6||d>3.2){controlToast("🔔 El timbre está en la puerta principal (R)");sfxClick();return false}
- if(G.time<(G.cd.doorbell||0)){sfxClick();return false}
- G.cd.doorbell=G.time+20;
- if(!playSfx("timbre",{vol:0.85})){playTone(880,0.35,0.22,"sine");setTimeout(()=>playTone(660,0.45,0.22,"sine"),220)}
- npc.gestureT=1;provoke(6,"doorbell",4);if(duoOn())provoke2(6,"amigo_timbre",4);
- return true;
-}
+function ringDoorbell(){return false} /* v17.1 sin timbre en la puerta principal; R solo reintenta en pausa */
 function interact(){
  const it=nearestInteract();if(!it)return;
  if(it.kind==="wardrobe"){
@@ -9190,7 +9202,7 @@ function interact(){
   toggleWindow(it.win,false);
  }else if(it.kind==="windowHammer"){
   breakWindow(WINDOWS[it.win],{seen:npc.seePlayer});
- }else if(it.kind==="doorbell"){ringDoorbell()}else if(it.kind==="radio"){
+ }else if(it.kind==="radio"){
   if(G.time<(G.cd.radio||0)){sfxClick()}
   else{G.cd.radio=G.time+3;G.radioOn=!G.radioOn;sfxClick();
    if(G.radioOn){G.radioSince=G.time;provoke(5,"radio",4);if(duoOn())provoke2(5,"amigo_radio",4)}}
@@ -10066,7 +10078,7 @@ function updateKeyHints(){
  if(inputMode==="gamepad"){
   el.innerHTML="🎮 <b>Control:</b> sticks mover/mirar · X usar · RB/RT aventar<br>A saltar · Y linterna · LB correr · B agachar · R3 dejar<br>◀ teléfono · ▶ seguro · ▲▼ inventario · Start pausa";
  }else{
-  el.innerHTML="⌨️ <b>WASD</b> mover · <b>E</b> usar · <b>mantén E 0.5 s</b> seguro (solo E) · <b>R</b> timbre · <b>F</b> linterna<br>"+
+  el.innerHTML="⌨️ <b>WASD</b> mover · <b>E</b> usar · <b>mantén E 0.5 s</b> seguro (solo E) · <b>F</b> linterna<br>"+
    "<b>Rueda/1–5</b> inventario · <b>Q</b> aventar · <b>V</b> dejar · <b>Y</b> teléfono<br><b>Shift</b> correr · <b>C</b> agachar · <b>P</b> pausa · <b>H</b> ayuda · Sens. "+
    Math.round(G.sens*100)+"%"+(muted?" · 🔇":"");
  }
@@ -10300,7 +10312,6 @@ addEventListener("keydown",e=>{
  }
  if(!isPlaying())return;
  if(/^(Digit|Numpad)[1-5]$/.test(e.code))selectSlot(+e.code.slice(-1)-1); /* v13.2 inventario 1-5 */
- if(e.code==="KeyR")ringDoorbell(); /* v15 orden E usar · R timbre · F linterna */
  if(e.code==="KeyF")toggleFlash();
  if(e.code==="KeyE")interactDown("keyE");
  if(e.code==="KeyQ")startCharge("keyQ");
@@ -10777,6 +10788,7 @@ function frame(now){
   promptT-=dtReal;
   if(promptT<=0){promptT=0.12;
    const it=nearestInteract();const el=$("prompt");
+   const _cr=$("cross");if(_cr)_cr.classList.toggle("on",!!it&&it.kind!=="held"&&it.kind!=="heldXbox"&&it.kind!=="heldXbox2"); /* v17.1 cruz verde solo con la cruz en la textura */
    if(it){
     const prefix=inputMode==="pc"?((it.kind==="held"||it.kind==="heldXbox"||it.kind==="heldXbox2")?"":"[E / clic] ")
      :inputMode==="gamepad"?((it.kind==="held"||it.kind==="heldXbox"||it.kind==="heldXbox2")?"":"[X] ")
@@ -10882,7 +10894,7 @@ window.__game={
  giveProp(i){const p=props[i||0];p.held=true;p.rest=false;player.held=p;
   const hs=handSpot(p);p.x=hs.x;p.z=hs.z;p.y=hs.y; /* v15.4 */return p.name},
  throwProp(charge){dropProp(true,charge===undefined?0.4:charge)},
- interact,nearestInteract,nearestLockDoor,quickToggleSeguro,updateLockBtn,reset:resetGame,breakTV,wardrobe,wardrobes,currentWardrobe,ACTIVITIES,
+ interact,nearestInteract,nearestLockDoor,losClear,quickToggleSeguro,updateLockBtn,reset:resetGame,breakTV,wardrobe,wardrobes,currentWardrobe,ACTIVITIES,
  nextActivity(){pickActivity();return npc.activity&&npc.activity.id},
  setActivity(id){pickActivity(id);return npc.activity&&npc.activity.id},
  toggleFullscreen,isFullscreen,LINES,pointBlocked,
