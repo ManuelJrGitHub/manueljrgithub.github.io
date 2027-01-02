@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Paciencia Cero · v18.6</title>
+<title>Paciencia Cero · v18.7</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#05070d">
 <meta name="mobile-web-app-capable" content="yes">
@@ -596,7 +596,7 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
 <div class="hud" id="subtitle"></div>
 <div class="hud" id="sysHud">⚡ Luz: sí · 🎮 GameBox: sala</div></div>
 <div class="hud" id="holdWrap"><span id="holdLabel">Desconectando…</span><div id="holdBarWrap"><div id="holdBar"></div></div></div>
-<div class="hud" id="version">Paciencia Cero · v18.6</div>
+<div class="hud" id="version">Paciencia Cero · v18.7</div>
 <div class="hud" id="keyHints"></div>
 <div class="hud" id="controlToast"></div>
 <div id="lockPrompt" class="hidden"><div class="lockCard">
@@ -649,7 +649,7 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
   <div style="font-size:44px">🎮</div>
   <h1>Paciencia Cero</h1>
   <p>De noche, Original juega GameBox y su amigo su GameBox X. Moléstalos sin que te atrapen: paciencia bajo 50% = persecución. Tienes 5 corazones; si llegas a 0 despiertas en la jaula del sótano.</p>
-  <p><b>v18.6:</b> icono de mano en Usar, se sientan bien y sin mover el sillón.</p>
+  <p><b>v18.7:</b> ya no se quedan atorados en pose ni caminando en el lugar, los dos.</p>
   <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick para moverte, arrastra la pantalla para mirar y botones grandes para todo. Mantén <b>Usar</b> 3 s junto al GameBox para desconectarlo sin que sepa si no te ve, y toca <b>⬇ Dejar</b> para soltarlo donde sea. Mantén <b>Lanzar</b> (arriba de Usar, solo con algo en manos) para cargar el tiro. Frente a una puerta cerrada sale el botón <b>Seguro 🔒</b>: manténlo medio segundo (él la fuerza a golpes). <b>Mantén Usar</b> frente al <b>despertador</b> para poner su alarma; el despertador se agarra, se deja donde sea y se esconde. Toca <b>📱</b> arriba para marcarle a él o a los vecinos. Con martillo, Usar golpea (también rompe ventanas); con pinzas, Usar abre cables (orden 1 rojo, 2 amarillo, 3 azul). Puedes salir por la puerta principal a la calle y banqueta, pero no entrar a las casas vecinas.</div>
   <details class="ctrls pcHelp"><summary>⌨️ <b>Controles PC — tecla para cada cosa</b></summary><div class="helpGrid">
     <span><b>WASD / flechas</b> moverse</span><span><b>Ratón</b> mirar (capturado)</span>
@@ -725,8 +725,8 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
  </div>
 </div>
 
-<script src="assets/texturas.js?v=18.5"></script>
-<script src="assets/sonidos.js?v=18.5"></script>
+<script src="assets/texturas.js?v=18.7"></script>
+<script src="assets/sonidos.js?v=18.7"></script>
 <script>
 "use strict";
 /* ============ PACIENCIA CERO v12 — motor WebGL ligero propio ============ */
@@ -7147,6 +7147,19 @@ function cancelAction(w,why){
  }
  w._actKey="";w._actT=0;w._actStrikes=0;w._loopHist=[];w._loopDist=0;w._loopStrikes=0;w._loopKey="";
 }
+function unstickNpc(w){ /* v18.7 espejo: apartarse a punto libre y replanificar */
+ const tgt=w.repathTarget;
+ let best=null,bs=-1e9;
+ for(let i=0;i<12;i++){const a=i/12*Math.PI*2;
+  const cx=w.x+Math.sin(a)*0.95,cz=w.z+Math.cos(a)*0.95;
+  if(pointBlocked(cx,cz,w.y,0.24)||!walkLOS(w.x,w.z,cx,cz,w.y))continue;
+  const score=(tgt?-dist2(cx,cz,tgt.x,tgt.z):0)+Math.random()*0.2;
+  if(score>bs){bs=score;best={x:cx,z:cz,y:w.y}}}
+ clearDoorState(w);w.speed=0;
+ if(best){w.path=tgt?[best].concat(findPath(best.x,best.z,best.y,tgt.x,tgt.z,tgt.y)):[best];
+  w.pathI=0;if(tgt)w.repathTarget={x:tgt.x,z:tgt.z,y:tgt.y}}
+ else{w.path=[];w.pathI=0;w.repathTarget=null}
+}
 function arbitrateActions(w,dt){
  if(!w||(w.friend&&!duoOn()))return;
  /* v15.4 pasar de lado: el cuerpo se gira y se hace delgado un momento */
@@ -7185,6 +7198,13 @@ function arbitrateActions(w,dt){
  if(w.sleeping&&w.state!=="ACTIVIDAD"){w.sleeping=false;w.sleepPlan=false}
  if(w.doorWait>0&&!w.doorTarget)w.doorWait=0;
  if(w.standT>0&&(!w.standFrom||!w.standTo))w.standT=0;
+ /* v18.7 pose atorada: sentado/acostado fuera de su asiento/actividad
+    se endereza solo, en ambos */
+ const poseOk=w.sleeping||(w.activity&&w.actPhase==="do"&&
+   (w.activity.pose==="sit"||w.activity.pose==="lie"))||
+  ["JUGANDO_XBOX","MOLESTIA_ADVERTENCIA","JUGANDO","LEVANTANDOSE_FURIOSO"].includes(w.state);
+ if(!poseOk){if(w.sitBlend>0)w.sitBlend=Math.max(0,w.sitBlend-dt*2.4);
+  if((w.lieBlend||0)>0)w.lieBlend=Math.max(0,w.lieBlend-dt*1.6)}
  if(!w.friend&&w.radioTask&&w.state!=="DISTRAIDO_INVESTIGANDO")w.radioTask=false;
  /* 5) tiempo límite por acción sin progreso (no aplica a jugar/dormir/
        reparar quieto, que tienen su propio reloj) */
@@ -7199,15 +7219,38 @@ function arbitrateActions(w,dt){
  else w._actT=(w._actT||0)+dt;
  if(moving&&!w.doorForce&&!(w.doorWait>0)){
   const moved=Math.hypot(w.x-(w._actX??w.x),w.z-(w._actZ??w.z));
-  if(moved>0.45){w._actX=w.x;w._actZ=w.z;w._actT=0;w._actStrikes=0}
-  else if(w._actT>=6){
-   /* 6 s sin avanzar: primero replanifica; a la segunda, cancela */
+  if(moved>0.35){w._actX=w.x;w._actZ=w.z;w._actT=0;w._actStrikes=0}
+  else if(w._actT>=3.2){
+   /* v18.7 3.2 s sin avanzar: se aparta y replanifica; a la segunda, cancela */
    w._actT=0;w._actX=w.x;w._actZ=w.z;w._actStrikes=(w._actStrikes||0)+1;
-   clearDoorState(w);w.path=[];w.repathTarget=null;
    if(w._actStrikes>=2&&!chase){cancelAction(w,"sin-progreso");return}
-   if(chase){w.lookT=0;if(w.friend){w.path=[];w.repathTarget=null}else npcUnstick()}
+   if(chase)w.lookT=0;
+   unstickNpc(w);
   }
  }
+ /* 5b) v18.7 caminando en el lugar (pose rara del video) en CUALQUIER
+    estado/acción, espejo en ambos: velocidad de caminar pero sin
+    desplazarse = se aparta; si repite, cancela y sigue su rutina. */
+ const legitStill=w.doorForce||w.doorWait>0||w.sleeping||flashStunned(w)||
+  (w.standT>0)||(w.activity&&w.actPhase==="do")||
+  ["JUGANDO_XBOX","MOLESTIA_ADVERTENCIA","JUGANDO","LEVANTANDOSE_FURIOSO",
+   "SACANDO_CELULAR","GUARDANDO_CELULAR"].includes(w.state);
+ if(!legitStill&&(w.speed||0)>0.35&&!inStairZone(w.x,w.z,w.y)){
+  if(w._walkKey!==key){w._walkKey=key;w._walkT=0;w._walkX=w.x;w._walkZ=w.z;w._walkStrikes=0}
+  w._walkT=(w._walkT||0)+dt;
+  const wd=Math.hypot(w.x-(w._walkX??w.x),w.z-(w._walkZ??w.z));
+  if(wd>0.3){w._walkX=w.x;w._walkZ=w.z;w._walkT=0;w._walkStrikes=0}
+  else if(w._walkT>=1.8){
+   w._walkT=0;w._walkX=w.x;w._walkZ=w.z;w._walkStrikes=(w._walkStrikes||0)+1;
+   if(w._walkStrikes>=2&&!chase){cancelAction(w,"caminando-en-el-lugar");return}
+   unstickNpc(w);
+  }
+ }else{w._walkT=0;w._walkX=w.x;w._walkZ=w.z;w._walkKey=key}
+ /* 5c) v18.7 acción quieta eterna: actividad que ya pasó su duración o
+    tarea cuya fase lleva demasiado sin cambiar se cancela a su rutina */
+ if(w.activity&&w.actPhase==="do"&&w.actT>(w.actDur||60)+6&&!chase){
+  cancelAction(w,"actividad-eterna");return}
+ if(w.task&&w.task.t>70&&!chase){cancelAction(w,"tarea-eterna");return}
  /* 6) fase de tarea eterna: ninguna pasa de 55 s sin cambiar */
  if(w.task&&w._actT>55&&!chase){cancelAction(w,"fase-eterna");return}
  /* 7) v14.7 BUCLE caminando: antes el watchdog se reseteaba con moverse
