@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Paciencia Cero · v18</title>
+<title>Paciencia Cero · v18.1</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#05070d">
 <meta name="mobile-web-app-capable" content="yes">
@@ -533,6 +533,67 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
  #btnLock{right:calc(env(safe-area-inset-right) + 122px);bottom:calc(env(safe-area-inset-bottom) + 140px)}
  #btnDrop{width:84px;right:calc(env(safe-area-inset-right) + 118px);bottom:calc(env(safe-area-inset-bottom) + 50px)}
 }
+
+/* ===== v18.1 boton verde Usar MUCHO mas grande al pulgar =====
+   Jose: lleva rato diciendolo. Horizontal 152-172px (antes 118-132),
+   vertical 152px (antes 118), angosto 132px (antes 104). Nada mas se
+   encoge: Lanzar/Seguro/Dejar/inventario se reacomodan sin encimar. */
+#btnInteract{width:176px;height:176px;right:calc(env(safe-area-inset-right) + 14px);
+ bottom:calc(env(safe-area-inset-bottom) + 28px);font-size:22px;border-width:3px}
+#btnInteract svg{width:58px;height:58px}
+#btnThrow{width:176px;height:56px;right:calc(env(safe-area-inset-right) + 14px);
+ bottom:calc(env(safe-area-inset-bottom) + 216px);font-size:16px}
+#btnLock{width:96px;height:52px;right:calc(env(safe-area-inset-right) + 54px);
+ bottom:calc(env(safe-area-inset-bottom) + 284px)}
+#btnDrop{width:110px;height:52px;font-size:15px;
+ right:calc(env(safe-area-inset-right) + 202px);bottom:calc(env(safe-area-inset-bottom) + 90px)}
+@media (orientation:landscape) and (max-height:600px){
+ #btnInteract{width:clamp(152px,42dvh,172px);height:clamp(152px,42dvh,172px);
+  right:calc(env(safe-area-inset-right) + 12px);bottom:calc(env(safe-area-inset-bottom) + 18px);font-size:21px}
+ #btnInteract svg{width:54px;height:54px}
+ #btnThrow{width:clamp(152px,42dvh,172px);height:52px;right:calc(env(safe-area-inset-right) + 12px);
+  bottom:calc(env(safe-area-inset-bottom) + clamp(182px,calc(42dvh + 30px),202px))}
+ #btnLock{width:92px;height:48px;
+  right:calc(env(safe-area-inset-right) + 24px + clamp(152px,42dvh,172px));
+  bottom:calc(env(safe-area-inset-bottom) + clamp(182px,calc(42dvh + 30px),202px))}
+ #btnDrop{width:108px;height:52px;font-size:15px;
+  right:calc(env(safe-area-inset-right) + 24px + clamp(152px,42dvh,172px));
+  bottom:calc(env(safe-area-inset-bottom) + clamp(68px,calc(21dvh - 8px),78px))}
+ #subtitle{left:36%;width:min(360px,28vw)}
+ #prompt{left:34%;max-width:22vw}
+}
+@media (orientation:portrait){
+ #btnInteract{width:152px;height:152px;right:calc(env(safe-area-inset-right) + 10px);
+  bottom:calc(env(safe-area-inset-bottom) + 24px);font-size:21px}
+ #btnInteract svg{width:54px;height:54px}
+ #btnThrow{width:152px;height:54px;right:calc(env(safe-area-inset-right) + 10px);
+  bottom:calc(env(safe-area-inset-bottom) + 188px)}
+ #btnLock{width:86px;height:48px;right:calc(env(safe-area-inset-right) + 170px);
+  bottom:calc(env(safe-area-inset-bottom) + 200px)}
+ #btnDrop{width:92px;height:52px;font-size:14px;
+  right:calc(env(safe-area-inset-right) + 170px);bottom:calc(env(safe-area-inset-bottom) + 144px)}
+ #hotbar{bottom:calc(env(safe-area-inset-bottom) + 252px)}
+ #subtitle{bottom:calc(env(safe-area-inset-bottom) + 320px)}
+ #prompt{bottom:calc(env(safe-area-inset-bottom) + 412px)}
+ #controlToast{bottom:calc(env(safe-area-inset-bottom) + 464px)}
+ #joy{left:calc(env(safe-area-inset-left) + 8px);bottom:calc(env(safe-area-inset-bottom) + 22px)}
+}
+@media (orientation:portrait) and (max-width:340px){
+ #btnInteract{width:132px;height:132px;right:calc(env(safe-area-inset-right) + 8px);
+  bottom:calc(env(safe-area-inset-bottom) + 20px);font-size:19px}
+ #btnInteract svg{width:48px;height:48px}
+ #btnThrow{width:132px;height:52px;right:calc(env(safe-area-inset-right) + 8px);
+  bottom:calc(env(safe-area-inset-bottom) + 164px)}
+ #btnLock{width:82px;height:46px;right:calc(env(safe-area-inset-right) + 152px);
+  bottom:calc(env(safe-area-inset-bottom) + 172px)}
+ #btnDrop{width:84px;height:50px;font-size:13px;
+  right:calc(env(safe-area-inset-right) + 152px);bottom:calc(env(safe-area-inset-bottom) + 120px)}
+ #hotbar{bottom:calc(env(safe-area-inset-bottom) + 236px)}
+ #subtitle{bottom:calc(env(safe-area-inset-bottom) + 292px)}
+ #prompt{bottom:calc(env(safe-area-inset-bottom) + 384px)}
+ #controlToast{bottom:calc(env(safe-area-inset-bottom) + 436px)}
+ #joy{left:calc(env(safe-area-inset-left) + 6px);bottom:calc(env(safe-area-inset-bottom) + 14px)}
+}
 #flashHud{position:fixed;z-index:8;right:12px;top:118px;background:rgba(6,10,20,.72);border:1px solid rgba(255,230,160,.5);border-radius:999px;padding:4px 9px;font-size:11px;color:#ffe9a8;display:none}
 </style></head><body>
 <canvas id="gl" tabindex="0" aria-label="Paciencia Cero"></canvas>
@@ -551,7 +612,7 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
 <div class="hud" id="subtitle"></div>
 <div class="hud" id="sysHud">⚡ Luz: sí · 🎮 GameBox: sala</div></div>
 <div class="hud" id="holdWrap"><span id="holdLabel">Desconectando…</span><div id="holdBarWrap"><div id="holdBar"></div></div></div>
-<div class="hud" id="version">Paciencia Cero · v18</div>
+<div class="hud" id="version">Paciencia Cero · v18.1</div>
 <div class="hud" id="keyHints"></div>
 <div class="hud" id="controlToast"></div>
 <div id="lockPrompt" class="hidden"><div class="lockCard">
@@ -604,7 +665,7 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
   <div style="font-size:44px">🎮</div>
   <h1>Paciencia Cero</h1>
   <p>De noche, Original juega GameBox y su amigo su GameBox X. Moléstalos sin que te atrapen: paciencia bajo 50% = persecución. Tienes 5 corazones; si llegas a 0 despiertas en la jaula del sótano.</p>
-  <p><b>v18:</b> todos los modelos Poly Haven de la casa y la calle, botón Usar verde bien grande al pulgar.</p>
+  <p><b>v18.1:</b> botón Usar verde mucho más grande al pulgar.</p>
   <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick para moverte, arrastra la pantalla para mirar y botones grandes para todo. Mantén <b>Usar</b> 3 s junto al GameBox para desconectarlo sin que sepa si no te ve, y toca <b>⬇ Dejar</b> para soltarlo donde sea. Mantén <b>Lanzar</b> (arriba de Usar, solo con algo en manos) para cargar el tiro. Frente a una puerta cerrada sale el botón <b>Seguro 🔒</b>: manténlo medio segundo (él la fuerza a golpes). <b>Mantén Usar</b> frente al <b>despertador</b> para poner su alarma; el despertador se agarra, se deja donde sea y se esconde. Toca <b>📱</b> arriba para marcarle a él o a los vecinos. Con martillo, Usar golpea (también rompe ventanas); con pinzas, Usar abre cables (orden 1 rojo, 2 amarillo, 3 azul). Puedes salir por la puerta principal a la calle y banqueta, pero no entrar a las casas vecinas.</div>
   <details class="ctrls pcHelp"><summary>⌨️ <b>Controles PC — tecla para cada cosa</b></summary><div class="helpGrid">
     <span><b>WASD / flechas</b> moverse</span><span><b>Ratón</b> mirar (capturado)</span>
@@ -689,8 +750,8 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
  </div>
 </div>
 
-<script src="assets/texturas.js?v=18"></script>
-<script src="assets/modelos.js?v=18"></script>
+<script src="assets/texturas.js?v=18.1"></script>
+<script src="assets/modelos.js?v=18.1"></script>
 <script src="assets/sonidos.js?v=14.2"></script>
 <script>
 "use strict";
