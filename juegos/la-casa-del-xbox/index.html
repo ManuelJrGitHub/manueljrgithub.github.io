@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Paciencia Cero · v15.6</title>
+<title>Paciencia Cero · v15.7</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#05070d">
 <meta name="mobile-web-app-capable" content="yes">
@@ -438,7 +438,7 @@ body.lock-door #btnLock{display:flex}
 <div class="hud" id="subtitle"></div>
 <div class="hud" id="sysHud">⚡ Luz: sí · 🎮 GameBox: sala</div></div>
 <div class="hud" id="holdWrap"><span id="holdLabel">Desconectando…</span><div id="holdBarWrap"><div id="holdBar"></div></div></div>
-<div class="hud" id="version">Paciencia Cero · v15.6</div>
+<div class="hud" id="version">Paciencia Cero · v15.7</div>
 <div class="hud" id="keyHints"></div>
 <div class="hud" id="controlToast"></div>
 <div id="lockPrompt" class="hidden"><div class="lockCard">
@@ -491,7 +491,7 @@ body.lock-door #btnLock{display:flex}
   <div style="font-size:44px">🎮</div>
   <h1>Paciencia Cero</h1>
   <p>De noche, Original juega GameBox y su amigo su GameBox X. Moléstalos sin que te atrapen: paciencia bajo 50% = persecución. Tienes 5 corazones; si llegas a 0 despiertas en la jaula del sótano.</p>
-  <p><b>v15.6:</b> la cámara ya no se reacomoda al soltarla corriendo.</p>
+  <p><b>v15.7:</b> al frenar en seco la cámara se queda clavada, ya no se mueve sola.</p>
   <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick para moverte, arrastra la pantalla para mirar y botones grandes para todo. Mantén <b>Usar</b> 3 s junto al GameBox para desconectarlo sin que sepa si no te ve, y toca <b>⬇ Dejar</b> para soltarlo donde sea. Mantén <b>Lanzar</b> (arriba de Usar, solo con algo en manos) para cargar el tiro. Frente a una puerta cerrada sale el botón <b>Seguro 🔒</b>: manténlo medio segundo (él la fuerza a golpes). <b>Mantén Usar</b> frente al <b>despertador</b> para poner su alarma; el despertador se agarra, se deja donde sea y se esconde. Toca <b>📱</b> arriba para marcarle a él o a los vecinos. Con martillo, Usar golpea (también rompe ventanas); con pinzas, Usar abre cables (orden 1 rojo, 2 amarillo, 3 azul). Puedes salir por la puerta principal a la calle y banqueta, pero no entrar a las casas vecinas.</div>
   <details class="ctrls pcHelp"><summary>⌨️ <b>Controles PC — tecla para cada cosa</b></summary><div class="helpGrid">
     <span><b>WASD / flechas</b> moverse</span><span><b>Ratón</b> mirar (capturado)</span>
@@ -7853,7 +7853,7 @@ function catchPlayer(){
 const keys={};let joyVec={x:0,y:0};
 function updatePlayer(dt){
  if(wakeCineT>0){ /* v15 tirado -> sentado -> de pie, aturdido */
-  wakeCineT-=dt;player.speedNow=0;player.vx=0;player.vz=0;
+  wakeCineT-=dt;player.speedNow=0;player.speedActual=0;player.vx=0;player.vz=0;
   const k=clamp(1-wakeCineT/3.4,0,1),ease=k*k*(3-2*k);
   player.eyeH=lerp(0.42,1.62,ease);
   player.pitch=lerp(0.35,0,ease)+Math.sin(G.time*2.2)*(1-ease)*0.05;
@@ -7861,7 +7861,7 @@ function updatePlayer(dt){
   if(wakeCineT<=0){player.eyeH=1.62;player.pitch=0}
   return;
  }
- if(V10.phone.open){player.speedNow=0;player.vx=0;player.vz=0;return}
+ if(V10.phone.open){player.speedNow=0;player.speedActual=0;player.vx=0;player.vz=0;return}
  let ix=0,iz=0;
  if(keys["KeyW"]||keys["ArrowUp"])iz+=1;
  if(keys["KeyS"]||keys["ArrowDown"])iz-=1;
@@ -7902,8 +7902,14 @@ function updatePlayer(dt){
   moveEntityStepped(player,mx*dt*0.55,mz*dt*0.55,0.155);
   if(Math.hypot(player.x-bx,player.z-bz)>0.001)player.squeezeT=0.9;
  }
- if(player.squeezeT>0)player.squeezeT-=dt;
- player.squeeze=clamp((player.squeeze||0)+((player.squeezeT>0?1:0)-(player.squeeze||0))*dt*7,0,1);
+ /* v15.7 frenar en seco = camara en seco: de lado solo entra/sale
+    mientras el jugador se mueve de verdad; detenido queda clavado */
+ const _actDisp=Math.hypot(player.x-_ox,player.z-_oz);
+ player.speedActual=_actDisp/Math.max(dt,0.001);
+ if(_actDisp>0.0005){
+  if(player.squeezeT>0)player.squeezeT-=dt;
+  player.squeeze=clamp((player.squeeze||0)+((player.squeezeT>0?1:0)-(player.squeeze||0))*dt*7,0,1);
+ }
  const ground=floorAt(player.x,player.z,player.y);
  if(player.y>ground+0.02||player.vy>0){
   player.vy-=13.5*dt;player.y+=player.vy*dt;
@@ -7915,8 +7921,8 @@ function updatePlayer(dt){
  if(player.vy===0&&Math.abs(g2-player.y)<0.45)player.y=g2;
  player.vx=mx;player.vz=mz;
  const moving=Math.hypot(mx,mz);
- if(moving>0.3&&player.vy===0){
-  player.bob+=dt*moving*2.4;player.stepAcc+=moving*dt;
+ if(player.speedActual>0.3&&player.vy===0){
+  player.bob+=dt*player.speedActual*2.4;player.stepAcc+=_actDisp;
   const stride=crouch?1.4:speed>4?2.6:2.0;
   if(player.stepAcc>stride){player.stepAcc=0;sfxStep(speed>4,crouch);
    if(!playerHidden()){
@@ -9138,7 +9144,7 @@ function resetGame(){
   p.broken=false;p.npcThrown=false;p.hasWater=p.name==="vaso";p.throwOrigin=null;
   if(p.kind==="cuadro"){p.wall=true;p.spin=p.homeSpin||0}} /* v14.10 cuadro de vuelta fijo a su pared */
  cancelCharge();for(const k in keys)keys[k]=false;joyVec={x:0,y:0};mouseDrag=null;
- player.eyeH=1.62;player.bob=0;player.stepAcc=0;player.speedNow=0;player.crouchNow=false;
+ player.eyeH=1.62;player.bob=0;player.stepAcc=0;player.speedNow=0;player.speedActual=0;player.squeeze=0;player.squeezeT=0;player.crouchNow=false;
  npc.speed=0;npc.walkPhase=0;npc.headYaw=0;npc.headPitch=0;npc.coverEyes=0;npc.gestureT=0;npc.flashStunUntil=0;npc.flashStunCdUntil=0;npc.flashHits=[];if(typeof npc2!=="undefined"){npc2.flashStunUntil=0;npc2.flashStunCdUntil=0;npc2.flashHits=[]}
  npc.lastKnown=null;npc.loseT=0;npc.lookT=0;npc.chaseLineT=6;npc.searchLineT=5;npc.doorExit=null;
  npc.stuckT=0;npc.seePlayer=false;npc.repathT=0;npc.repathTarget=null;npc.reactT=rnd(6,12);
@@ -9605,14 +9611,22 @@ function render(){
  /* v14.1 adrenalina: balanceo de cabeza al correr (mas fuerte y con
     vaiven lateral), shake por impulsos y mareo si estas aturdido.
     En pausa/menu isPlaying() es falso: camara quieta. */
- /* v15.6 camara sin reacomodo: el balanceo entra/sale con envolvente
+ /* v15.7 camara sin reacomodo: el balanceo entra/sale con envolvente
     suave segun velocidad; al soltar joystick/mirada corriendo no hay
     brinco ni recentrado, la vista queda donde la dejo el jugador */
  const _rdt=Math.min(0.05,Math.max(0.001,(performance.now()-(render._lt||performance.now()))/1000));
  render._lt=performance.now();
- const _bobTarget=isPlaying()?clamp(player.speedNow/5.4,0,1):0;
- render._bobEnv=(render._bobEnv||0)+(_bobTarget-(render._bobEnv||0))*clamp(_rdt*7,0,1);
- if(Math.abs(_bobTarget-render._bobEnv)<0.002)render._bobEnv=_bobTarget;
+ /* v15.7 la envolvente NO decae al frenar: antes tardaba ~1s en
+    volver a cero y la camara se movia sola tras soltar todo.
+    Solo cambia mientras el jugador se mueve de verdad; detenido,
+    el balanceo queda clavado donde estaba y al reanudar sigue
+    desde ahi sin brinco ni deriva. */
+ if(isPlaying()&&(player.speedActual||0)>0.3){
+  const _bobTarget=clamp(player.speedActual/5.4,0,1);
+  render._bobEnv=(render._bobEnv||0)+(_bobTarget-(render._bobEnv||0))*clamp(_rdt*7,0,1);
+  if(Math.abs(_bobTarget-render._bobEnv)<0.002)render._bobEnv=_bobTarget;
+ }
+ render._bobEnv=render._bobEnv||0;
  const bobY=Math.sin(player.bob*2)*0.034*render._bobEnv;
  const swayX=Math.sin(player.bob)*0.028*render._bobEnv;
  const shk=camShakeOffset(_rdt);
@@ -10615,7 +10629,7 @@ try{
 }catch(e){}
 /* hooks de depuración para verificación (sin UI visible) */
 window.__game={
- G,player,npc,props,doors,NAV,NAV_EDGES,colliders,pointBlocked,findPath,
+ G,player,npc,camPos,render,props,doors,NAV,NAV_EDGES,colliders,pointBlocked,findPath,
  get fps(){return fps},
  start(){if(!G.started)$("btnPlay").click()},
  setPatience(v){const b=G.patience;G.patience=clamp(v,0,100);G.lastProvoke=G.time;
@@ -10635,7 +10649,7 @@ window.__game={
   charging,chargeSource}},
  setInputMode,requestMouseLock,playWithoutCapture,toggleHelp,setSensitivity,setQuality,toggleMute,pollGamepad,
  stairs:{left:{x:-0.82,zBottom:1.0,zTop:5.48},right:{x:8.18,zBottom:2.6,zTop:7.08}},
- GAMEBOX,PWR,GEN,SPOTS,hammerProp,pliersProp,powerOn,canPlayAt,playSpotReady,
+ GAMEBOX:XBOX,PWR,GEN,SPOTS,hammerProp,pliersProp,powerOn,canPlayAt,playSpotReady,
  returnXbox(){startTask("returnXbox",{phase:"carry"})},
  stealXbox(){if(XBOX.state==="sala"||XBOX.state==="cuarto")playerTakeXbox()},
  dropXbox(){dropXboxPlayer(false)},dropHeld(){dropProp(false)},findDropSpot,updateDropBtn,
