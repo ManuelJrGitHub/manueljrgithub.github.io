@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Paciencia Cero · v20.1</title>
+<title>Paciencia Cero · v20.2</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#05070d">
 <meta name="mobile-web-app-capable" content="yes">
@@ -429,7 +429,7 @@ body.lock-door #btnLock{display:flex}
 #phoneUI{z-index:30}
 body.phone-open #hotbar,body.phone-open #prompt{visibility:hidden}
 .overlay{background:#03050a;z-index:40}
-body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar,body:has(.overlay:not(.hidden)) #joy,body:has(.overlay:not(.hidden)) #joyZone,body:has(.overlay:not(.hidden)) #btns,body:has(.overlay:not(.hidden)) .topbtn,body:has(.overlay:not(.hidden)) #version,body:has(.overlay:not(.hidden)) #prompt,body:has(.overlay:not(.hidden)) #subtitle{visibility:hidden!important}
+body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar,body:has(.overlay:not(.hidden)) #joy,body:has(.overlay:not(.hidden)) #joyZone,body:has(.overlay:not(.hidden)) #btns,body:has(.overlay:not(.hidden)) .topbtn,body:has(.overlay:not(.hidden)) #version,body:has(.overlay:not(.hidden)) #prompt,body:has(.overlay:not(.hidden)) #subtitle,body:has(.overlay:not(.hidden)) #remoteUI{visibility:hidden!important}
 .card{animation:none!important;transition:none!important}
 #menu .scroll{scroll-behavior:auto}
 
@@ -575,6 +575,41 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
  #btns{--useSize:98px}
  #btns #btnDrop{width:80px}
 }
+/* v20.2 control en pantalla tipo telefono GTA: se ve en tu pantalla
+   cuando lo traes en mano, con botones de verdad y volumen de numero */
+#remoteUI{position:fixed;z-index:12;right:calc(env(safe-area-inset-right) + 8px);top:calc(env(safe-area-inset-top) + 108px);width:98px;background:linear-gradient(165deg,#26262b,#101014);border:2px solid #444;border-radius:30px;padding:10px 8px 12px;box-shadow:0 14px 38px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.18);text-align:center;touch-action:none}
+#remoteUI .rmTop{display:flex;align-items:center;justify-content:space-between;padding:0 3px}
+#rmPower{width:26px;height:26px;border-radius:50%;border:0;background:#c0392b;color:#fff;font-size:14px;font-weight:900;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.6)}
+#rmPower:active{transform:scale(.92)}
+#rmLed{width:11px;height:11px;border-radius:50%;background:#2ee66b;box-shadow:0 0 8px #2ee66b}
+#rmName{font-size:9.5px;font-weight:900;letter-spacing:.06em;color:#e8e8ee;margin:5px 0 6px;text-transform:uppercase}
+#rmScreen{background:#0a1410;border:1px solid rgba(120,255,180,.35);border-radius:9px;padding:5px 3px 6px;margin-bottom:7px}
+#rmChan{display:block;font-size:11px;font-weight:900;color:#9fe8bb;white-space:nowrap;overflow:hidden}
+#rmVol{display:block;font-size:27px;font-weight:900;line-height:1.05;color:#fff}
+#rmVolLab{font-size:8.5px;font-weight:800;letter-spacing:.18em;color:#7fb894}
+#rmVolBarWrap{height:5px;background:rgba(255,255,255,.16);border-radius:3px;margin:4px 5px 1px;overflow:hidden}
+#rmVolBar{height:100%;width:35%;background:#2ee66b;border-radius:3px}
+#remoteUI .rmNums{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:7px}
+#remoteUI .rmNums button{height:19px;border:0;border-radius:50%;background:#d7d9de;color:#222;font-size:10px;font-weight:900;cursor:pointer;padding:0}
+#remoteUI .rmNums button:active{transform:scale(.9);background:#fff}
+#remoteUI .rmNums button.dim{opacity:.38}
+#remoteUI .rmGrid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+#remoteUI .rmBtn{height:36px;border:0;border-radius:12px;background:#3a3a42;color:#fff;font-size:11px;font-weight:900;cursor:pointer;box-shadow:0 3px 0 #17171c;padding:0}
+#remoteUI .rmBtn:active{transform:translateY(2px);box-shadow:0 1px 0 #17171c;background:#4c4c58}
+#rmOk{width:100%;height:30px;margin-top:6px;border:0;border-radius:12px;background:#d7d9de;color:#222;font-size:11px;font-weight:900;cursor:pointer}
+#rmOk:active{transform:scale(.96)}
+#rmKeys{font-size:8px;color:#9a9aa5;margin-top:6px;line-height:1.35}
+@media (orientation:landscape) and (max-height:520px){
+ /* v20.2 a la izquierda de Usar/Lanzar, arriba de Dejar: nada encimado */
+ #remoteUI{right:calc(env(safe-area-inset-right) + 142px);top:calc(env(safe-area-inset-top) + 6px);width:90px;padding:7px 7px 9px;border-radius:24px}
+ #remoteUI .rmNums,#rmKeys{display:none}
+ #rmName{margin:3px 0 4px}
+ #rmScreen{padding:3px 3px 4px;margin-bottom:5px}
+ #rmVol{font-size:21px}
+ #remoteUI .rmBtn{height:30px}
+ #rmOk{height:26px;margin-top:5px}
+ #rmPower{width:23px;height:23px}
+}
 #flashHud{position:fixed;z-index:8;right:12px;top:76px;pointer-events:none;background:rgba(6,10,20,.72);border:1px solid rgba(255,230,160,.5);border-radius:999px;padding:4px 9px;font-size:11px;color:#ffe9a8;display:none}
 </style></head><body>
 <canvas id="gl" tabindex="0" aria-label="Paciencia Cero"></canvas>
@@ -593,7 +628,7 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
 <div class="hud" id="subtitle"></div>
 <div class="hud" id="sysHud">⚡ Luz: sí · 🎮 GameBox S: sala</div></div>
 <div class="hud" id="holdWrap"><span id="holdLabel">Desconectando…</span><div id="holdBarWrap"><div id="holdBar"></div></div></div>
-<div class="hud" id="version">Paciencia Cero · v20.1</div>
+<div class="hud" id="version">Paciencia Cero · v20.2</div>
 <div class="hud" id="keyHints"></div>
 <div class="hud" id="controlToast"></div>
 <div id="updateToast"></div>
@@ -624,6 +659,24 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
  <button class="bigbtn alt" id="btnHangPhone">Colgar / cerrar (Y)</button>
 </div>
 
+<div id="remoteUI" class="hidden" role="dialog" aria-label="Control de la tele en pantalla">
+ <div class="rmTop"><button id="rmPower" aria-label="Apagar o prender la tele">⏻</button><span id="rmLed"></span></div>
+ <div id="rmName">control Sala</div>
+ <div id="rmScreen"><span id="rmChan">HDMI</span><span id="rmVol">35</span><span id="rmVolLab">VOLUMEN</span>
+ <div id="rmVolBarWrap"><div id="rmVolBar"></div></div></div>
+ <div class="rmNums">
+  <button data-rmch="0">1</button><button data-rmch="1">2</button><button data-rmch="2">3</button>
+  <button data-rmch="3">4</button><button class="dim" data-rmch="-1">5</button><button class="dim" data-rmch="-1">6</button>
+  <button class="dim" data-rmch="-1">7</button><button class="dim" data-rmch="-1">8</button><button class="dim" data-rmch="-1">9</button>
+ </div>
+ <div class="rmGrid">
+  <button class="rmBtn" id="rmVolUp">VOL +</button><button class="rmBtn" id="rmChUp">CH +</button>
+  <button class="rmBtn" id="rmVolDown">VOL −</button><button class="rmBtn" id="rmChDown">CH −</button>
+ </div>
+ <button id="rmOk">OK · HDMI</button>
+ <div id="rmKeys">PC: Z/X volumen · B/N canal · L apagar</div>
+</div>
+
 <div id="wireGame" class="hidden"><div class="wireCard">
  <h2>✂️ Pinzas de electricidad</h2>
  <p id="wireHelp">Corta <b>en este orden</b>, justo en la <b>línea blanca</b> (zona verde ancha, las pinzas se frenan ahí): si fallas de verdad, salta la chispa. Si él te está viendo de frente, te va a pegar.</p>
@@ -645,7 +698,7 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
   <div style="font-size:44px">🎮</div>
   <h1>Paciencia Cero</h1>
   <p>De noche, Original juega GameBox y su amigo su GameBox X. Moléstalos sin que te atrapen: paciencia bajo 50% = persecución. Tienes 5 corazones; si llegas a 0 despiertas en la jaula del sótano.</p>
-  <p><b>v20.1:</b> cuarto del amigo reacomodado sin encimados · la consola aventada ya no desaparece · control en mano y su tele brillan de su color.</p>
+  <p><b>v20.2:</b> enojo azul solo contra el otro, no te corretea · tele del amigo sin cosas encimadas · control en pantalla tipo teléfono con volumen de número.</p>
   <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick para moverte, arrastra la pantalla para mirar y botones grandes para todo. Mantén <b>Usar</b> 3 s junto al GameBox para desconectarlo sin que sepa si no te ve, y toca <b>⬇ Dejar</b> para soltarlo donde sea. Mantén <b>Lanzar</b> (arriba de Usar, solo con algo en manos) para cargar el tiro. Frente a una puerta cerrada sale el botón <b>Seguro 🔒</b>: manténlo medio segundo (él la fuerza a golpes). <b>Mantén Usar</b> frente al <b>despertador</b> para poner su alarma; el despertador se agarra, se deja donde sea y se esconde. Toca <b>📱</b> arriba para marcarle a él o a los vecinos. Con martillo, Usar golpea (también rompe ventanas); con pinzas, Usar abre cables (orden 1 rojo, 2 amarillo, 3 azul). Puedes salir por la puerta principal a la calle y banqueta, pero no entrar a las casas vecinas.</div>
   <details class="ctrls pcHelp"><summary>⌨️ <b>Controles PC — tecla para cada cosa</b></summary><div class="helpGrid">
     <span><b>WASD / flechas</b> moverse</span><span><b>Ratón</b> mirar (capturado)</span>
@@ -716,8 +769,8 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
  </div>
 </div>
 
-<script src="assets/texturas.js?v=20.1"></script>
-<script src="assets/sonidos.js?v=20.1"></script>
+<script src="assets/texturas.js?v=20.2"></script>
+<script src="assets/sonidos.js?v=20.2"></script>
 <script>
 "use strict";
 /* ============ PACIENCIA CERO v12 — motor WebGL ligero propio ============ */
@@ -1732,7 +1785,7 @@ const WALL_EXT=0x9a8f7d, WALL_INT=0xb8ab94, WALL_ACC=0x7d8aa0;
  /* ===== v12 CUARTO DEL AMIGO (nuevo, mitad sur de visitas PA) ===== */
  wall("x",4.16,8.91,11.61,2.9,5.6,0.12,WALL_INT,[{a:9.8,b:10.7,y1:2.9,y2:5.05}]);
  doorFrame("x",4.16,10.25,2.9);
- furn(11.4,3.18,3.4,0.4,0.56,1.5,0x2e2a33,MAT.wood);                     // mueble TV amigo pegado a pared este
+ furn(11.4,3.18,3.1,0.4,0.56,1.9,0x2e2a33,MAT.wood);                     // v20.2 mueble TV amigo mas largo al sur: consola y tele sin encimarse
  furn(11.4,3.82,3.4,0.06,0.68,1.12,0x11131a,MAT.metal);sBox(11.4,3.5,3.4,0.3,0.05,0.5,0x11131a,MAT.metal); // TV amigo centrada en su mueble con base
  furn(9.3,3.14,3.5,0.7,0.48,0.85,0x3a5a6e,MAT.fabric);                  // sillón amigo angosto contra pared oeste, puerta libre
  sBox(9.02,3.55,3.5,0.14,0.75,0.85,0x2e4a5e,MAT.fabric);                 // v20.1 respaldo fuera del muro oeste
@@ -3543,7 +3596,7 @@ const SPOTS={
   front:{x:4.3,z:3.48,y:2.9},tv:{x:4.98,y:3.82,z:2.65},xbox:{x:4.82,y:3.475,z:2.28,yaw:0},screenX:4.94}};
 /* v20 canales por tele: 0 HDMI, 1 noticias, 2 risa, 3 novela.
    Cada tele prende aun sin consola y suena según su volumen. */
-const TVCH={sala:{on:true,ch:0,vol:0.35},cuarto:{on:false,ch:1,vol:0.35},amigo:{on:true,ch:0,vol:0.35}};
+const TVCH={sala:{on:true,ch:0,vol:35},cuarto:{on:false,ch:1,vol:35},amigo:{on:true,ch:0,vol:35}}; /* v20.2 volumen de NUMERO 0-100 */
 const TV_CH_NAMES=["HDMI","Noticias","Programa de risa","Novela"];
 const TV_REMOTES={sala:remoteSalaProp,cuarto:remoteCuartoProp,amigo:remoteAmigoProp};
 const TV_PAIR_COLORS={sala:0xff2a2a,cuarto:0xffd21f,amigo:0x22e06c}; /* v20.1 rojo/amarillo/verde, cada par su color */
@@ -3562,7 +3615,8 @@ function tvScreenVal(id){
  if(id==="amigo")return XBOX2.state==="room"&&!XBOX2.broken&&consolePower("friend")?1:5;
  return xboxAtSpot(id)&&!XBOX.broken&&consolePower("original")?1:5;
 }
-function tvVolLabel(v){return v<=0.01?"sin volumen":v>0.8?"¡volumen muy fuerte!":"volumen normal"}
+function tvVolLabel(v){return "volumen "+Math.round(v)} /* v20.2 numero, no normal/alto */
+function tvVolBad(v){return v<=0||v>80}
 const XBOX={state:"sala",spot:"sala",x:0.44,y:0.585,z:1.72,yaw:0,damage:0,broken:false,smokeUntil:-9,vx:0,vy:0,vz:0,thrown:0,spin:0,spinV:0,thrownByPlayer:false,seenThrown:false};
 /* v6: interferencia, celular HDMI-USB-C, sigilo */
 const PHONE={state:"bolsa",t:0,battery:100,play:false}; // bolsa|sacando|jugando|guardando
@@ -4377,6 +4431,21 @@ function setAnger(who,target){
  if(who==="friend"){npc2.angerAt=target;npc2.angerAtT=G.time}
  else{G.angerAt=target;G.angerAtT=G.time}
 }
+/* v20.2 AZUL = enojo contra el OTRO NPC: nunca corretea al jugador,
+   aunque lo vea pasar. Solo se voltea a rojo si te ve hacer algo nuevo
+   cruzando el 50 (provoke con before>=50) o viendote con su consola/tele. */
+function angerOtherOriginal(){return duoOn()&&G.patience<50&&G.angerAt==="friend"}
+function angerOtherFriend(){return duoOn()&&npc2.patience<50&&npc2.angerAt==="original"}
+function confrontOriginal(){
+ if(npc.task&&npc.task.kind==="confront")return;
+ if(npc.sleeping){npc.sleeping=false;setAnim(npc,"wake",1.2)}
+ beginGenDrop(npc);startTask("confront",{phase:"go"});updatePatienceHUD();
+}
+function confrontFriend(){
+ if(npc2.task&&npc2.task.kind==="confront")return;
+ if(npc2.sleeping){npc2.sleeping=false;setAnim(npc2,"wake",1.2)}
+ beginGenDrop(npc2);friendStartTask("confront",{phase:"go"});updateDuoHud();
+}
 function angerColor(pat,target){
  if(pat>=50)return pat>=75?"#2ecc71":"#f39c12";
  return target==="friend"||target==="original"?"#2e7fe8":"#e74c3c"; /* azul otro, rojo ti */
@@ -4394,7 +4463,7 @@ function provoke(amount,cat,prio,opts){
  const before=G.patience;
  G.patience=clamp(G.patience-amount,0,100);
  if(opts&&opts.floor52)G.patience=Math.max(G.patience,52);
- if(G.patience<52)setAnger("original",(opts&&opts.blame)||(npc.seePlayer?"player":duoOn()?"friend":"player"));
+ if(G.patience<52)setAnger("original",(opts&&opts.blame)||(duoOn()&&G.angerAt==="friend"&&before<50?"friend":npc.seePlayer?"player":duoOn()?"friend":"player")); /* v20.2 azul se queda azul */
  G.lastProvoke=G.time;
  if(cat)speak(cat,prio||3);
  if(!(opts&&opts.noFury)&&before>=50&&G.patience<50)triggerFury();
@@ -4482,10 +4551,9 @@ function calmTransition(){
  updatePatienceHUD();
 }
 function triggerFury(){
- if(duoOn()&&G.angerAt==="friend"&&!npc.seePlayer&&G.patience<50){
-  /* azul: no te vio, culpa al amigo y va a pelear con él */
-  if(npc.sleeping){npc.sleeping=false;setAnim(npc,"wake",1.2)}
-  beginGenDrop(npc);startTask("confront",{phase:"go"});updatePatienceHUD();return;
+ if(angerOtherOriginal()){
+  /* v20.2 azul: culpa al amigo y va a pelear con el, aunque te vea pasar */
+  confrontOriginal();return;
  }
  if(npc.sleeping){npc.sleeping=false;setAnim(npc,"wake",1.2)} /* v14 sobresalto */
  if(phoneOut()||G.phonePlay){packPhoneThen(()=>triggerFury());return}
@@ -4548,6 +4616,7 @@ function breakFriendTV(unseen,byHammer){
  sfxTvBreak();noiseEvent(FRIEND_SPOT.tv.x,FRIEND_SPOT.tv.y,FRIEND_SPOT.tv.z,14,true);
  remember("friend","tele");updateSysHud();
  if(npc2.seePlayer||byHammer&&npc2.seePlayer){
+  setAnger("friend","player"); /* v20.2 te vio romper su tele: rojo */
   npc2.patience=Math.min(npc2.patience,15);
   speakFriend(byHammer?"amigo_tele_martillo":"amigo_tele_rota",5);
   npc2.state="PERSIGUIENDO";npc2.task=null;npc2.phonePlay=false;
@@ -6263,7 +6332,7 @@ function updateTask(dt){
   break;
  }
  case "findXbox": {
-  if(XBOX.state==="player"&&npc.seePlayer){npc.task=null;G.patience=Math.min(G.patience,20);
+  if(XBOX.state==="player"&&npc.seePlayer){setAnger("original","player");npc.task=null;G.patience=Math.min(G.patience,20); /* v20.2 rojo: te vio con su consola */
    speak("xbox_en_manos",5);triggerFury();break}
   /* si lo llevas escondido, sigue buscando por cuartos: no sabe dónde está */
   if(xboxVisibleToNpc()){
@@ -6391,7 +6460,7 @@ function updateTask(dt){
  case "repairXbox": {
   if(XBOX.burnt){startTask("buyConsole",{phase:"goStove"});break} /* v19 quemada: sin reparación */
   if(t.phase==="goXbox"){
-   if(XBOX.state==="player"&&npc.seePlayer){npc.task=null;speak("xbox_en_manos",5);
+   if(XBOX.state==="player"&&npc.seePlayer){setAnger("original","player");npc.task=null;speak("xbox_en_manos",5); /* v20.2 rojo */
     G.patience=Math.min(G.patience,20);triggerFury();break}
    if(XBOX.state==="player"||(XBOX.state==="floor"&&!xboxVisibleToNpc())){
     startTask("findXbox",{points:orderedSearchPoints(npc),i:0});break} /* v15.4 buscarlo */
@@ -6514,7 +6583,7 @@ function updateTask(dt){
  }
  case "remote":{ /* v20 busca SU control por toda la casa y pone HDMI/volumen normal */
   const rp=TV_REMOTES[t.tv],tc=TVCH[t.tv];
-  if(tc.ch===0&&tc.vol>0.01&&tc.vol<=0.8){npc.task=null;calmTransition();break}
+  if(tc.ch===0&&!tvVolBad(tc.vol)){npc.task=null;calmTransition();break}
   if(t.phase==="search"){
    if(remoteVisibleTo(npc,rp)){t.phase="goRemote";t.t=0;npc.path=[];npc.repathTarget=null}
    else{
@@ -6536,7 +6605,7 @@ function updateTask(dt){
    if(taskGo(sp.front.x,sp.front.z,sp.front.y,2.9,dt)||
       (t.t>14&&dist2(npc.x,npc.z,sp.tv.x,sp.tv.z)<2.6&&Math.abs(npc.y-sp.front.y)<0.85)){
     faceTo(sp.tv.x,sp.tv.z,dt);npc.gestureT=0.8;npc.speed=0;
-    tc.ch=0;tc.vol=0.35;tvSetOn(t.tv,true);sfxClick();
+    tc.ch=0;tc.vol=35;tvSetOn(t.tv,true);sfxClick();updateRemoteUI();
     rp.npcHeld=false;rp.rest=true;rp.x=rp.home.x;rp.y=rp.home.y;rp.z=rp.home.z;npc.carry=null;
     controlToast("📺 Original puso el HDMI y volumen normal");
     npc.task=null;calmTransition();
@@ -6665,7 +6734,7 @@ function updateTask(dt){
   break;
  }
  case "confront": { /* v19.1 azul: va a pelear con el amigo, no contigo */
-  if(npc.seePlayer&&G.angerAt==="player"){npc.task=null;triggerFury();break}
+  if(G.angerAt==="player"&&G.patience<50){npc.task=null;triggerFury();break} /* v20.2 azul sigue a pelear con el amigo */
   const d=dist2(npc.x,npc.z,npc2.x,npc2.z);
   if(t.phase==="go"){
    if(taskGo(npc2.x,npc2.z,npc2.y,3.0,dt)||d<1.5||t.t>22){t.phase="argue";t.t=0;speak("culpa_mediano",6);shoutGrosero("main")}
@@ -7046,8 +7115,8 @@ function npcThrowUpdate(dt){
    Luciano (masculina mexicana) a ritmo natural + subtítulo
    "Amigo:" en amarillo; una sola voz a la vez entre los dos (cola speak). */
 const FRIEND_SPOT={seat:{x:9.35,z:3.5,y:2.9,yaw:Math.PI/2},stand:{x:10.05,z:3.5,y:2.9},
- front:{x:10.75,z:3.4,y:2.9},tv:{x:11.42,y:3.82,z:3.4},xbox:{x:11.25,y:3.52,z:3.88,yaw:0},screenX:11.325}; /* v20.1 GameBox X al norte del mueble, sin encimar Ruidix */ /* v17 pantalla 5.5cm fuera del mueble: sin textura doble */
-const XBOX2={state:"room",spot:"amigo",x:11.25,y:3.52,z:3.88,yaw:0,damage:0,broken:false,
+ front:{x:10.75,z:3.4,y:2.9},tv:{x:11.42,y:3.82,z:3.4},xbox:{x:11.38,y:3.52,z:2.55,yaw:0},screenX:11.325}; /* v20.2 GameBox X al sur del mueble, fuera de la tele (z 2.84-3.96): nada encimado */ /* v17 pantalla 5.5cm fuera del mueble: sin textura doble */
+const XBOX2={state:"room",spot:"amigo",x:11.38,y:3.52,z:2.55,yaw:0,damage:0,broken:false,
  smokeUntil:-9,vx:0,vy:0,vz:0,thrown:0,spin:0,spinV:0,thrownByPlayer:false,seenThrown:false};
 const npc2={isNPC:true,friend:true,active:false,x:9.45,y:2.9,z:3.5,yaw:Math.PI/2,
  state:"JUGANDO",stateT:0,path:[],pathI:0,speed:0,walkPhase:0,headYaw:0,hitT:0,hitHead:false,
@@ -7058,7 +7127,7 @@ const npc2={isNPC:true,friend:true,active:false,x:9.45,y:2.9,z:3.5,yaw:Math.PI/2
 const BLAME={score:0,level:0,memory:[],pending:null,cd:0,decayT:0,lastEvent:""};
 /* v13 Ruidix del amigo en su cuarto: le gusta la música, la prende cuando
    quiere con probabilidad algo baja; a Original le molesta y reclama */
-const JBL={x:11.25,y:3.56,z:2.92, /* v20.1 Ruidix sobre el mueble, ya no flotando */on:false,vol:0.8,battery:100,nextAt:rnd(70,170),until:0, /* v19 Ruidix a pila */
+const JBL={x:11.35,y:3.02,z:1.85, /* v20.2 Ruidix en el piso junto al mueble, sin encimar la tele del amigo */on:false,vol:0.8,battery:100,nextAt:rnd(70,170),until:0, /* v19 Ruidix a pila */
  gain:null,filter:null,pan:null,nextStep:0,step:0,level:0,callCd:rnd(60,140)};
 /* v13 MEMORIA ALTA: recuerdan lo que les hiciste (provocaciones, robos,
    roturas, culpas) y lo que se hacen entre ellos (maldades, romper
@@ -7103,17 +7172,18 @@ function speakFriend(cat,prio){
 }
 function provoke2(amount,cat,prio,opts){
  if(amount>=8&&cat&&typeof remember==="function")remember("friend",cat.replace(/^amigo_/,""));
+ const before2=npc2.patience;
  npc2.patience=clamp(npc2.patience-amount,0,100);
  if(opts&&opts.floor52)npc2.patience=Math.max(npc2.patience,52); /* v14.5 espejo */
- if(npc2.patience<52)setAnger("friend",(opts&&opts.blame)||(npc2.seePlayer?"player":duoOn()?"original":"player"));
+ if(npc2.patience<52)setAnger("friend",(opts&&opts.blame)||(duoOn()&&npc2.angerAt==="original"&&before2<50?"original":npc2.seePlayer?"player":duoOn()?"original":"player")); /* v20.2 azul espejo */
  npc2.lastProvoke=G.time;
  if(cat)speakFriend(cat,prio||3);
  if(!(opts&&opts.noFury)&&npc2.patience<50&&npc2.state!=="PERSIGUIENDO"&&
     !(npc2.task&&npc2.task.kind==="confront")){
   if(npc2.sleeping){npc2.sleeping=false;setAnim(npc2,"wake",1.2)}
-  if(duoOn()&&npc2.angerAt==="original"&&!npc2.seePlayer){
-   /* azul: no te vio, se pelea con Original, no contigo */
-   friendStartTask("confront",{phase:"go"});
+  if(angerOtherFriend()){
+   /* v20.2 azul espejo: se pelea con Original, no contigo, aunque te vea */
+   confrontFriend();
   }else if(npc2.state!=="TAREA"){
    npc2.state="PERSIGUIENDO";npc2.stateT=0;npc2.path=[];speakFriend("amigo_chase",5);
   }
@@ -7449,11 +7519,12 @@ function updateFriendTask(dt){
  if(npc2.phaseKey!==pk){npc2.phaseKey=pk;npc2.phaseT=0}else npc2.phaseT=(npc2.phaseT||0)+dt;
  if(npc2.phaseT>34&&!["findConsole","repairConsole","generator","buyConsole","stoveCheck","ventSmoke","remote"].includes(t.kind)){cancelAction(npc2,"fase-eterna-amigo");return} /* v14.7/v15.4 buscar no se cancela */
  if(npc2.patience<50&&!["findConsole","neighbors","breakMain","buyConsole","stoveCheck","ventSmoke","confront"].includes(t.kind)){
+  if(angerOtherFriend()){confrontFriend();return} /* v20.2 azul: a pelear con Original */
   npc2.task=null;npc2.state="PERSIGUIENDO";speakFriend("amigo_chase",5);return;
  }
  switch(t.kind){
  case "findConsole":{
-  if(XBOX2.state==="player"&&npc2.seePlayer){npc2.task=null;
+  if(XBOX2.state==="player"&&npc2.seePlayer){setAnger("friend","player");npc2.task=null; /* v20.2 rojo espejo */
    npc2.patience=Math.min(npc2.patience,18);speakFriend("amigo_consola_robada",5);
    npc2.state="PERSIGUIENDO";break}
   const vis=XBOX2.state==="floor"&&
@@ -7493,7 +7564,7 @@ function updateFriendTask(dt){
   break}
  case "repairConsole":{
   if(t.phase==="goConsole"){
-   if(XBOX2.state==="player"&&npc2.seePlayer){npc2.task=null;speakFriend("amigo_consola_robada",5);
+   if(XBOX2.state==="player"&&npc2.seePlayer){setAnger("friend","player");npc2.task=null;speakFriend("amigo_consola_robada",5); /* v20.2 rojo espejo */
     npc2.patience=Math.min(npc2.patience,20);npc2.state="PERSIGUIENDO";break}
    if(XBOX2.state==="player"||(XBOX2.state==="floor"&&
       !(Math.hypot(XBOX2.x-npc2.x,XBOX2.z-npc2.z)+Math.abs(XBOX2.y-(npc2.y+1))*1.2<5.4&&
@@ -7566,7 +7637,7 @@ function updateFriendTask(dt){
   break}
  case "remote":{ /* v20 espejo: busca su control verde por toda la casa */
   const rp=TV_REMOTES.amigo,tc=TVCH.amigo;
-  if(tc.ch===0&&tc.vol>0.01&&tc.vol<=0.8){npc2.task=null;friendCalm();break}
+  if(tc.ch===0&&!tvVolBad(tc.vol)){npc2.task=null;friendCalm();break}
   if(t.phase==="search"){
    if(remoteVisibleTo(npc2,rp)){t.phase="goRemote";t.t=0;npc2.path=[];npc2.repathTarget=null}
    else{
@@ -7587,7 +7658,7 @@ function updateFriendTask(dt){
       (t.t>14&&dist2(npc2.x,npc2.z,FRIEND_SPOT.tv.x,FRIEND_SPOT.tv.z)<2.6&&Math.abs(npc2.y-2.9)<0.85)){
     npc2.yaw+=angDiff(Math.atan2(FRIEND_SPOT.tv.x-npc2.x,FRIEND_SPOT.tv.z-npc2.z),npc2.yaw)*clamp(dt*5,0,1);
     npc2.gestureT=0.8;npc2.speed=0;
-    tc.ch=0;tc.vol=0.35;tvSetOn("amigo",true);sfxClick();
+    tc.ch=0;tc.vol=35;tvSetOn("amigo",true);sfxClick();updateRemoteUI();
     rp.npcHeld=false;rp.rest=true;rp.x=rp.home.x;rp.y=rp.home.y;rp.z=rp.home.z;npc2.carry=null;
     controlToast("📺 El amigo puso el HDMI y volumen normal");
     npc2.task=null;friendCalm();
@@ -7803,7 +7874,7 @@ function updateFriendTask(dt){
   }else if(!t.actAt)t.actAt=t.t;
   break}
  case "confront":{ /* v19.1 azul espejo: pelea con Original */
-  if(npc2.seePlayer&&npc2.angerAt==="player"){npc2.task=null;npc2.state="PERSIGUIENDO";speakFriend("amigo_chase",5);break}
+  if(npc2.angerAt==="player"&&npc2.patience<50){npc2.task=null;npc2.state="PERSIGUIENDO";speakFriend("amigo_chase",5);break} /* v20.2 azul espejo */
   const d=dist2(npc2.x,npc2.z,npc.x,npc.z);
   if(t.phase==="go"){
    if(friendTaskGo(npc.x,npc.z,npc.y,3.0,dt)||d<1.5||t.t>22){t.phase="argue";t.t=0;speakFriend("culpa_mediano_amigo",6);shoutGrosero("friend")}
@@ -7836,6 +7907,7 @@ function updateFriend(dt){
   if(npc2.seePlayer){
    npc2.lastKnown={x:player.x,z:player.z,y:player.y};
    if(player.heldXbox2&&npc2.state!=="PERSIGUIENDO"){
+    setAnger("friend","player"); /* v20.2 te vio con su consola: rojo */
     npc2.patience=Math.min(npc2.patience,16);speakFriend("amigo_consola_robada",5);
     npc2.state="PERSIGUIENDO";npc2.task=null;
    }
@@ -7868,12 +7940,12 @@ function updateFriend(dt){
   npc2.x=lerp(npc2.x,seat.x,clamp(dt*4,0,1));npc2.z=lerp(npc2.z,seat.z,clamp(dt*4,0,1));
   npc2.y+=clamp(seat.y-npc2.y,-dt*1.2,dt*1.2);
   npc2.yaw+=angDiff(seat.yaw,npc2.yaw)*clamp(dt*3,0,1);
-  if(npc2.patience<50){npc2.state="PERSIGUIENDO";speakFriend("amigo_chase",5);break}
+  if(npc2.patience<50){if(angerOtherFriend())confrontFriend();else{npc2.state="PERSIGUIENDO";speakFriend("amigo_chase",5)}break} /* v20.2 azul no corretea */
   if(npc2.phonePlay){npc2.phonePlayT=(npc2.phonePlayT||0)+dt;
    if(npc2.phonePlayT>90&&G.tvFriendBroken){npc2.phonePlay=false;npc2.phonePlayT=0;friendPlayProblem();break}}
   if(XBOX2.state!=="room"||XBOX2.broken||XBOX2.burnt||(G.tvFriendBroken&&!npc2.phonePlay)||
      (!consolePower("friend")&&!npc2.phonePlay)){friendPlayProblem();break}
-  if(powerOn()&&!npc2.phonePlay&&G.tvFriendOn&&(TVCH.amigo.ch!==0||TVCH.amigo.vol<=0.01||TVCH.amigo.vol>0.8)
+  if(powerOn()&&!npc2.phonePlay&&G.tvFriendOn&&(TVCH.amigo.ch!==0||tvVolBad(TVCH.amigo.vol))
      &&G.time>(npc2.remoteCd||0)){ /* v20 espejo: busca su control verde enojado */
    npc2.remoteCd=G.time+25;speakFriend(TVCH.amigo.ch!==0?"amigo_canal_cambiado":"amigo_volumen_tele",5);
    friendStartTask("remote",{phase:"search",points:orderedSearchPoints(npc2),i:0});break;
@@ -7889,7 +7961,7 @@ function updateFriend(dt){
   if(Math.random()<dt*0.12)npc2.gestureT=0.9;
   break}
  case "REGRESANDO":{
-  if(npc2.patience<50){npc2.state="PERSIGUIENDO";break}
+  if(npc2.patience<50){if(angerOtherFriend())confrontFriend();else npc2.state="PERSIGUIENDO";break} /* v20.2 azul */
   if(!consolePower("friend")||XBOX2.state!=="room"||XBOX2.broken||XBOX2.burnt||G.tvFriendBroken){friendPlayProblem();break}
   if(!G.tvFriendOn){ /* v17.3 va al frente, se agacha y la prende el mismo */
    if(friendGoTo(FRIEND_SPOT.front.x,FRIEND_SPOT.front.z,2.9,2.35,dt)){
@@ -7904,7 +7976,7 @@ function updateFriend(dt){
   }
   break}
  case "ACTIVIDAD":{
-  if(npc2.patience<50){npc2.state="PERSIGUIENDO";speakFriend("amigo_chase",5);break}
+  if(npc2.patience<50){if(angerOtherFriend())confrontFriend();else{npc2.state="PERSIGUIENDO";speakFriend("amigo_chase",5)}break} /* v20.2 azul */
   if(friendWindowBrain())break; /* v13 ventana de su zona */
   const a=npc2.activity||FRIEND_ACTS[0];
   if(npc2.actPhase==="go"){
@@ -7929,6 +8001,7 @@ function updateFriend(dt){
   }
   break}
  case "PERSIGUIENDO":{
+  if(angerOtherFriend()){confrontFriend();break} /* v20.2 azul espejo nunca corretea */
   if(playerInCage()&&cageDoor.angle<0.4){calmAfterDefeat();break} /* v14.7 no baja a la jaula */
   if(npc2.seePlayer){npc2.loseT=0;npc2.lastKnown={x:player.x,z:player.z,y:player.y}}
   else npc2.loseT+=dt;
@@ -7988,7 +8061,7 @@ function updateDuoHud(){
  if(!duoOn())return;
  $("ppct2").textContent=Math.round(npc2.patience)+"%";
  const bar=$("pbar2");bar.style.width=npc2.patience+"%";
- if(npc2._prevPat!==undefined&&npc2.patience<npc2._prevPat-0.5&&npc2.patience<50&&G.time-(npc2.angerAtT||-99)>1)
+ if(npc2._prevPat!==undefined&&npc2.patience<npc2._prevPat-0.5&&npc2.patience<50&&!npc2.angerAt&&G.time-(npc2.angerAtT||-99)>1) /* v20.2 no voltear azul */
   setAnger("friend",npc2.seePlayer?"player":duoOn()?"original":"player");
  npc2._prevPat=npc2.patience;
  if(npc2.patience>=52)npc2.angerAt=null;
@@ -8381,6 +8454,7 @@ function updateNPC(dt){
   if(npc.seePlayer)npc.lastKnown={x:player.x,z:player.z,y:player.y};
   if(inWardrobe()&&npc.seePlayer&&!npc.sawHide){npc.sawHide=true;speak("wardrobe",4)}
   if(npc.seePlayer&&player.heldXbox&&npc.state!=="PERSIGUIENDO"&&npc.state!=="LEVANTANDOSE_FURIOSO"){
+   setAnger("original","player"); /* v20.2 te vio con su consola: rojo */
    G.patience=Math.min(G.patience,18);G.lastProvoke=G.time;
    speak("xbox_en_manos",5);triggerFury();
   }
@@ -8498,7 +8572,7 @@ function updateNPC(dt){
     else speak("xbox_desaparecido",5);
     break;
    }
-   if(powerOn()&&!G.phonePlay&&G.tvOn&&(TVCH[G.playSpot].ch!==0||TVCH[G.playSpot].vol<=0.01||TVCH[G.playSpot].vol>0.8)
+   if(powerOn()&&!G.phonePlay&&G.tvOn&&(TVCH[G.playSpot].ch!==0||tvVolBad(TVCH[G.playSpot].vol))
       &&G.time>(npc.remoteCd||0)){ /* v20 le cambiaron canal/volumen jugando: busca su control enojado */
     npc.remoteCd=G.time+25;speak(TVCH[G.playSpot].ch!==0?"canal_cambiado":"volumen_tele",5);
     startTask("remote",{phase:"search",tv:G.playSpot,points:orderedSearchPoints(npc),i:0});break;
@@ -8542,6 +8616,7 @@ function updateNPC(dt){
    break;
   }
   case "PERSIGUIENDO": {
+   if(angerOtherOriginal()){confrontOriginal();break} /* v20.2 azul nunca corretea al jugador */
    npc.repathT-=dt;
    if(npc.seePlayer){npc.loseT=0;
     /* v13 rumbo por puertas: replanifica si el jugador se movió de zona
@@ -8578,6 +8653,7 @@ function updateNPC(dt){
    break;
   }
   case "BUSCANDO": {
+   if(angerOtherOriginal()){confrontOriginal();break} /* v20.2 azul */
    if(npc.seePlayer){npc.state="PERSIGUIENDO";npc.stateT=0;npc.loseT=0;speak("chase",3);break}
    if(G.patience>=52){speak("calm",2);calmTransition();break}
    if(npc.stateT>24){/* v8: si te escondiste bien, baja la guardia poco a poco */
@@ -8595,7 +8671,7 @@ function updateNPC(dt){
    break;
   }
   case "DISTRAIDO_INVESTIGANDO": {
-   if(G.patience<50&&npc.seePlayer){npc.state="PERSIGUIENDO";npc.stateT=0;npc.loseT=0;break}
+   if(G.patience<50&&npc.seePlayer){if(angerOtherOriginal()){confrontOriginal();break}npc.state="PERSIGUIENDO";npc.stateT=0;npc.loseT=0;break} /* v20.2 azul */
    if(npc.lookT>0){npc.lookT-=dt;npc.yaw+=Math.sin(G.time*1.3)*dt*1.2;
     if(npc.lookT<=0){
      if(G.patience>=52)calmTransition();
@@ -8800,7 +8876,7 @@ function updatePatienceHUD(){
  if(_k===_patHudKey)return;_patHudKey=_k; /* v12.2 DOM solo si cambió algo visible */
  $("ppct").textContent=p+"%";
  const bar=$("pbar");bar.style.width=G.patience+"%";
- if(G._prevPat!==undefined&&G.patience<G._prevPat-0.5&&G.patience<50&&G.time-(G.angerAtT||-99)>1)
+ if(G._prevPat!==undefined&&G.patience<G._prevPat-0.5&&G.patience<50&&!G.angerAt&&G.time-(G.angerAtT||-99)>1) /* v20.2 no voltear azul */
   setAnger("original",npc.seePlayer?"player":duoOn()?"friend":"player");
  G._prevPat=G.patience;
  if(G.patience>=52)G.angerAt=null;
@@ -9971,7 +10047,7 @@ function nearestInteract(){
  if(player.heldXbox&&!best)best={kind:"heldXbox",label:inputMode==="touch"?"Llevas el GameBox · ⬇ Dejar suave o mantén Lanzar":"Llevas el GameBox · V dejar suave · Q/clic der. aventar"};
  if(player.heldXbox2&&!best)best={kind:"heldXbox2",label:inputMode==="touch"?"Llevas la GameBox X del amigo · ⬇ Dejar suave o mantén Lanzar":"Llevas la GameBox X del amigo · V dejar suave · Q/clic der. aventar"};
  if(player.held&&player.held.kind==="remote"&&(!best||best.kind==="tv"||best.kind==="tvFriend"||best.kind==="held"))
-  best={kind:"held",label:"📺 "+player.held.name+": Usar = cambiar canal · mantén Usar = volumen · ⬇ Dejar"};
+  best={kind:"held",label:"📺 "+player.held.name+" en pantalla: botones VOL/CH/apagar · Usar = CH+ · mantén Usar = VOL+5 · ⬇ Dejar"};
  else if(player.held&&!best)best={kind:"held",label:player.held.name==="despertador"
    ?"⏰ Despertador en mano: mantén Usar = alarma 15/30/60 s · ⬇ Dejar donde sea"
    :inputMode==="touch"?"Toca Lanzar arriba de Usar (mantén para cargar) o ⬇ Dejar el "+player.held.name:"Lanzar "+player.held.name+" (mantén para cargar)"};
@@ -10375,25 +10451,71 @@ function updateHold(dt){
   }
  }
 }
-/* v20 control de cada tele: toque cambia canal (HDMI/noticias/risa/novela),
-   mantenido cambia volumen (sin -> normal -> muy fuerte). Aunque estén jugando. */
-function useRemote(vol){
- const p=player.held;if(!p||p.kind!=="remote")return false;
+/* v20.2 control en pantalla tipo telefono GTA: botones de verdad en tu
+   pantalla (apagar, VOL +/-, CH +/-, OK HDMI, numeros 1-4 = canal) y
+   volumen de NUMERO 0-100 de 5 en 5. En ambas teles (y la del cuarto),
+   aunque esten jugando. Usar toque = CH+, mantenido = VOL+5. */
+function remoteAction(act){
+ const p=heldRemote();if(!p)return false;
  const id=p.tv,t=TVCH[id];
- if(tvBrokenId(id)){sfxClick();controlToast("📺 Esa tele está rota");return true}
- if(!powerOn()){sfxClick();controlToast("📺 Sin luz no prende la tele");return true}
+ if(tvBrokenId(id)){sfxClick();controlToast("📺 Esa tele está rota");updateRemoteUI();return true}
+ if(act==="power"){
+  if(tvChOn(id)){tvSetOn(id,false);sfxClick();
+   controlToast("📺 "+p.name+": tele apagada");
+   if(id==="amigo"){if(npc2.seePlayer||friendCanSeePlayer())provoke2(40,"amigo_tele_apagada",5);
+    else G.tvFriendOffUnknown=true}
+   else if(id===G.playSpot){if(npc.seePlayer||canSeePlayer())provoke(45,"tele_apagada",5);
+    else G.tvOffUnknown=true}
+  }else{
+   if(!powerOn()){sfxClick();controlToast("📺 Sin luz no prende la tele");updateRemoteUI();return true}
+   tvSetOn(id,true);sfxClick();
+   controlToast("📺 "+p.name+": "+TV_CH_NAMES[t.ch]+" · "+tvVolLabel(t.vol));
+   tvRemoteReact(id);
+  }
+  updateRemoteUI();return true;
+ }
+ if(!powerOn()){sfxClick();controlToast("📺 Sin luz no prende la tele");updateRemoteUI();return true}
+ const wasBad=tvVolBad(t.vol),wasCh=t.ch;
  tvSetOn(id,true);sfxClick();
- if(vol){t.vol=t.vol<=0.01?0.35:t.vol>0.8?0:1;
-  controlToast("📺 "+p.name+": "+tvVolLabel(t.vol));}
- else{t.ch=(t.ch+1)%4;
-  controlToast("📺 "+p.name+": "+TV_CH_NAMES[t.ch]+" · "+tvVolLabel(t.vol));}
- tvRemoteReact(id);
+ if(act==="vol+")t.vol=clamp(t.vol+5,0,100);
+ else if(act==="vol-")t.vol=clamp(t.vol-5,0,100);
+ else if(act==="ch+")t.ch=(t.ch+1)%4;
+ else if(act==="ch-")t.ch=(t.ch+3)%4;
+ else if(act==="hdmi")t.ch=0;
+ else if(act.indexOf("ch:")===0)t.ch=clamp(+act.slice(3),0,3);
+ if(act.indexOf("vol")!==0)
+  controlToast("📺 "+p.name+": "+TV_CH_NAMES[t.ch]+" · "+tvVolLabel(t.vol));
+ /* reacciona al cambiar de canal o al cruzar el volumen malo (0 o >80),
+    no en cada toque de VOL+ ya estando fuerte */
+ if(t.ch!==wasCh||tvVolBad(t.vol)!==wasBad)tvRemoteReact(id);
+ updateRemoteUI();
  return true;
+}
+function useRemote(vol){return remoteAction(vol?"vol+":"ch+")} /* v20 toque/mantenido */
+let _remoteUiKey="";
+function updateRemoteUI(){
+ const el=$("remoteUI");if(!el)return;
+ const p=heldRemote();
+ const show=!!(p&&G.started&&!G.paused&&!G.caught&&!helpOpen&&!(V10&&V10.phone.open)&&!WIRE.active);
+ el.classList.toggle("hidden",!show);
+ if(!show){_remoteUiKey="";return}
+ const t=TVCH[p.tv],on=tvChOn(p.tv)&&powerOn()&&!tvBrokenId(p.tv);
+ const key=p.tv+"|"+t.ch+"|"+t.vol+"|"+on+"|"+tvBrokenId(p.tv);
+ if(key===_remoteUiKey)return;_remoteUiKey=key;
+ const col="#"+(TV_PAIR_COLORS[p.tv]||0xffffff).toString(16).padStart(6,"0");
+ el.style.borderColor=col;
+ $("rmName").textContent=p.name;$("rmName").style.color=col;
+ $("rmChan").textContent=tvBrokenId(p.tv)?"ROTA":!powerOn()?"SIN LUZ":on?TV_CH_NAMES[t.ch]:"APAGADA";
+ $("rmVol").textContent=Math.round(t.vol);
+ $("rmVolBar").style.width=clamp(t.vol,0,100)+"%";
+ $("rmVolBar").style.background=t.vol>80?"#ff5e4d":t.vol<=0?"#666":"#2ee66b";
+ $("rmLed").style.background=on?"#2ee66b":"#c0392b";
+ $("rmLed").style.boxShadow=on?"0 0 8px #2ee66b":"0 0 8px #c0392b";
 }
 function tvRemoteReact(id){
  /* ellos se enojan y buscan SU control por toda la casa para
     bajarle/subirle o poner el HDMI para jugar */
- const t=TVCH[id],badCh=t.ch!==0,badVol=t.vol<=0.01||t.vol>0.8;
+ const t=TVCH[id],badCh=t.ch!==0,badVol=tvVolBad(t.vol);
  if(id==="amigo"){
   if(!duoOn()||G.tvFriendBroken)return;
   if(badVol&&!badCh)speakFriend("amigo_volumen_tele",5);
@@ -10439,7 +10561,7 @@ function interactDown(src){ /* v15.5 seguro: movil solo boton Seguro; compu solo
   return;
  }
  if(player.held&&player.held.kind==="remote"&&(it.kind==="held"||it.kind==="tv"||it.kind==="tvFriend")){
-  holdAction={kind:"remoteVol",t:0,dur:0.7,label:"📺 Volumen de la tele…"};
+  holdAction={kind:"remoteVol",t:0,dur:0.7,label:"📺 Volumen +5…"};
   return;
  }
  if(it.kind==="stove"&&STOVE.inside&&!STOVE.inside.burnt&&!player.held&&!player.heldXbox&&!player.heldXbox2){
@@ -10784,7 +10906,7 @@ function resetGame(){
  npc2.doorWait=0;npc2.phonePlay=false;npc2.idleT=14;npc2.activity=null;
  XBOX2.state="room";XBOX2.x=FRIEND_SPOT.xbox.x;XBOX2.y=FRIEND_SPOT.xbox.y;
  XBOX2.z=FRIEND_SPOT.xbox.z;XBOX2.damage=0;XBOX2.broken=false;XBOX2.thrown=0;
- G.tvFriendBroken=false;G.tvFriendOn=true;TVCH.sala={on:true,ch:0,vol:0.35};TVCH.cuarto={on:false,ch:1,vol:0.35};TVCH.amigo={on:true,ch:0,vol:0.35};npc.remoteCd=0;if(typeof npc2!=="undefined")npc2.remoteCd=0;G.glitchFriendUntil=-9;G.tvFriendSparkUntil=-9;player.heldXbox2=false;
+ G.tvFriendBroken=false;G.tvFriendOn=true;TVCH.sala={on:true,ch:0,vol:35};TVCH.cuarto={on:false,ch:1,vol:35};TVCH.amigo={on:true,ch:0,vol:35};npc.remoteCd=0;if(typeof npc2!=="undefined")npc2.remoteCd=0;G.glitchFriendUntil=-9;G.tvFriendSparkUntil=-9;player.heldXbox2=false;
  BLAME.score=0;BLAME.level=0;BLAME.memory=[];BLAME.pending=null;BLAME.cd=0;
  updateDuoHud();
  for(const p of props){p.x=p.home.x;p.y=p.home.y;p.z=p.home.z;p.vx=p.vy=p.vz=0;
@@ -11121,6 +11243,26 @@ function drawDoors(){
   }
  }
 }
+/* v20.2 cara del control 3D igual que la de pantalla: apagar rojo y LED
+   verde arriba, rejilla de numeros grises, VOL/CH y OK. Sin usar la
+   imagen de referencia, dibujado con la geometria del juego. */
+function drawRemoteFace(p){
+ const rx=p.held?0.3:0,top=p.sy/2+0.004;
+ const put=(lx,lz,sx,sz,col,emis)=>{
+  let py=top,pz=lz;
+  if(rx){const c=Math.cos(rx),sn=Math.sin(rx);const ny=py*c-pz*sn,nz=py*sn+pz*c;py=ny;pz=nz}
+  const r=rotYv(lx,pz,p.spin);
+  drawBox(p.x+r[0],p.y+py,p.z+r[1],sx,0.007,sz,col,MAT.flat,emis||0,p.spin,rx);
+ };
+ put(-0.072,-0.016,0.02,0.016,0xc0392b,0.35); /* apagar */
+ put(-0.072,0.016,0.014,0.012,0x2ee66b,0.8);  /* LED */
+ put(-0.048,0,0.026,0.042,0x0a1410,0.15);     /* pantallita */
+ for(let i=0;i<3;i++)for(let j=0;j<3;j++)
+  put(-0.02+i*0.02,-0.018+j*0.018,0.013,0.013,0xd7d9de,0.05); /* numeros */
+ put(0.045,-0.016,0.03,0.02,0x3a3a42,0.05);  /* VOL */
+ put(0.045,0.016,0.03,0.02,0x3a3a42,0.05);   /* CH */
+ put(0.075,0,0.02,0.04,0xd7d9de,0.05);       /* OK */
+}
 function drawProps(){
  for(const p of props){
   if(p.inv||p.inStove)continue; /* v15 guardado en inventario: no fantasma en el mundo */
@@ -11143,7 +11285,8 @@ function drawProps(){
   }
   if(p.shape==="cyl")drawCyl(p.x,p.y,p.z,p.sx/2,p.sy,p.color,p.mat,0,p.spin,p.held?0.4:p.spinV?0.8:0);
   else if(p.shape==="sph")drawSph(p.x,p.y,p.z,p.sx/2,p.color,p.mat);
-  else{drawBox(p.x,p.y,p.z,p.sx,p.sy,p.sz,p.color,p.mat,0,p.spin,p.held?0.3:0);
+  else{drawBox(p.x,p.y,p.z,p.sx,p.sy,p.sz,p.kind==="remote"?0x17171c:p.color,p.mat,0,p.spin,p.held?0.3:0);
+   if(p.kind==="remote")drawRemoteFace(p); /* v20.2 misma cara que el control en pantalla */
    if(p.held&&p.kind==="remote")drawEdgeFrame(p.x,p.y,p.z,p.sx+0.025,p.sy+0.025,p.sz+0.025,TV_PAIR_COLORS[p.tv]||p.color,p.spin,0.3)} /* v20.1 bordes de su color en mano */
   if(p.name==="sartén")drawBox(p.x+0.2,p.y,p.z,0.16,0.025,0.045,0x1c1e22,MAT.metal,0,p.spin);
   if(p.kind==="hammer")drawBox(p.x,p.y+0.02,p.z+0.16,0.16,0.09,0.09,0x4a5058,MAT.metal,0,p.spin);
@@ -11535,13 +11678,13 @@ function render(){
    drawBox(npc2.x+Math.sin(npc2.yaw)*0.42,npc2.y+0.95,npc2.z+Math.cos(npc2.yaw)*0.42,
     0.34,0.11,0.34,0x0c0c0e,MAT.flat,0,npc2.yaw);
   }
-  /* v13 Ruidix del amigo sobre su mueble, con luz y bocina que late */
+  /* v20.2 Ruidix en el piso junto al mueble (fuera de la tele), bocina al oeste */
   {
    const pulse=JBL.on?1+Math.sin(G.time*9)*0.05:1;
-   drawBox(JBL.x,JBL.y,JBL.z,0.42,0.2,0.2,0x14161c,MAT.metal,0,0.25);
-   drawCyl(JBL.x-0.1,JBL.y,JBL.z+0.1,0.07*pulse,0.03,0x2c2f38,MAT.flat,JBL.on?0.25:0,0,Math.PI/2);
-   drawCyl(JBL.x+0.1,JBL.y,JBL.z+0.1,0.07*pulse,0.03,0x2c2f38,MAT.flat,JBL.on?0.25:0,0,Math.PI/2);
-   drawBox(JBL.x,JBL.y+0.085,JBL.z+0.08,0.3,0.018,0.012,JBL.on?0x2ee6a8:0x223528,MAT.flat,JBL.on?1.5:0,0.25);
+   drawBox(JBL.x,JBL.y,JBL.z,0.2,0.24,0.42,0x14161c,MAT.metal,0);
+   drawCyl(JBL.x-0.11,JBL.y,JBL.z-0.1,0.07*pulse,0.03,0x2c2f38,MAT.flat,JBL.on?0.25:0,0,Math.PI/2);
+   drawCyl(JBL.x-0.11,JBL.y,JBL.z+0.1,0.07*pulse,0.03,0x2c2f38,MAT.flat,JBL.on?0.25:0,0,Math.PI/2);
+   drawBox(JBL.x-0.1,JBL.y+0.085,JBL.z,0.012,0.018,0.3,JBL.on?0x2ee6a8:0x223528,MAT.flat,JBL.on?1.5:0);
    if(JBL.on&&Math.sin(G.time*6)>0.4)
     drawBox(JBL.x,JBL.y+0.22,JBL.z,0.05,0.05,0.012,0xf2c230,MAT.flat,0.9,G.time*2);
   }
@@ -11831,6 +11974,10 @@ addEventListener("keydown",e=>{
  if(e.code==="KeyR"&&G.paused){resetGame();setPaused(false);return}
  if(!isPlaying())return;
  if(/^(Digit|Numpad)[1-5]$/.test(e.code))selectSlot(+e.code.slice(-1)-1); /* v13.2 inventario 1-5 */
+ if(heldRemote()&&["KeyZ","KeyX","KeyB","KeyN","KeyL"].includes(e.code)){
+  remoteAction(e.code==="KeyZ"?"vol-":e.code==="KeyX"?"vol+":e.code==="KeyB"?"ch-":e.code==="KeyN"?"ch+":"power");
+  return;
+ }
  if(e.code==="KeyF")toggleFlash();
  if(e.code==="KeyE")interactDown("keyE");
  if(e.code==="KeyQ")startCharge("keyQ");
@@ -12161,6 +12308,17 @@ bindBtn("btnCrouch",()=>{player.crouch=!player.crouch;$("btnCrouch").classList.t
 bindBtn("btnJump",()=>{if(isPlaying())jump()});
 bindBtn("btnPause",()=>setPaused(!G.paused));
 bindBtn("btnPhone",()=>{if(G.started&&!G.caught&&!G.paused&&!helpOpen&&!WIRE.active)togglePhone()});
+/* v20.2 botones del control en pantalla (misma textura que el modelo 3D) */
+for(const[_id,_act]of[["rmPower","power"],["rmVolUp","vol+"],["rmVolDown","vol-"],
+ ["rmChUp","ch+"],["rmChDown","ch-"],["rmOk","hdmi"]]){
+ const _b=$(_id);
+ _b.addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();remoteAction(_act)});
+}
+if(document.querySelectorAll)document.querySelectorAll("#remoteUI .rmNums button").forEach(b=>{
+ b.addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();
+  const n=+b.getAttribute("data-rmch");
+  if(n>=0)remoteAction("ch:"+n);else{sfxClick();controlToast("📺 Ese canal no hay: 1 HDMI · 2 Noticias · 3 Risa · 4 Novela")}});
+});
 $("btnCallNpc").addEventListener("click",()=>callNpc());
 $("btnCallFriend").addEventListener("click",()=>callFriend());
 function setMode(mode){
@@ -12252,7 +12410,7 @@ function updateAmbience(dt){
   const _music=(owner,tv)=>{
    const sp=spatialAudio(tv.x,tv.y,tv.z);
    const _vol=TVCH[owner==="friend"?"amigo":G.playSpot].vol;
-   const g=0.028*sp.gain*clamp(_vol/0.35,0,2.2); if(g<0.004)return;
+   const g=0.028*sp.gain*clamp(_vol/35,0,2.2); /* v20.2 volumen numero */ if(g<0.004)return;
    const notes=[262,330,392,330,294,370,440,370];
    tvGameSfxCount[owner]++;
    playTone(notes[(tvGameSfxCount[owner])%notes.length],0.3,g,"triangle",null,Math.min(1400,sp.cutoff));
@@ -12275,9 +12433,9 @@ function updateAmbience(dt){
   for(const _id of["sala","cuarto","amigo"]){
    if(_id==="amigo"&&!duoOn())continue;
    const _tc=TVCH[_id];
-   if(_tc.ch===0||_tc.vol<=0.01||!tvChOn(_id)||tvBrokenId(_id)||!powerOn())continue;
+   if(_tc.ch===0||_tc.vol<=0||!tvChOn(_id)||tvBrokenId(_id)||!powerOn())continue;
    const _tv=tvPos(_id),_sp=spatialAudio(_tv.x,_tv.y,_tv.z);
-   const _g=0.05*_tc.vol*_sp.gain; if(_g<0.003)continue;
+   const _g=0.0005*_tc.vol*_sp.gain; /* v20.2 volumen 0-100 */ if(_g<0.003)continue;
    tvChanSfxCount[_id]++;
    const _n=tvChanSfxCount[_id];
    if(_tc.ch===1)playTone(170+((_n*53)%90),0.26,_g,"triangle",140,Math.min(1200,_sp.cutoff));
@@ -12349,14 +12507,14 @@ function frame(now){
     el.textContent=prefix+it.label;el.style.display="block";
    }
    else el.style.display="none";
-   updateDropBtn();updateLockBtn();updateSysHud();updatePatienceHUD();updateDuoHud();updateHotbar();const _fh=$("flashHud");if(_fh)_fh.style.display=G.flash?"block":"none";
+   updateDropBtn();updateLockBtn();updateSysHud();updatePatienceHUD();updateDuoHud();updateHotbar();updateRemoteUI();const _fh=$("flashHud");if(_fh)_fh.style.display=G.flash?"block":"none";
   }
   if(charging){
    const c=clamp((performance.now()-chargeStart)/900,0,1);
    $("chargeWrap").style.display="block";$("charge").style.width=(c*100)+"%";
   }else $("chargeWrap").style.display="none";
  }
- if(!isPlaying()&&_lockBtnState)updateLockBtn(); /* v14.8 ocultar Seguro en pausa/menu */
+ if(!isPlaying()){if(_lockBtnState)updateLockBtn();updateRemoteUI()} /* v14.8/v20.2 ocultar Seguro y control en pausa/menu */
  // boca: RMS real de la voz o patrón silábico con subtítulo
  if(AC&&voiceAnalyser&&performance.now()/1000<voicePlayingUntil){
   voiceAnalyser.getByteTimeDomainData(analyserData);
@@ -12484,7 +12642,7 @@ window.__game={
  friendStartTask,clampNpcStep,shoutMain,shoutFriend,
  playerInCage,hitMetal,diagnoseWater,
  startShower,startWaterFix,moveEntityStepped,updateBasement,glitchActive,
- TVCH,TV_REMOTES,TV_PAIR_COLORS,heldRemote,drawEdgeFrame,consoleRestSpot,useRemote,tvScreenVal,tvSetOn,remoteVisibleTo,audioState(){return{tvGameSfx:{original:tvGameSfxCount.original,friend:tvGameSfxCount.friend},tvChanSfx:{sala:tvChanSfxCount.sala,cuarto:tvChanSfxCount.cuarto,amigo:tvChanSfxCount.amigo},loops:Object.keys(sfxLoops),glitch:glitchActive(),power:powerOn(),shower:!!W9.showerOn&&waterAvailable(),water:waterAvailable()}},
+ TVCH,TV_REMOTES,TV_PAIR_COLORS,heldRemote,drawEdgeFrame,consoleRestSpot,useRemote,remoteAction,updateRemoteUI,tvVolLabel,tvVolBad,angerOtherOriginal,angerOtherFriend,confrontOriginal,confrontFriend,provoke,tvScreenVal,tvSetOn,remoteVisibleTo,audioState(){return{tvGameSfx:{original:tvGameSfxCount.original,friend:tvGameSfxCount.friend},tvChanSfx:{sala:tvChanSfxCount.sala,cuarto:tvChanSfxCount.cuarto,amigo:tvChanSfxCount.amigo},loops:Object.keys(sfxLoops),glitch:glitchActive(),power:powerOn(),shower:!!W9.showerOn&&waterAvailable(),water:waterAvailable()}},
  step(dt){ /* paso de lógica sin render, para el arnés de verificación */
   if(!isPlaying())return false;
   G.time+=dt;updatePlayer(dt);updateHold(dt);updateNPC(dt);updateFriend(dt);clampNpcStep(dt);updateHealth(dt);
