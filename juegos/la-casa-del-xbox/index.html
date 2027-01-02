@@ -665,7 +665,7 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
   <div style="font-size:44px">🎮</div>
   <h1>Paciencia Cero</h1>
   <p>De noche, Original juega GameBox y su amigo su GameBox X. Moléstalos sin que te atrapen: paciencia bajo 50% = persecución. Tienes 5 corazones; si llegas a 0 despiertas en la jaula del sótano.</p>
-  <p><b>v18.1:</b> botón Usar verde mucho más grande al pulgar.</p>
+  <p><b>v18.1:</b> botón Usar mucho más grande, modelos a todo y cosas fuera del camino.</p>
   <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick para moverte, arrastra la pantalla para mirar y botones grandes para todo. Mantén <b>Usar</b> 3 s junto al GameBox para desconectarlo sin que sepa si no te ve, y toca <b>⬇ Dejar</b> para soltarlo donde sea. Mantén <b>Lanzar</b> (arriba de Usar, solo con algo en manos) para cargar el tiro. Frente a una puerta cerrada sale el botón <b>Seguro 🔒</b>: manténlo medio segundo (él la fuerza a golpes). <b>Mantén Usar</b> frente al <b>despertador</b> para poner su alarma; el despertador se agarra, se deja donde sea y se esconde. Toca <b>📱</b> arriba para marcarle a él o a los vecinos. Con martillo, Usar golpea (también rompe ventanas); con pinzas, Usar abre cables (orden 1 rojo, 2 amarillo, 3 azul). Puedes salir por la puerta principal a la calle y banqueta, pero no entrar a las casas vecinas.</div>
   <details class="ctrls pcHelp"><summary>⌨️ <b>Controles PC — tecla para cada cosa</b></summary><div class="helpGrid">
     <span><b>WASD / flechas</b> moverse</span><span><b>Ratón</b> mirar (capturado)</span>
@@ -1206,30 +1206,29 @@ const PH_PLACE=[
  /* sala */
  ["mesita",1.55,0,4.32,.55,0,0],["linterna",1.55,.55,4.32,.30,.6,.35],
  ["mesaCentro",2.2,0,2.4,.45,1.57,0],["controlPH",2.2,.46,2.12,.09,.4,0],
- ["sillon",4.82,0,.82,1.02,-2.25,0,.42,.42],["ottoman",2.9,0,3.92,.45,.3,0,.34,.34],
- ["mecedora",.78,0,.78,1.06,2.55,0,.4,.4],["planta1",5.0,0,3.82,.95,0,0,.28,.28],
+ ["sillon",4.85,0,.58,1.02,-2.25,0,.4,.4], /* v18.1 fuera ottoman/piedra del paso */
+ ["mecedora",.72,0,.72,1.06,2.55,0,.38,.38],["planta1",5.02,0,4.28,.95,0,0,.26,.26],
  ["jarron",.55,.78,4.32,.38,0,0],["libros",1.08,.78,4.32,.30,.2,0],
- ["ukulele",4.98,0,1.72,.66,-.5,0,.16,.16],["lampara",2.7,2.08,2.4,.62,0,.3],
+ ["ukulele",.5,0,1.12,.66,-.5,0,.16,.16],["lampara",2.7,2.08,2.4,.62,0,.3],
  /* cocina y bano PB */
- ["banquito",3.02,0,5.02,.58,.4,0],["sillaCocina",2.42,0,5.05,.92,-1.57,0,.26,.26],
- ["bancoBar",3.68,0,4.98,.88,.3,0,.26,.26],["estufaPH",.525,0,5.88,.92,1.57,0],
+ ["banquito",2.28,0,5.05,.58,-1.57,0],["sillaCocina",1.75,0,5.72,.92,3.14,0], /* v18.1 sillas pegadas a la mesa, centro libre */["estufaPH",.525,0,5.88,.92,1.57,0],
  ["olla",.525,.93,5.35,.22,0,0],["canasta",2.68,.93,7.47,.30,.4,0],
  ["jarra",1.22,.93,7.47,.28,0,0],["tablaCortar",2.28,.94,7.42,.05,.3,0],
- ["planta2",4.98,0,7.38,.82,0,0,.28,.28],["lampara",2.7,2.08,6.3,.62,0,.3],
- ["sillaComedor",1.45,0,5.78,.95,3.14,0,.26,.26],
- ["cubeta",5.68,0,6.18,.36,0,0,.2,.2],["escoba",7.0,0,5.98,1.28,.4,0,.14,.14],
+ ["planta2",5.05,0,7.42,.82,0,0,.24,.24],["lampara",2.7,2.08,6.3,.62,0,.3],
+ ["sillaComedor",1.15,0,5.72,.95,3.14,0],
+ ["cubeta",5.55,0,6.95,.36,0,0,.18,.18],["escoba",7.02,0,7.45,1.28,.4,0,.14,.14],
  ["jarronAzul",6.89,.9,6.08,.30,0,0],
  /* recamara Original PA */
  ["buro",.45,2.9,1.13,.58,1.57,0],["despertadorPH",.45,3.5,1.13,.19,.5,0],
  ["comoda",2.75,2.9,4.12,.88,3.14,0],["espejoPH",2.75,3.8,4.28,.72,3.14,.12],
  ["libros",2.32,3.8,4.08,.30,-.2,0],["jarronLaton",3.18,3.8,4.08,.34,0,0],
- ["sillaVerde",4.8,2.9,3.92,1.0,-2.4,0,.36,.36],["planta1",.55,2.9,4.18,.92,0,0,.28,.28],
+ ["sillaVerde",4.85,2.9,1.55,1.0,-1.57,0,.3,.3],["planta1",.55,2.9,4.18,.92,0,0,.28,.28],
  ["lampara",2.6,4.98,2.4,.62,0,.3],
  /* bodega / escritorio PA */
  ["laptop",6.12,3.66,.5,.32,3.14,.15],["lamparaEscritorio",6.68,3.66,.42,.52,-.6,.3],
  ["sillaEscuela",6.32,2.9,.98,.88,3.14,0],["estanteMetal",5.44,2.9,2.2,1.82,1.57,0],
- ["enciclopedia",5.44,3.68,2.2,.36,1.57,0],["cajaCarton",7.08,2.9,3.78,.56,.3,0,.3,.3],
- ["rejaPlastico1",7.08,2.9,3.02,.42,-.2,0,.3,.3],
+ ["enciclopedia",5.44,3.68,2.2,.36,1.57,0],["cajaCarton",7.08,2.9,3.55,.56,.3,0,.3,.3],
+ ["rejaPlastico1",7.08,2.9,2.82,.42,-.2,0,.3,.3],
  /* bano PA y lavado */
  ["cubeta",1.98,2.9,7.48,.36,0,0,.2,.2],["escoba",1.98,2.9,6.62,1.28,-.4,0,.14,.14],
  ["canasta",1.42,3.76,7.35,.34,.7,0],["jarronAzul",2.29,3.82,5.32,.30,0,0],
@@ -1241,15 +1240,15 @@ const PH_PLACE=[
  ["bancaRoja",1.7,2.9,9.08,.82,3.14,0],["planta2",.42,2.9,8.55,.8,0,0,.26,.26],
  /* despensa y descanso oeste */
  ["estante",-1.32,0,6.3,1.86,1.57,0],["cajaQueso",-1.3,.58,6.0,.30,1.57,0],
- ["rejaPlastico2",-.62,0,7.45,.52,.2,0],["barril",-1.12,0,5.12,.92,0,0,.3,.3],
+ ["rejaPlastico2",-.62,.5,7.45,.42,.2,0] /* sobre la caja de la esquina */,["barril",-1.12,0,5.12,.92,0,0,.3,.3],
  ["librero",-1.32,2.9,6.1,1.86,1.57,0],["bancaRoja",-1.25,2.9,7.15,.82,1.57,0],
  ["planta2",-.42,2.9,7.48,.8,0,0,.26,.26],
  /* oficina PB */
  ["escritorioMetal",11.05,0,2.7,.84,1.57,0],["sillaMadera",10.35,0,2.7,.98,1.57,0],
- ["librero",11.25,0,5.2,1.96,-1.57,0],["archivero",9.42,0,1.5,.82,1.57,0,.34,.55],
+ ["librero",11.25,0,5.2,1.96,-1.57,0],["archivero",9.45,0,.55,.82,0,0,.34,.3],
  ["gabineteVintage",9.4,0,7.25,1.5,1.57,0,.34,.62],["laptop",11.05,.86,2.32,.32,-1.57,.15],
  ["libros",11.05,.86,3.18,.30,1.2,0],["boombox",11.05,.86,1.92,.30,-1.57,0],
- ["planta2",9.35,0,.62,.9,0,0],["tvVieja",10.75,.44,6.5,.56,3.14,.12],
+ ["planta2",9.55,0,7.35,.9,0,0,.26,.26],["tvVieja",10.75,.44,6.5,.56,3.14,.12],
  ["lampara",10.3,2.08,4.0,.62,0,.3],["relojMesa",10.75,.44,6.92,.34,3.14,0],
  ["gabineteGotico",10.35,0,.58,1.9,0,0,.62,.36],
  /* cuarto del amigo PA */
@@ -1267,29 +1266,45 @@ const PH_PLACE=[
  /* taller */
  ["cofreHerramientas",12.05,0,3.95,.68,.2,0],["cajaHerramientas",12.58,.97,4.08,.29,.3,0],
  ["tornilloBanco",13.72,.97,4.08,.32,-.4,0],["escaleraMadera",14.16,0,1.62,1.92,-1.57,0,.3,.3],
- ["bancoMetal",13.85,0,2.95,.68,0,0],["banquitoMadera",12.38,0,2.02,.52,.5,0,.26,.26],
+ ["bancoMetal",13.1,0,3.42,.68,0,0],["banquitoMadera",12.35,0,3.5,.52,.5,0,.26,.26], /* bancos junto a la mesa, paso libre */
  ["mazo",13.14,.97,4.0,.13,1.2,0],["lamparaTaller",13.1,2.02,2.3,.68,0,.32],
  ["lamparaPared",11.8,1.72,1.2,.42,1.57,.3],["tanqueGas",12.16,0,.55,.78,0,0,.28,.28],
- ["contenedor",12.88,0,.55,.56,.2,0,.3,.3],["banquitoPlegable",13.2,0,3.2,.52,-.6,0,.26,.26],
+ ["contenedor",12.88,0,.55,.56,.2,0,.3,.3],["banquitoPlegable",13.85,0,3.5,.52,-.6,0,.26,.26],
  /* sotano */
  ["barril",14.0,-2.9,4.45,.92,0,0],["barril",13.35,-2.9,4.4,.92,.7,0],
  ["llanta",14.0,-2.9,2.25,.68,0,0],["cajaCarton",10.35,-2.9,6.35,.7,.3,0],
  ["rejaPlastico1",9.4,-2.9,7.35,.5,-.2,0],["rejaPlastico2",12.35,-2.9,2.12,.52,.4,0],
  ["escaleraMetal",10.92,-2.9,7.48,1.92,3.14,0,.3,.3],["lamparaTaller",12.0,-.88,5.95,.62,0,.32],
  ["cajaHerramientas",11.85,-1.18,7.6,.30,.2,0],["banquitoPlegable",14.05,-2.9,6.72,.46,.4,0],
- ["cubeta",10.62,-2.9,4.62,.36,0,0,.2,.2],["escoba",9.18,-2.9,6.92,1.28,.4,0,.14,.14],
- ["banquitoChino",11.45,-2.9,2.08,.46,.3,0],
- /* calle y vecinos */
- ["silla",5.55,0,-.62,.88,3.14,0],["farolCalle",.5,0,-2.05,3.55,0,.25],
- ["farolCalle",13.5,0,-2.05,3.55,0,.25],["bancaCalle",-2.6,0,-1.05,.88,0,0,.8,.32],
+ ["cubeta",9.35,-2.9,4.6,.36,0,0,.2,.2],["escoba",9.18,-2.9,6.92,1.28,.4,0,.14,.14],
+  /* calle y vecinos */
+ /* v18.1 fuera la silla de la banqueta */["farolCalle",.5,0,-2.05,3.55,0,.25],
+ ["farolCalle",13.5,0,-2.05,3.55,0,.25],["bancaCalle",-2.6,0,-.55,.88,0,0,.8,.3],
  ["hidrante",10.55,0,-1.18,.78,0,0,.24,.24],["boteBasura",9.25,0,-1.12,.62,0,0,.45,.3],
- ["jardinera1",3.2,0,-.52,.56,0,0,.5,.26],["jardinera2",11.85,0,-.52,.56,0,0,.5,.26],
- ["planta1",1.25,0,-.52,.94,0,0,.28,.28],["planta2",13.25,0,-.52,.84,0,0,.26,.26],
- ["bolsaBasura",8.68,0,-1.18,.68,.4,0,.3,.3],["llanta",-3.9,0,-1.08,.68,0,0,.34,.34],
- ["barril",15.25,0,-1.1,.92,0,0,.3,.3],["banquitoChino",2.25,0,-1.05,.46,.3,0,.24,.24],
- ["bancaRoja",-4.6,0,-6.85,.82,0,0,.8,.32],["bancoBar",-1.3,0,-6.85,.88,0,0,.26,.26],
- ["planta1",5.85,0,-7.18,.94,0,0,.28,.28],["jardinera1",8.95,0,-7.18,.56,0,0,.5,.26],
- ["sillaCocina",12.6,0,-6.85,.92,3.14,0,.26,.26],["mesaCentro",11.6,0,-6.85,.48,0,0,.5,.35]
+ ["jardinera1",3.2,0,-.42,.56,0,0,.5,.24],["jardinera2",11.85,0,-.42,.56,0,0,.5,.24],
+ ["planta1",1.25,0,-.42,.94,0,0,.26,.24],["planta2",13.25,0,-.42,.84,0,0,.24,.24],
+ ["barril",15.25,0,-.45,.92,0,0,.3,.28],
+ ["bancaRoja",-4.6,0,-7.25,.82,0,0,.8,.3],["bancoBar",-1.3,0,-7.25,.88,0,0,.26,.26],
+ ["planta1",5.85,0,-7.3,.94,0,0,.26,.24],["jardinera1",8.95,0,-7.3,.56,0,0,.5,.24],
+ ["sillaCocina",12.6,0,-7.25,.92,3.14,0,.26,.26],["mesaCentro",11.6,0,-7.25,.48,0,0,.5,.32]
+ /* v18.1 modelos a todo lo visible (sobre su mueble, misma colision) */
+ ["sofaCuero",3.68,0,2.4,1.08,-1.57,0],["consolaMesa",.45,0,2.4,.56,1.57,0],
+ ["estante",.8,0,4.32,.82,0,0],["mesaCentro",1.45,0,5.05,.76,0,0],
+ ["gabineteAzul",3.575,0,7.425,1.84,3.14,0],["gabineteVintage",.38,.9,5.9,.92,1.57,0],
+ ["boombox",.95,.93,7.45,.34,0,0],["espejoPH",7.08,.9,6.35,.72,-1.57,.12],
+ ["camaPH",1.225,2.9,2.2,1.12,1.57,0],["sillon",3.95,2.9,2.65,1.02,-1.57,0],
+ ["buro",.45,2.9,3.27,.58,1.57,0],["escritorioMetal",6.325,2.9,.525,.78,0,0],
+ ["sillaEscuela",6.325,2.9,.98,.9,3.14,0],["gabineteModerno",.62,2.9,7.35,.88,3.14,0],
+ ["gabineteModerno",1.42,2.9,7.35,.88,3.14,0],["estante",.42,2.9,5.12,1.82,1.57,0],
+ ["espejoPH",2.0,3.55,5.6,.8,1.57,.12],["planta1",-0.55,0,9.02,.95,0,0],
+ ["planta1",8.68,0,9.02,.95,0,0],["planta1",8.68,2.9,9.02,.95,0,0],
+ ["sofaPH",10.75,0,7.32,.98,3.14,0],["mesaCentro",10.75,0,6.5,.46,0,0],
+ ["sillon",9.37,2.9,5.15,1.0,1.57,0],["mesita",10.45,2.9,5.2,.46,0,0],
+ ["escritorioMetal",13.1,0,4.08,.94,0,0],["estanteMetal",14.22,0,3.55,1.92,1.57,0],
+ ["camaDia",13.75,-2.9,7.53,.58,0,0],["estanteMetal",11.85,-2.9,7.6,1.72,0,0],
+ ["sillaMadera",9.45,-2.9,2.15,.95,0,0],["cajaCarton",10.35,-2.2,6.35,.62,.3,0],
+ ["lampara",6.28,2.08,6.86,.62,0,.3],["lampara",2.61,4.98,7.3,.62,0,.3],
+ ["lampara",10.3,2.08,6.5,.62,0,.3],["lamparaPared",11.55,1.55,7.78,.42,3.14,.3]
 ];
 function drawPHModels(){for(const p of PH_PLACE)drawPH(p[0],p[1],p[2],p[3],p[4],p[5],p[6])}
 
@@ -1600,8 +1615,6 @@ const WALL_EXT=0x9a8f7d, WALL_INT=0xb8ab94, WALL_ACC=0x7d8aa0;
  sBox(2.2,0.04,2.4,2.6,0.02,2.0,0x5e2f3a,MAT.rug);                    // alfombra
  furn(0.8,0.39,4.32,0.9,0.78,0.4,0x5d422a,MAT.wood);                    // repisa norte sala
  addCol(1.32,4.10,1.78,4.55,0,0.55);addSurf(1.32,4.10,1.78,4.55,0.55); /* mesita Poly Haven */
- addCol(2.83,4.83,3.21,5.21,0,0.58); /* banquito cocina */
- addCol(5.25,-0.92,5.85,-0.32,0,0.88); /* silla plastica calle */
  addCol(3.15,8.85,3.49,9.19,0,0.55); /* planta galeria */
  for(const p of PH_PLACE)if(p[7]){addCol(p[1]-p[7],p[3]-p[8],p[1]+p[7],p[3]+p[8],p[2],p[2]+p[4]);
   addSurf(p[1]-p[7],p[3]-p[8],p[1]+p[7],p[3]+p[8],p[2]+p[4])} /* v18 colision modelos */
@@ -10010,6 +10023,17 @@ function drawDoors(){
   }
  }
 }
+const PROP_MODEL={"lata":"jarra","lata de chiles":"jarra","taza":"jarronAzul","vaso":"jarron",
+ "vaso de cepillos":"jarron","botella de salsa":"jarra","botella de agua":"jarra","botella de plástico":"jarra",
+ "libro":"libros","caja de juego":"libros","control remoto":"controlPH","control viejo":"controlPH",
+ "cojín":"ottoman","almohada":"ottoman","despertador":"despertadorPH","lámpara de buró":"linterna",
+ "lámpara portátil":"linterna","florero":"jarron","plato":"tablaCortar","sartén":"olla",
+ "caja de cereal":"cajaQueso","rollo de servitoallas":"jarra","salero":"jarra","cenicero":"jarronAzul",
+ "papel higiénico":"cubeta","jabón líquido":"jarra","shampoo":"jarra","desodorante":"jarra",
+ "bote de basura":"boteBasura","bote metálico":"cubeta","caja de herramientas":"cajaHerramientas",
+ "caja de tornillos":"cajaHerramientas","martillo":"mazo","pinzas de electricidad":"mazo",
+ "llave inglesa":"mazo","destornillador":"mazo","teclado":"laptop","trofeo":"jarronLaton",
+ "reloj decorativo":"relojMesa","bolsa de botana":"cajaQueso","jabón":"tablaCortar","cepillo":"tablaCortar"};
 function drawProps(){
  for(const p of props){
   if(p.inv)continue; /* v15 guardado en inventario: no fantasma en el mundo */
@@ -10030,7 +10054,9 @@ function drawProps(){
    drawBox(p.x+ox*1.4,p.y-0.14,p.z+oz*1.4,alongX?0.42:0.015,0.2,alongX?0.015:0.42,p.portraitShirt||0x3a7a4a,MAT.flat,0,ry,0);
    continue;
   }
-  if(p.shape==="cyl")drawCyl(p.x,p.y,p.z,p.sx/2,p.sy,p.color,p.mat,0,p.spin,p.held?0.4:p.spinV?0.8:0);
+  const _pm=PROP_MODEL[p.name];
+  if(_pm&&PH_MODELS[_pm])drawPH(_pm,p.x,p.y-p.sy/2,p.z,Math.max(p.sy,0.14),p.spin,0); /* v18.1 modelo a todo objeto */
+  else if(p.shape==="cyl")drawCyl(p.x,p.y,p.z,p.sx/2,p.sy,p.color,p.mat,0,p.spin,p.held?0.4:p.spinV?0.8:0);
   else if(p.shape==="sph")drawSph(p.x,p.y,p.z,p.sx/2,p.color,p.mat);
   else drawBox(p.x,p.y,p.z,p.sx,p.sy,p.sz,p.color,p.mat,0,p.spin,p.held?0.3:0);
   if(p.name==="sartén")drawBox(p.x+0.2,p.y,p.z,0.16,0.025,0.045,0x1c1e22,MAT.metal,0,p.spin);
@@ -10140,7 +10166,7 @@ function drawNeighbors(){
  /* bocinota grande: cargada entre dos o ya dejada en la banqueta */
  if(P.speaker){
   const sp=P.speaker,bob=sp.placed&&N.musicOn?Math.abs(Math.sin(t*7))*0.02:0;
-  drawBox(sp.x,sp.y+bob,sp.z,0.78,1.05,0.62,0x1c1e24,MAT.flat,0.04);
+  drawPH("boombox",sp.x,sp.y-0.52+bob,sp.z,1.05,0,N.musicOn?0.2:0);
   drawCyl(sp.x,sp.y-0.18+bob,sp.z+0.33,0.27,0.07,0x3a3f47,MAT.metal,N.musicOn?0.5:0,0,Math.PI/2);
   drawCyl(sp.x,sp.y+0.3+bob,sp.z+0.33,0.15,0.07,0x555a60,MAT.metal,N.musicOn?0.5:0,0,Math.PI/2);
   drawBox(sp.x,sp.y+0.58+bob,sp.z,0.5,0.08,0.4,0x2c2f36,MAT.metal);
@@ -10253,7 +10279,7 @@ function render(){
    xx=e.x+fx*0.55+rx*0.12;xz=e.z+fz*0.55+rz*0.12;xy=e.y-0.28;xyaw=player.yaw;
    XBOX.x=xx;XBOX.y=xy;XBOX.z=xz;
   }
-  drawBox(xx,xy,xz,0.30,0.065,0.28,XBOX.broken?0x8a8a86:0xf2f2f0,MAT.flat,0,xyaw,XBOX.thrown>0?XBOX.spin:XBOX.state==="floor"?0.12:0);
+  drawPH("consolaPH",xx,xy-0.05,xz,0.17,xyaw,XBOX.broken?0.05:0.12);
   drawCyl(xx,xy+0.037,xz,0.055,0.04,0x0c0c0e,MAT.flat,0,xyaw);
   const ledOn=G.xboxOn&&powerOn()&&!XBOX.broken&&(XBOX.state==="sala"||XBOX.state==="cuarto");
   drawBox(xx+Math.sin(xyaw)*0.16,xy,xz+Math.cos(xyaw)*0.16,0.05,0.03,0.012,
@@ -10282,7 +10308,7 @@ function render(){
    gy=carrier.y+0.18+Math.abs(Math.sin(carrier.walkPhase))*0.04;gyaw=carrier.yaw;
    GEN.x=gx;GEN.z=gz;GEN.y=carrier.y;GEN.yaw=gyaw}
   const fx=Math.sin(gyaw),fz=Math.cos(gyaw),rx=Math.cos(gyaw),rz=-Math.sin(gyaw);
-  drawBox(gx,gy+0.42,gz,0.92,0.6,0.68,PWR.gen==="ok"?0xb03a2a:0x7a4a3a,MAT.metal,0,gyaw);
+  drawPH("contenedor",gx,gy,gz,0.82,gyaw,PWR.gen==="ok"?0.08:0);
   drawBox(gx,gy+0.76,gz,0.8,0.08,0.56,0x2c2f34,MAT.metal,0,gyaw);
   drawCyl(gx-rx*0.33,gy+0.45,gz-rz*0.33,0.16,0.06,0x22262c,MAT.metal,0,gyaw,Math.PI/2);
   drawBox(gx+rx*0.33,gy+0.58,gz+rz*0.33,0.08,0.22,0.4,0x3a3f47,MAT.metal,0,gyaw);
@@ -10327,7 +10353,7 @@ function render(){
   /* v13 Ruidix del amigo sobre su mueble, con luz y bocina que late */
   {
    const pulse=JBL.on?1+Math.sin(G.time*9)*0.05:1;
-   drawBox(JBL.x,JBL.y,JBL.z,0.42,0.2,0.2,0x14161c,MAT.metal,0,0.25);
+   drawPH("boombox",JBL.x,JBL.y-0.15,JBL.z,0.3,0.25,JBL.on?0.25:0);
    drawCyl(JBL.x-0.1,JBL.y,JBL.z+0.1,0.07*pulse,0.03,0x2c2f38,MAT.flat,JBL.on?0.25:0,0,Math.PI/2);
    drawCyl(JBL.x+0.1,JBL.y,JBL.z+0.1,0.07*pulse,0.03,0x2c2f38,MAT.flat,JBL.on?0.25:0,0,Math.PI/2);
    drawBox(JBL.x,JBL.y+0.085,JBL.z+0.08,0.3,0.018,0.012,JBL.on?0x2ee6a8:0x223528,MAT.flat,JBL.on?1.5:0,0.25);
