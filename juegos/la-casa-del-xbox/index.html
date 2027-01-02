@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>La Casa del Xbox · v14.3</title>
+<title>La Casa del Xbox · v14.4</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#05070d">
 <meta name="mobile-web-app-capable" content="yes">
@@ -333,6 +333,64 @@ body.pc #subtitle{bottom:calc(env(safe-area-inset-bottom) + 68px)}
  .hslot{width:39px;height:39px}
  #hudLeft{width:52vw}
 }
+
+/* ===== v14.4 botonera pensada para jugar sin equivocarse =====
+   Usar = circulo verde grande esquina inferior derecha (pulgar).
+   Lanzar = pastilla naranja SOLO cuando llevas algo, arriba de Usar
+   con hueco claro; sin nada en manos no aparece ni estorba.
+   Dejar queda lejos, arriba de la rejilla izquierda y de otro color,
+   para no confundirlo con Lanzar. Linterna/Correr/Agachar/Saltar en
+   rejilla separada, cada uno con color propio y huecos entre ellos. */
+#btnInteract{position:fixed;z-index:7;right:calc(env(safe-area-inset-right) + 10px);
+ bottom:calc(env(safe-area-inset-bottom) + 10px);width:88px;height:88px;border-radius:50%;
+ font-size:15px;background:linear-gradient(160deg,rgba(24,140,84,.94),rgba(10,84,48,.92));
+ border:2px solid #ffd166;box-shadow:0 10px 26px rgba(0,0,0,.55)}
+#btnInteract svg{width:32px;height:32px}
+#btnThrow{display:none;position:fixed;z-index:7;right:calc(env(safe-area-inset-right) + 10px);
+ bottom:calc(env(safe-area-inset-bottom) + 110px);width:88px;height:54px;border-radius:18px;
+ font-size:14px;color:#fff;background:linear-gradient(160deg,rgba(230,110,20,.95),rgba(170,60,8,.94));
+ border:2px solid #ffb066;box-shadow:0 10px 24px rgba(0,0,0,.55)}
+#btnThrow svg{width:24px;height:24px}
+body.has-held #btnThrow{display:flex}
+#btns{right:calc(env(safe-area-inset-right) + 112px);bottom:calc(env(safe-area-inset-bottom) + 10px);
+ grid-template-columns:56px 56px;gap:8px}
+#btnDrop{width:120px;background:linear-gradient(160deg,rgba(52,74,120,.92),rgba(30,44,78,.9));border-color:#9fc2ff}
+#btnDrop.dim{background:linear-gradient(160deg,rgba(18,28,52,.82),rgba(8,14,28,.78));border-color:rgba(160,195,255,.45)}
+#btnFlash{border-color:rgba(255,224,130,.75)}
+#btnRun{border-color:rgba(130,200,255,.75)}
+#btnCrouch{border-color:rgba(205,170,255,.7)}
+#btnJump{border-color:rgba(130,255,215,.7)}
+@media (min-width:900px) and (min-height:600px){
+ #btnInteract{width:94px;height:94px}
+ #btnThrow{width:94px;height:56px;bottom:calc(env(safe-area-inset-bottom) + 116px)}
+ #btns{right:calc(env(safe-area-inset-right) + 118px);grid-template-columns:62px 62px}
+ #btnDrop{width:132px}
+ #subtitle,body.pc #subtitle{left:44%;width:min(520px,42vw)}
+}
+@media (orientation:landscape) and (max-height:600px){
+ #btnInteract{width:clamp(76px,23dvh,88px);height:clamp(76px,23dvh,88px);
+  right:calc(env(safe-area-inset-right) + 9px);bottom:calc(env(safe-area-inset-bottom) + 9px)}
+ #btnThrow{width:clamp(76px,23dvh,88px);height:50px;
+  right:calc(env(safe-area-inset-right) + 9px);
+  bottom:calc(env(safe-area-inset-bottom) + 21px + clamp(76px,23dvh,88px));font-size:13px}
+ #btns{right:calc(env(safe-area-inset-right) + 106px);grid-template-columns:47px 47px;gap:5px}
+ #btnDrop{width:99px}
+}
+@media (orientation:portrait) and (max-width:430px){
+ #btnInteract{width:82px;height:82px;right:calc(env(safe-area-inset-right) + 8px);
+  bottom:calc(env(safe-area-inset-bottom) + 10px)}
+ #btnThrow{width:82px;height:52px;right:calc(env(safe-area-inset-right) + 8px);
+  bottom:calc(env(safe-area-inset-bottom) + 104px)}
+ #btns{right:calc(env(safe-area-inset-right) + 104px);grid-template-columns:50px 50px;gap:7px;
+  bottom:calc(env(safe-area-inset-bottom) + 10px)}
+ #btnDrop{width:107px}
+}
+@media (orientation:portrait) and (max-width:340px){
+ #btnInteract{width:68px;height:68px}
+ #btnThrow{width:68px;height:48px;bottom:calc(env(safe-area-inset-bottom) + 90px);font-size:12px}
+ #btns{right:calc(env(safe-area-inset-right) + 88px);grid-template-columns:46px 46px;gap:6px}
+ #btnDrop{width:98px}
+}
 </style></head><body>
 <canvas id="gl" tabindex="0" aria-label="La Casa del Xbox"></canvas>
 <div id="hudLeft"><div class="hud" id="patienceBox"><div class="lab"><span>ORIGINAL</span><span id="ppct">100%</span></div>
@@ -350,7 +408,7 @@ body.pc #subtitle{bottom:calc(env(safe-area-inset-bottom) + 68px)}
 <div class="hud" id="subtitle"></div>
 <div class="hud" id="sysHud">⚡ Luz: sí · 🎮 Xbox: sala</div></div>
 <div class="hud" id="holdWrap"><span id="holdLabel">Desconectando…</span><div id="holdBarWrap"><div id="holdBar"></div></div></div>
-<div class="hud" id="version">La Casa del Xbox · v14.3</div>
+<div class="hud" id="version">La Casa del Xbox · v14.4</div>
 <div class="hud" id="keyHints"></div>
 <div class="hud" id="controlToast"></div>
 <div id="lockPrompt" class="hidden"><div class="lockCard">
@@ -366,7 +424,7 @@ body.pc #subtitle{bottom:calc(env(safe-area-inset-bottom) + 68px)}
 <div id="btns">
 <button class="tbtn dim" id="btnDrop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13h4l2 3h4l2-3h4v6a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M12 3v8"/><path d="m8.5 7.5 3.5 3.5 3.5-3.5"/></svg><span>Dejar</span></button>
 <button class="tbtn" id="btnInteract"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 13 8-7.5 1.5L8 20z"/><circle cx="18.5" cy="18.5" r="2.6"/><path d="M18.5 17v1.6l1.1.8"/></svg><span>Usar</span></button>
-<button class="tbtn" id="btnThrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><path d="M4 20c1-6 5-10 11-12" stroke-dasharray="3 3"/><path d="M3 20h6"/></svg><span>Aventar</span></button>
+<button class="tbtn" id="btnThrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><path d="M4 20c1-6 5-10 11-12" stroke-dasharray="3 3"/><path d="M3 20h6"/></svg><span>Lanzar</span></button>
 <button class="tbtn" id="btnFlash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 5 13.5h5L9.5 22 19 10h-5.5z"/></svg><span>Linterna</span></button>
 <button class="tbtn" id="btnRun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9a2.5 2.5 0 1 0-2.4-3.2"/><path d="M2 12.5h13a2.5 2.5 0 1 1-2.4 3.2"/><path d="M4 17h6"/></svg><span>Correr</span></button>
 <button class="tbtn" id="btnCrouch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><path d="m12 7-3 4 3 2 1 6"/><path d="m9 11-3.5 1.5M12 13l3.5 2 1 4.5"/><path d="M4 21.5h16"/></svg><span>Agachar</span></button>
@@ -401,8 +459,8 @@ body.pc #subtitle{bottom:calc(env(safe-area-inset-bottom) + 68px)}
   <div class="scroll">
   <div style="font-size:44px">🎮</div>
   <h1>La Casa del Xbox</h1>
-  <p>Es de noche y él está clavado en su Xbox Series S con la mecha <b>cortísima</b>. Moléstalo: aviéntale cosas, tápale la tele, róbale el Xbox (mantén <b>Usar 3 s</b>), escóndelo o rómpelo con el martillo del <b>taller</b>, bájale el switch o córtale los cables con las pinzas. Si su <b>paciencia baja de 50%</b> te persigue por toda la casa: escóndete en un armario y distráelo con ruidos. Tienes <b>5 corazones ❤️</b>. <b>v14.3:</b> botones y HUD se ajustan a pantallas de <b>5 pulgadas</b> y de todo tamaño (celular chico, OPPO, tablet y PC, vertical y horizontal) sin encimar, y <b>joystick más grande</b> con zona táctil generosa abajo a la izquierda: si picas cerca corriendo se captura como joystick y ya no se te va a mirar. <b>v14.2:</b> si apagas y prendes la linterna muy rápido apuntándole a la cara se queda aturdido unos segundos tapándose los ojos (los dos, con cooldown para no abusar; en PC con la F), botón <b>Usar grande</b> en la esquina para el pulgar derecho en horizontal con los demás botones reacomodados sin encimar, y sonido <b>real</b> de puerta azotándose y golpeándose (Freesound CC0) para azotones y forzar puertas con seguro. <b>v14.1:</b> ya no se quedan atorados entre dos acciones (una sola acción manda, con prioridad y tiempos límite), sin botón Azotar para ti (azotar es solo de ellos), si te azotan la puerta correteándote te pega y te aturde unos segundos mientras te gritan, sonido de azotón nuevo y muy fuerte, golpes de forzar puerta con seguro con ruido distinto, y shake leve de cámara tipo adrenalina al correr, lanzar fuerte, aturdirte, azotones cercanos y truenos, y <b>música sin copyright fuerte y escandalosa</b>: varias pistas completas originales (banda, cumbia, dembow, norteña, tribal) aleatorias como radio en la bocina de los vecinos y en la JBL del amigo (canciones comerciales no se pueden subir a GitHub público por derechos). <b>v14:</b> si te le quedas viendo fijo 5 segundos te dice «¿qué me ves?» y se enoja más si sigues (los dos, con su voz), diálogos nuevos al taparles la tele, <b>lluvia</b> con gotas en ventanas y charcos en la calle y de vez en cuando, sin aviso, <b>tormenta fuerte con granizo y truenos</b> que les molesta, se duermen en sillón o cama máximo minuto y medio con animación de acostarse/despertarse sobresaltados por el ruido, si el ruido les molesta mucho azotan la puerta con seguro o van a pelear con el amigo/vecinos (al amigo no le pelea los vecinos: le gusta su música), martillo TAS TAS y generador con su ruido al trabajar, animaciones nuevas para todo eso y <b>app instalable</b> que se actualiza sola. <b>v13.3:</b> el generador lo cargan con todas sus fuerzas hasta donde está su consola para conectarlo ahí, ya no mueven su consola a otra tele (la reparan donde está), sin perro, Original se culpa a sí mismo a groserías y cuarto del amigo despejado puerta a puerta. <b>v13.2:</b> inventario rápido tipo Minecraft de <b>5 espacios</b> abajo (toca un espacio o teclas <b>1–5</b>; agarrar guarda si hay lugar, soltar/aventar desde el seleccionado; Xbox y cosas grandes se llevan en manos), HUD minimizado con iconos nuevos, mejores físicas y animaciones, cortar los cables = apagón real y a poner el único generador (sin ir al switch), puerta con seguro busca otra entrada antes de forzar, tele del amigo rompible igual que la del Original y paso libre en cuarto del amigo y cocina. <b>v13.1:</b> ventana rota lejana no se repara de inmediato (solo si le molesta cerca o ya pasó un rato) y cama del amigo contra la pared con paso libre. <b>v13:</b> ventana sin bucle al repararla (Original y amigo), animaciones mucho más humanas, ya no se atoran en la pared persiguiendo, amigo con ropa distinta y gorra, su JBL en su cuarto (le gusta la música y les marca a los vecinos que le suban; a <b>Original</b> le molesta y reclama), memoria alta de lo que hiciste y de lo que se hacen entre ellos, y muchos más diálogos estilo chavo, más groseros. <b>v12.13:</b> escalera principal completa (ya no hay pedazo invisible), al amigo le molesta lo mismo que al original, más diálogos con voz y voz del amigo más realista y humana. <b>v12.12:</b> un solo modo de gráficos HD, sin selector: ya no se ve pixelado. <b>v12.11:</b> más fps en celular, sobre todo en Dúo: resolución interna adaptativa más decidida y menos costo por píxel, mismas texturas y modelos. <b>v12.4:</b> ya no va en cámara lenta en Dúo: el tiempo del juego es el tiempo real aunque bajen los fps. <b>v12.3:</b> optimización profunda, sobre todo en modo Dúo (el amigo ya no traba: rutas, colisiones y dibujo mucho más baratos; mismas texturas, modelos y mecánicas). <b>v12.2:</b> optimización de rendimiento. <b>v12.1:</b> HUD profesional nuevo con iconos claros y sin encimar (corazones, paciencia de ambos y estado en paneles limpios), y sin saltos al moverse entre pisos ni al forzar puertas. <b>v12:</b> ahora <b>repara sus cosas de verdad</b>: si algo suyo se rompe (generador, Xbox, teles, tinaco, tuberías, boiler o <b>ventanas</b>) lo descubre, busca herramienta en el taller, lo repara y prueba que quedó, en orden de prioridad y sin quedarse parado. Puedes <b>romper las ventanas</b> aventando algo duro o con el martillo: entra más ruido de los vecinos y frío, quedan vidrios en el piso y él las tapa con tablas del taller. Ya <b>no se teletransporta de abajo para arriba</b>: sube y baja caminando escalón por escalón. El teléfono ya no trae reloj: el <b>despertador se agarra, se deja y se esconde donde sea</b> con alarma 15/30/60 s desde el objeto. <b>Mantén Usar</b> frente a una puerta cerrada para ponerle <b>seguro 🔒</b>: él la fuerza a golpes (6–10) y luego la repara. Y trae <b>muchísimos más diálogos</b> para casi nunca repetir. <b>Modo Dúo:</b> vive su amigo con cuarto nuevo y <b>Xbox Series X negra</b>, otra voz, paciencia propia y las mismas mañas: si rompes algo sin que te vean puede culpar a su amigo y se pelean (groserías, maldades, aventarse cosas y hasta romperse la consola). Regla espejo: lo que se le agregue a uno se le agrega al otro, con sus pleitos. Conserva v11/v10: reparaciones, ventanas, seguro, despertador, puertas solo cerradas, robo sigiloso, sótano recto, calle y vecinos. Si llegas a <b>0 corazones</b> despiertas encerrado en la jaula con 5 y la llave brillante adentro.</p>
-  <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick para moverte, arrastra la pantalla para mirar y botones grandes para todo. Mantén <b>Usar</b> 3 s junto al Xbox para desconectarlo sin que sepa si no te ve, y toca <b>⬇ Dejar</b> para soltarlo donde sea. Mantén <b>Aventar</b> para cargar el tiro. <b>Mantén Usar</b> frente a una puerta cerrada para ponerle <b>seguro 🔒</b> (él la fuerza a golpes) y frente al <b>despertador</b> para poner su alarma; el despertador se agarra, se deja donde sea y se esconde. Toca <b>📱</b> arriba para marcarle a él o a los vecinos. Con martillo, Usar golpea (también rompe ventanas); con pinzas, Usar abre cables (orden 1 rojo, 2 amarillo, 3 azul). Puedes salir por la puerta principal a la calle y banqueta, pero no entrar a las casas vecinas.</div>
+  <p>Es de noche y él está clavado en su Xbox Series S con la mecha <b>cortísima</b>. Moléstalo: aviéntale cosas, tápale la tele, róbale el Xbox (mantén <b>Usar 3 s</b>), escóndelo o rómpelo con el martillo del <b>taller</b>, bájale el switch o córtale los cables con las pinzas. Si su <b>paciencia baja de 50%</b> te persigue por toda la casa: escóndete en un armario y distráelo con ruidos. Tienes <b>5 corazones ❤️</b>. <b>v14.4:</b> botonera pensada para jugar sin equivocarte: <b>Usar</b> verde grande en la esquina, <b>Lanzar</b> naranja arriba de Usar y <b>solo aparece cuando llevas algo</b>, <b>Dejar</b> lejos y de otro color para no confundirlo, y Linterna/Correr/Agachar/Saltar separados con colores propios. <b>v14.3:</b> botones y HUD se ajustan a pantallas de <b>5 pulgadas</b> y de todo tamaño (celular chico, OPPO, tablet y PC, vertical y horizontal) sin encimar, y <b>joystick más grande</b> con zona táctil generosa abajo a la izquierda: si picas cerca corriendo se captura como joystick y ya no se te va a mirar. <b>v14.2:</b> si apagas y prendes la linterna muy rápido apuntándole a la cara se queda aturdido unos segundos tapándose los ojos (los dos, con cooldown para no abusar; en PC con la F), botón <b>Usar grande</b> en la esquina para el pulgar derecho en horizontal con los demás botones reacomodados sin encimar, y sonido <b>real</b> de puerta azotándose y golpeándose (Freesound CC0) para azotones y forzar puertas con seguro. <b>v14.1:</b> ya no se quedan atorados entre dos acciones (una sola acción manda, con prioridad y tiempos límite), sin botón Azotar para ti (azotar es solo de ellos), si te azotan la puerta correteándote te pega y te aturde unos segundos mientras te gritan, sonido de azotón nuevo y muy fuerte, golpes de forzar puerta con seguro con ruido distinto, y shake leve de cámara tipo adrenalina al correr, lanzar fuerte, aturdirte, azotones cercanos y truenos, y <b>música sin copyright fuerte y escandalosa</b>: varias pistas completas originales (banda, cumbia, dembow, norteña, tribal) aleatorias como radio en la bocina de los vecinos y en la JBL del amigo (canciones comerciales no se pueden subir a GitHub público por derechos). <b>v14:</b> si te le quedas viendo fijo 5 segundos te dice «¿qué me ves?» y se enoja más si sigues (los dos, con su voz), diálogos nuevos al taparles la tele, <b>lluvia</b> con gotas en ventanas y charcos en la calle y de vez en cuando, sin aviso, <b>tormenta fuerte con granizo y truenos</b> que les molesta, se duermen en sillón o cama máximo minuto y medio con animación de acostarse/despertarse sobresaltados por el ruido, si el ruido les molesta mucho azotan la puerta con seguro o van a pelear con el amigo/vecinos (al amigo no le pelea los vecinos: le gusta su música), martillo TAS TAS y generador con su ruido al trabajar, animaciones nuevas para todo eso y <b>app instalable</b> que se actualiza sola. <b>v13.3:</b> el generador lo cargan con todas sus fuerzas hasta donde está su consola para conectarlo ahí, ya no mueven su consola a otra tele (la reparan donde está), sin perro, Original se culpa a sí mismo a groserías y cuarto del amigo despejado puerta a puerta. <b>v13.2:</b> inventario rápido tipo Minecraft de <b>5 espacios</b> abajo (toca un espacio o teclas <b>1–5</b>; agarrar guarda si hay lugar, soltar/aventar desde el seleccionado; Xbox y cosas grandes se llevan en manos), HUD minimizado con iconos nuevos, mejores físicas y animaciones, cortar los cables = apagón real y a poner el único generador (sin ir al switch), puerta con seguro busca otra entrada antes de forzar, tele del amigo rompible igual que la del Original y paso libre en cuarto del amigo y cocina. <b>v13.1:</b> ventana rota lejana no se repara de inmediato (solo si le molesta cerca o ya pasó un rato) y cama del amigo contra la pared con paso libre. <b>v13:</b> ventana sin bucle al repararla (Original y amigo), animaciones mucho más humanas, ya no se atoran en la pared persiguiendo, amigo con ropa distinta y gorra, su JBL en su cuarto (le gusta la música y les marca a los vecinos que le suban; a <b>Original</b> le molesta y reclama), memoria alta de lo que hiciste y de lo que se hacen entre ellos, y muchos más diálogos estilo chavo, más groseros. <b>v12.13:</b> escalera principal completa (ya no hay pedazo invisible), al amigo le molesta lo mismo que al original, más diálogos con voz y voz del amigo más realista y humana. <b>v12.12:</b> un solo modo de gráficos HD, sin selector: ya no se ve pixelado. <b>v12.11:</b> más fps en celular, sobre todo en Dúo: resolución interna adaptativa más decidida y menos costo por píxel, mismas texturas y modelos. <b>v12.4:</b> ya no va en cámara lenta en Dúo: el tiempo del juego es el tiempo real aunque bajen los fps. <b>v12.3:</b> optimización profunda, sobre todo en modo Dúo (el amigo ya no traba: rutas, colisiones y dibujo mucho más baratos; mismas texturas, modelos y mecánicas). <b>v12.2:</b> optimización de rendimiento. <b>v12.1:</b> HUD profesional nuevo con iconos claros y sin encimar (corazones, paciencia de ambos y estado en paneles limpios), y sin saltos al moverse entre pisos ni al forzar puertas. <b>v12:</b> ahora <b>repara sus cosas de verdad</b>: si algo suyo se rompe (generador, Xbox, teles, tinaco, tuberías, boiler o <b>ventanas</b>) lo descubre, busca herramienta en el taller, lo repara y prueba que quedó, en orden de prioridad y sin quedarse parado. Puedes <b>romper las ventanas</b> aventando algo duro o con el martillo: entra más ruido de los vecinos y frío, quedan vidrios en el piso y él las tapa con tablas del taller. Ya <b>no se teletransporta de abajo para arriba</b>: sube y baja caminando escalón por escalón. El teléfono ya no trae reloj: el <b>despertador se agarra, se deja y se esconde donde sea</b> con alarma 15/30/60 s desde el objeto. <b>Mantén Usar</b> frente a una puerta cerrada para ponerle <b>seguro 🔒</b>: él la fuerza a golpes (6–10) y luego la repara. Y trae <b>muchísimos más diálogos</b> para casi nunca repetir. <b>Modo Dúo:</b> vive su amigo con cuarto nuevo y <b>Xbox Series X negra</b>, otra voz, paciencia propia y las mismas mañas: si rompes algo sin que te vean puede culpar a su amigo y se pelean (groserías, maldades, aventarse cosas y hasta romperse la consola). Regla espejo: lo que se le agregue a uno se le agrega al otro, con sus pleitos. Conserva v11/v10: reparaciones, ventanas, seguro, despertador, puertas solo cerradas, robo sigiloso, sótano recto, calle y vecinos. Si llegas a <b>0 corazones</b> despiertas encerrado en la jaula con 5 y la llave brillante adentro.</p>
+  <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick para moverte, arrastra la pantalla para mirar y botones grandes para todo. Mantén <b>Usar</b> 3 s junto al Xbox para desconectarlo sin que sepa si no te ve, y toca <b>⬇ Dejar</b> para soltarlo donde sea. Mantén <b>Lanzar</b> (arriba de Usar, solo con algo en manos) para cargar el tiro. <b>Mantén Usar</b> frente a una puerta cerrada para ponerle <b>seguro 🔒</b> (él la fuerza a golpes) y frente al <b>despertador</b> para poner su alarma; el despertador se agarra, se deja donde sea y se esconde. Toca <b>📱</b> arriba para marcarle a él o a los vecinos. Con martillo, Usar golpea (también rompe ventanas); con pinzas, Usar abre cables (orden 1 rojo, 2 amarillo, 3 azul). Puedes salir por la puerta principal a la calle y banqueta, pero no entrar a las casas vecinas.</div>
   <details class="ctrls pcHelp"><summary>⌨️ <b>Controles PC — tecla para cada cosa</b></summary><div class="helpGrid">
     <span><b>WASD / flechas</b> moverse</span><span><b>Ratón</b> mirar (capturado)</span>
     <span><b>E / clic izquierdo</b> usar/agarrar</span><span><b>Q/G / clic derecho</b> aventar (mantén: cargar)</span>
@@ -447,7 +505,7 @@ body.pc #subtitle{bottom:calc(env(safe-area-inset-bottom) + 68px)}
     <span><b>E mantenido</b> seguro en puerta / alarma del despertador</span><span><b>Y</b> teléfono: marcarle a él o vecinos</span><span><b>Control</b> sticks mover/mirar</span><span><b>X usar · RB/RT aventar · A saltar</b></span>
     <span><b>Y linterna · LB correr</b></span><span><b>Start pausa · Back ayuda</b></span>
    </div></details>
-  <div class="ctrls touchHelp">📱 Joystick + arrastrar para mirar; <b>Usar</b> (mantén 3 s = desconectar Xbox), <b>⬇ Dejar</b> suelta donde sea, <b>Aventar</b> carga el tiro, <b>mantén Usar</b> seguro/alarma, <b>📱</b> teléfono.</div>
+  <div class="ctrls touchHelp">📱 Joystick + arrastrar para mirar; <b>Usar</b> (mantén 3 s = desconectar Xbox), <b>⬇ Dejar</b> suelta donde sea, <b>Lanzar</b> arriba de Usar carga el tiro (solo con algo en manos), <b>mantén Usar</b> seguro/alarma, <b>📱</b> teléfono.</div>
   <button class="bigbtn" id="btnResume">Seguir jugando (Enter)</button>
   <div class="btnrow"><button class="bigbtn alt" id="btnHelpPause">Ayuda (H)</button><button class="bigbtn alt" id="btnMutePause">Silencio (M)</button></div>
   <button class="bigbtn alt" id="btnRestart">Reiniciar (R)</button>
@@ -481,7 +539,7 @@ body.pc #subtitle{bottom:calc(env(safe-area-inset-bottom) + 68px)}
    </div>
    <p>Al jugar, el ratón queda capturado para mirar en primera persona. <b>Esc</b> lo suelta; haz clic para recapturarlo. Si el navegador no deja capturarlo, puedes arrastrar con el ratón y girar con ←/→.</p>
   </div>
-  <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick, arrastra para mirar, <b>Usar</b> agarrar/abrir (mantén 3 s desconectar Xbox, 2 s reconectar), <b>⬇ Dejar</b> soltar donde sea, <b>Aventar</b> cargar el tiro, <b>mantén Usar</b> seguro en puerta y alarma del despertador, <b>📱</b> teléfono, Linterna/Correr/Agachar/Saltar y ⛶.</div>
+  <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick, arrastra para mirar, <b>Usar</b> agarrar/abrir (mantén 3 s desconectar Xbox, 2 s reconectar), <b>⬇ Dejar</b> soltar donde sea, <b>Lanzar</b> arriba de Usar cargar el tiro (solo con algo en manos), <b>mantén Usar</b> seguro en puerta y alarma del despertador, <b>📱</b> teléfono, Linterna/Correr/Agachar/Saltar y ⛶.</div>
   <button class="bigbtn" id="btnCloseHelp">Cerrar ayuda (H)</button>
  </div>
 </div>
@@ -7883,11 +7941,11 @@ function nearestInteract(){
  }
  /* v11: el despertador es un prop normal: se agarra, se deja, se esconde;
     mantén Usar sobre él (o llevándolo) para poner su alarma 15/30/60 s */
- if(player.heldXbox&&!best)best={kind:"heldXbox",label:inputMode==="touch"?"Llevas el Xbox · ⬇ Dejar suave o mantén Aventar":"Llevas el Xbox · V dejar suave · Q/clic der. aventar"};
- if(player.heldXbox2&&!best)best={kind:"heldXbox2",label:"Llevas la Series X del amigo · ⬇ Dejar suave o mantén Aventar"};
+ if(player.heldXbox&&!best)best={kind:"heldXbox",label:inputMode==="touch"?"Llevas el Xbox · ⬇ Dejar suave o mantén Lanzar":"Llevas el Xbox · V dejar suave · Q/clic der. aventar"};
+ if(player.heldXbox2&&!best)best={kind:"heldXbox2",label:"Llevas la Series X del amigo · ⬇ Dejar suave o mantén Lanzar"};
  if(player.held&&!best)best={kind:"held",label:player.held.name==="despertador"
    ?"⏰ Despertador en mano: mantén Usar = alarma 15/30/60 s · ⬇ Dejar donde sea"
-   :inputMode==="touch"?"Toca Aventar (mantén para cargar) o ⬇ Dejar el "+player.held.name:"Aventar "+player.held.name+" (mantén para cargar)"};
+   :inputMode==="touch"?"Toca Lanzar arriba de Usar (mantén para cargar) o ⬇ Dejar el "+player.held.name:"Lanzar "+player.held.name+" (mantén para cargar)"};
  return best;
 }
 /* ---------- v5: desconectar/robar Xbox, martillo, pinzas, breaker ---------- */
@@ -8599,7 +8657,7 @@ function resetGame(){
  for(const d of doors)d.slamBy=null; /* v14.1 */
  npc2.sleeping=false;npc2.sleepPlan=false;npc2.lieBlend=0;npc2.anim=null;npc2.stareT=0;npc2.stareLevel=0;
  resetWeather(); /* v14 lluvia normal, tormenta aleatoria sin aviso */
- updatePatienceHUD();updateSysHud();updateHearts();updateHotbar();
+ updatePatienceHUD();updateSysHud();updateHearts();updateHotbar();updateDropBtn();
 }
 
 /* ---------- dibujo del hombre (modelo articulado propio) ---------- */
@@ -9737,8 +9795,9 @@ function invRemove(p){
  updateHotbar();
 }
 function updateDropBtn(){
- const b=$("btnDrop");if(!b)return;
  const carrying=player.heldXbox||player.heldXbox2||!!player.held;
+ if(document.body&&document.body.classList)document.body.classList.toggle("has-held",!!carrying); /* v14.4 Lanzar solo con algo en manos */
+ const b=$("btnDrop");if(!b)return;
  b.classList.toggle("dim",!carrying);
  const _sp=_dropSpan||(_dropSpan=b.querySelector?b.querySelector("span"):null);if(_sp)_sp.textContent=player.heldXbox2?"Dejar Series X":player.heldXbox?"Dejar Xbox":player.held?"Dejar "+player.held.name:"Dejar";
 }
