@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Paciencia Cero · v18.17</title>
+<title>Paciencia Cero · v18.18</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#05070d">
 <meta name="mobile-web-app-capable" content="yes">
@@ -596,7 +596,7 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
 <div class="hud" id="subtitle"></div>
 <div class="hud" id="sysHud">⚡ Luz: sí · 🎮 GameBox: sala</div></div>
 <div class="hud" id="holdWrap"><span id="holdLabel">Desconectando…</span><div id="holdBarWrap"><div id="holdBar"></div></div></div>
-<div class="hud" id="version">Paciencia Cero · v18.17</div>
+<div class="hud" id="version">Paciencia Cero · v18.18</div>
 <div class="hud" id="keyHints"></div>
 <div class="hud" id="controlToast"></div>
 <div id="lockPrompt" class="hidden"><div class="lockCard">
@@ -649,7 +649,7 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
   <div style="font-size:44px">🎮</div>
   <h1>Paciencia Cero</h1>
   <p>De noche, Original juega GameBox y su amigo su GameBox X. Moléstalos sin que te atrapen: paciencia bajo 50% = persecución. Tienes 5 corazones; si llegas a 0 despiertas en la jaula del sótano.</p>
-  <p><b>v18.17:</b> Sin azotón fantasma; tele apagada sin musiquita.</p>
+  <p><b>v18.18:</b> Puertas abren completas sin traspasar cosas.</p>
   <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick para moverte, arrastra la pantalla para mirar y botones grandes para todo. Mantén <b>Usar</b> 3 s junto al GameBox para desconectarlo sin que sepa si no te ve, y toca <b>⬇ Dejar</b> para soltarlo donde sea. Mantén <b>Lanzar</b> (arriba de Usar, solo con algo en manos) para cargar el tiro. Frente a una puerta cerrada sale el botón <b>Seguro 🔒</b>: manténlo medio segundo (él la fuerza a golpes). <b>Mantén Usar</b> frente al <b>despertador</b> para poner su alarma; el despertador se agarra, se deja donde sea y se esconde. Toca <b>📱</b> arriba para marcarle a él o a los vecinos. Con martillo, Usar golpea (también rompe ventanas); con pinzas, Usar abre cables (orden 1 rojo, 2 amarillo, 3 azul). Puedes salir por la puerta principal a la calle y banqueta, pero no entrar a las casas vecinas.</div>
   <details class="ctrls pcHelp"><summary>⌨️ <b>Controles PC — tecla para cada cosa</b></summary><div class="helpGrid">
     <span><b>WASD / flechas</b> moverse</span><span><b>Ratón</b> mirar (capturado)</span>
@@ -725,8 +725,8 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
  </div>
 </div>
 
-<script src="assets/texturas.js?v=18.17"></script>
-<script src="assets/sonidos.js?v=18.17"></script>
+<script src="assets/texturas.js?v=18.18"></script>
+<script src="assets/sonidos.js?v=18.18"></script>
 <script>
 "use strict";
 /* ============ PACIENCIA CERO v12 — motor WebGL ligero propio ============ */
@@ -1571,7 +1571,7 @@ const WALL_EXT=0x9a8f7d, WALL_INT=0xb8ab94, WALL_ACC=0x7d8aa0;
  addSurf(-1.5,5.7,-1.12,6.9,0.57);addSurf(-1.5,5.7,-1.12,6.9,1.12);addSurf(-1.5,5.7,-1.12,6.9,1.67);
  sBox(-1.32,0.78,6.0,0.3,0.42,0.45,0x9a7d55,MAT.paper);sBox(-1.32,0.78,6.6,0.3,0.42,0.45,0x7d8a9a,MAT.paper);
  sBox(-1.32,1.32,6.3,0.3,0.36,0.6,0x8a6a4a,MAT.paper);
- furn(-0.62,0.25,7.45,0.5,0.5,0.5,0x7a6248,MAT.wood);                  // v15.4 caja despensa en esquina norte, paso libre
+ furn(-0.35,0.25,5.9,0.5,0.5,0.5,0x7a6248,MAT.wood);                   // v18.18 caja despensa fuera del barrido de puertas
  /* descanso superior izquierdo: librero y banca */
  furn(-1.32,3.8,5.59,0.36,1.8,0.08,0x5d422a,MAT.wood);furn(-1.32,3.8,6.61,0.36,1.8,0.08,0x5d422a,MAT.wood);
  sBox(-1.48,3.8,6.1,0.05,1.8,1.1,0x4a3420,MAT.wood);
@@ -1917,7 +1917,7 @@ makeDoor("bodega",5.87,4.16,1,0,-1,2.9); // abre a la bodega, no al pasillo
 makeDoor("baño de arriba",4.54,5.83,0,-1,1,2.9); // bisagra norte: hoja abierta no tapa la entrada
 makeDoor("clóset",3.74,0.95,1,0,-1,2.9,0.58);
 makeDoor("clóset",4.9,0.95,-1,0,1,2.9,0.58);
-makeDoor("escalera izquierda",0.09,0.06,0,1,-1,0,0.82); // abre al hall contra el sur, vano ancho
+makeDoor("escalera izquierda",0.09,0.06,0,1,1,0,0.82); // abre al hall contra el sur, vano ancho
 makeDoor("despensa",0.09,6.52,0,1,-1,0);
 makeDoor("galería",-1.36,7.91,1,0,1,0); // bisagra oeste: hoja contra muro oeste de despensa, paso libre
 makeDoor("galería",4.85,7.91,-1,0,-1,0); // bisagra este: hoja contra muro este de cocina, galería libre
@@ -1933,7 +1933,7 @@ makeDoor("taller",11.61,0.67,0,1,1,0);       // abre al taller contra el sur
 const friendDoor=makeDoor("cuarto del amigo",9.8,4.16,1,0,-1,2.9,0.9); // v12 puerta con seguro
 const basementDoor=makeDoor("sótano",7.62,7.91,1,0,1,0,0.86); // galería norte, escalera recta directa
 const mainDoor=makeDoor("principal",6.95,0.09,1,0,-1,0,0.9);  // v10 abre hacia adentro, salida a la calle
-const neighborDoor=makeDoor("vecina",6.95,-7.58,1,0,1,0,0.9); // v10 la abren los vecinos, nadie entra
+const neighborDoor=makeDoor("vecina",6.95,-7.58,1,0,-1,0,0.9); // v10 la abren los vecinos, nadie entra
 neighborDoor.noNpcOpen=true;neighborDoor.noEnter=true;
 const cageDoor=makeDoor("jaula",12.95,7.52,0,-1,1,-2.9,0.82);     // barrotes, abre hacia adentro
 cageDoor.bars=true;cageDoor.seeThrough=true;cageDoor.locked=true;cageDoor.noNpcOpen=true;
@@ -8031,7 +8031,7 @@ function updateSleepAnim(dt){
 }
 /* ---------- ruido fuerte: azota con seguro o pelea ---------- */
 function npcSlamDoorLock(w){
- /* v18.17 sin azotón fantasma: solo si está DE PIE pegado a esa puerta.
+ /* v18.18 sin azotón fantasma: solo si está DE PIE pegado a esa puerta.
     Sentado jugando (cuadro aventado/ruido) ya no azota una puerta lejana
     donde no está nadie; solo reclama con diálogo. */
  if(w.sitBlend>0.5||w.sleeping)return false;
@@ -9497,8 +9497,31 @@ function dropProp(throwIt,charge){
  }
  updateDropBtn();
 }
+/* v18.18 ninguna puerta traspasa cosas fijas: cada hoja abre hasta lo
+   máximo que deja el objeto fijo (pared/mueble fijo) y ahí se queda,
+   completa y visible, sin meterse en la pared. Lo agarrable no cuenta. */
+let _doorMaxDone=false;
+function doorMaxOpen(d){
+ if(d.maxOpen!==undefined)return d.maxOpen;
+ let max=DOOR_OPEN;
+ for(let a=0.06;a<=DOOR_OPEN;a+=0.02){
+  const l=doorLeaf({...d,angle:a});let hit=false;
+  for(const c of colliders){
+   if(c.y2<=d.yBase+0.08||c.y1>=d.yBase+1.9)continue; /* dintel arriba no bloquea */
+   for(let t=0.3;t<=1.001&&!hit;t+=0.06){
+    const x=l.x1+(l.x2-l.x1)*t,z=l.z1+(l.z2-l.z1)*t;
+    if(x>c.x1+0.015&&x<c.x2-0.015&&z>c.z1+0.015&&z<c.z2-0.015)hit=true;
+   }
+   if(hit)break;
+  }
+  if(hit){max=Math.max(0.55,a-0.05);break}
+ }
+ d.maxOpen=max;return max;
+}
 function updateDoors(dt){
  for(const d of doors){
+  if(d.target>0)d.target=Math.min(d.target,doorMaxOpen(d));
+  if(d.angle>doorMaxOpen(d))d.angle=doorMaxOpen(d);
   /* v14.1 si te están correteando y azotan/cierran la puerta, la hoja
      te puede pegar: aturdido unos segundos y te gritan. Solo azotón de
      ellos (speed alta o slamBy), nunca la puerta normal que tú abres. */
@@ -10956,7 +10979,7 @@ function updateAmbience(dt){
    if(Math.random()<0.5)playNoise(0.07,Math.min(2600,sp.cutoff),g,"bandpass");
    else playTone(owner==="friend"?rnd(350,800):rnd(300,700),0.08,g*0.7,"square",null,sp.cutoff);
   };
-  /* v18.17 auditoría total de audio de consola: TODA musiquita/pew pasa
+  /* v18.18 auditoría total de audio de consola: TODA musiquita/pew pasa
      por esta puerta única. Silencio si: tele apagada, sin luz, consola
      rota/ausente, pausa, NPC no está jugando de verdad o no está sentado
      en su sitio (estado viejo de lejos ya no suena). */
@@ -11168,7 +11191,7 @@ window.__game={
  WINDOWS,REPAIR,GLASS_SHARDS,breakWindow,toggleWindow,openWindows,windowCenter,windowInsidePoint,windowNoiseMul,
  brokenWindows,damageList,repairQueue,markKnown,startRepair,updateRepairBrain,
  toggleDoorSeguro,doorLockable,startDoorForce,cycleAlarm,pickLine,dialogueCount,LINES,
- npcGoTo,npcRepath,friendGoTo,taskGo,friendTaskGo,handSpot,inStairZone,fetchToolStep,friendFetchHammer,startTask,rememberSeenItems,SEARCH_POINTS,toolProp,doors,npc2,XBOX2,BLAME,FRIEND_SPOT,friendDoor,duoOn,speakFriend,provoke2,triggerBlame,breakFriendTV,startFriendInterference,segCrossDoor,INV,invPickup,selectSlot,invFits,invCount,updateHotbar,invAudit,wheelInventory,ringDoorbell,steerMove,npcMove,friendMove,CLIMA,startStorm,stormWindowBrain,wakeInCage,goMenuFromPause,speakPlayer,moveEntityStepped,penetrationDepth,collideCircle,floorAt,dropProp,startPowerFixOriginal,startPowerFixFriend,PWR,powerOn,
+ colliders,doorMaxOpen,npcGoTo,npcRepath,friendGoTo,taskGo,friendTaskGo,handSpot,inStairZone,fetchToolStep,friendFetchHammer,startTask,rememberSeenItems,SEARCH_POINTS,toolProp,doors,npc2,XBOX2,BLAME,FRIEND_SPOT,friendDoor,duoOn,speakFriend,provoke2,triggerBlame,breakFriendTV,startFriendInterference,segCrossDoor,INV,invPickup,selectSlot,invFits,invCount,updateHotbar,invAudit,wheelInventory,ringDoorbell,steerMove,npcMove,friendMove,CLIMA,startStorm,stormWindowBrain,wakeInCage,goMenuFromPause,speakPlayer,moveEntityStepped,penetrationDepth,collideCircle,floorAt,dropProp,startPowerFixOriginal,startPowerFixFriend,PWR,powerOn,
  JBL,setJbl,updateJbl,provoke,MEM,remember,lastMemory,memoryLine,friendWindowBrain,shoutGrosero,
  CLIMA,startStorm,thunderNow,updateWeather,updateStare,setAnim,addCamShake,stunPlayer,toggleFlash,flashStunned,flashAimAt,canSeePlayer,friendCanSeePlayer,noiseEvent,updateProvocations,TRACKS,pickTrack,playTrackStep,sfxSlamDoor,sfxForceDoorHit,arbitrateActions,calmAfterDefeat,breakCuadro,wakeInCage,defeat,
  startSleep,wakeByNoise,loudNoiseReact,npcSlamDoorLock,sfxTool,
