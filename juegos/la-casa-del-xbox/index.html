@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>La Casa del Xbox · v15.3</title>
+<title>La Casa del Xbox · v15.4</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#05070d">
 <meta name="mobile-web-app-capable" content="yes">
@@ -438,7 +438,7 @@ body.lock-door #btnLock{display:flex}
 <div class="hud" id="subtitle"></div>
 <div class="hud" id="sysHud">⚡ Luz: sí · 🎮 Xbox: sala</div></div>
 <div class="hud" id="holdWrap"><span id="holdLabel">Desconectando…</span><div id="holdBarWrap"><div id="holdBar"></div></div></div>
-<div class="hud" id="version">La Casa del Xbox · v15.3</div>
+<div class="hud" id="version">La Casa del Xbox · v15.4</div>
 <div class="hud" id="keyHints"></div>
 <div class="hud" id="controlToast"></div>
 <div id="lockPrompt" class="hidden"><div class="lockCard">
@@ -491,7 +491,7 @@ body.lock-door #btnLock{display:flex}
   <div style="font-size:44px">🎮</div>
   <h1>La Casa del Xbox</h1>
   <p>De noche, Original juega Xbox y su amigo su Series X. Moléstalos sin que te atrapen: paciencia bajo 50% = persecución. Tienes 5 corazones; si llegas a 0 despiertas en la jaula del sótano.</p>
-  <p><b>v15.3:</b> smooth en partes curvas de los modelos actuales.</p>
+  <p><b>v15.4:</b> escaleras sin bucle, objetos sin romperse al recoger rápido, pasar de lado y buscar lo perdido por la casa. Quitado: objetos que caían del inventario.</p>
   <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick para moverte, arrastra la pantalla para mirar y botones grandes para todo. Mantén <b>Usar</b> 3 s junto al Xbox para desconectarlo sin que sepa si no te ve, y toca <b>⬇ Dejar</b> para soltarlo donde sea. Mantén <b>Lanzar</b> (arriba de Usar, solo con algo en manos) para cargar el tiro. Frente a una puerta cerrada sale el botón <b>Seguro 🔒</b>: un toque y listo (él la fuerza a golpes). <b>Mantén Usar</b> frente al <b>despertador</b> para poner su alarma; el despertador se agarra, se deja donde sea y se esconde. Toca <b>📱</b> arriba para marcarle a él o a los vecinos. Con martillo, Usar golpea (también rompe ventanas); con pinzas, Usar abre cables (orden 1 rojo, 2 amarillo, 3 azul). Puedes salir por la puerta principal a la calle y banqueta, pero no entrar a las casas vecinas.</div>
   <details class="ctrls pcHelp"><summary>⌨️ <b>Controles PC — tecla para cada cosa</b></summary><div class="helpGrid">
     <span><b>WASD / flechas</b> moverse</span><span><b>Ratón</b> mirar (capturado)</span>
@@ -1745,6 +1745,10 @@ function floorAt(x,z,refY){
  if(inSlab&&2.9<=refY+0.42&&2.9>best)best=2.9;
  return best;
 }
+function inStairZone(x,z,y){ /* v15.4 escalera principal, izquierda y sótano */
+ return (x>7.35&&x<8.98&&z>2.35&&z<7.3&&y>-3.2&&y<3.2)||
+        (x>-1.65&&x<0.05&&z>0.75&&z<5.7&&y>-0.4&&y<3.2);
+}
 function surfaceAt(x,z,refY){
  let top=floorAt(x,z,refY);
  for(const s of surfaces)if(x>=s.x1&&x<=s.x2&&z>=s.z1&&z<=s.z2&&s.top<=refY+0.42&&s.top>top)top=s.top;
@@ -2004,6 +2008,13 @@ NAV_EDGES.push([34,106],[106,69],[106,71],[61,107],[93,107],[107,72]); /* v12: 6
 /* v12 cuarto del amigo: puerta partición + interior (108-110) */
 NAV.push([10.25,4.16,2.9],[10.45,3.3,2.9],[10.55,1.35,2.9],[10.55,2.25,2.9]); /* v13.2 paso ancho al este de la cama */
 NAV_EDGES.push([71,108],[108,109],[109,111],[111,110],[110,69],[69,70]); /* v14.6 puerta bodega <-> puerta cuarto del amigo sin cama en medio */
+/* v15.4 nodos densos en ambas escaleras: antes los saltos de nodo a nodo
+   (1.9 m) + suavizar ruta hacían que cortara en diagonal, chocara con
+   barandal/muro y diera vueltas replanificando al nodo de atrás */
+NAV.push([8.18,3.7,0.8],[8.18,5.9,2.23],[-0.82,2.4,0.99],[-0.82,4.1,2.09]); /* 112-115 */
+for(let i=NAV_EDGES.length-1;i>=0;i--){const[a,b]=NAV_EDGES[i];
+ if((a===15&&b===16)||(a===16&&b===17)||(a===42&&b===43)||(a===43&&b===44))NAV_EDGES.splice(i,1);}
+NAV_EDGES.push([15,112],[112,16],[16,113],[113,17],[42,114],[114,43],[43,115],[115,44]); /* v15.4 cadena densa izq. 41-42-114-43-115-44-45 */
 const navAdj=NAV.map(()=>[]);
 for(const[a,b]of NAV_EDGES){navAdj[a].push(b);navAdj[b].push(a)}
 /* v12.3 pesos de arista precalculados una vez */
@@ -2890,6 +2901,10 @@ LINES.cuadro=["¡Ey, cabrón, deja el cuadro!","¡Ese retrato no se toca, pinche
 LINES.cuadro_roto=["¡Rompiste el cuadro, hijo de la chingada!","¡El retrato, cabrón! ¡Valiste!","¡No mames, el cuadro! ¡Ahora sí te parto tu madre!"];
 LINES.amigo_cuadro=["¡Ey, güey, deja el cuadro!","¡Ese retrato no, cabrón, suéltalo!","¡Si lo rompes te va a ir mal, compa!"];
 LINES.amigo_cuadro_roto=["¡Rompiste el cuadro, cabrón! ¡Valiste verga!","¡El retrato, güey! ¡Ahora sí te chingo!","¡No mames, mi cuadro! ¡Ven acá, desgraciado!"];
+LINES.pasar_de_lado=["¡Permiso, cabrón! ¡Déjame pasar de lado, menso!","¡Hazte tantito, güey, que no quepo!","¡De ladito, de ladito... ya, a huevo!","¡No te pongas en medio, pinche estorbo!","¡Permiso, permiso, que voy de lado!"];
+LINES.amigo_pasar_de_lado=["¡Permiso, güey! ¡Déjame pasar de lado!","¡Hazte tantito, compa, que no quepo!","¡De ladito, de ladito... ya quedó!","¡No te pongas en medio, cabrón!","¡Permiso, permiso, voy de lado!"];
+LINES.almohada_tirada=["¡Eh, no tires la almohada, cabrón!","¡El cojín no va en el piso, menso!","¡Ya vas a dejar todo tirado, güey?","¡No avientes las almohadas, desgraciado!"];
+LINES.amigo_almohada_tirada=["¡Eh, güey, no tires la almohada!","¡El cojín no va en el piso, compa!","¡Ya vas a dejar todo tirado, cabrón?","¡No avientes las almohadas, menso!"];
 LINES.amigo_puerta_alterna_cerrada=["¡También cerrada, cabrón! Ahora sí la tumbo a golpes.","¡Las dos con seguro, no mames! ¡A forzar, güey!","¡Sin otro camino, desgraciado, esta puerta valió!","¡Me encerraron por todos lados, pinche rata!"];
 LINES.amigo_tele_martillo=["¡MI TELE, CABRÓN! ¡LA ESTRELLASTE A MARTILLAZOS!","¡Pinche animal, mi pantalla, no mames!","¡Eso costó un dineral, desgraciado!","¡Te vi con el martillo, rata, ven acá!"];
 LINES.amigo_interferencia=["¿Qué madres es esa interferencia, güey? ¡Mi Series X!","¡La imagen se está cortando, cabrón, no me asustes!","¡Pinche señal culera, algo le hicieron a mi consola!","¡No mames, puro ruido en mi tele, desgraciado!"];
@@ -3376,12 +3391,10 @@ function waterFixTask(t,dt){
     t.phase="goCause";t.t=0;npc.path=[];npc.repathTarget=null;
    }
   }else{
-   if(t.i>=t.points.length){speak("sin_herramientas",4);npc.task=null;markKnown("water");
-    REPAIR.retryAt=G.time+20;npc.outfit="normal";calmTransition();return}
+   if(t.i>=t.points.length)t.i=0; /* v15.4 sigue buscando hasta verla */
    const pt=t.points[t.i];
-   if(taskGo(pt[0],pt[1],pt[2],2.8,dt)){t.i++;npc.path=[];npc.repathTarget=null}
-   if(t.t>30){speak("sin_herramientas",4);npc.task=null;markKnown("water");
-    REPAIR.retryAt=G.time+20;npc.outfit="normal";calmTransition()}
+   if(taskGo(pt[0],pt[1],pt[2],2.8,dt)){t.i++;t.t=0;npc.path=[];npc.repathTarget=null}
+   if(t.t>14){t.i++;t.t=0;npc.path=[];npc.repathTarget=null}
   }
  }else if(t.phase==="goCause"){
   if(!t.cause){t.phase="done";t.t=0}
@@ -4370,7 +4383,13 @@ function alarmTask(t,dt){
 }
 
 /* ---------- v5: Xbox movible, energía, taller, generador ---------- */
-const SEARCH_POINTS=[[2.2,2.4,0],[4.6,2.4,0],[2.6,6.2,0],[6.4,2.6,0],[6.3,6.7,0], [9.55,3.9,0],[13.1,2.3,0],[-0.8,6.6,0],[4.4,8.55,0],[2.6,2.4,2.9],[6.3,3.4,2.9],[3.2,6.2,2.9],[10.0,4.2,2.9],[6.2,8.55,2.9],[-0.85,6.9,2.9],[11.9,5.9,-2.9],[10.6,7.4,-2.9]];
+/* v15.4 buscar cuarto por cuarto por TODA la casa, sin saber dónde está:
+   sala, cocina, galería, oficina, taller, despensa, recámara, bodega,
+   baño, lavado, cuarto del amigo, visitas, pasillo, descanso y sótano */
+const SEARCH_POINTS=[[2.2,2.4,0],[4.6,2.4,0],[6.4,2.6,0],[2.6,6.2,0],[6.3,6.7,0],
+ [4.4,8.55,0],[9.55,3.9,0],[10.3,1.4,0],[13.1,2.3,0],[13.0,4.6,0],[-0.8,6.6,0],
+ [2.6,2.4,2.9],[6.3,3.4,2.9],[3.2,6.2,2.9],[3.2,7.0,2.9],[6.2,8.55,2.9],
+ [10.0,4.2,2.9],[10.2,6.6,2.9],[-0.85,6.9,2.9],[11.9,5.9,-2.9],[10.6,7.4,-2.9],[9.3,6.6,-2.9]];
 let sysHudT=0,toolSuspicionCd=0,xboxSeenCd=0;
 function updateSysHud(){
  const el=$("sysHud");if(!el)return;
@@ -4553,6 +4572,24 @@ function toolVisibleToNpc(kind){
  if(p.held||p.npcHeld)return false;
  const d=Math.hypot(p.x-npc.x,p.z-npc.z)+Math.abs(p.y-(npc.y+1))*1.2;
  return d<4.5&&losClear(npc.x,npc.y+1.55,npc.z,p.x,p.y,p.z);
+}
+/* v15.4 memoria: si de paso VE una herramienta o su consola (solo cosas
+   que busca usar, no almohadas ni cuadros), recuerda dónde estaba para
+   cuando la ocupe. Sin verla no hay conocimiento mágico. */
+function rememberSeenItems(who){
+ if(!who||who.sitBlend>0.5)return;
+ who.knownItem=who.knownItem||{};
+ const eye={x:who.x,y:who.y+1.55,z:who.z};
+ const see=(x,y,z)=>Math.hypot(x-who.x,z-who.z)+Math.abs(y-(who.y+1))*1.2<4.8&&
+   losClear(eye.x,eye.y,eye.z,x,y,z);
+ for(const k of["hammer","pliers","wrench"]){
+  const p=toolProp(k);
+  if(!p.held&&!p.npcHeld&&see(p.x,p.y,p.z))
+   who.knownItem[k]={x:p.x,y:p.y,z:p.z,t:G.time};
+ }
+ const con=who.friend?XBOX2:XBOX,key=who.friend?"xbox2":"xbox";
+ if(con.state==="floor"&&see(con.x,con.y,con.z))
+  who.knownItem[key]={x:con.x,y:con.y,z:con.z,t:G.time};
 }
 function xboxVisibleToNpc(){
  if(XBOX.state!=="floor")return false;
@@ -4836,13 +4873,26 @@ function updateRepairBrain(dt){
 function fetchToolStep(t,dt,kind){
  const p=toolProp(kind);
  if(p.npcHeld||npc.carry===kind)return"done";
- if(p.held){
-  if(npc.seePlayer&&G.time>(t.toolAngerAt||0)){
+ if(p.held&&npc.seePlayer){
+  if(G.time>(t.toolAngerAt||0)){
    t.toolAngerAt=G.time+14;speak("herramienta_en_manos",5);
    G.patience=Math.min(G.patience,38);G.lastProvoke=G.time;updatePatienceHUD();
   }
   faceTo(player.x,player.z,dt);npc.gestureT=0.5;npc.speed=0;
   return"wait";
+ }
+ /* v15.4 si la traes escondida no sabe: busca cuarto por cuarto */
+ const mem=npc.knownItem&&npc.knownItem[kind];
+ if(mem&&!t.memChecked){
+  /* v15.4 la vio de paso: va a donde recuerda; si ya no está, busca */
+  if(taskGo(mem.x,mem.z,Math.max(-2.9,mem.y-0.9),2.9,dt)||dist2(npc.x,npc.z,mem.x,mem.z)<1.2){
+   if(toolVisibleToNpc(kind)||(!p.held&&dist2(npc.x,npc.z,p.x,p.z)<1.95&&Math.abs(npc.y-p.y)<1.8)){
+    npcPickupTool(kind);speak("herramienta_encontrada",3);
+    npc.path=[];npc.repathTarget=null;return"done";
+   }
+   delete npc.knownItem[kind];t.memChecked=true;npc.path=[];npc.repathTarget=null;
+  }
+  return"searching";
  }
  if(!t.toolSearch){
   /* primero el taller: ahí vive la herramienta */
@@ -5137,7 +5187,7 @@ function updateTask(dt){
  /* v8 anti-bucle: ninguna fase de tarea dura para siempre */
  const pk=t.kind+"/"+t.phase;
  if(npc.phaseKey!==pk){npc.phaseKey=pk;npc.phaseT=0}else npc.phaseT+=dt;
- if(npc.phaseT>32&&!["generator","neighbors","repairTV","repairWindow","repairDoor",
+ if(npc.phaseT>32&&!["generator","neighbors","repairTV","repairWindow","repairDoor","findXbox","repairXbox",
    "waterFix","repairXbox","power","breakFriendConsole"].includes(t.kind)){ /* v11 reparaciones no se abandonan */
   npc.phaseT=0;
   if(npc.carry==="xbox"){XBOX.state="floor";XBOX.x=npc.x;XBOX.y=npc.y+0.05;XBOX.z=npc.z;npc.carry=null}
@@ -5176,22 +5226,27 @@ function updateTask(dt){
    speak("xbox_en_manos",5);triggerFury();break}
   /* si lo llevas escondido, sigue buscando por cuartos: no sabe dónde está */
   if(xboxVisibleToNpc()){
-   if(taskGo(XBOX.x,XBOX.z,Math.max(0,XBOX.y-0.6),2.6,dt)||dist2(npc.x,npc.z,XBOX.x,XBOX.z)<1.1){
+   if(taskGo(XBOX.x,XBOX.z,Math.max(0,XBOX.y-0.6),3.0,dt)||dist2(npc.x,npc.z,XBOX.x,XBOX.z)<1.1){
     speak("xbox_encontrado",4);npcTakeXbox();
     if(XBOX.broken)startTask("repairXbox",{phase:"carryTaller"});
     else startTask("returnXbox",{phase:"carry"});
    }
    break;
   }
-  if(t.i>=t.points.length){
-   /* no apareció: actividades un rato y reintenta luego */
-   speak("xbox_desaparecido",3);npc.task=null;G.moveTimer=40;startActivities();break;
+  const mem=npc.knownItem&&npc.knownItem.xbox;
+  if(mem&&!t.memChecked){
+   /* v15.4 lo vio de paso: primero a donde recuerda */
+   if(taskGo(mem.x,mem.z,Math.max(0,mem.y-0.6),3.15,dt)||dist2(npc.x,npc.z,mem.x,mem.z)<1.2){
+    delete npc.knownItem.xbox;t.memChecked=true;t.t=0;npc.path=[];npc.repathTarget=null;
+   }
+   break;
   }
+  if(t.i>=t.points.length)t.i=0; /* v15.4 no deja de buscar hasta verlo */
   const pt=t.points[t.i];
   if(t.phase==="look"){
    npc.yaw+=Math.sin(G.time*1.7)*dt*1.5;
    if(t.t>1.6){t.i++;t.phase="go";t.t=0;npc.path=[];npc.repathTarget=null}
-  }else if(taskGo(pt[0],pt[1],pt[2],2.7,dt)){t.phase="look";t.t=0;
+  }else if(taskGo(pt[0],pt[1],pt[2],3.15,dt)){t.phase="look";t.t=0; /* v15.4 camina rápido sin correr */
    if(Math.random()<0.35)speak("xbox_desaparecido",3)}
   if(t.t>14){t.i++;t.phase="go";t.t=0;npc.path=[];npc.repathTarget=null}
   break;
@@ -5233,7 +5288,7 @@ function updateTask(dt){
    if(need.length===0){t.phase="repair";t.t=0;npc.path=[];npc.repathTarget=null}
    else{
     const k=need[0],p=toolProp(k);
-    if(toolVisibleToNpc(k)||(!p.held&&dist2(npc.x,npc.z,p.x,p.z)<5&&Math.abs(p.y-npc.y)<1.6)){
+    if(toolVisibleToNpc(k)){ /* v15.4 solo si la ve */
      if(taskGo(p.x,p.z,Math.max(0,p.y-0.9),2.6,dt)||dist2(npc.x,npc.z,p.x,p.z)<1.95){
       npcPickupTool(k);speak("herramienta_encontrada",3);t.phase="check";npc.path=[];npc.repathTarget=null;
      }
@@ -5294,8 +5349,10 @@ function updateTask(dt){
  }
  case "repairXbox": {
   if(t.phase==="goXbox"){
-   if(XBOX.state==="player"){npc.task=null;speak("xbox_en_manos",5);
+   if(XBOX.state==="player"&&npc.seePlayer){npc.task=null;speak("xbox_en_manos",5);
     G.patience=Math.min(G.patience,20);triggerFury();break}
+   if(XBOX.state==="player"||(XBOX.state==="floor"&&!xboxVisibleToNpc())){
+    startTask("findXbox",{points:SEARCH_POINTS.slice(),i:0});break} /* v15.4 buscarlo */
    const tx=XBOX.x,tz=XBOX.z,ty=XBOX.state==="floor"?Math.max(0,XBOX.y-0.6):SPOTS[XBOX.spot].front.y;
    if(taskGo(tx,tz,ty,2.6,dt)||dist2(npc.x,npc.z,tx,tz)<1.15){
     npcTakeXbox();t.phase="carryTaller";npc.path=[];npc.repathTarget=null;
@@ -5308,18 +5365,7 @@ function updateTask(dt){
   }else if(t.phase==="fetchTools"){
    const need=["hammer","pliers"].filter(k=>!toolProp(k).npcHeld);
    if(need.length===0){t.phase="repair";t.t=0}
-   else{
-    const k=need[0],p=toolProp(k);
-    if(!p.held&&taskGo(p.x,p.z,Math.max(0,p.y-0.9),2.6,dt)||(!p.held&&dist2(npc.x,npc.z,p.x,p.z)<1.95)){
-     npcPickupTool(k);speak("herramienta_encontrada",3);npc.path=[];npc.repathTarget=null;
-    }else if(p.held){
-     /* v11: espera/busca, no abandona el Xbox roto */
-     if(npc.seePlayer&&G.time>(t.toolAngerAt||0)){t.toolAngerAt=G.time+14;
-      speak("herramienta_en_manos",5);G.patience=Math.min(G.patience,38);
-      G.lastProvoke=G.time;updatePatienceHUD()}
-     faceTo(player.x,player.z,dt);npc.gestureT=0.5;npc.speed=0;
-    }
-   }
+   else fetchToolStep(t,dt,need[0]); /* v15.4 busca sin saber dónde está */
   }else if(t.phase==="repair"){
    faceTo(13.1,4.05,dt);npc.gestureT=0.5;
    if(Math.random()<dt*1.5)sfxHammer(); /* v14 TAS TAS */
@@ -5478,6 +5524,25 @@ function clearWalk(x1,z1,x2,z2,y){
    ANTES de pegarse, desliza por la pared y recuerda el lado sin oscilar */
 function steerMove(who,dx,dz,sp,dt){
  const d=Math.hypot(dx,dz)||1,ux=dx/d,uz=dz/d;
+ /* v15.4 en la escalera se va directo al waypoint, sin rodeos que lo
+    hagan dar vueltas contra el barandal o el muro */
+ if(inStairZone(who.x,who.z,who.y))
+  return moveEntityStepped(who,ux*sp*dt,uz*sp*dt,0.2);
+ /* v15.4 pasar de lado: si el jugador (o el otro) tapa el paso, se hace
+    delgado, gira el cuerpo de lado y se cuela por el hueco con diálogo */
+ const other=who.friend?npc:npc2;
+ for(const blocker of[player,other]){
+  if(blocker===who||(blocker===npc2&&!duoOn()))continue;
+  const bx=blocker.x-who.x,bz=blocker.z-who.z,bd=Math.hypot(bx,bz);
+  if(bd>0.08&&bd<0.85&&Math.abs(blocker.y-who.y)<1.2&&(bx*ux+bz*uz)/bd>0.45){
+   who.squeezeT=1.4;
+   if(G.time>(who.squeezeSayAt||0)){who.squeezeSayAt=G.time+14;
+    if(who.friend)speakFriend("amigo_pasar_de_lado",3);else speak("pasar_de_lado",3);}
+   const side=(bx*uz-bz*ux)>=0?-1:1; /* se cuela por el lado contrario */
+   const cx=ux+(-uz)*side*0.85,cz=uz+(ux)*side*0.85,cl=Math.hypot(cx,cz)||1;
+   return moveEntityStepped(who,cx/cl*sp*0.62*dt,cz/cl*sp*0.62*dt,0.14);
+  }
+ }
  const probe=(cx,cz,dist)=>penetrationDepth(who.x+cx*dist,who.z+cz*dist,who.y,0.24)>0.01;
  const aheadBlocked=probe(ux,uz,0.55)||probe(ux,uz,0.9);
  if(!aheadBlocked){
@@ -5568,13 +5633,15 @@ function npcGoTo(x,z,y,speed,dt){
  while(npc.pathI<npc.path.length-1){
   const cur=npc.path[npc.pathI],nxt=npc.path[npc.pathI+1];
   if(dist2(npc.x,npc.z,cur.x,cur.z)<0.3&&Math.abs(cur.y-npc.y)<0.6)npc.pathI++;
-  else if(Math.abs(nxt.y-npc.y)<0.6&&dist2(npc.x,npc.z,cur.x,cur.z)<1.35&&
-          clearWalk(npc.x,npc.z,nxt.x,nxt.z,npc.y))npc.pathI++;
+  else if(Math.abs(nxt.y-npc.y)<0.35&&Math.abs(cur.y-npc.y)<0.35&&
+          !inStairZone(npc.x,npc.z,npc.y)&&!inStairZone(nxt.x,nxt.z,nxt.y)&&
+          dist2(npc.x,npc.z,cur.x,cur.z)<1.35&&
+          clearWalk(npc.x,npc.z,nxt.x,nxt.z,npc.y))npc.pathI++; /* v15.4 no cortar la escalera */
   else break;
  }
  const wp=npc.path[npc.pathI];
  const dx=wp.x-npc.x,dz=wp.z-npc.z,d=Math.hypot(dx,dz);
- if(d<0.22){npc.pathI++;return npc.pathI>=npc.path.length}
+ if(d<0.22&&Math.abs(wp.y-npc.y)<0.55){npc.pathI++;return npc.pathI>=npc.path.length} /* v15.4 */
  // puerta cerrada en el camino: frenar y abrirla (incluida la del sótano)
  for(const door of doors){
   if(door.noNpcOpen)continue; /* jaula: no la abre, se burla desde fuera */
@@ -5646,6 +5713,12 @@ function npcRepath(x,z,y){
  /* no recalcular si el objetivo casi no se movió y el camino sigue vivo:
     recalcular a cada rato lo regresaba al nodo anterior y oscilaba */
  const t=npc.repathTarget;
+ if(inStairZone(npc.x,npc.z,npc.y)&&npc.path.length&&npc.pathI<npc.path.length){
+  /* v15.4 en la escalera no replanificar: regresaba al nodo de atrás y
+     oscilaba subiendo y bajando; solo se actualiza el destino final */
+  npc.repathTarget={x,z,y};const last=npc.path[npc.path.length-1];
+  last.x=x;last.z=z;last.y=y;return;
+ }
  if(t&&npc.path.length&&npc.pathI<npc.path.length&&Math.abs(t.y-y)<0.6&&
     Math.hypot(t.x-x,t.z-z)<1.0)return;
  npc.repathTarget={x,z,y};
@@ -5903,7 +5976,10 @@ function friendGoTo(x,z,y,speed,dt){
     (persecución); el último waypoint sigue al objetivo en vivo, así la
     persecución se siente igual de responsiva sin findPath a cada rato */
  const moved=!t||Math.hypot(t.x-x,t.z-z)>0.7||Math.abs(t.y-y)>0.7;
- if(!npc2.path.length||npc2.pathI>=npc2.path.length||!t||
+ if(inStairZone(npc2.x,npc2.z,npc2.y)&&npc2.path.length&&npc2.pathI<npc2.path.length){
+  npc2.repathTarget={x,z,y};const last=npc2.path[npc2.path.length-1];
+  last.x=x;last.z=z;last.y=y; /* v15.4 sin replanificar en la escalera */
+ }else if(!npc2.path.length||npc2.pathI>=npc2.path.length||!t||
     (moved&&(Math.abs(t.y-y)>0.7||G.time-(npc2.repathAt||0)>0.35))){
   npc2.repathTarget={x,z,y};npc2.repathAt=G.time;
   npc2.path=findPath(npc2.x,npc2.z,npc2.y,x,z,y);npc2.pathI=0;
@@ -5913,13 +5989,15 @@ function friendGoTo(x,z,y,speed,dt){
  while(npc2.pathI<npc2.path.length-1){
   const cur=npc2.path[npc2.pathI],nxt=npc2.path[npc2.pathI+1];
   if(dist2(npc2.x,npc2.z,cur.x,cur.z)<0.3&&Math.abs(cur.y-npc2.y)<0.6)npc2.pathI++;
-  else if(Math.abs(nxt.y-npc2.y)<0.6&&dist2(npc2.x,npc2.z,cur.x,cur.z)<1.35&&
-          clearWalk(npc2.x,npc2.z,nxt.x,nxt.z,npc2.y))npc2.pathI++;
+  else if(Math.abs(nxt.y-npc2.y)<0.35&&Math.abs(cur.y-npc2.y)<0.35&&
+          !inStairZone(npc2.x,npc2.z,npc2.y)&&!inStairZone(nxt.x,nxt.z,nxt.y)&&
+          dist2(npc2.x,npc2.z,cur.x,cur.z)<1.35&&
+          clearWalk(npc2.x,npc2.z,nxt.x,nxt.z,npc2.y))npc2.pathI++; /* v15.4 no cortar la escalera */
   else break;
  }
  let wp=npc2.path[npc2.pathI];
  if(!wp||(dist2(npc2.x,npc2.z,x,z)<0.45&&Math.abs(npc2.y-y)<0.7))return true;
- if(dist2(npc2.x,npc2.z,wp.x,wp.z)<0.22){npc2.pathI++;wp=npc2.path[npc2.pathI];
+ if(dist2(npc2.x,npc2.z,wp.x,wp.z)<0.22&&Math.abs(wp.y-npc2.y)<0.55){npc2.pathI++;wp=npc2.path[npc2.pathI]; /* v15.4 */
   if(!wp)return dist2(npc2.x,npc2.z,x,z)<0.95}
  /* puerta cerrada en el camino */
  for(const door of doors){
@@ -6063,10 +6141,23 @@ function friendFetchHammer(t,dt,kind){
  kind=kind||"hammer";const p=toolProp(kind);
  if(p.npcHeld&&npc.carry===kind)return"wait"; /* lo trae el principal: espera */
  if(npc2.carry===kind||(kind==="pliers"&&t.gotPliers))return"done";
- if(p.held){
-  if(npc2.seePlayer&&G.time>(t.toolAngerAt||0)){t.toolAngerAt=G.time+14;
+ if(p.held&&npc2.seePlayer){
+  if(G.time>(t.toolAngerAt||0)){t.toolAngerAt=G.time+14;
    speakFriend("amigo_warn",5);npc2.patience=Math.min(npc2.patience,40)}
   npc2.speed=0;return"wait";
+ }
+ /* v15.4 escondida: busca por la casa, sin conocimiento mágico */
+ const mem=npc2.knownItem&&npc2.knownItem[kind];
+ if(mem&&!t.memChecked){
+  if(friendTaskGo(mem.x,mem.z,Math.max(-2.9,mem.y-0.9),2.9,dt)||dist2(npc2.x,npc2.z,mem.x,mem.z)<1.2){
+   const d=Math.hypot(p.x-npc2.x,p.z-npc2.z)+Math.abs(p.y-(npc2.y+1))*1.2;
+   if(!p.held&&d<4.5&&losClear(npc2.x,npc2.y+1.55,npc2.z,p.x,p.y,p.z)){
+    p.npcHeld=true;p.held=false;p.rest=false;npc2.carry=kind;if(kind==="pliers")t.gotPliers=true;
+    speakFriend("amigo_reparar",3);npc2.path=[];npc2.repathTarget=null;return"done";
+   }
+   delete npc2.knownItem[kind];t.memChecked=true;npc2.path=[];npc2.repathTarget=null;
+  }
+  return"searching";
  }
  if(friendTaskGo(13.1,3.35,0,2.6,dt)){
   if(dist2(npc2.x,npc2.z,p.x,p.z)<1.7&&Math.abs(npc2.y-p.y)<1.8){
@@ -6127,7 +6218,7 @@ function updateFriendTask(dt){
  /* v14.1 reloj de fase del amigo: ninguna fase dura para siempre */
  const pk=t.kind+"/"+t.phase;
  if(npc2.phaseKey!==pk){npc2.phaseKey=pk;npc2.phaseT=0}else npc2.phaseT=(npc2.phaseT||0)+dt;
- if(npc2.phaseT>34){cancelAction(npc2,"fase-eterna-amigo");return} /* v14.7 */
+ if(npc2.phaseT>34&&!["findConsole","repairConsole"].includes(t.kind)){cancelAction(npc2,"fase-eterna-amigo");return} /* v14.7/v15.4 buscar no se cancela */
  if(npc2.patience<50&&!["findConsole","neighbors","breakMain"].includes(t.kind)){
   npc2.task=null;npc2.state="PERSIGUIENDO";speakFriend("amigo_chase",5);return;
  }
@@ -6140,7 +6231,7 @@ function updateFriendTask(dt){
    Math.hypot(XBOX2.x-npc2.x,XBOX2.z-npc2.z)+Math.abs(XBOX2.y-(npc2.y+1))*1.2<4.8&&
    losClear(npc2.x,npc2.y+1.55,npc2.z,XBOX2.x,XBOX2.y,XBOX2.z);
   if(vis){
-   if(friendTaskGo(XBOX2.x,XBOX2.z,Math.max(0,XBOX2.y-0.6),2.6,dt)||
+   if(friendTaskGo(XBOX2.x,XBOX2.z,Math.max(0,XBOX2.y-0.6),3.0,dt)||
       dist2(npc2.x,npc2.z,XBOX2.x,XBOX2.z)<1.1){
     XBOX2.state="npc2";npc2.carry="xbox2";speakFriend("amigo_reparar",4);
     if(XBOX2.broken)friendStartTask("repairConsole",{phase:"carryTaller"});
@@ -6148,13 +6239,19 @@ function updateFriendTask(dt){
    }
    break;
   }
-  if(t.i>=t.points.length){speakFriend("amigo_buscar_consola",3);
-   npc2.task=null;friendStartActivity();break}
+  const mem=npc2.knownItem&&npc2.knownItem.xbox2;
+  if(mem&&!t.memChecked){
+   if(friendTaskGo(mem.x,mem.z,Math.max(0,mem.y-0.6),3.15,dt)||dist2(npc2.x,npc2.z,mem.x,mem.z)<1.2){
+    delete npc2.knownItem.xbox2;t.memChecked=true;t.t=0;npc2.path=[];npc2.repathTarget=null;
+   }
+   break;
+  }
+  if(t.i>=t.points.length)t.i=0; /* v15.4 no deja de buscar hasta verla */
   const pt=t.points[t.i];
   if(t.phase==="look"){
    npc2.yaw+=Math.sin(G.time*1.7)*dt*1.5;
    if(t.t>1.5){t.i++;t.phase="go";t.t=0;npc2.path=[];npc2.repathTarget=null}
-  }else if(friendTaskGo(pt[0],pt[1],pt[2],2.7,dt)){t.phase="look";t.t=0;
+  }else if(friendTaskGo(pt[0],pt[1],pt[2],3.15,dt)){t.phase="look";t.t=0; /* v15.4 rápido sin correr */
    if(Math.random()<0.3)speakFriend("amigo_buscar_consola",3)}
   if(t.t>14){t.i++;t.phase="go";t.t=0;npc2.path=[];npc2.repathTarget=null}
   break}
@@ -6167,8 +6264,12 @@ function updateFriendTask(dt){
   break}
  case "repairConsole":{
   if(t.phase==="goConsole"){
-   if(XBOX2.state==="player"){npc2.task=null;speakFriend("amigo_consola_robada",5);
+   if(XBOX2.state==="player"&&npc2.seePlayer){npc2.task=null;speakFriend("amigo_consola_robada",5);
     npc2.patience=Math.min(npc2.patience,20);npc2.state="PERSIGUIENDO";break}
+   if(XBOX2.state==="player"||(XBOX2.state==="floor"&&
+      !(Math.hypot(XBOX2.x-npc2.x,XBOX2.z-npc2.z)+Math.abs(XBOX2.y-(npc2.y+1))*1.2<4.8&&
+        losClear(npc2.x,npc2.y+1.55,npc2.z,XBOX2.x,XBOX2.y,XBOX2.z)))){
+    friendStartTask("findConsole",{points:SEARCH_POINTS.slice(),i:0});break} /* v15.4 */
    if(friendTaskGo(XBOX2.x,XBOX2.z,Math.max(0,XBOX2.y-0.6),2.6,dt)||
       dist2(npc2.x,npc2.z,XBOX2.x,XBOX2.z)<1.5){
     XBOX2.state="npc2";npc2.carry="xbox2";t.phase="carryTaller";
@@ -6673,6 +6774,11 @@ function cancelAction(w,why){
 }
 function arbitrateActions(w,dt){
  if(!w||(w.friend&&!duoOn()))return;
+ /* v15.4 pasar de lado: el cuerpo se gira y se hace delgado un momento */
+ if(w.squeezeT>0)w.squeezeT-=dt;
+ w.sideBlend=clamp((w.sideBlend||0)+((w.squeezeT>0?1:0)-(w.sideBlend||0))*dt*7,0,1);
+ w._memT=(w._memT||0)+dt;
+ if(w._memT>0.5){w._memT=0;rememberSeenItems(w)} /* v15.4 recuerda lo útil que ve */
  const chase=w.state==="PERSIGUIENDO"||w.state==="LEVANTANDOSE_FURIOSO";
  /* 1) persecución manda: nada de tarea/actividad/sueño/puerta a medias */
  if(chase){
@@ -6734,7 +6840,8 @@ function arbitrateActions(w,dt){
     Ahora: muestras cada 0.5 s; si en 10 s recorrió mucho pero volvió
     4+ veces a la misma celda y no se acercó al objetivo, es bucle:
     1a vez replanifica sin ese waypoint, 2a cancela a su actividad. */
- if(moving&&!w.doorForce&&!(w.doorWait>0)){
+ if(moving&&!w.doorForce&&!(w.doorWait>0)&&!inStairZone(w.x,w.z,w.y)){
+  /* v15.4 en la escalera el avance es en altura: no es bucle */
   w._loopT=(w._loopT||0)+dt;
   if(w._loopT>=0.5){
    w._loopT=0;
@@ -7785,7 +7892,18 @@ function updatePlayer(dt){
  const fx=Math.sin(player.yaw),fz=Math.cos(player.yaw);
  const rx=Math.cos(player.yaw),rz=-Math.sin(player.yaw);
  const mx=(fx*iz+rx*ix)*speed,mz=(fz*iz+rz*ix)*speed;
+ /* v15.4 pasar de lado: si no cabe completo, se hace delgado (radio
+    menor, más lento, cámara inclinada) y se cuela por el hueco */
+ const _ox=player.x,_oz=player.z;
  moveEntityStepped(player,mx*dt,mz*dt,0.26);
+ const _want=Math.hypot(mx,mz)*dt,_got=Math.hypot(player.x-_ox,player.z-_oz);
+ if(_want>0.004&&_got<_want*0.4&&!player.crouchNow){
+  const bx=player.x,bz=player.z;
+  moveEntityStepped(player,mx*dt*0.55,mz*dt*0.55,0.155);
+  if(Math.hypot(player.x-bx,player.z-bz)>0.001)player.squeezeT=0.9;
+ }
+ if(player.squeezeT>0)player.squeezeT-=dt;
+ player.squeeze=clamp((player.squeeze||0)+((player.squeezeT>0?1:0)-(player.squeeze||0))*dt*7,0,1);
  const ground=floorAt(player.x,player.z,player.y);
  if(player.y>ground+0.02||player.vy>0){
   player.vy-=13.5*dt;player.y+=player.vy*dt;
@@ -7814,19 +7932,33 @@ function jump(){
  if(Math.abs(player.y-ground)<0.05&&player.vy===0)player.vy=3.85; // ~0.55 m
 }
 /* ---------- objetos: física, agarre, lanzamiento ---------- */
+/* v15.4 la mano no atraviesa la pared: el punto de agarre se acerca
+   hasta donde hay espacio libre, nunca del otro lado del muro */
+function handSpot(p){
+ const e=playerEye();
+ const fx=Math.sin(player.yaw)*Math.cos(player.pitch),fy=Math.sin(player.pitch),fz=Math.cos(player.yaw)*Math.cos(player.pitch);
+ const rx=Math.cos(player.yaw),rz=-Math.sin(player.yaw);
+ for(const d of[0.62,0.5,0.38,0.26]){
+  const x=e.x+fx*d+rx*0.26,z=e.z+fz*d+rz*0.26,y=e.y+fy*d-0.18;
+  if(!pointBlocked(x,z,y-(p?p.sy/2:0.1),0.09,0.3)&&
+     losClear(e.x,e.y,e.z,x,y,z))return{x,y,z}; /* v15.4 ni del otro lado del muro */
+ }
+ return{x:player.x+fx*0.22,y:e.y-0.25,z:player.z+fz*0.22};
+}
 function updateProps(dt){
  updateXboxPhysics(dt);updateXbox2Physics(dt);
  for(const p of props){
+  /* v15.4 CAUSA RAÍZ cuadros rotos al recoger rápido: lo guardado en el
+     inventario quedaba con rest=false y caía desde la mano al piso,
+     reventando el vidrio. En inventario no hay física. */
+  if(p.inv&&p!==player.held){p.held=false;p.vx=p.vy=p.vz=0;p.thrown=0;continue}
   if(p.npcHeld){
    p.x=npc.x+Math.sin(npc.yaw)*0.42;p.z=npc.z+Math.cos(npc.yaw)*0.42;
    p.y=npc.y+0.95;continue;
   }
   if(p.held&&p!==player.held&&!p.npcHeld){p.held=false;p.bigHands=false;p.rest=true;continue}
   if(p.held){
-   const e=playerEye();
-   const fx=Math.sin(player.yaw)*Math.cos(player.pitch),fy=Math.sin(player.pitch),fz=Math.cos(player.yaw)*Math.cos(player.pitch);
-   const rx=Math.cos(player.yaw),rz=-Math.sin(player.yaw);
-   const tx=e.x+fx*0.62+rx*0.26,ty=e.y+fy*0.62-0.18,tz=e.z+fz*0.62+rz*0.26;
+   const hs=handSpot(p),tx=hs.x,ty=hs.y,tz=hs.z; /* v15.4 sin atravesar pared */
    p.x=lerp(p.x,tx,clamp(dt*14,0,1));p.y=lerp(p.y,ty,clamp(dt*14,0,1));p.z=lerp(p.z,tz,clamp(dt*14,0,1));
    const tmp={x:p.x,y:p.y-p.sy/2,z:p.z,h:Math.max(p.sy,0.1)};collideCircle(tmp,Math.max(0.08,p.r*0.7));
    p.x=tmp.x;p.z=tmp.z;
@@ -8293,8 +8425,8 @@ function playerTakeXbox(){
 function findDropSpot(r){
  const e=playerEye();
  const cand=[];
- for(const rad of[0.55,0.85,1.15,0.35,1.45])
-  for(const da of[0,0.55,-0.55,1.1,-1.1,1.7,-1.7,3.14])
+ for(const rad of[0.55,0.85,1.15,0.35,1.45,0.7,1.0,1.3])
+  for(const da of[0,0.55,-0.55,1.1,-1.1,1.7,-1.7,2.4,-2.4,3.14])
    cand.push([player.x+Math.sin(player.yaw+da)*rad,player.z+Math.cos(player.yaw+da)*rad,rad,Math.abs(da)]);
  cand.push([player.x,player.z,0,9]);
  let best=null,bs=1e9;
@@ -8308,7 +8440,18 @@ function findDropSpot(r){
   const score=rad+da*0.35+(los?0:2.5)+Math.abs(top-player.y)*0.4;
   if(score<bs){bs=score;best={x,z,top}}
  }
- return best||{x:player.x,z:player.z,top:floorAt(player.x,player.z,player.y)};
+ if(best)return best;
+ /* v15.4 nunca soltar sin suelo ni dentro de la pared: barrido en
+    espiral buscando piso libre del mismo nivel, con vista */
+ for(let rad=0.3;rad<=2.2;rad+=0.22)for(let i=0;i<16;i++){
+  const a=i/16*Math.PI*2,x=player.x+Math.sin(a)*rad,z=player.z+Math.cos(a)*rad;
+  const top=surfaceAt(x,z,player.y+1.05);
+  if(top<player.y-0.7||top>player.y+1.05)continue;
+  if(pointBlocked(x,z,top,r))continue;
+  if(!losClear(e.x,e.y,e.z,x,top+0.12,z))continue;
+  return{x,z,top};
+ }
+ return{x:player.x,z:player.z,top:floorAt(player.x,player.z,player.y)};
 }
 function xboxImpactDamage(speed,where){
  /* v8: el Xbox se rompe por impacto fuerte según la fuerza del aventón */
@@ -8848,7 +8991,7 @@ function interact(){
  }else if(it.kind==="prop"){
   const p=it.prop;
   if(!invPickup(p))return; /* v13.2 lleno: no guarda */
-  const e=playerEye();p.x=e.x+Math.sin(player.yaw)*0.55;p.z=e.z+Math.cos(player.yaw)*0.55;p.y=e.y-0.18;
+  const hs=handSpot(p);p.x=hs.x;p.z=hs.z;p.y=hs.y; /* v15.4 */
   playNoise(0.06,1200,0.05);
   if(p.kind==="cuadro"){p.wall=false;
    if(npc.seePlayer)provoke(9,"cuadro",4);
@@ -8863,6 +9006,14 @@ function dropProp(throwIt,charge){
  if(player.heldXbox2){dropXbox2Player(throwIt,charge);return}
  if(player.heldXbox){dropXboxPlayer(throwIt,charge);return}
  const p=player.held;if(!p)return;
+ /* v15.4 almohadas/cojines: no los acomodan ni los buscan; nomás les
+    molesta si ven que los tiran (diálogo y enojo leve) */
+ if(p.name==="almohada"||p.name==="cojín"){
+  if(npc.seePlayer&&G.time>(npc.pillowSayAt||0)){npc.pillowSayAt=G.time+12;
+   provoke(2.5,"almohada_tirada",3)}
+  if(duoOn()&&npc2.seePlayer&&G.time>(npc2.pillowSayAt||0)){npc2.pillowSayAt=G.time+12;
+   provoke2(2.5,"amigo_almohada_tirada",3)}
+ }
  if(p.name==="control remoto"&&inWardrobe()&&G.time>=(G.cd.controlHide||0)){
   G.cd.controlHide=G.time+45;provoke(6,"control",4);if(duoOn())provoke2(6,"amigo_control",4)}
  p.held=false;p.bigHands=false;player.held=null;p.rest=false;invRemove(p); /* v13.2 sale del espacio */
@@ -8882,8 +9033,11 @@ function dropProp(throwIt,charge){
   playNoise(0.12,700,0.07);
   if((charge||0)>0.5||p.mass>2.2)addCamShake(0.28+0.4*(charge||0),0.3); /* v14.1 lanzamiento fuerte */
  }else{
-  const sp=findDropSpot(Math.max(0.1,p.r*0.8));
+  /* v15.4 soltar suave sobre piso/superficie válida: el cuadro se
+     apoya derecho, sin caer ni reventar el vidrio */
+  const sp=findDropSpot(Math.max(0.12,p.r*0.9));
   p.x=sp.x;p.z=sp.z;p.y=sp.top+p.sy/2;p.vx=p.vy=p.vz=0;p.spinV=0;p.thrown=0;p.rest=true;
+  if(p.kind==="cuadro")p.spin=player.yaw;
  }
  updateDropBtn();
 }
@@ -9037,7 +9191,8 @@ function drawNPC(who){
   +(aStare>=0?0.14:0)+(aFight>=0?0.16+Math.sin(G.time*9)*0.05:0)
   +(aStorm>=0?0.22:0)+(aStir>=0?Math.sin(aStir*Math.PI*2)*0.06:0); /* v14 */ /* v13.3 cargando el generador */ /* v13.2 peso al arrancar/frenar */
  const swayX=Math.cos(npc.yaw)*hipSway,swayZ=-Math.sin(npc.yaw)*hipSway;
- let base=mMul(mTrans(npc.x+swayX,hipY,npc.z+swayZ),mRotY(npc.yaw+hipYaw));
+ const sideB=npc.sideBlend||0; /* v15.4 pasar de lado: cuerpo girado */
+ let base=mMul(mTrans(npc.x+swayX,hipY,npc.z+swayZ),mRotY(npc.yaw+hipYaw+sideB*0.95));
  base=mMul(base,mRotZ(hipRoll));
  if(lieB>0.01)base=mMul(base,mRotX(1.42*lieB)); /* v14 se acuesta poco a poco */
  if(aTv>=0)base=mMul(base,mRotZ(Math.sin(G.time*3.4)*0.16)); /* se asoma pa' ver la tele */
@@ -9063,7 +9218,7 @@ function drawNPC(who){
  // torso (playera) inclinado, hombros contrarrotan contra la cadera
  const chestYaw=walk?-Math.sin(ph)*0.13:Math.sin(G.time*0.5+(npc.friend?0.9:0))*0.03;
  const chestScale=1+(walk?0:breathe*0.012);
- part(unitBox,0,0.34,0.02,0.46*chestScale,0.62,0.26,shirt,MAT.fabric,lean,-hipRoll*0.7,chestYaw);
+ part(unitBox,0,0.34,0.02,0.46*chestScale*(1-sideB*0.38),0.62,0.26*(1-sideB*0.25),shirt,MAT.fabric,lean,-hipRoll*0.7-sideB*0.18,chestYaw); /* v15.4 más delgado de lado */
  if(outfit==="normal"&&npc.friend) /* franja amarilla de su playera */
   part(unitBox,0,0.42,0.145,0.47,0.09,0.02,0xf2c230,MAT.fabric,lean,-hipRoll*0.7,chestYaw);
  if(outfit==="normal"&&!npc.friend) /* bolsillo del Original */
@@ -9162,8 +9317,8 @@ function drawNPC(who){
    elbowBend=side>0?-0.3:-1.1} /* manotea: quitate */
   else if(aStorm>=0){shoulderPitch=-2.75;elbowBend=-1.15} /* se tapa las orejas */
   else if(aHam>=0&&side>0){shoulderPitch=-1.9+Math.sin(aHam*Math.PI*2)*0.85;elbowBend=-0.45} /* TAS TAS */
-  let m=mMul(base,mTrans(side*0.29,0.56+(walk?Math.sin(ph+(side>0?0:Math.PI))*0.018:breathe*0.008),0.02));
-  m=mMul(m,mRotY(chestYaw));m=mMul(m,mRotX(shoulderPitch));m=mMul(m,mRotZ(side*(0.13+(walk?0.04:0))));
+  let m=mMul(base,mTrans(side*0.29*(1-sideB*0.45),0.56+(walk?Math.sin(ph+(side>0?0:Math.PI))*0.018:breathe*0.008),0.02));
+  m=mMul(m,mRotY(chestYaw));m=mMul(m,mRotX(shoulderPitch*(1-sideB*0.6)));m=mMul(m,mRotZ(side*(0.13+(walk?0.04:0)-sideB*0.1))); /* v15.4 brazos pegados de lado */
   drawMesh(unitCyl,mMul(m,mMul(mTrans(0,-0.16,0),mScale(0.13,0.34,0.14))),shirt,MAT.fabric); // brazo
   let m2=mMul(m,mTrans(0,-0.34,0));m2=mMul(m2,mRotX(elbowBend));
   drawMesh(unitCyl,mMul(m2,mMul(mTrans(0,-0.14,0),mScale(0.11,0.3,0.12))),skin,MAT.flat);     // antebrazo
@@ -9457,10 +9612,11 @@ function render(){
  render._lt=performance.now();
  const stunned=isPlaying()&&G.time<(player.stunUntil||0);
  const dizzy=stunned?Math.sin(G.time*2.6)*0.035:0;
- camPos[0]=player.x+Math.cos(player.yaw)*swayX;
- camPos[1]=player.y+player.eyeH+bobY+shk.y;
- camPos[2]=player.z-Math.sin(player.yaw)*swayX;
- const shake=(G.caught?Math.sin(G.time*40)*0.02:0)+shk.yaw+dizzy;
+ const sq=isPlaying()?(player.squeeze||0):0; /* v15.4 cuerpo de lado */
+ camPos[0]=player.x+Math.cos(player.yaw)*(swayX+sq*0.07);
+ camPos[1]=player.y+player.eyeH+bobY+shk.y-sq*0.07;
+ camPos[2]=player.z-Math.sin(player.yaw)*(swayX+sq*0.07);
+ const shake=(G.caught?Math.sin(G.time*40)*0.02:0)+shk.yaw+dizzy+sq*0.16;
  const pitchShake=shk.pitch+(stunned?Math.sin(G.time*3.4+1)*0.02:0);
  const _cp=Math.cos(player.pitch+pitchShake);
  _cfx=Math.sin(player.yaw+shake)*_cp;_cfy=Math.sin(player.pitch+pitchShake);_cfz=Math.cos(player.yaw+shake)*_cp;
@@ -10152,8 +10308,7 @@ function equipSelected(){
  }
  player.held=p||null;
  if(p){p.held=true;p.inv=false;p.rest=false;p.vx=p.vy=p.vz=0;
-  const e=playerEye();p.x=e.x+Math.sin(player.yaw)*0.55;
-  p.z=e.z+Math.cos(player.yaw)*0.55;p.y=e.y-0.18}
+  const hs=handSpot(p);p.x=hs.x;p.z=hs.z;p.y=hs.y} /* v15.4 */
  invAudit();
 }
 function selectSlot(i){
@@ -10178,8 +10333,8 @@ function invPickup(p){
   if(player.held&&player.held.bigHands)dropProp(false);
   if(player.held&&!player.held.bigHands){player.held.held=false;player.held.inv=true}
   p.bigHands=true;p.held=true;p.inv=false;p.rest=false;p.vx=p.vy=p.vz=0;
-  player.held=p;const e=playerEye();
-  p.x=e.x+Math.sin(player.yaw)*0.55;p.z=e.z+Math.cos(player.yaw)*0.55;p.y=e.y-0.18;
+  player.held=p;const hs=handSpot(p);
+  p.x=hs.x;p.z=hs.z;p.y=hs.y; /* v15.4 */
   invAudit();return true;
  }
  const i=INV.slots.indexOf(null);
@@ -10459,7 +10614,7 @@ window.__game={
  lookAt(x,y,z){const e=playerEye();player.yaw=Math.atan2(x-e.x,z-e.z);
   player.pitch=Math.atan2(y-e.y,Math.hypot(x-e.x,z-e.z))},
  giveProp(i){const p=props[i||0];p.held=true;p.rest=false;player.held=p;
-  const e=playerEye();p.x=e.x+Math.sin(player.yaw)*0.55;p.z=e.z+Math.cos(player.yaw)*0.55;p.y=e.y-0.18;return p.name},
+  const hs=handSpot(p);p.x=hs.x;p.z=hs.z;p.y=hs.y; /* v15.4 */return p.name},
  throwProp(charge){dropProp(true,charge===undefined?0.4:charge)},
  interact,nearestInteract,nearestLockDoor,quickToggleSeguro,updateLockBtn,reset:resetGame,breakTV,wardrobe,wardrobes,currentWardrobe,ACTIVITIES,
  nextActivity(){pickActivity();return npc.activity&&npc.activity.id},
@@ -10491,7 +10646,7 @@ window.__game={
  WINDOWS,REPAIR,GLASS_SHARDS,breakWindow,toggleWindow,openWindows,windowCenter,windowInsidePoint,windowNoiseMul,
  brokenWindows,damageList,repairQueue,markKnown,startRepair,updateRepairBrain,
  toggleDoorSeguro,doorLockable,startDoorForce,cycleAlarm,pickLine,dialogueCount,LINES,
- npc2,XBOX2,BLAME,FRIEND_SPOT,friendDoor,duoOn,speakFriend,provoke2,triggerBlame,breakFriendTV,startFriendInterference,segCrossDoor,INV,invPickup,selectSlot,invFits,invCount,updateHotbar,invAudit,wheelInventory,ringDoorbell,steerMove,npcMove,friendMove,CLIMA,startStorm,stormWindowBrain,wakeInCage,goMenuAfterCaught,speakPlayer,moveEntityStepped,penetrationDepth,collideCircle,floorAt,dropProp,startPowerFixOriginal,startPowerFixFriend,PWR,powerOn,
+ npcGoTo,npcRepath,friendGoTo,taskGo,friendTaskGo,handSpot,inStairZone,fetchToolStep,friendFetchHammer,startTask,rememberSeenItems,SEARCH_POINTS,toolProp,doors,npc2,XBOX2,BLAME,FRIEND_SPOT,friendDoor,duoOn,speakFriend,provoke2,triggerBlame,breakFriendTV,startFriendInterference,segCrossDoor,INV,invPickup,selectSlot,invFits,invCount,updateHotbar,invAudit,wheelInventory,ringDoorbell,steerMove,npcMove,friendMove,CLIMA,startStorm,stormWindowBrain,wakeInCage,goMenuAfterCaught,speakPlayer,moveEntityStepped,penetrationDepth,collideCircle,floorAt,dropProp,startPowerFixOriginal,startPowerFixFriend,PWR,powerOn,
  JBL,setJbl,updateJbl,provoke,MEM,remember,lastMemory,memoryLine,friendWindowBrain,shoutGrosero,
  CLIMA,startStorm,thunderNow,updateWeather,updateStare,setAnim,addCamShake,stunPlayer,toggleFlash,flashStunned,flashAimAt,canSeePlayer,friendCanSeePlayer,noiseEvent,updateProvocations,TRACKS,pickTrack,playTrackStep,sfxSlamDoor,sfxForceDoorHit,arbitrateActions,calmAfterDefeat,breakCuadro,wakeInCage,defeat,
  startSleep,wakeByNoise,loudNoiseReact,npcSlamDoorLock,sfxTool,
