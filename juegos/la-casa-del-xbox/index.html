@@ -455,7 +455,7 @@ body.lock-door #btnLock{display:flex}
 <button class="tbtn dim" id="btnDrop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13h4l2 3h4l2-3h4v6a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M12 3v8"/><path d="m8.5 7.5 3.5 3.5 3.5-3.5"/></svg><span>Dejar</span></button>
 <button class="tbtn" id="btnInteract"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 13 8-7.5 1.5L8 20z"/><circle cx="18.5" cy="18.5" r="2.6"/><path d="M18.5 17v1.6l1.1.8"/></svg><span>Usar</span></button>
 <button class="tbtn" id="btnThrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><path d="M4 20c1-6 5-10 11-12" stroke-dasharray="3 3"/><path d="M3 20h6"/></svg><span>Lanzar</span></button>
-<button class="tbtn" id="btnLock" title="Seguro de la puerta (mantén E en PC)" aria-label="Poner o quitar el seguro de la puerta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.2" r="1.6" fill="currentColor" stroke="none"/></svg><span>Seguro</span></button>
+<button class="tbtn" id="btnLock" title="Seguro de la puerta (mantén 0.5 s)" aria-label="Poner o quitar el seguro de la puerta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.2" r="1.6" fill="currentColor" stroke="none"/></svg><span>Seguro</span></button>
 <button class="tbtn" id="btnFlash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 5 13.5h5L9.5 22 19 10h-5.5z"/></svg><span>Linterna</span></button>
 <button class="tbtn" id="btnRun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9a2.5 2.5 0 1 0-2.4-3.2"/><path d="M2 12.5h13a2.5 2.5 0 1 1-2.4 3.2"/><path d="M4 17h6"/></svg><span>Correr</span></button>
 <button class="tbtn" id="btnCrouch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><path d="m12 7-3 4 3 2 1 6"/><path d="m9 11-3.5 1.5M12 13l3.5 2 1 4.5"/><path d="M4 21.5h16"/></svg><span>Agachar</span></button>
@@ -491,8 +491,8 @@ body.lock-door #btnLock{display:flex}
   <div style="font-size:44px">🎮</div>
   <h1>Paciencia Cero</h1>
   <p>De noche, Original juega GameBox y su amigo su GameBox X. Moléstalos sin que te atrapen: paciencia bajo 50% = persecución. Tienes 5 corazones; si llegas a 0 despiertas en la jaula del sótano.</p>
-  <p><b>v15.5:</b> nuevo nombre Paciencia Cero, GameBox S/X y bocina Ruidix.</p>
-  <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick para moverte, arrastra la pantalla para mirar y botones grandes para todo. Mantén <b>Usar</b> 3 s junto al GameBox para desconectarlo sin que sepa si no te ve, y toca <b>⬇ Dejar</b> para soltarlo donde sea. Mantén <b>Lanzar</b> (arriba de Usar, solo con algo en manos) para cargar el tiro. Frente a una puerta cerrada sale el botón <b>Seguro 🔒</b>: un toque y listo (él la fuerza a golpes). <b>Mantén Usar</b> frente al <b>despertador</b> para poner su alarma; el despertador se agarra, se deja donde sea y se esconde. Toca <b>📱</b> arriba para marcarle a él o a los vecinos. Con martillo, Usar golpea (también rompe ventanas); con pinzas, Usar abre cables (orden 1 rojo, 2 amarillo, 3 azul). Puedes salir por la puerta principal a la calle y banqueta, pero no entrar a las casas vecinas.</div>
+  <p><b>v15.5:</b> nuevo nombre Paciencia Cero, GameBox S/X y bocina Ruidix. Seguro: mantén botón Seguro 0.5 s en móvil, E 0.5 s en compu.</p>
+  <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick para moverte, arrastra la pantalla para mirar y botones grandes para todo. Mantén <b>Usar</b> 3 s junto al GameBox para desconectarlo sin que sepa si no te ve, y toca <b>⬇ Dejar</b> para soltarlo donde sea. Mantén <b>Lanzar</b> (arriba de Usar, solo con algo en manos) para cargar el tiro. Frente a una puerta cerrada sale el botón <b>Seguro 🔒</b>: manténlo medio segundo (él la fuerza a golpes). <b>Mantén Usar</b> frente al <b>despertador</b> para poner su alarma; el despertador se agarra, se deja donde sea y se esconde. Toca <b>📱</b> arriba para marcarle a él o a los vecinos. Con martillo, Usar golpea (también rompe ventanas); con pinzas, Usar abre cables (orden 1 rojo, 2 amarillo, 3 azul). Puedes salir por la puerta principal a la calle y banqueta, pero no entrar a las casas vecinas.</div>
   <details class="ctrls pcHelp"><summary>⌨️ <b>Controles PC — tecla para cada cosa</b></summary><div class="helpGrid">
     <span><b>WASD / flechas</b> moverse</span><span><b>Ratón</b> mirar (capturado)</span>
     <span><b>E / clic izquierdo</b> usar/agarrar</span><span><b>Q/G / clic derecho</b> aventar (mantén: cargar)</span>
@@ -502,7 +502,7 @@ body.lock-door #btnLock{display:flex}
     <span><b>P</b> pausa · <b>Esc</b> soltar ratón</span><span><b>H</b> ayuda</span>
     <span><b>M</b> silencio · <b>+/-</b> volumen</span><span><b>T</b> subtítulos</span>
     <span><b>Enter</b> confirmar · <b>R</b> timbre (en pausa: reintentar)</span>
-    <span><b>E</b> usar (1 clic) · <b>mantén E</b> seguro</span><span><b>R</b> timbre · <b>F</b> linterna</span><span><b>E mantenido</b> alarma del despertador</span><span><b>Y</b> teléfono: marcarle a él o vecinos</span><span><b>Control</b> sticks mover/mirar</span><span><b>X usar · RB/RT aventar · A saltar</b></span><span><b>B/LT agachar · R3 dejar</b></span><span><b>Cruceta ◀ teléfono · ▶ seguro · ▲▼ inventario</b></span>
+    <span><b>E</b> usar (1 clic) · <b>mantén E 0.5 s</b> seguro (solo E)</span><span><b>R</b> timbre · <b>F</b> linterna</span><span><b>E mantenido</b> alarma del despertador</span><span><b>Y</b> teléfono: marcarle a él o vecinos</span><span><b>Control</b> sticks mover/mirar</span><span><b>X usar · RB/RT aventar · A saltar</b></span><span><b>B/LT agachar · R3 dejar</b></span><span><b>Cruceta ◀ teléfono · ▲▼ inventario</b></span>
     <span><b>Y linterna · LB correr</b></span><span><b>Start pausa · Back ayuda</b></span>
    </div></details>
   </div>
@@ -533,10 +533,10 @@ body.lock-door #btnLock{display:flex}
     <span><b>P</b> pausa · <b>Esc</b> soltar ratón</span><span><b>H</b> ayuda</span>
     <span><b>M</b> silencio · <b>+/-</b> volumen</span><span><b>T</b> subtítulos</span>
     <span><b>Enter</b> confirmar · <b>R</b> timbre (en pausa: reintentar)</span>
-    <span><b>E</b> usar (1 clic) · <b>mantén E</b> seguro</span><span><b>R</b> timbre · <b>F</b> linterna</span><span><b>E mantenido</b> alarma del despertador</span><span><b>Y</b> teléfono: marcarle a él o vecinos</span><span><b>Control</b> sticks mover/mirar</span><span><b>X usar · RB/RT aventar · A saltar</b></span><span><b>B/LT agachar · R3 dejar</b></span><span><b>Cruceta ◀ teléfono · ▶ seguro · ▲▼ inventario</b></span>
+    <span><b>E</b> usar (1 clic) · <b>mantén E 0.5 s</b> seguro (solo E)</span><span><b>R</b> timbre · <b>F</b> linterna</span><span><b>E mantenido</b> alarma del despertador</span><span><b>Y</b> teléfono: marcarle a él o vecinos</span><span><b>Control</b> sticks mover/mirar</span><span><b>X usar · RB/RT aventar · A saltar</b></span><span><b>B/LT agachar · R3 dejar</b></span><span><b>Cruceta ◀ teléfono · ▲▼ inventario</b></span>
     <span><b>Y linterna · LB correr</b></span><span><b>Start pausa · Back ayuda</b></span>
    </div></details>
-  <div class="ctrls touchHelp">📱 Joystick + arrastrar para mirar; <b>Usar</b> (mantén 3 s = desconectar GameBox), <b>⬇ Dejar</b> suelta donde sea, <b>Lanzar</b> arriba de Usar carga el tiro (solo con algo en manos), botón <b>Seguro</b> frente a puerta, <b>mantén Usar</b> alarma, <b>📱</b> teléfono.</div>
+  <div class="ctrls touchHelp">📱 Joystick + arrastrar para mirar; <b>Usar</b> (mantén 3 s = desconectar GameBox), <b>⬇ Dejar</b> suelta donde sea, <b>Lanzar</b> arriba de Usar carga el tiro (solo con algo en manos), botón <b>Seguro</b> mantén 0.5 s frente a puerta, <b>mantén Usar</b> alarma, <b>📱</b> teléfono.</div>
   <button class="bigbtn" id="btnResume">Seguir jugando (Enter)</button>
   <div class="btnrow"><button class="bigbtn alt" id="btnHelpPause">Ayuda (H)</button><button class="bigbtn alt" id="btnMutePause">Silencio (M)</button></div>
   <button class="bigbtn alt" id="btnRestart">Reiniciar (R)</button>
@@ -566,12 +566,12 @@ body.lock-door #btnLock{display:flex}
     <span><b>P</b> pausa · <b>Esc</b> soltar ratón</span><span><b>H</b> ayuda</span>
     <span><b>M</b> silencio · <b>+/-</b> volumen</span><span><b>T</b> subtítulos</span>
     <span><b>Enter</b> confirmar · <b>R</b> timbre (en pausa: reintentar)</span>
-    <span><b>E</b> usar (1 clic) · <b>mantén E</b> seguro</span><span><b>R</b> timbre · <b>F</b> linterna</span><span><b>E mantenido</b> alarma del despertador</span><span><b>Y</b> teléfono: marcarle a él o vecinos</span><span><b>Control</b> sticks mover/mirar</span><span><b>X usar · RB/RT aventar · A saltar</b></span><span><b>B/LT agachar · R3 dejar</b></span><span><b>Cruceta ◀ teléfono · ▶ seguro · ▲▼ inventario</b></span>
+    <span><b>E</b> usar (1 clic) · <b>mantén E 0.5 s</b> seguro (solo E)</span><span><b>R</b> timbre · <b>F</b> linterna</span><span><b>E mantenido</b> alarma del despertador</span><span><b>Y</b> teléfono: marcarle a él o vecinos</span><span><b>Control</b> sticks mover/mirar</span><span><b>X usar · RB/RT aventar · A saltar</b></span><span><b>B/LT agachar · R3 dejar</b></span><span><b>Cruceta ◀ teléfono · ▲▼ inventario</b></span>
     <span><b>Y linterna · LB correr</b></span><span><b>Start pausa · Back ayuda</b></span>
    </div>
    <p>Al jugar, el ratón queda capturado para mirar en primera persona. <b>Esc</b> lo suelta; haz clic para recapturarlo. Si el navegador no deja capturarlo, puedes arrastrar con el ratón y girar con ←/→.</p>
   </div>
-  <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick, arrastra para mirar, <b>Usar</b> agarrar/abrir (mantén 3 s desconectar GameBox, 2 s reconectar), <b>⬇ Dejar</b> soltar donde sea, <b>Lanzar</b> arriba de Usar cargar el tiro (solo con algo en manos), botón <b>Seguro</b> frente a puerta y <b>mantén Usar</b> alarma del despertador, <b>📱</b> teléfono, Linterna/Correr/Agachar/Saltar y ⛶.</div>
+  <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick, arrastra para mirar, <b>Usar</b> agarrar/abrir (mantén 3 s desconectar GameBox, 2 s reconectar), <b>⬇ Dejar</b> soltar donde sea, <b>Lanzar</b> arriba de Usar cargar el tiro (solo con algo en manos), botón <b>Seguro</b> mantén 0.5 s frente a puerta y <b>mantén Usar</b> alarma del despertador, <b>📱</b> teléfono, Linterna/Correr/Agachar/Saltar y ⛶.</div>
   <button class="bigbtn" id="btnCloseHelp">Cerrar ayuda (H)</button>
  </div>
 </div>
@@ -5105,7 +5105,7 @@ function updateLockBtn(){
  b.classList.toggle("on",!!(d&&d.seguro));
  const sp=b.querySelector?b.querySelector("span"):null;
  if(sp)sp.textContent=d&&d.seguro?"Quitar":"Seguro";
- b.title=d&&d.seguro?"Quitar el seguro (mantén E)":"Poner el seguro (mantén E)";
+ b.title=d&&d.seguro?"Quitar el seguro":"Poner el seguro";
 }
 function quickToggleSeguro(){
  const d=nearestLockDoor();if(!d)return false;
@@ -8377,11 +8377,11 @@ function nearestInteract(){
   if(d>0&&d<bd){bd=d;best={kind:"door",door,
    label:door.locked?(player.hasCageKey?"Abrir la jaula con la llave 🗝️":"Jaula cerrada con llave (busca la llave brillante adentro)")
     :door.noEnter?"Casa de los vecinos 🎺 (no entrar)"
-    :door.seguro?"Puerta con seguro 🔒 · mantén E / botón Seguro: quitarlo"
+    :door.seguro?(inputMode==="touch"?"Puerta con seguro 🔒 · mantén botón Seguro 0.5 s: quitarlo":"Puerta con seguro 🔒 · mantén E 0.5 s: quitarlo")
     :door.target>0.5?"Cerrar puerta ("+door.name+")"
     :(door===mainDoor?"Abrir puerta principal (calle y vecinos)"
      :door===basementDoor?"Abrir puerta del SÓTANO (escalera recta)"
-     :"Abrir puerta ("+door.name+")")+" · mantén E / botón Seguro: poner seguro 🔒"}}
+     :"Abrir puerta ("+door.name+")")+(inputMode==="touch"?" · mantén botón Seguro 0.5 s: poner seguro 🔒":" · mantén E 0.5 s: poner seguro 🔒")}}
  }
  /* provocaciones nuevas */
  const specials=[
@@ -8794,12 +8794,13 @@ function updateHold(dt){
   }
  }
 }
-function interactDown(){
+function interactDown(src){ /* v15.5 seguro: movil solo boton Seguro; compu solo mantén E 0.5 s */
  if(WIRE.active){wireCut();return}
  const it=nearestInteract();if(!it)return;
- /* v15 E 1 clic = interactuar; mantén E frente a puerta cerrada = seguro.
-    Toque corto al soltar = abrir puerta / agarrar despertador. */
- if(it.kind==="door"&&doorLockable(it.door)&&it.door.angle<0.35&&it.door.target<=0.5){
+ /* v15.5 E 1 clic = interactuar; SOLO mantén E 0.5 s frente a puerta
+    cerrada = seguro. En movil el seguro es solo el boton Seguro al toque;
+    mantener Usar abre la puerta, no pone seguro. */
+ if(src==="keyE"&&it.kind==="door"&&doorLockable(it.door)&&it.door.angle<0.35&&it.door.target<=0.5){
   holdAction={kind:"doorSeguro",door:it.door,t:0,dur:0.5, /* v15.2 seguro esperando medio segundo con E apretada, clic corto abre */
    label:(it.door.seguro?"Quitando":"Poniendo")+" el seguro 🔒…"};
   return;
@@ -8946,7 +8947,7 @@ function interact(){
    }else{sfxClick();controlToast("🔒 Jaula con llave: la llave brillante está tirada adentro")}
    return;
   }
-  if(door.seguro){sfxClick();controlToast("🔒 Puerta con seguro: mantén E / botón Seguro para quitarlo");return}
+  if(door.seguro){sfxClick();controlToast(inputMode==="touch"?"🔒 Puerta con seguro: mantén botón Seguro 0.5 s para quitarlo":"🔒 Puerta con seguro: mantén E 0.5 s para quitarlo");return}
   if(door.noEnter){sfxClick();controlToast("🎺 Casa de los vecinos: no puedes entrar, pero sí marcarles 📱");
    if(V10.neighbors.musicOn&&Math.random()<0.6)speakNeighbor("vecino_burla",4);return}
   const closing=door.target>0.5;
@@ -9804,7 +9805,7 @@ function updateKeyHints(){
  if(inputMode==="gamepad"){
   el.innerHTML="🎮 <b>Control:</b> sticks mover/mirar · X usar · RB/RT aventar<br>A saltar · Y linterna · LB correr · B agachar · R3 dejar<br>◀ teléfono · ▶ seguro · ▲▼ inventario · Start pausa";
  }else{
-  el.innerHTML="⌨️ <b>WASD</b> mover · <b>E</b> usar · <b>mantén E</b> seguro · <b>R</b> timbre · <b>F</b> linterna<br>"+
+  el.innerHTML="⌨️ <b>WASD</b> mover · <b>E</b> usar · <b>mantén E 0.5 s</b> seguro (solo E) · <b>R</b> timbre · <b>F</b> linterna<br>"+
    "<b>Rueda/1–5</b> inventario · <b>Q</b> aventar · <b>V</b> dejar · <b>Y</b> teléfono<br><b>Shift</b> correr · <b>C</b> agachar · <b>P</b> pausa · <b>H</b> ayuda · Sens. "+
    Math.round(G.sens*100)+"%"+(muted?" · 🔇":"");
  }
@@ -10040,7 +10041,7 @@ addEventListener("keydown",e=>{
  if(/^(Digit|Numpad)[1-5]$/.test(e.code))selectSlot(+e.code.slice(-1)-1); /* v13.2 inventario 1-5 */
  if(e.code==="KeyR")ringDoorbell(); /* v15 orden E usar · R timbre · F linterna */
  if(e.code==="KeyF")toggleFlash();
- if(e.code==="KeyE")interactDown();
+ if(e.code==="KeyE")interactDown("keyE");
  if(e.code==="KeyQ")startCharge("keyQ");
  if(e.code==="KeyG")startCharge("keyG");
  if(e.code==="KeyV")dropProp(false);
@@ -10163,7 +10164,6 @@ function pollGamepad(dt){
   if(pressed(3))toggleFlash();
   if(pressed(11))dropProp(false); /* R3: dejar donde sea */
   if(pressed(14)&&!G.paused&&!helpOpen&&!WIRE.active)togglePhone(); /* cruceta izquierda: teléfono */
-  if(pressed(15))quickToggleSeguro(); /* cruceta derecha: seguro */
   if(pressed(12))selectSlot((INV.sel+4)%5); /* cruceta arriba: inventario */
   if(pressed(13))selectSlot((INV.sel+1)%5); /* cruceta abajo: inventario */
   if(btn(5)||btn(7))startCharge("gamepad");
@@ -10360,7 +10360,12 @@ function updateDropBtn(){
 }
 bindBtn("btnDrop",()=>{if(isPlaying()&&(player.heldXbox||player.heldXbox2||player.held)){dropProp(false);controlToast("Dejado ahí")} });
 bindBtn("btnInteract",()=>{if(isPlaying())interactDown()},()=>interactUp());
-bindBtn("btnLock",()=>{if(isPlaying())quickToggleSeguro()});
+bindBtn("btnLock",()=>{ /* v15.5 movil: solo boton Seguro, manteniendolo 0.5 s */
+  if(!isPlaying())return;const d=nearestLockDoor();if(!d)return;
+  holdAction={kind:"doorSeguro",door:d,t:0,dur:0.5,
+   label:(d.seguro?"Quitando":"Poniendo")+" el seguro 🔒…"}},
+ ()=>{if(holdAction&&holdAction.kind==="doorSeguro"&&holdAction.t<holdAction.dur){
+   holdAction=null;const el=$("holdWrap");if(el)el.style.display="none"}});
 bindBtn("btnThrow",()=>startCharge("touch"),
  ()=>releaseCharge("touch"));
 bindBtn("btnFlash",()=>{if(G.started&&!G.paused&&!G.caught)toggleFlash()});
