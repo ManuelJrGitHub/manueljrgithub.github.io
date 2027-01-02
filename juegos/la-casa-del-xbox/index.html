@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>La Casa del Xbox · v14.7</title>
+<title>La Casa del Xbox · v14.8</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#05070d">
 <meta name="mobile-web-app-capable" content="yes">
@@ -391,6 +391,35 @@ body.has-held #btnThrow{display:flex}
  #btns{right:calc(env(safe-area-inset-right) + 88px);grid-template-columns:46px 46px;gap:6px}
  #btnDrop{width:98px}
 }
+
+/* ===== v14.8 seguro rapido: boton aparte mediano, solo frente a puerta ===== */
+#btnLock{display:none;position:fixed;z-index:7;right:calc(env(safe-area-inset-right) + 16px);
+ bottom:calc(env(safe-area-inset-bottom) + 178px);width:76px;height:50px;border-radius:16px;
+ flex-direction:row;gap:6px;font-size:13px;color:#fff;
+ background:linear-gradient(160deg,rgba(150,96,10,.96),rgba(96,58,6,.94));
+ border:2px solid #ffd166;box-shadow:0 10px 24px rgba(0,0,0,.55)}
+#btnLock svg{width:21px;height:21px}
+body.lock-door #btnLock{display:flex}
+#btnLock.on{background:linear-gradient(160deg,rgba(170,34,34,.96),rgba(105,16,16,.94));border-color:#ffb3b3}
+@media (min-width:900px) and (min-height:600px){
+ #btnLock{width:82px;height:52px;right:calc(env(safe-area-inset-right) + 16px);
+  bottom:calc(env(safe-area-inset-bottom) + 188px)}
+}
+@media (orientation:landscape) and (max-height:600px){
+ #btnLock{width:clamp(68px,21dvh,80px);height:46px;font-size:12px;
+  right:calc(env(safe-area-inset-right) + 13px);
+  bottom:calc(env(safe-area-inset-bottom) + 79px + clamp(76px,23dvh,88px))}
+ #btnLock svg{width:19px;height:19px}
+}
+@media (orientation:portrait) and (max-width:430px){
+ #btnLock{width:74px;height:49px;right:calc(env(safe-area-inset-right) + 12px);
+  bottom:calc(env(safe-area-inset-bottom) + 166px)}
+}
+@media (orientation:portrait) and (max-width:340px){
+ #btnLock{width:64px;height:45px;font-size:11.5px;right:calc(env(safe-area-inset-right) + 10px);
+  bottom:calc(env(safe-area-inset-bottom) + 148px)}
+ #btnLock svg{width:18px;height:18px}
+}
 </style></head><body>
 <canvas id="gl" tabindex="0" aria-label="La Casa del Xbox"></canvas>
 <div id="hudLeft"><div class="hud" id="patienceBox"><div class="lab"><span>ORIGINAL</span><span id="ppct">100%</span></div>
@@ -408,7 +437,7 @@ body.has-held #btnThrow{display:flex}
 <div class="hud" id="subtitle"></div>
 <div class="hud" id="sysHud">⚡ Luz: sí · 🎮 Xbox: sala</div></div>
 <div class="hud" id="holdWrap"><span id="holdLabel">Desconectando…</span><div id="holdBarWrap"><div id="holdBar"></div></div></div>
-<div class="hud" id="version">La Casa del Xbox · v14.7</div>
+<div class="hud" id="version">La Casa del Xbox · v14.8</div>
 <div class="hud" id="keyHints"></div>
 <div class="hud" id="controlToast"></div>
 <div id="lockPrompt" class="hidden"><div class="lockCard">
@@ -425,6 +454,7 @@ body.has-held #btnThrow{display:flex}
 <button class="tbtn dim" id="btnDrop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13h4l2 3h4l2-3h4v6a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M12 3v8"/><path d="m8.5 7.5 3.5 3.5 3.5-3.5"/></svg><span>Dejar</span></button>
 <button class="tbtn" id="btnInteract"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 13 8-7.5 1.5L8 20z"/><circle cx="18.5" cy="18.5" r="2.6"/><path d="M18.5 17v1.6l1.1.8"/></svg><span>Usar</span></button>
 <button class="tbtn" id="btnThrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><path d="M4 20c1-6 5-10 11-12" stroke-dasharray="3 3"/><path d="M3 20h6"/></svg><span>Lanzar</span></button>
+<button class="tbtn" id="btnLock" title="Seguro de la puerta (L)" aria-label="Poner o quitar el seguro de la puerta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.2" r="1.6" fill="currentColor" stroke="none"/></svg><span>Seguro</span></button>
 <button class="tbtn" id="btnFlash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 5 13.5h5L9.5 22 19 10h-5.5z"/></svg><span>Linterna</span></button>
 <button class="tbtn" id="btnRun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9a2.5 2.5 0 1 0-2.4-3.2"/><path d="M2 12.5h13a2.5 2.5 0 1 1-2.4 3.2"/><path d="M4 17h6"/></svg><span>Correr</span></button>
 <button class="tbtn" id="btnCrouch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><path d="m12 7-3 4 3 2 1 6"/><path d="m9 11-3.5 1.5M12 13l3.5 2 1 4.5"/><path d="M4 21.5h16"/></svg><span>Agachar</span></button>
@@ -460,8 +490,8 @@ body.has-held #btnThrow{display:flex}
   <div style="font-size:44px">🎮</div>
   <h1>La Casa del Xbox</h1>
   <p>De noche, Original juega Xbox y su amigo su Series X. Moléstalos sin que te atrapen: paciencia bajo 50% = persecución. Tienes 5 corazones; si llegas a 0 despiertas en la jaula del sótano.</p>
-  <p><b>v14.7:</b> sin bucle caminando ni 2 acciones a la vez, al morir se calman y no bajan a pegarte a la jaula, agarrarles la consola sí baja su paciencia, cuadros con retratos en la escalera para quitar/aventar/romper. <b>Quitado:</b> texto largo de novedades.</p>
-  <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick para moverte, arrastra la pantalla para mirar y botones grandes para todo. Mantén <b>Usar</b> 3 s junto al Xbox para desconectarlo sin que sepa si no te ve, y toca <b>⬇ Dejar</b> para soltarlo donde sea. Mantén <b>Lanzar</b> (arriba de Usar, solo con algo en manos) para cargar el tiro. <b>Mantén Usar</b> frente a una puerta cerrada para ponerle <b>seguro 🔒</b> (él la fuerza a golpes) y frente al <b>despertador</b> para poner su alarma; el despertador se agarra, se deja donde sea y se esconde. Toca <b>📱</b> arriba para marcarle a él o a los vecinos. Con martillo, Usar golpea (también rompe ventanas); con pinzas, Usar abre cables (orden 1 rojo, 2 amarillo, 3 azul). Puedes salir por la puerta principal a la calle y banqueta, pero no entrar a las casas vecinas.</div>
+  <p><b>v14.8:</b> seguro de puerta rápido con botón aparte, solo frente a la puerta. <b>Quitado:</b> mantener Usar para el seguro.</p>
+  <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick para moverte, arrastra la pantalla para mirar y botones grandes para todo. Mantén <b>Usar</b> 3 s junto al Xbox para desconectarlo sin que sepa si no te ve, y toca <b>⬇ Dejar</b> para soltarlo donde sea. Mantén <b>Lanzar</b> (arriba de Usar, solo con algo en manos) para cargar el tiro. Frente a una puerta cerrada sale el botón <b>Seguro 🔒</b>: un toque y listo (él la fuerza a golpes). <b>Mantén Usar</b> frente al <b>despertador</b> para poner su alarma; el despertador se agarra, se deja donde sea y se esconde. Toca <b>📱</b> arriba para marcarle a él o a los vecinos. Con martillo, Usar golpea (también rompe ventanas); con pinzas, Usar abre cables (orden 1 rojo, 2 amarillo, 3 azul). Puedes salir por la puerta principal a la calle y banqueta, pero no entrar a las casas vecinas.</div>
   <details class="ctrls pcHelp"><summary>⌨️ <b>Controles PC — tecla para cada cosa</b></summary><div class="helpGrid">
     <span><b>WASD / flechas</b> moverse</span><span><b>Ratón</b> mirar (capturado)</span>
     <span><b>E / clic izquierdo</b> usar/agarrar</span><span><b>Q/G / clic derecho</b> aventar (mantén: cargar)</span>
@@ -471,7 +501,7 @@ body.has-held #btnThrow{display:flex}
     <span><b>P</b> pausa · <b>Esc</b> soltar ratón</span><span><b>H</b> ayuda</span>
     <span><b>M</b> silencio · <b>+/-</b> volumen</span><span><b>T</b> subtítulos</span>
     <span><b>Enter</b> confirmar · <b>R</b> reintentar</span>
-    <span><b>E mantenido</b> seguro en puerta / alarma del despertador</span><span><b>Y</b> teléfono: marcarle a él o vecinos</span><span><b>Control</b> sticks mover/mirar</span><span><b>X usar · RB/RT aventar · A saltar</b></span>
+    <span><b>L</b> seguro rápido en puerta</span><span><b>E mantenido</b> alarma del despertador</span><span><b>Y</b> teléfono: marcarle a él o vecinos</span><span><b>Control</b> sticks mover/mirar</span><span><b>X usar · RB/RT aventar · A saltar</b></span>
     <span><b>Y linterna · LB correr</b></span><span><b>Start pausa · Back ayuda</b></span>
    </div></details>
   </div>
@@ -502,10 +532,10 @@ body.has-held #btnThrow{display:flex}
     <span><b>P</b> pausa · <b>Esc</b> soltar ratón</span><span><b>H</b> ayuda</span>
     <span><b>M</b> silencio · <b>+/-</b> volumen</span><span><b>T</b> subtítulos</span>
     <span><b>Enter</b> confirmar · <b>R</b> reintentar</span>
-    <span><b>E mantenido</b> seguro en puerta / alarma del despertador</span><span><b>Y</b> teléfono: marcarle a él o vecinos</span><span><b>Control</b> sticks mover/mirar</span><span><b>X usar · RB/RT aventar · A saltar</b></span>
+    <span><b>L</b> seguro rápido en puerta</span><span><b>E mantenido</b> alarma del despertador</span><span><b>Y</b> teléfono: marcarle a él o vecinos</span><span><b>Control</b> sticks mover/mirar</span><span><b>X usar · RB/RT aventar · A saltar</b></span>
     <span><b>Y linterna · LB correr</b></span><span><b>Start pausa · Back ayuda</b></span>
    </div></details>
-  <div class="ctrls touchHelp">📱 Joystick + arrastrar para mirar; <b>Usar</b> (mantén 3 s = desconectar Xbox), <b>⬇ Dejar</b> suelta donde sea, <b>Lanzar</b> arriba de Usar carga el tiro (solo con algo en manos), <b>mantén Usar</b> seguro/alarma, <b>📱</b> teléfono.</div>
+  <div class="ctrls touchHelp">📱 Joystick + arrastrar para mirar; <b>Usar</b> (mantén 3 s = desconectar Xbox), <b>⬇ Dejar</b> suelta donde sea, <b>Lanzar</b> arriba de Usar carga el tiro (solo con algo en manos), botón <b>Seguro</b> frente a puerta, <b>mantén Usar</b> alarma, <b>📱</b> teléfono.</div>
   <button class="bigbtn" id="btnResume">Seguir jugando (Enter)</button>
   <div class="btnrow"><button class="bigbtn alt" id="btnHelpPause">Ayuda (H)</button><button class="bigbtn alt" id="btnMutePause">Silencio (M)</button></div>
   <button class="bigbtn alt" id="btnRestart">Reiniciar (R)</button>
@@ -534,12 +564,12 @@ body.has-held #btnThrow{display:flex}
     <span><b>P</b> pausa · <b>Esc</b> soltar ratón</span><span><b>H</b> ayuda</span>
     <span><b>M</b> silencio · <b>+/-</b> volumen</span><span><b>T</b> subtítulos</span>
     <span><b>Enter</b> confirmar · <b>R</b> reintentar</span>
-    <span><b>E mantenido</b> seguro en puerta / alarma del despertador</span><span><b>Y</b> teléfono: marcarle a él o vecinos</span><span><b>Control</b> sticks mover/mirar</span><span><b>X usar · RB/RT aventar · A saltar</b></span>
+    <span><b>L</b> seguro rápido en puerta</span><span><b>E mantenido</b> alarma del despertador</span><span><b>Y</b> teléfono: marcarle a él o vecinos</span><span><b>Control</b> sticks mover/mirar</span><span><b>X usar · RB/RT aventar · A saltar</b></span>
     <span><b>Y linterna · LB correr</b></span><span><b>Start pausa · Back ayuda</b></span>
    </div>
    <p>Al jugar, el ratón queda capturado para mirar en primera persona. <b>Esc</b> lo suelta; haz clic para recapturarlo. Si el navegador no deja capturarlo, puedes arrastrar con el ratón y girar con ←/→.</p>
   </div>
-  <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick, arrastra para mirar, <b>Usar</b> agarrar/abrir (mantén 3 s desconectar Xbox, 2 s reconectar), <b>⬇ Dejar</b> soltar donde sea, <b>Lanzar</b> arriba de Usar cargar el tiro (solo con algo en manos), <b>mantén Usar</b> seguro en puerta y alarma del despertador, <b>📱</b> teléfono, Linterna/Correr/Agachar/Saltar y ⛶.</div>
+  <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick, arrastra para mirar, <b>Usar</b> agarrar/abrir (mantén 3 s desconectar Xbox, 2 s reconectar), <b>⬇ Dejar</b> soltar donde sea, <b>Lanzar</b> arriba de Usar cargar el tiro (solo con algo en manos), botón <b>Seguro</b> frente a puerta y <b>mantén Usar</b> alarma del despertador, <b>📱</b> teléfono, Linterna/Correr/Agachar/Saltar y ⛶.</div>
   <button class="bigbtn" id="btnCloseHelp">Cerrar ayuda (H)</button>
  </div>
 </div>
@@ -4931,11 +4961,48 @@ function toggleDoorSeguro(d){
  if(!doorLockable(d))return false;
  if(d.angle>0.35||d.target>0.5){controlToast("Cierra la puerta primero para ponerle seguro");sfxClick();return false}
  d.seguro=!d.seguro;
- playTone(d.seguro?720:520,0.09,0.3,"square");playNoise(0.07,3200,0.18,"highpass");
- setTimeout(()=>playTone(d.seguro?980:640,0.08,0.25,"square"),90);
- controlToast(d.seguro?"🔒 Seguro puesto: él tendrá que forzarla a golpes (6–10)":"🔓 Seguro quitado");
+ /* v14.8 clic de cerradura: pestillo metalico + golpe seco del seguro */
+ playNoise(0.045,4200,0.32,"highpass");playTone(d.seguro?1180:760,0.055,0.28,"square");
+ setTimeout(()=>{playNoise(0.06,1800,0.3,"bandpass");playTone(d.seguro?620:430,0.09,0.34,"triangle")},55);
+ controlToast(d.seguro?"🔒 Seguro puesto":"🔓 Seguro quitado");
  noiseEvent(d.cx,d.yBase+1,d.cz,4,false);
  return true;
+}
+/* v14.8 seguro rapido: puerta cerrada con seguro posible, de frente */
+function nearestLockDoor(){
+ const e=playerEye();
+ const fx=Math.sin(player.yaw)*Math.cos(player.pitch),fy=Math.sin(player.pitch),fz=Math.cos(player.yaw)*Math.cos(player.pitch);
+ let best=null,bd=1e9;
+ for(const d of doors){
+  if(!doorLockable(d)||d.angle>=0.35||d.target>0.5)continue;
+  if(Math.abs(player.y-d.yBase)>1.6)continue;
+  const c=doorCenter(d),dx=c[0]-e.x,dy=d.yBase+1.05-e.y,dz=c[1]-e.z;
+  const dist=Math.hypot(dx,dy,dz);if(dist>2.25)continue;
+  const dot=(dx*fx+dy*fy+dz*fz)/Math.max(dist,0.001);
+  if(dot<0.62)continue;
+  const score=dist-(dot-0.62)*2.2;
+  if(score<bd){bd=score;best=d}
+ }
+ return best;
+}
+let _lockBtnState="";
+function updateLockBtn(){
+ const d=isPlaying()?nearestLockDoor():null;
+ const state=d?(d.seguro?"on":"off"):"";
+ if(state===_lockBtnState)return;
+ _lockBtnState=state;
+ if(document.body&&document.body.classList)document.body.classList.toggle("lock-door",!!d);
+ const b=$("btnLock");if(!b)return;
+ b.classList.toggle("on",!!(d&&d.seguro));
+ const sp=b.querySelector?b.querySelector("span"):null;
+ if(sp)sp.textContent=d&&d.seguro?"Quitar":"Seguro";
+ b.title=d&&d.seguro?"Quitar el seguro (L)":"Poner el seguro (L)";
+}
+function quickToggleSeguro(){
+ const d=nearestLockDoor();if(!d)return false;
+ const ok=toggleDoorSeguro(d);
+ _lockBtnState="__force";updateLockBtn();
+ return ok;
 }
 function startDoorForce(d){
  if(npc.doorForce&&npc.doorForce.door===d)return;
@@ -8023,11 +8090,11 @@ function nearestInteract(){
   if(d>0&&d<bd){bd=d;best={kind:"door",door,
    label:door.locked?(player.hasCageKey?"Abrir la jaula con la llave 🗝️":"Jaula cerrada con llave (busca la llave brillante adentro)")
     :door.noEnter?"Casa de los vecinos 🎺 (no entrar)"
-    :door.seguro?"Puerta con seguro 🔒 · mantén Usar: quitar seguro"
+    :door.seguro?"Puerta con seguro 🔒 · botón Seguro / L: quitarlo"
     :door.target>0.5?"Cerrar puerta ("+door.name+")"
     :(door===mainDoor?"Abrir puerta principal (calle y vecinos)"
      :door===basementDoor?"Abrir puerta del SÓTANO (escalera recta)"
-     :"Abrir puerta ("+door.name+")")+" · mantén Usar: poner seguro 🔒"}}
+     :"Abrir puerta ("+door.name+")")+" · botón Seguro / L: poner seguro 🔒"}}
  }
  /* provocaciones nuevas */
  const specials=[
@@ -8419,7 +8486,7 @@ function updateHold(dt){
    if(XBOX2.broken&&npc2.seePlayer)provoke2(8,"amigo_consola_rota",4);
    friendCalm();updateSysHud();
   }else if(h.kind==="doorSeguro"){
-   toggleDoorSeguro(h.door);
+   toggleDoorSeguro(h.door); /* legado, ya no se crea */
   }else if(h.kind==="alarmCycle"){
    cycleAlarm(h.prop);
   }else if(h.kind==="xboxConnect"){
@@ -8434,11 +8501,7 @@ function interactDown(){
  const it=nearestInteract();if(!it)return;
  /* v11 mantén Usar: seguro en puerta cerrada / alarma del despertador.
     Toque corto = abrir puerta / agarrar despertador (al soltar). */
- if(it.kind==="door"&&doorLockable(it.door)&&it.door.angle<0.35&&it.door.target<0.5){
-  holdAction={kind:"doorSeguro",door:it.door,t:0,dur:0.9,
-   label:it.door.seguro?"Quitando el seguro…":"Poniendo el seguro 🔒…"};
-  return;
- }
+ /* v14.8 el seguro ya no es mantener Usar: boton Seguro / tecla L, un toque */
  if(it.kind==="prop"&&it.prop.name==="despertador"){
   holdAction={kind:"alarmCycle",prop:it.prop,t:0,dur:0.7,label:"Poniendo alarma del despertador ⏰…"};
   return;
@@ -8469,14 +8532,7 @@ function interactUp(){
  if(!holdAction)return;
  const h=holdAction;holdAction=null;
  if(h.t>=h.dur)return;
- if(h.kind==="doorSeguro"&&!h.door.seguro){
-  /* toque corto: abrir normal */
-  const door=h.door;door.target=DOOR_OPEN;door.speed=DOOR_SPEED;door.lastToggle=G.time;
-  sfxDoor(dist2(player.x,player.z,npc.x,npc.z)<6);
-  noiseEvent(player.x,player.y,player.z,6,false);
- }else if(h.kind==="doorSeguro"&&h.door.seguro){
-  sfxClick();controlToast("🔒 Con seguro: mantén Usar para quitarlo");
- }else if(h.kind==="alarmCycle"&&h.prop&&!h.prop.held&&!player.heldXbox){
+ if(h.kind==="alarmCycle"&&h.prop&&!h.prop.held&&!player.heldXbox){
   const p=h.prop;if(!invPickup(p))return;
   controlToast("⏰ Despertador agarrado: mantén Usar = alarma · ⬇ Dejar donde sea");
  }
@@ -8578,7 +8634,7 @@ function interact(){
    }else{sfxClick();controlToast("🔒 Jaula con llave: la llave brillante está tirada adentro")}
    return;
   }
-  if(door.seguro){sfxClick();controlToast("🔒 Puerta con seguro: mantén Usar para quitarlo");return}
+  if(door.seguro){sfxClick();controlToast("🔒 Puerta con seguro: botón Seguro / L para quitarlo");return}
   if(door.noEnter){sfxClick();controlToast("🎺 Casa de los vecinos: no puedes entrar, pero sí marcarles 📱");
    if(V10.neighbors.musicOn&&Math.random()<0.6)speakNeighbor("vecino_burla",4);return}
   const closing=door.target>0.5;
@@ -9507,7 +9563,7 @@ function toggleFlash(){G.flash=!G.flash;sfxClick();$("btnFlash").classList.toggl
  if(G.flash&&isPlaying()){flashStunCheck(npc,false);if(duoOn())flashStunCheck(npc2,true)}}
 function setPaused(p){
  if(!G.started||G.caught)return;
- G.paused=p;$("pauseMenu").classList.toggle("hidden",!p);
+ G.paused=p;$("pauseMenu").classList.toggle("hidden",!p);updateLockBtn(); /* v14.8 */
  if(p){stopVoice();cancelCharge();holdAction=null;if(WIRE.active)closeWireGame();releaseMouseLock()}
  else{
   lockLost=false;updateLockPrompt();
@@ -9606,7 +9662,7 @@ addEventListener("keydown",e=>{
  const tag=e.target&&e.target.tagName;
  const inSetting=tag==="SELECT"||tag==="INPUT";
  const gameKeys=["Space","ArrowUp","ArrowDown","ArrowLeft","ArrowRight","KeyW","KeyA","KeyS","KeyD",
-  "KeyE","KeyQ","KeyG","KeyF","KeyV","KeyP","KeyH","KeyM","KeyR","KeyT","KeyY","Digit1","Digit2","Digit3",
+  "KeyE","KeyQ","KeyG","KeyF","KeyV","KeyP","KeyH","KeyM","KeyR","KeyT","KeyY","KeyL","Digit1","Digit2","Digit3",
   "BracketLeft","BracketRight","Minus","Equal","Enter","Digit4","Digit5"];
  if(gameKeys.includes(e.code)&&!(inSetting&&["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space","Enter"].includes(e.code)))
   e.preventDefault();
@@ -9648,6 +9704,7 @@ addEventListener("keydown",e=>{
  if(!isPlaying())return;
  if(/^Digit[1-5]$/.test(e.code))selectSlot(+e.code.slice(5)-1); /* v13.2 inventario 1-5 */
  if(e.code==="KeyF")toggleFlash();
+ if(e.code==="KeyL")quickToggleSeguro(); /* v14.8 seguro rapido */
  if(e.code==="KeyE")interactDown();
  if(e.code==="KeyQ")startCharge("keyQ");
  if(e.code==="KeyG")startCharge("keyG");
@@ -9930,6 +9987,7 @@ function updateDropBtn(){
 }
 bindBtn("btnDrop",()=>{if(isPlaying()&&(player.heldXbox||player.heldXbox2||player.held)){dropProp(false);controlToast("Dejado ahí")} });
 bindBtn("btnInteract",()=>{if(isPlaying())interactDown()},()=>interactUp());
+bindBtn("btnLock",()=>{if(isPlaying())quickToggleSeguro()});
 bindBtn("btnThrow",()=>startCharge("touch"),
  ()=>releaseCharge("touch"));
 bindBtn("btnFlash",()=>{if(G.started&&!G.paused&&!G.caught)toggleFlash()});
@@ -10088,13 +10146,14 @@ function frame(now){
     el.textContent=prefix+it.label;el.style.display="block";
    }
    else el.style.display="none";
-   updateDropBtn();
+   updateDropBtn();updateLockBtn(); /* v14.8 boton Seguro solo frente a puerta */
   }
   if(charging){
    const c=clamp((performance.now()-chargeStart)/900,0,1);
    $("chargeWrap").style.display="block";$("charge").style.width=(c*100)+"%";
   }else $("chargeWrap").style.display="none";
  }
+ if(!isPlaying()&&_lockBtnState)updateLockBtn(); /* v14.8 ocultar Seguro en pausa/menu */
  // boca: RMS real de la voz o patrón silábico con subtítulo
  if(AC&&voiceAnalyser&&performance.now()/1000<voicePlayingUntil){
   voiceAnalyser.getByteTimeDomainData(analyserData);
@@ -10184,7 +10243,7 @@ window.__game={
  giveProp(i){const p=props[i||0];p.held=true;p.rest=false;player.held=p;
   const e=playerEye();p.x=e.x+Math.sin(player.yaw)*0.55;p.z=e.z+Math.cos(player.yaw)*0.55;p.y=e.y-0.18;return p.name},
  throwProp(charge){dropProp(true,charge===undefined?0.4:charge)},
- interact,nearestInteract,reset:resetGame,breakTV,wardrobe,wardrobes,currentWardrobe,ACTIVITIES,
+ interact,nearestInteract,nearestLockDoor,quickToggleSeguro,updateLockBtn,reset:resetGame,breakTV,wardrobe,wardrobes,currentWardrobe,ACTIVITIES,
  nextActivity(){pickActivity();return npc.activity&&npc.activity.id},
  setActivity(id){pickActivity(id);return npc.activity&&npc.activity.id},
  toggleFullscreen,isFullscreen,LINES,pointBlocked,
