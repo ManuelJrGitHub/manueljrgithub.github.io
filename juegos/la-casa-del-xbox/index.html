@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Paciencia Cero · v18.4</title>
+<title>Paciencia Cero · v18.5</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#05070d">
 <meta name="mobile-web-app-capable" content="yes">
@@ -596,7 +596,7 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
 <div class="hud" id="subtitle"></div>
 <div class="hud" id="sysHud">⚡ Luz: sí · 🎮 GameBox: sala</div></div>
 <div class="hud" id="holdWrap"><span id="holdLabel">Desconectando…</span><div id="holdBarWrap"><div id="holdBar"></div></div></div>
-<div class="hud" id="version">Paciencia Cero · v18.4</div>
+<div class="hud" id="version">Paciencia Cero · v18.5</div>
 <div class="hud" id="keyHints"></div>
 <div class="hud" id="controlToast"></div>
 <div id="lockPrompt" class="hidden"><div class="lockCard">
@@ -649,7 +649,7 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
   <div style="font-size:44px">🎮</div>
   <h1>Paciencia Cero</h1>
   <p>De noche, Original juega GameBox y su amigo su GameBox X. Moléstalos sin que te atrapen: paciencia bajo 50% = persecución. Tienes 5 corazones; si llegas a 0 despiertas en la jaula del sótano.</p>
-  <p><b>v18.4:</b> botón Usar grande abajo a la derecha.</p>
+  <p><b>v18.5:</b> al perder vas directo a la jaula; menú solo en pausa.</p>
   <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick para moverte, arrastra la pantalla para mirar y botones grandes para todo. Mantén <b>Usar</b> 3 s junto al GameBox para desconectarlo sin que sepa si no te ve, y toca <b>⬇ Dejar</b> para soltarlo donde sea. Mantén <b>Lanzar</b> (arriba de Usar, solo con algo en manos) para cargar el tiro. Frente a una puerta cerrada sale el botón <b>Seguro 🔒</b>: manténlo medio segundo (él la fuerza a golpes). <b>Mantén Usar</b> frente al <b>despertador</b> para poner su alarma; el despertador se agarra, se deja donde sea y se esconde. Toca <b>📱</b> arriba para marcarle a él o a los vecinos. Con martillo, Usar golpea (también rompe ventanas); con pinzas, Usar abre cables (orden 1 rojo, 2 amarillo, 3 azul). Puedes salir por la puerta principal a la calle y banqueta, pero no entrar a las casas vecinas.</div>
   <details class="ctrls pcHelp"><summary>⌨️ <b>Controles PC — tecla para cada cosa</b></summary><div class="helpGrid">
     <span><b>WASD / flechas</b> moverse</span><span><b>Ratón</b> mirar (capturado)</span>
@@ -698,19 +698,10 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
   <button class="bigbtn" id="btnResume">Seguir jugando (Enter)</button>
   <div class="btnrow"><button class="bigbtn alt" id="btnHelpPause">Ayuda (H)</button><button class="bigbtn alt" id="btnMutePause">Silencio (M)</button></div>
   <button class="bigbtn alt" id="btnRestart">Reiniciar (R)</button>
+  <button class="bigbtn alt" id="btnMenuPause">🏠 Ir al menú</button>
  </div>
 </div>
 
-<div class="overlay hidden" id="caughtMenu">
- <div class="card">
-  <div style="font-size:44px">😡</div>
-  <h2 id="caughtTitle">¡Te dejó sin corazones!</h2>
-  <p id="caughtLine">«¡Ya te chingué, cabrón!»</p>
-  <button class="bigbtn" id="btnMenuCaught">🏠 Ir al menú</button>
-  <p style="opacity:.85">…o despiertas solo en la jaula del sótano.</p>
-  <button class="bigbtn alt" id="btnRetry">Reintentar desde cero (R)</button>
- </div>
-</div>
 
 <div class="overlay hidden" id="helpMenu">
  <div class="card">
@@ -734,8 +725,8 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
  </div>
 </div>
 
-<script src="assets/texturas.js?v=18.4"></script>
-<script src="assets/sonidos.js?v=18.4"></script>
+<script src="assets/texturas.js?v=18.5"></script>
+<script src="assets/sonidos.js?v=18.5"></script>
 <script>
 "use strict";
 /* ============ PACIENCIA CERO v12 — motor WebGL ligero propio ============ */
@@ -8183,19 +8174,15 @@ let wakeCineT=0,wakeSpoke=false;
 function defeat(){
  if(G.caught)return;G.caught=true;
  calmAfterDefeat();
- stopVoice();const line=speak("caught",6);
- if(line)$("caughtLine").textContent="«"+line+"»";
- $("caughtTitle").textContent="¡Te dejó sin corazones! 💔";
+ stopVoice();speak("caught",6);
  playTone(90,0.4,0.4,"triangle",45);playNoise(0.3,600,0.25);
- setTimeout(()=>{if(G.caught)$("caughtMenu").classList.remove("hidden")},700);
- /* v15 sin botón continuar: solo apareces en la jaula (o te vas al menú) */
- setTimeout(()=>{if(G.caught)wakeInCage()},2600);
- releaseMouseLock();
+ /* v18.5 sin pantalla en medio: directo a la jaula con cinemática */
+ wakeInCage();
 }
-function goMenuAfterCaught(){
- if(!G.caught)return;
- G.caught=false;G.started=false;wakeCineT=0;
- $("caughtMenu").classList.add("hidden");$("menu").classList.remove("hidden");
+function goMenuFromPause(){
+ if(!G.paused)return;
+ setPaused(false);G.caught=false;G.started=false;wakeCineT=0;
+ $("menu").classList.remove("hidden");
  stopVoice();releaseMouseLock();
 }
 function damagePlayer(n,srcX,srcZ,cat){
@@ -9550,7 +9537,6 @@ function resetGame(){
  G.showerTimer=undefined;
  resetW9();
  stopVoice();
- $("caughtMenu").classList.add("hidden");
  $("btnFlash").classList.remove("on");$("btnRun").classList.remove("on");$("btnCrouch").classList.remove("on");
  npc.sleeping=false;npc.sleepPlan=false;npc.lieBlend=0;npc.anim=null;npc.stareT=0;npc.stareLevel=0;
  player.stunUntil=0;player.stunCdUntil=0;CAMSHAKE.t=0;CAMSHAKE.amp=0;
@@ -10401,7 +10387,7 @@ function releaseCharge(source){
 function cancelCharge(){charging=false;chargeSource=null}
 function wakeInCage(){
  if(!G.caught)return;
- G.caught=false;$("caughtMenu").classList.add("hidden");
+ G.caught=false;
  player.hearts=5;player.invulnUntil=G.time+3;player.calmT=0;updateHearts();
  /* v15 cinemática: tirado y aturdido en la jaula, te levantas solo */
  player.x=13.65;player.y=-2.9;player.z=7.05;player.yaw=-Math.PI/2;player.pitch=0.35;player.vy=0;
@@ -10427,7 +10413,6 @@ function retryGame(){
 function confirmPrimary(){
  if(helpOpen){toggleHelp(false);return}
  if(!G.started){$("btnPlay").click();return}
- if(G.caught){goMenuAfterCaught();return}
  if(G.paused)setPaused(false);
 }
 /* último input manda en equipos híbridos */
@@ -10475,11 +10460,7 @@ addEventListener("keydown",e=>{
   if(!pointerLocked&&!G.caught)setPaused(true);
   return;
  }
- if(e.code==="KeyR"&&(G.caught||G.paused)){
-  if(G.caught)retryGame();
-  else{resetGame();setPaused(false)}
-  return;
- }
+ if(e.code==="KeyR"&&G.paused){resetGame();setPaused(false);return}
  if(!isPlaying())return;
  if(/^(Digit|Numpad)[1-5]$/.test(e.code))selectSlot(+e.code.slice(-1)-1); /* v13.2 inventario 1-5 */
  if(e.code==="KeyF")toggleFlash();
@@ -10878,8 +10859,7 @@ $("btnMutePause").addEventListener("click",()=>toggleMute());
 $("btnCloseHelp").addEventListener("click",()=>toggleHelp(false));
 $("btnWireCut").addEventListener("click",()=>wireCut());
 $("btnWireCancel").addEventListener("click",()=>closeWireGame());
-$("btnMenuCaught").addEventListener("click",goMenuAfterCaught);
-$("btnRetry").addEventListener("click",retryGame);
+$("btnMenuPause").addEventListener("click",goMenuFromPause);
 $("setSens").addEventListener("input",e=>setSensitivity(e.target.value/100,false));
 $("setVol").addEventListener("input",e=>{muted=false;$("btnMutePause").textContent="Silencio (M)";setVolume(e.target.value/100,false);updateKeyHints()});
 $("setSubs").addEventListener("change",e=>setSubtitles(e.target.checked,false));
@@ -11094,7 +11074,7 @@ window.__game={
  WINDOWS,REPAIR,GLASS_SHARDS,breakWindow,toggleWindow,openWindows,windowCenter,windowInsidePoint,windowNoiseMul,
  brokenWindows,damageList,repairQueue,markKnown,startRepair,updateRepairBrain,
  toggleDoorSeguro,doorLockable,startDoorForce,cycleAlarm,pickLine,dialogueCount,LINES,
- npcGoTo,npcRepath,friendGoTo,taskGo,friendTaskGo,handSpot,inStairZone,fetchToolStep,friendFetchHammer,startTask,rememberSeenItems,SEARCH_POINTS,toolProp,doors,npc2,XBOX2,BLAME,FRIEND_SPOT,friendDoor,duoOn,speakFriend,provoke2,triggerBlame,breakFriendTV,startFriendInterference,segCrossDoor,INV,invPickup,selectSlot,invFits,invCount,updateHotbar,invAudit,wheelInventory,ringDoorbell,steerMove,npcMove,friendMove,CLIMA,startStorm,stormWindowBrain,wakeInCage,goMenuAfterCaught,speakPlayer,moveEntityStepped,penetrationDepth,collideCircle,floorAt,dropProp,startPowerFixOriginal,startPowerFixFriend,PWR,powerOn,
+ npcGoTo,npcRepath,friendGoTo,taskGo,friendTaskGo,handSpot,inStairZone,fetchToolStep,friendFetchHammer,startTask,rememberSeenItems,SEARCH_POINTS,toolProp,doors,npc2,XBOX2,BLAME,FRIEND_SPOT,friendDoor,duoOn,speakFriend,provoke2,triggerBlame,breakFriendTV,startFriendInterference,segCrossDoor,INV,invPickup,selectSlot,invFits,invCount,updateHotbar,invAudit,wheelInventory,ringDoorbell,steerMove,npcMove,friendMove,CLIMA,startStorm,stormWindowBrain,wakeInCage,goMenuFromPause,speakPlayer,moveEntityStepped,penetrationDepth,collideCircle,floorAt,dropProp,startPowerFixOriginal,startPowerFixFriend,PWR,powerOn,
  JBL,setJbl,updateJbl,provoke,MEM,remember,lastMemory,memoryLine,friendWindowBrain,shoutGrosero,
  CLIMA,startStorm,thunderNow,updateWeather,updateStare,setAnim,addCamShake,stunPlayer,toggleFlash,flashStunned,flashAimAt,canSeePlayer,friendCanSeePlayer,noiseEvent,updateProvocations,TRACKS,pickTrack,playTrackStep,sfxSlamDoor,sfxForceDoorHit,arbitrateActions,calmAfterDefeat,breakCuadro,wakeInCage,defeat,
  startSleep,wakeByNoise,loudNoiseReact,npcSlamDoorLock,sfxTool,
