@@ -158,10 +158,10 @@
       estado: "Jugable · v101"
     },
     {
-      titulo: "🎮 Paciencia Cero · v18.21",
-      descripcion: "v18.21: Sin quedarse parado arreglando la tele; sin jugador jugando no hay ruido de tele ni GameBox.",
-      url: "juegos/la-casa-del-xbox/?v=18.21",
-      estado: "Jugable · v18.21"
+      titulo: "🎮 Paciencia Cero · v18.22",
+      descripcion: "v18.22: En PC el ratón se captura automático al jugar, sin opción; botón Jugar hasta arriba.",
+      url: "juegos/la-casa-del-xbox/?v=18.22",
+      estado: "Jugable · v18.22"
     }
   ];
 
@@ -184,15 +184,15 @@
       const descripcion = document.createElement("p");
       descripcion.textContent = juego.descripcion || "";
 
-      card.append(badge, titulo, descripcion);
-
       if (juego.url) {
         const boton = document.createElement("a");
         boton.className = "btn primary play";
         boton.href = juego.url;
         boton.textContent = "▶ Jugar";
+        boton.style.cssText = "display:flex;width:100%;margin:0 0 16px;font-size:1.1rem;padding:16px 20px";
         card.appendChild(boton);
       }
+      card.append(badge, titulo, descripcion);
       lista.appendChild(card);
     }
   }

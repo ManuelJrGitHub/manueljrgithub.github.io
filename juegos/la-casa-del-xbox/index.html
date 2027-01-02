@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Paciencia Cero · v18.21</title>
+<title>Paciencia Cero · v18.22</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#05070d">
 <meta name="mobile-web-app-capable" content="yes">
@@ -20,9 +20,6 @@ body.pc #joy,body.pc #joyZone,body.pc #btns,body.gamepad #joy,body.gamepad #joyZ
 body.pc #subtitle{left:58%;width:min(560px,48vw)}
 #keyHints{left:10px;bottom:30px;z-index:6;max-width:min(238px,34vw);background:rgba(5,8,16,.58);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:6px 8px;font-size:11px;line-height:1.45;color:#dbeafe}
 #controlToast{left:50%;bottom:calc(env(safe-area-inset-bottom) + 200px);top:auto;z-index:9;transform:translateX(-50%);background:rgba(5,8,16,.78);border:1px solid rgba(255,209,102,.55);border-radius:16px;padding:7px 13px;font-size:13px;font-weight:800;display:none;max-width:min(92vw,520px);text-align:center;line-height:1.35}
-#lockPrompt{position:fixed;inset:0;z-index:9;display:flex;align-items:center;justify-content:center;background:rgba(2,4,10,.38);padding:16px}
-#lockPrompt .lockCard{max-width:420px;width:100%;background:rgba(8,12,22,.94);border:1px solid rgba(255,209,102,.55);border-radius:18px;padding:20px;text-align:center;box-shadow:0 18px 60px #000}
-#lockPrompt h2{margin:0 0 8px;font-size:24px}#lockPrompt p{color:#d7e4f7;line-height:1.45}
 .helpGrid{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px;text-align:left}
 .helpGrid b{color:#fff;white-space:nowrap}
 details.ctrls summary{cursor:pointer;font-weight:900;color:#fff}
@@ -596,15 +593,9 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
 <div class="hud" id="subtitle"></div>
 <div class="hud" id="sysHud">⚡ Luz: sí · 🎮 GameBox: sala</div></div>
 <div class="hud" id="holdWrap"><span id="holdLabel">Desconectando…</span><div id="holdBarWrap"><div id="holdBar"></div></div></div>
-<div class="hud" id="version">Paciencia Cero · v18.21</div>
+<div class="hud" id="version">Paciencia Cero · v18.22</div>
 <div class="hud" id="keyHints"></div>
 <div class="hud" id="controlToast"></div>
-<div id="lockPrompt" class="hidden"><div class="lockCard">
- <h2>🖱️ Haz clic para capturar el ratón</h2>
- <p id="lockMsg">Mueve el ratón para mirar. <b>Esc</b> lo suelta y <b>P</b> pausa.</p>
- <button class="bigbtn" id="btnCaptureMouse">Capturar ratón</button>
- <button class="bigbtn alt" id="btnNoCapture">Jugar sin capturar (arrastrar + flechas)</button>
-</div></div>
 <div id="updateToast"></div>
 <div id="hotbar" aria-label="Inventario rápido de 5 espacios"></div>
 <div id="joyZone" aria-hidden="true"></div>
@@ -645,11 +636,16 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
 
 <div class="overlay" id="menu">
  <div class="card">
+ <button class="bigbtn" id="btnPlay">▶ Jugar (Enter)</button>
+  <div style="display:flex;gap:8px;justify-content:center;margin:8px 0">
+  <button class="bigbtn alt" id="btnModeSolo" style="flex:1">👤 Solo</button>
+  <button class="bigbtn alt" id="btnModeDuo" style="flex:1">👥 Dúo: vive su amigo</button>
+ </div>
   <div class="scroll">
   <div style="font-size:44px">🎮</div>
   <h1>Paciencia Cero</h1>
   <p>De noche, Original juega GameBox y su amigo su GameBox X. Moléstalos sin que te atrapen: paciencia bajo 50% = persecución. Tienes 5 corazones; si llegas a 0 despiertas en la jaula del sótano.</p>
-  <p><b>v18.21:</b> Sin quedarse parado arreglando la tele; sin jugador jugando no hay ruido de tele ni GameBox.</p>
+  <p><b>v18.22:</b> En PC el ratón se captura automático al jugar, sin opción; botón Jugar hasta arriba.</p>
   <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick para moverte, arrastra la pantalla para mirar y botones grandes para todo. Mantén <b>Usar</b> 3 s junto al GameBox para desconectarlo sin que sepa si no te ve, y toca <b>⬇ Dejar</b> para soltarlo donde sea. Mantén <b>Lanzar</b> (arriba de Usar, solo con algo en manos) para cargar el tiro. Frente a una puerta cerrada sale el botón <b>Seguro 🔒</b>: manténlo medio segundo (él la fuerza a golpes). <b>Mantén Usar</b> frente al <b>despertador</b> para poner su alarma; el despertador se agarra, se deja donde sea y se esconde. Toca <b>📱</b> arriba para marcarle a él o a los vecinos. Con martillo, Usar golpea (también rompe ventanas); con pinzas, Usar abre cables (orden 1 rojo, 2 amarillo, 3 azul). Puedes salir por la puerta principal a la calle y banqueta, pero no entrar a las casas vecinas.</div>
   <details class="ctrls pcHelp"><summary>⌨️ <b>Controles PC — tecla para cada cosa</b></summary><div class="helpGrid">
     <span><b>WASD / flechas</b> moverse</span><span><b>Ratón</b> mirar (capturado)</span>
@@ -665,11 +661,6 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
    </div></details>
   </div>
   <div class="scrollHint">Desliza el texto para leer todo ↓</div>
-  <div style="display:flex;gap:8px;justify-content:center;margin:8px 0">
-  <button class="bigbtn alt" id="btnModeSolo" style="flex:1">👤 Solo</button>
-  <button class="bigbtn alt" id="btnModeDuo" style="flex:1">👥 Dúo: vive su amigo</button>
- </div>
- <button class="bigbtn" id="btnPlay">▶ Jugar (Enter)</button>
   <button class="bigbtn alt" id="btnFullMenu">⛶ Pantalla completa</button>
  <button class="bigbtn" id="btnInstall">📲 Instalar app en mi pantalla</button>
  <p id="installHint" class="hidden">Para instalarla: menú ⋮ de Chrome → <b>Instalar aplicación</b> / <b>Agregar a pantalla principal</b>. Se actualiza sola al abrirla.</p>
@@ -718,15 +709,15 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
     <span><b>E</b> usar (1 clic) · <b>mantén E 0.5 s</b> seguro (solo E)</span><span><b>F</b> linterna</span><span><b>E mantenido</b> alarma del despertador</span><span><b>Y</b> teléfono: marcarle a él o vecinos</span><span><b>Control</b> sticks mover/mirar</span><span><b>X usar · RB/RT aventar · A saltar</b></span><span><b>B/LT agachar · R3 dejar</b></span><span><b>Cruceta ◀ teléfono · ▲▼ inventario</b></span>
     <span><b>Y linterna · LB correr</b></span><span><b>Start pausa · Back ayuda</b></span>
    </div>
-   <p>Al jugar, el ratón queda capturado para mirar en primera persona. <b>Esc</b> lo suelta; haz clic para recapturarlo. Si el navegador no deja capturarlo, puedes arrastrar con el ratón y girar con ←/→.</p>
+   <p>Al jugar, el ratón se captura solo para mirar en primera persona. <b>Esc</b> lo suelta y al hacer clic se recaptura automático.</p>
   </div>
   <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick, arrastra para mirar, <b>Usar</b> agarrar/abrir (mantén 3 s desconectar GameBox, 2 s reconectar), <b>⬇ Dejar</b> soltar donde sea, <b>Lanzar</b> arriba de Usar cargar el tiro (solo con algo en manos), botón <b>Seguro</b> mantén 0.5 s frente a puerta y <b>mantén Usar</b> alarma del despertador, <b>📱</b> teléfono, Linterna/Correr/Agachar/Saltar y ⛶.</div>
   <button class="bigbtn" id="btnCloseHelp">Cerrar ayuda (H)</button>
  </div>
 </div>
 
-<script src="assets/texturas.js?v=18.20"></script>
-<script src="assets/sonidos.js?v=18.20"></script>
+<script src="assets/texturas.js?v=18.22"></script>
+<script src="assets/sonidos.js?v=18.22"></script>
 <script>
 "use strict";
 /* ============ PACIENCIA CERO v12 — motor WebGL ligero propio ============ */
@@ -10365,14 +10356,7 @@ function setInputMode(mode){
  if(mode==="touch"&&pointerLocked)releaseMouseLock();
  updateLockPrompt();
 }
-function updateLockPrompt(){
- const show=inputMode==="pc"&&G.started&&!G.paused&&!G.caught&&!helpOpen&&
-  lockWanted&&lockLost&&!pointerLocked&&!lockFallback;
- $("lockPrompt").classList.toggle("hidden",!show);
- if(show)$("lockMsg").innerHTML=lockRejected
-  ?"El navegador no dejó capturarlo ahorita. Haz clic otra vez para intentarlo, o juega sin capturar arrastrando el ratón y girando con ←/→."
-  :"Mueve el ratón para mirar. <b>Esc</b> lo suelta y <b>P</b> pausa.";
-}
+function updateLockPrompt(){lockLost=false} /* v18.22 sin opcion de capturar: automatico al jugar y al clic */
 function requestMouseLock(){
  if(inputMode!=="pc")return false;
  lockWanted=true;lockFallback=false;
@@ -10385,12 +10369,12 @@ function requestMouseLock(){
   const r=canvas.requestPointerLock();
   if(r&&r.catch)r.catch(()=>{
    lockRejected=true;
-   if(G.started&&!G.paused&&!G.caught&&!helpOpen){lockLost=true;updateLockPrompt()}
+   if(G.started&&!G.paused&&!G.caught&&!helpOpen){lockLost=false;updateLockPrompt()}
   });
   return true;
  }catch(e){
   lockRejected=true;
-  if(G.started&&!G.paused&&!G.caught&&!helpOpen){lockLost=true;updateLockPrompt()}
+  if(G.started&&!G.paused&&!G.caught&&!helpOpen){lockLost=false;updateLockPrompt()}
   return false;
  }
 }
@@ -10460,7 +10444,7 @@ function toggleHelp(force){
   updateLockPrompt();
   if(isPlaying()&&inputMode==="pc"&&lockWanted)requestMouseLock();
   else if(G.started&&!G.paused&&!G.caught&&inputMode==="pc"&&!lockFallback){
-   lockLost=true;updateLockPrompt();
+   requestMouseLock(); /* v18.22 recaptura automatica */
   }
  }
 }
@@ -10603,19 +10587,14 @@ document.addEventListener("pointerlockchange",()=>{
   lockLost=false;lockRejected=false;suppressLockLost=false;updateLockPrompt();
  }else if(G.started&&!G.paused&&!G.caught&&!helpOpen&&inputMode==="pc"&&lockWanted&&!lockFallback){
   if(suppressLockLost){suppressLockLost=false}
-  else{lockLost=true;cancelCharge();holdAction=null;updateLockPrompt()}
+  else{lockLost=false;cancelCharge();holdAction=null;updateLockPrompt()}
  }else suppressLockLost=false;
 });
 document.addEventListener("pointerlockerror",()=>{
  lockRejected=true;
  if(G.started&&!G.paused&&!G.caught&&!helpOpen&&inputMode==="pc"&&lockWanted){
-  lockLost=true;updateLockPrompt();
+  lockLost=false;updateLockPrompt();
  }
-});
-$("btnCaptureMouse").addEventListener("click",()=>{setInputMode("pc");requestMouseLock()});
-$("btnNoCapture").addEventListener("click",playWithoutCapture);
-$("lockPrompt").addEventListener("mousedown",e=>{
- if(e.target.id==="lockPrompt"){setInputMode("pc");requestMouseLock()}
 });
 addEventListener("mousemove",e=>{
  if(e.movementX||e.movementY)setInputMode("pc");
@@ -10636,6 +10615,7 @@ addEventListener("mousemove",e=>{
 canvas.addEventListener("mousedown",e=>{
  setInputMode("pc");
  if(!isPlaying())return;
+ if(!pointerLocked)requestMouseLock(); /* v18.22 captura automatica, sin opcion */
  e.preventDefault();
  if(canvas.focus)canvas.focus();
  if(e.button===0){
