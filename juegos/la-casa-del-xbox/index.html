@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Paciencia Cero · v18.8</title>
+<title>Paciencia Cero · v18.9</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#05070d">
 <meta name="mobile-web-app-capable" content="yes">
@@ -596,7 +596,7 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
 <div class="hud" id="subtitle"></div>
 <div class="hud" id="sysHud">⚡ Luz: sí · 🎮 GameBox: sala</div></div>
 <div class="hud" id="holdWrap"><span id="holdLabel">Desconectando…</span><div id="holdBarWrap"><div id="holdBar"></div></div></div>
-<div class="hud" id="version">Paciencia Cero · v18.8</div>
+<div class="hud" id="version">Paciencia Cero · v18.9</div>
 <div class="hud" id="keyHints"></div>
 <div class="hud" id="controlToast"></div>
 <div id="lockPrompt" class="hidden"><div class="lockCard">
@@ -649,7 +649,7 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
   <div style="font-size:44px">🎮</div>
   <h1>Paciencia Cero</h1>
   <p>De noche, Original juega GameBox y su amigo su GameBox X. Moléstalos sin que te atrapen: paciencia bajo 50% = persecución. Tienes 5 corazones; si llegas a 0 despiertas en la jaula del sótano.</p>
-  <p><b>v18.8:</b> ya no caminan en el lugar al salir ni al regresar de la tele; sin pasar de lado, te piden que te quites.</p>
+  <p><b>v18.9:</b> sin pierna atorada al detenerse; ponerte atrás ya no baja paciencia, te preguntan qué quieres.</p>
   <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick para moverte, arrastra la pantalla para mirar y botones grandes para todo. Mantén <b>Usar</b> 3 s junto al GameBox para desconectarlo sin que sepa si no te ve, y toca <b>⬇ Dejar</b> para soltarlo donde sea. Mantén <b>Lanzar</b> (arriba de Usar, solo con algo en manos) para cargar el tiro. Frente a una puerta cerrada sale el botón <b>Seguro 🔒</b>: manténlo medio segundo (él la fuerza a golpes). <b>Mantén Usar</b> frente al <b>despertador</b> para poner su alarma; el despertador se agarra, se deja donde sea y se esconde. Toca <b>📱</b> arriba para marcarle a él o a los vecinos. Con martillo, Usar golpea (también rompe ventanas); con pinzas, Usar abre cables (orden 1 rojo, 2 amarillo, 3 azul). Puedes salir por la puerta principal a la calle y banqueta, pero no entrar a las casas vecinas.</div>
   <details class="ctrls pcHelp"><summary>⌨️ <b>Controles PC — tecla para cada cosa</b></summary><div class="helpGrid">
     <span><b>WASD / flechas</b> moverse</span><span><b>Ratón</b> mirar (capturado)</span>
@@ -725,8 +725,8 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
  </div>
 </div>
 
-<script src="assets/texturas.js?v=18.7"></script>
-<script src="assets/sonidos.js?v=18.7"></script>
+<script src="assets/texturas.js?v=18.9"></script>
+<script src="assets/sonidos.js?v=18.9"></script>
 <script>
 "use strict";
 /* ============ PACIENCIA CERO v12 — motor WebGL ligero propio ============ */
@@ -3098,6 +3098,8 @@ LINES.cuadro_roto=["¡Rompiste el cuadro, hijo de la chingada!","¡El retrato, c
 LINES.amigo_cuadro=["¡Ey, güey, deja el cuadro!","¡Ese retrato no, cabrón, suéltalo!","¡Si lo rompes te va a ir mal, compa!"];
 LINES.amigo_cuadro_roto=["¡Rompiste el cuadro, cabrón! ¡Valiste verga!","¡El retrato, güey! ¡Ahora sí te chingo!","¡No mames, mi cuadro! ¡Ven acá, desgraciado!"];
 LINES.quitame=["¡Quítate, cabrón, que me tapas el paso!","¡Hazte a un lado, menso, que voy pasando!","¡Muévete de ahí, pinche estorbo!","¡Quítate de en medio, güey, no ves que voy!","¡A un lado, cabrón, déjame pasar!","¡No te quedes ahí parado, quítate!"];
+LINES.atras=["¿Qué quieres, cabrón? ¿Por qué te pones ahí atrás de mí?","¿Qué buscas pegado a mi espalda, menso?","¿Por qué te paras ahí, güey? ¿Qué quieres?","Oye, ¿qué traes? No te me pegues así.","¿Qué quieres ver, cabrón? Hazte tantito para allá.","¿Por qué te pones ahí, eh? Nomás me pones nervioso."];
+LINES.amigo_atras=["¿Qué quieres, güey? ¿Por qué te pones atrás de mí, compa?","¿Qué buscas pegado a mi espalda, menso?","¿Por qué te paras ahí, cabrón? ¿Qué quieres?","Oye compa, ¿qué traes? No te me pegues así.","¿Qué quieres ver, güey? Hazte tantito para allá.","¿Por qué te pones ahí, eh? Nomás me sacas de onda."];
 LINES.amigo_quitame=["¡Quítate, güey, que me tapas el paso!","¡Hazte a un lado, compa, que voy pasando!","¡Muévete de ahí, cabrón, estorbas!","¡Quítate de en medio, menso, no ves que voy!","¡A un lado, güey, déjame pasar!","¡No te quedes ahí parado, quítate, compa!"];
 LINES.almohada_tirada=["¡Eh, no tires la almohada, cabrón!","¡El cojín no va en el piso, menso!","¡Ya vas a dejar todo tirado, güey?","¡No avientes las almohadas, desgraciado!"];
 LINES.amigo_almohada_tirada=["¡Eh, güey, no tires la almohada!","¡El cojín no va en el piso, compa!","¡Ya vas a dejar todo tirado, cabrón?","¡No avientes las almohadas, menso!"];
@@ -7114,7 +7116,7 @@ function clampNpcStep(dt){
   const _ad=Math.hypot(e.x-e._px,e.z-e._pz),_actual=_ad/Math.max(dt,0.001);
   const _target=(e.speed||0)>0.1?Math.min(e.speed,_actual):0;
   e.animSpeed=_actual<0.08?0:(_target<(e.animSpeed||0)?Math.max(_target,(e.animSpeed||0)-dt*16):lerp(e.animSpeed||0,_target,clamp(dt*10,0,1)));
-  if(e.animSpeed>0.1)e.walkPhase+=dt*(1.1+e.animSpeed*1.55);
+  if(e.animSpeed>0.1)e.walkPhase+=dt*(1.1+e.animSpeed*1.55);else{/* v18.9 pierna no se congela levantada: baja a neutro */const _n=Math.round(e.walkPhase/Math.PI)*Math.PI;e.walkPhase+=(_n-e.walkPhase)*clamp(dt*10,0,1)}
   e.lean=lerp(e.lean||0,clamp(e.animSpeed*0.035,0,0.16),clamp(dt*5,0,1));
   e._px=e.x;e._pz=e.z;e._py=e.y;
  }
@@ -7249,7 +7251,7 @@ function arbitrateActions(w,dt){
   /* v18.8 oscilar 0.3 m ida y vuelta en una esquina NO es progreso:
      solo se resetea si de verdad se acercó al objetivo */
   if(wd>0.3&&(!_wt||_wdT<(w._walkBest??1e9)-0.25)){w._walkX=w.x;w._walkZ=w.z;w._walkT=0;w._walkStrikes=0;w._walkBest=_wdT}
-  else if(w._walkT>=1.8){
+  else if(w._walkT>=1.0){ /* v18.9 ni un segundo caminando en el lugar */
    w._walkT=0;w._walkX=w.x;w._walkZ=w.z;w._walkBest=_wdT;w._walkStrikes=(w._walkStrikes||0)+1;
    if(w._walkStrikes>=2&&!chase){cancelAction(w,"caminando-en-el-lugar");return}
    unstickNpc(w);
@@ -8157,9 +8159,9 @@ function updateProvocations(dt){
    if(G.time>tvBlockLineT){tvBlockLineT=G.time+4;speak("tvblock",4);npc.gestureT=1;
     setAnim(npc,"tvblock",1.8)} /* v14 se asoma y manotea */
   }
-  if(d<1.35&&Math.abs(player.y-npc.y)<1&&losClear(player.x,player.y+1.2,player.z,npc.x,npc.y+1.2,npc.z)){provoke(7*0.12,null,0);if(G.time>(npc.proxLineT||0)){npc.proxLineT=G.time+5;speak("warn",4);npc.gestureT=0.8}} // v16 pegado detrás también reacciona
+  if(d<1.35&&Math.abs(player.y-npc.y)<1&&losClear(player.x,player.y+1.2,player.z,npc.x,npc.y+1.2,npc.z)){if(G.time>(npc.proxLineT||0)){npc.proxLineT=G.time+6;speak("atras",4);npc.gestureT=0.8}} // v18.9 atrás no baja paciencia, solo pregunta
  }
- if(!blind&&npc.state==="ACTIVIDAD"&&d<1.1&&Math.abs(player.y-npc.y)<1)provoke(4*0.12,null,0);
+ if(!blind&&npc.state==="ACTIVIDAD"&&d<1.1&&Math.abs(player.y-npc.y)<1&&G.time>(npc.proxLineT||0)){npc.proxLineT=G.time+6;speak("atras",4);npc.gestureT=0.8}
  // linterna a la cara
  if(!blind&&G.flash&&d<8&&Math.abs(player.y-npc.y)<1.6){
   const h=npcHeadPos(),e=playerEye();
@@ -8185,9 +8187,9 @@ function updateProvocations(dt){
     if(G.time>(npc2.tvBlockLineT||0)){npc2.tvBlockLineT=G.time+4;speakFriend("amigo_tele_tapada",4);npc2.gestureT=1;
      setAnim(npc2,"tvblock",1.8)}
    }
-   if(d2<1.35&&Math.abs(player.y-npc2.y)<1&&losClear(player.x,player.y+1.2,player.z,npc2.x,npc2.y+1.2,npc2.z)){provoke2(7*0.12,null,0);if(G.time>(npc2.proxLineT||0)){npc2.proxLineT=G.time+5;speakFriend("amigo_warn",4);npc2.gestureT=0.8}}
+   if(d2<1.35&&Math.abs(player.y-npc2.y)<1&&losClear(player.x,player.y+1.2,player.z,npc2.x,npc2.y+1.2,npc2.z)){if(G.time>(npc2.proxLineT||0)){npc2.proxLineT=G.time+6;speakFriend("amigo_atras",4);npc2.gestureT=0.8}}
   }
-  if(!blind2&&npc2.state==="ACTIVIDAD"&&d2<1.1&&Math.abs(player.y-npc2.y)<1)provoke2(4*0.12,null,0);
+  if(!blind2&&npc2.state==="ACTIVIDAD"&&d2<1.1&&Math.abs(player.y-npc2.y)<1&&G.time>(npc2.proxLineT||0)){npc2.proxLineT=G.time+6;speakFriend("amigo_atras",4);npc2.gestureT=0.8}
   if(!blind2&&G.flash&&d2<8&&Math.abs(player.y-npc2.y)<1.6){
    const e2=playerEye(),h2={x:npc2.x,y:npc2.y+(npc2.sitBlend>0.5?1.22:1.64),z:npc2.z};
    const dir2=[Math.sin(player.yaw)*Math.cos(player.pitch),Math.sin(player.pitch),Math.cos(player.yaw)*Math.cos(player.pitch)];
