@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Paciencia Cero · v17.2</title>
+<title>Paciencia Cero · v17.3</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#05070d">
 <meta name="mobile-web-app-capable" content="yes">
@@ -435,6 +435,60 @@ body.phone-open #hotbar,body.phone-open #prompt{visibility:hidden}
 body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar,body:has(.overlay:not(.hidden)) #joy,body:has(.overlay:not(.hidden)) #joyZone,body:has(.overlay:not(.hidden)) #btns,body:has(.overlay:not(.hidden)) .topbtn,body:has(.overlay:not(.hidden)) #version,body:has(.overlay:not(.hidden)) #prompt,body:has(.overlay:not(.hidden)) #subtitle{visibility:hidden!important}
 .card{animation:none!important;transition:none!important}
 #menu .scroll{scroll-behavior:auto}
+
+/* ===== v17.3 botonera: Usar mas grande a la altura del pulgar,
+   Dejar pegado a su izquierda (cerca, no tan grande) y los 4
+   (Linterna/Correr/Agachar/Saltar) en fila arriba al centro ===== */
+#btns{left:50%;margin-left:-111px;top:calc(env(safe-area-inset-top) + 10px);
+ right:auto;bottom:auto;grid-template-columns:repeat(4,54px);gap:6px;z-index:7}
+#btns .tbtn{width:54px;height:48px}
+#btnInteract{width:100px;height:100px;right:calc(env(safe-area-inset-right) + 12px);
+ bottom:calc(env(safe-area-inset-bottom) + 24px);font-size:16px}
+#btnInteract svg{width:36px;height:36px}
+#btnThrow{width:100px;height:52px;right:calc(env(safe-area-inset-right) + 12px);
+ bottom:calc(env(safe-area-inset-bottom) + 136px)}
+#btnLock{width:84px;height:50px;right:calc(env(safe-area-inset-right) + 20px);
+ bottom:calc(env(safe-area-inset-bottom) + 196px)}
+#btnDrop{position:fixed;z-index:7;grid-column:auto;width:106px;height:50px;font-size:14px;
+ right:calc(env(safe-area-inset-right) + 124px);bottom:calc(env(safe-area-inset-bottom) + 49px)}
+@media (orientation:landscape) and (min-height:601px){#subtitle{left:44%;width:min(520px,42vw)}}
+@media (orientation:landscape) and (max-height:600px){
+ #btns{margin-left:-99px;top:calc(env(safe-area-inset-top) + 8px);grid-template-columns:repeat(4,45px);gap:6px}
+ #btns .tbtn{width:45px;height:42px;font-size:9px}
+ #btns .tbtn svg{width:17px;height:17px}
+ #btnInteract{width:clamp(88px,26dvh,100px);height:clamp(88px,26dvh,100px);
+  right:calc(env(safe-area-inset-right) + 10px);bottom:calc(env(safe-area-inset-bottom) + 20px)}
+ #btnThrow{width:clamp(88px,26dvh,100px);height:50px;right:calc(env(safe-area-inset-right) + 10px);
+  bottom:calc(env(safe-area-inset-bottom) + 32px + clamp(88px,26dvh,100px))}
+ #btnLock{width:78px;height:46px;right:calc(env(safe-area-inset-right) + 16px);
+  bottom:calc(env(safe-area-inset-bottom) + 90px + clamp(88px,26dvh,100px))}
+ #btnDrop{width:102px;height:48px;font-size:13.5px;
+  right:calc(env(safe-area-inset-right) + 20px + clamp(88px,26dvh,100px));
+  bottom:calc(env(safe-area-inset-bottom) + 42px)}
+}
+@media (orientation:portrait){
+ #btns{margin-left:-136px;top:auto;bottom:calc(env(safe-area-inset-bottom) + 156px);
+  grid-template-columns:repeat(4,48px);gap:6px}
+ #btns .tbtn{width:48px;height:44px;font-size:9.5px}
+ #btnInteract{width:90px;height:90px;right:calc(env(safe-area-inset-right) + 8px);
+  bottom:calc(env(safe-area-inset-bottom) + 16px)}
+ #btnThrow{width:90px;height:50px;right:calc(env(safe-area-inset-right) + 8px);
+  bottom:calc(env(safe-area-inset-bottom) + 112px)}
+ #btnLock{width:76px;height:44px;right:calc(env(safe-area-inset-right) + 15px);
+  bottom:calc(env(safe-area-inset-bottom) + 170px)}
+ #btnDrop{width:100px;height:48px;font-size:13.5px;
+  right:calc(env(safe-area-inset-right) + 108px);bottom:calc(env(safe-area-inset-bottom) + 37px)}
+}
+@media (orientation:portrait) and (max-width:340px){
+ #btns{margin-left:-112px;bottom:calc(env(safe-area-inset-bottom) + 158px);
+  grid-template-columns:repeat(4,42px);gap:6px}
+ #btns .tbtn{width:42px;height:40px;font-size:8.5px}
+ #btnInteract{width:78px;height:78px;bottom:calc(env(safe-area-inset-bottom) + 14px)}
+ #btnThrow{width:78px;height:46px;bottom:calc(env(safe-area-inset-bottom) + 104px)}
+ #btnLock{width:68px;height:45px;bottom:calc(env(safe-area-inset-bottom) + 158px)}
+ #btnDrop{width:92px;height:45px;font-size:12.5px;
+  right:calc(env(safe-area-inset-right) + 96px);bottom:calc(env(safe-area-inset-bottom) + 31px)}
+}
 #flashHud{position:fixed;z-index:8;right:12px;top:118px;background:rgba(6,10,20,.72);border:1px solid rgba(255,230,160,.5);border-radius:999px;padding:4px 9px;font-size:11px;color:#ffe9a8;display:none}
 </style></head><body>
 <canvas id="gl" tabindex="0" aria-label="Paciencia Cero"></canvas>
@@ -453,7 +507,7 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
 <div class="hud" id="subtitle"></div>
 <div class="hud" id="sysHud">⚡ Luz: sí · 🎮 GameBox: sala</div></div>
 <div class="hud" id="holdWrap"><span id="holdLabel">Desconectando…</span><div id="holdBarWrap"><div id="holdBar"></div></div></div>
-<div class="hud" id="version">Paciencia Cero · v17.2</div>
+<div class="hud" id="version">Paciencia Cero · v17.3</div>
 <div class="hud" id="keyHints"></div>
 <div class="hud" id="controlToast"></div>
 <div id="lockPrompt" class="hidden"><div class="lockCard">
@@ -506,7 +560,7 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
   <div style="font-size:44px">🎮</div>
   <h1>Paciencia Cero</h1>
   <p>De noche, Original juega GameBox y su amigo su GameBox X. Moléstalos sin que te atrapen: paciencia bajo 50% = persecución. Tienes 5 corazones; si llegas a 0 despiertas en la jaula del sótano.</p>
-  <p><b>v17.2:</b> la linterna ya no atraviesa puertas ni paredes, y todo el objeto completo es interactuable con la cruz.</p>
+  <p><b>v17.3:</b> si les apagas la tele en su cara se paran a prenderla; Usar más grande al pulgar, Dejar cerca y los 4 botones arriba al centro.</p>
   <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick para moverte, arrastra la pantalla para mirar y botones grandes para todo. Mantén <b>Usar</b> 3 s junto al GameBox para desconectarlo sin que sepa si no te ve, y toca <b>⬇ Dejar</b> para soltarlo donde sea. Mantén <b>Lanzar</b> (arriba de Usar, solo con algo en manos) para cargar el tiro. Frente a una puerta cerrada sale el botón <b>Seguro 🔒</b>: manténlo medio segundo (él la fuerza a golpes). <b>Mantén Usar</b> frente al <b>despertador</b> para poner su alarma; el despertador se agarra, se deja donde sea y se esconde. Toca <b>📱</b> arriba para marcarle a él o a los vecinos. Con martillo, Usar golpea (también rompe ventanas); con pinzas, Usar abre cables (orden 1 rojo, 2 amarillo, 3 azul). Puedes salir por la puerta principal a la calle y banqueta, pero no entrar a las casas vecinas.</div>
   <details class="ctrls pcHelp"><summary>⌨️ <b>Controles PC — tecla para cada cosa</b></summary><div class="helpGrid">
     <span><b>WASD / flechas</b> moverse</span><span><b>Ratón</b> mirar (capturado)</span>
@@ -2782,6 +2836,8 @@ LINES.ventana_frio_amigo=["¡Cierra esa ventana, menso, entra un frío de la chi
 LINES.sueter=["Me pongo el suéter, pinche frío culero.","Con suéter se aguanta, cabrón."];
 LINES.sueter_amigo=["Me pongo mi suéter, menso, qué frío.","Suéter puesto, carajo, ahora sí."];
 LINES.tele_apagada=["¡¿Quién apagó mi tele, cabrón?! ¡Estaba en plena partida!","¡No mames, me apagaste la tele, pinche castroso!","¡Prende eso otra vez, desgraciado, que voy perdiendo!"];
+LINES.tele_prendida=["Ya, prendida otra vez. Y no la vuelvas a apagar, cabrón.","Ahí está, ya jaló. Pinche castroso, déjame jugar.","Prendida. La próxima te persigo, desgraciado."];
+LINES.amigo_tele_prendida=["Ya quedó prendida, compa. No me la apagues otra vez, güey.","Ahí está mi tele otra vez. Déjame en paz, compa.","Prendida, ya. Estaba en racha, no mames."];
 LINES.amigo_tele_apagada=["¡¿Quién apagó mi tele, compa?! ¡Mi GameBox X estaba prendida!","¡No mames, güey, me dejaste la pantalla negra!","¡Préndela otra vez, compa, que traigo racha!"];
 LINES.vecinos_reunion=["¡Ya llegaron más vecinos, cabrón, ahora sí se armó el escándalo!","¡Ese carro frenó en seco y ya bajaron todos gritando, no mames!","¡Con esa bocina afuera ya ni mi GameBox se oye, desgraciados!"];
 LINES.amigo_vecinos_reunion=["¡Ya llegaron los vecinos, compa, ahora sí se puso bueno!","¡Ese carro llegó frenando y bajaron todos, güey!","¡Súbanle a la bocina, compa, que se oiga en toda la cuadra!"];
@@ -6362,8 +6418,7 @@ function friendStartActivity(id){
 function friendCalm(){
  npc2.task=null;
  if(XBOX2.broken||XBOX2.state!=="room"||G.tvFriendBroken||!powerOn()){friendPlayProblem();return}
-  if(!G.tvFriendOn){G.tvFriendOn=true;sfxClick()}
- npc2.state="REGRESANDO";npc2.path=[];npc2.repathTarget=null;updateDuoHud();
+  npc2.state="REGRESANDO";npc2.tvFixT=0;npc2.path=[];npc2.repathTarget=null;updateDuoHud();
 }
 function friendFetchHammer(t,dt,kind){
  kind=kind||"hammer";const p=toolProp(kind);
@@ -6729,6 +6784,8 @@ function updateFriend(dt){
   if(npc2.patience<50){npc2.state="PERSIGUIENDO";speakFriend("amigo_chase",5);break}
   if(XBOX2.state!=="room"||XBOX2.broken||(G.tvFriendBroken&&!npc2.phonePlay)||
      (!powerOn()&&!npc2.phonePlay)){friendPlayProblem();break}
+  if(!G.tvFriendOn&&powerOn()&&!npc2.phonePlay){ /* v17.3 se para a prender su tele */
+   npc2.state="REGRESANDO";npc2.stateT=0;npc2.path=[];npc2.repathTarget=null;npc2.tvFixT=0;break}
   if(friendWindowBrain())break; /* v13 ventana de su zona */
   npc2.idleT-=dt;
   if(npc2.idleT<=0){npc2.idleT=rnd(35,60);
@@ -6739,6 +6796,13 @@ function updateFriend(dt){
  case "REGRESANDO":{
   if(npc2.patience<50){npc2.state="PERSIGUIENDO";break}
   if(!powerOn()||XBOX2.state!=="room"||XBOX2.broken||G.tvFriendBroken){friendPlayProblem();break}
+  if(!G.tvFriendOn){ /* v17.3 va al frente, se agacha y la prende el mismo */
+   if(friendGoTo(FRIEND_SPOT.front.x,FRIEND_SPOT.front.z,2.9,2.35,dt)){
+    npc2.yaw+=angDiff(Math.atan2(FRIEND_SPOT.tv.x-npc2.x,FRIEND_SPOT.tv.z-npc2.z),npc2.yaw)*clamp(dt*5,0,1);
+    npc2.gestureT=0.8;npc2.tvFixT=(npc2.tvFixT||0)+dt;
+    if(npc2.tvFixT>0.9){G.tvFriendOn=true;sfxClick();speakFriend("amigo_tele_prendida",4);npc2.tvFixT=0}
+   }
+   break}
   if(friendGoTo(FRIEND_SPOT.stand.x,FRIEND_SPOT.stand.z,2.9,2.35,dt)){
    npc2.state="JUGANDO";npc2.idleT=rnd(12,22);
   }
@@ -7247,6 +7311,9 @@ function updateNPC(dt){
     else speak("xbox_desaparecido",5);
     break;
    }
+   if(!G.tvOn&&powerOn()&&!G.phonePlay){ /* v17.3 apagada en su cara: se para a prenderla */
+    npc.state="REGRESANDO_AL_XBOX";npc.stateT=0;npc.path=[];npc.repathTarget=null;break;
+   }
    G.showerTimer=(G.showerTimer===undefined?rnd(140,220):G.showerTimer)-dt;
    if(G.showerTimer<=0&&G.patience>=62&&!G.phonePlay){
     G.showerTimer=rnd(170,260);startShower("play");break;
@@ -7421,13 +7488,19 @@ function updateNPC(dt){
    }
    if(!G.tvOn||!G.xboxOn){
     if(!npc.path.length)npcRepath(spot.front.x,spot.front.z,spot.front.y);
-    if(npc.doorWait<=0&&npcGoTo(spot.front.x,spot.front.z,spot.front.y,2.3,dt)){
-     faceTo(spot.tv.x,spot.tv.z,dt);npc.gestureT=0.8;
-     if(npc.stateT>1.2){G.tvOn=true;G.xboxOn=true;sfxClick();npc.path=[];npc.stateT=0}
+    const arrivedFront=npc.doorWait<=0&&npcGoTo(spot.front.x,spot.front.z,spot.front.y,2.3,dt);
+    if(arrivedFront&&dist2(npc.x,npc.z,spot.front.x,spot.front.z)>1.0&&Math.abs(npc.y-spot.front.y)<0.7){
+     npc.path=[];npc.repathTarget=null; /* v17.3 camino agotado lejos: replanifica, no la prende de lejos */
+    }else if(arrivedFront){
+     faceTo(spot.tv.x,spot.tv.z,dt);npc.gestureT=0.8;npc.tvFixT=(npc.tvFixT||0)+dt;
+     if(npc.tvFixT>0.9){G.tvOn=true;G.xboxOn=true;sfxClick();speak("tele_prendida",4);npc.path=[];npc.stateT=0;npc.tvFixT=0}
     }
    }else{
     if(!npc.path.length)npcRepath(spot.stand.x,spot.stand.z,spot.stand.y);
-    if(npc.doorWait<=0&&npcGoTo(spot.stand.x,spot.stand.z,spot.stand.y,2.3,dt)){
+    /* v17.3 stand pegado al sillon: cercania cuenta como llegada, si no
+       se queda caminando contra la esquina sin sentarse nunca */
+    const nearStand=dist2(npc.x,npc.z,spot.stand.x,spot.stand.z)<1.35&&Math.abs(npc.y-spot.stand.y)<0.7;
+    if(npc.doorWait<=0&&(nearStand||npcGoTo(spot.stand.x,spot.stand.z,spot.stand.y,2.3,dt))){
      npc.yaw+=angDiff(spot.seat.yaw,npc.yaw)*dt*5;
      if(Math.abs(angDiff(spot.seat.yaw,npc.yaw))<0.25){
       npc.state="JUGANDO_XBOX";npc.stateT=0;npc.idleLineT=rnd(8,16);npc.path=[];
