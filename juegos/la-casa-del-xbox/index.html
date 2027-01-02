@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Paciencia Cero · v18.3</title>
+<title>Paciencia Cero · v18.4</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#05070d">
 <meta name="mobile-web-app-capable" content="yes">
@@ -490,7 +490,7 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
   right:calc(env(safe-area-inset-right) + 96px);bottom:calc(env(safe-area-inset-bottom) + 31px)}
 }
 
-/* ===== v18.3: Usar grande normal abajo a la derecha (no gigante) ===== */
+/* ===== v18.4: Usar grande normal abajo a la derecha (no gigante) ===== */
 #btnInteract{width:124px;height:124px;right:calc(env(safe-area-inset-right) + 12px);
  bottom:calc(env(safe-area-inset-bottom) + 12px);font-size:18px}
 #btnInteract svg{width:44px;height:44px}
@@ -529,6 +529,55 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
  #btnDrop{width:92px;right:calc(env(safe-area-inset-right) + 122px);
   bottom:calc(env(safe-area-inset-bottom) + 41px)}
 }
+
+/* ===== v18.4: Usar grande de verdad abajo a la derecha =====
+   Causa del fallo: "#btns .tbtn" (45px en horizontal) tiene mas
+   especificidad que "#btnInteract" y encogia el boton en el OPPO.
+   Selectores con doble ID para que el tamano si aplique. */
+#btns{--useSize:132px}
+#btns #btnInteract{width:var(--useSize);height:var(--useSize);
+ right:calc(env(safe-area-inset-right) + 12px);
+ bottom:calc(env(safe-area-inset-bottom) + 12px);font-size:19px}
+#btns #btnInteract svg{width:48px;height:48px}
+#btns #btnThrow{width:var(--useSize);height:52px;
+ right:calc(env(safe-area-inset-right) + 12px);
+ bottom:calc(env(safe-area-inset-bottom) + 24px + var(--useSize))}
+#btns #btnLock{width:96px;height:48px;
+ right:calc(env(safe-area-inset-right) + 12px + (var(--useSize) - 96px)/2);
+ bottom:calc(env(safe-area-inset-bottom) + 86px + var(--useSize))}
+#btns #btnDrop{width:106px;height:50px;
+ right:calc(env(safe-area-inset-right) + 24px + var(--useSize));
+ bottom:calc(env(safe-area-inset-bottom) + 12px + (var(--useSize) - 50px)/2)}
+@media (orientation:landscape) and (max-height:600px){
+ #btns{--useSize:clamp(118px,34dvh,132px)}
+ #btns #btnInteract{right:calc(env(safe-area-inset-right) + 10px);
+  bottom:calc(env(safe-area-inset-bottom) + 10px)}
+ #btns #btnThrow{height:48px;right:calc(env(safe-area-inset-right) + 10px);
+  bottom:calc(env(safe-area-inset-bottom) + 20px + var(--useSize))}
+ #btns #btnLock{width:88px;height:44px;
+  right:calc(env(safe-area-inset-right) + 10px + (var(--useSize) - 88px)/2);
+  bottom:calc(env(safe-area-inset-bottom) + 78px + var(--useSize))}
+ #btns #btnDrop{width:102px;height:48px;
+  right:calc(env(safe-area-inset-right) + 20px + var(--useSize));
+  bottom:calc(env(safe-area-inset-bottom) + 10px + (var(--useSize) - 48px)/2)}
+}
+@media (orientation:portrait){
+ #btns{--useSize:124px}
+ #btns #btnInteract{right:calc(env(safe-area-inset-right) + 10px);
+  bottom:calc(env(safe-area-inset-bottom) + 12px)}
+ #btns #btnThrow{height:50px;right:calc(env(safe-area-inset-right) + 10px);
+  bottom:calc(env(safe-area-inset-bottom) + 22px + var(--useSize))}
+ #btns #btnLock{width:90px;height:46px;
+  right:calc(env(safe-area-inset-right) + 10px + (var(--useSize) - 90px)/2);
+  bottom:calc(env(safe-area-inset-bottom) + 82px + var(--useSize))}
+ #btns #btnDrop{width:100px;height:48px;
+  right:calc(env(safe-area-inset-right) + 20px + var(--useSize));
+  bottom:calc(env(safe-area-inset-bottom) + 12px + (var(--useSize) - 48px)/2)}
+}
+@media (orientation:portrait) and (max-width:340px){
+ #btns{--useSize:112px}
+ #btns #btnDrop{width:92px}
+}
 #flashHud{position:fixed;z-index:8;right:12px;top:118px;background:rgba(6,10,20,.72);border:1px solid rgba(255,230,160,.5);border-radius:999px;padding:4px 9px;font-size:11px;color:#ffe9a8;display:none}
 </style></head><body>
 <canvas id="gl" tabindex="0" aria-label="Paciencia Cero"></canvas>
@@ -547,7 +596,7 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
 <div class="hud" id="subtitle"></div>
 <div class="hud" id="sysHud">⚡ Luz: sí · 🎮 GameBox: sala</div></div>
 <div class="hud" id="holdWrap"><span id="holdLabel">Desconectando…</span><div id="holdBarWrap"><div id="holdBar"></div></div></div>
-<div class="hud" id="version">Paciencia Cero · v18.3</div>
+<div class="hud" id="version">Paciencia Cero · v18.4</div>
 <div class="hud" id="keyHints"></div>
 <div class="hud" id="controlToast"></div>
 <div id="lockPrompt" class="hidden"><div class="lockCard">
@@ -600,7 +649,7 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
   <div style="font-size:44px">🎮</div>
   <h1>Paciencia Cero</h1>
   <p>De noche, Original juega GameBox y su amigo su GameBox X. Moléstalos sin que te atrapen: paciencia bajo 50% = persecución. Tienes 5 corazones; si llegas a 0 despiertas en la jaula del sótano.</p>
-  <p><b>v18.3:</b> botón Usar grande abajo a la derecha.</p>
+  <p><b>v18.4:</b> botón Usar grande abajo a la derecha.</p>
   <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick para moverte, arrastra la pantalla para mirar y botones grandes para todo. Mantén <b>Usar</b> 3 s junto al GameBox para desconectarlo sin que sepa si no te ve, y toca <b>⬇ Dejar</b> para soltarlo donde sea. Mantén <b>Lanzar</b> (arriba de Usar, solo con algo en manos) para cargar el tiro. Frente a una puerta cerrada sale el botón <b>Seguro 🔒</b>: manténlo medio segundo (él la fuerza a golpes). <b>Mantén Usar</b> frente al <b>despertador</b> para poner su alarma; el despertador se agarra, se deja donde sea y se esconde. Toca <b>📱</b> arriba para marcarle a él o a los vecinos. Con martillo, Usar golpea (también rompe ventanas); con pinzas, Usar abre cables (orden 1 rojo, 2 amarillo, 3 azul). Puedes salir por la puerta principal a la calle y banqueta, pero no entrar a las casas vecinas.</div>
   <details class="ctrls pcHelp"><summary>⌨️ <b>Controles PC — tecla para cada cosa</b></summary><div class="helpGrid">
     <span><b>WASD / flechas</b> moverse</span><span><b>Ratón</b> mirar (capturado)</span>
@@ -685,8 +734,8 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
  </div>
 </div>
 
-<script src="assets/texturas.js?v=18.3"></script>
-<script src="assets/sonidos.js?v=18.3"></script>
+<script src="assets/texturas.js?v=18.4"></script>
+<script src="assets/sonidos.js?v=18.4"></script>
 <script>
 "use strict";
 /* ============ PACIENCIA CERO v12 — motor WebGL ligero propio ============ */
