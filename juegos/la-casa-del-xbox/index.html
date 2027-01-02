@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Paciencia Cero · v18.20</title>
+<title>Paciencia Cero · v18.21</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#05070d">
 <meta name="mobile-web-app-capable" content="yes">
@@ -596,7 +596,7 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
 <div class="hud" id="subtitle"></div>
 <div class="hud" id="sysHud">⚡ Luz: sí · 🎮 GameBox: sala</div></div>
 <div class="hud" id="holdWrap"><span id="holdLabel">Desconectando…</span><div id="holdBarWrap"><div id="holdBar"></div></div></div>
-<div class="hud" id="version">Paciencia Cero · v18.20</div>
+<div class="hud" id="version">Paciencia Cero · v18.21</div>
 <div class="hud" id="keyHints"></div>
 <div class="hud" id="controlToast"></div>
 <div id="lockPrompt" class="hidden"><div class="lockCard">
@@ -649,7 +649,7 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
   <div style="font-size:44px">🎮</div>
   <h1>Paciencia Cero</h1>
   <p>De noche, Original juega GameBox y su amigo su GameBox X. Moléstalos sin que te atrapen: paciencia bajo 50% = persecución. Tienes 5 corazones; si llegas a 0 despiertas en la jaula del sótano.</p>
-  <p><b>v18.20:</b> Sonido de juego solo jugando sentado; con seguro no abre, fuerza.</p>
+  <p><b>v18.21:</b> Sin quedarse parado arreglando la tele; sin jugador jugando no hay ruido de tele ni GameBox.</p>
   <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick para moverte, arrastra la pantalla para mirar y botones grandes para todo. Mantén <b>Usar</b> 3 s junto al GameBox para desconectarlo sin que sepa si no te ve, y toca <b>⬇ Dejar</b> para soltarlo donde sea. Mantén <b>Lanzar</b> (arriba de Usar, solo con algo en manos) para cargar el tiro. Frente a una puerta cerrada sale el botón <b>Seguro 🔒</b>: manténlo medio segundo (él la fuerza a golpes). <b>Mantén Usar</b> frente al <b>despertador</b> para poner su alarma; el despertador se agarra, se deja donde sea y se esconde. Toca <b>📱</b> arriba para marcarle a él o a los vecinos. Con martillo, Usar golpea (también rompe ventanas); con pinzas, Usar abre cables (orden 1 rojo, 2 amarillo, 3 azul). Puedes salir por la puerta principal a la calle y banqueta, pero no entrar a las casas vecinas.</div>
   <details class="ctrls pcHelp"><summary>⌨️ <b>Controles PC — tecla para cada cosa</b></summary><div class="helpGrid">
     <span><b>WASD / flechas</b> moverse</span><span><b>Ratón</b> mirar (capturado)</span>
@@ -4880,6 +4880,8 @@ function briefGlitch(spot){
 }
 function updateGlitch(dt){
  if(!glitchActive())return;
+ /* v18.21 si no hay jugador jugando sentado, no hay ruido de tele ni GameBox */
+ if(npc.state!=="JUGANDO_XBOX"||npc.sitBlend<0.85)return;
  /* si ya está junto a la tele o te atrapó, la apaga */
  const sp=SPOTS[glitchSpot];
  if(G.caught||dist2(npc.x,npc.z,sp.tv.x,sp.tv.z)<1.6&&Math.abs(npc.y-sp.tv.y)<1.8){
@@ -5373,8 +5375,18 @@ function breakWindow(w,opts){
 }
 function repairTVTask(t,dt){
  const sp=SPOTS[t.spot];
+ /* v18.21 nunca parado sin hacer nada arreglando la tele: si no avanza
+    en 4 s se aparta/replanifica y a la segunda cancela y reintenta luego */
+ const legitStill=t.phase==="inspect"||(t.phase==="repair"&&t.atFront);
+ if(t._lx===undefined||Math.hypot(npc.x-t._lx,npc.z-t._lz)>0.3){t._lx=npc.x;t._lz=npc.z;t._stillT=0}
+ else if(!legitStill){t._stillT=(t._stillT||0)+dt;
+  if(t._stillT>4){t._stillT=0;t._strikes=(t._strikes||0)+1;
+   if(t._strikes>=2){REPAIR.retryAt=G.time+18;npc.task=null;calmTransition();return}
+   unstickNpc(npc);npc.path=[];npc.repathTarget=null}}
  if(t.phase==="goFront"){
-  if(taskGo(sp.front.x,sp.front.z,sp.front.y,2.6,dt)){t.phase="inspect";t.t=0}
+  if(taskGo(sp.front.x,sp.front.z,sp.front.y,2.6,dt)||
+     (t.t>10&&dist2(npc.x,npc.z,sp.tv.x,sp.tv.z)<2.3&&Math.abs(npc.y-sp.front.y)<0.85&&
+      losClear(npc.x,npc.y+1.35,npc.z,sp.tv.x,sp.tv.y,sp.tv.z))){t.phase="inspect";t.t=0}
  }else if(t.phase==="inspect"){
   faceTo(sp.tv.x,sp.tv.z,dt);npc.gestureT=0.55;
   if(t.t>1.6){speak("tele_reparar",4);t.phase="fetchTool";t.t=0;t.toolSearch=false;
@@ -5382,8 +5394,12 @@ function repairTVTask(t,dt){
  }else if(t.phase==="fetchTool"){
   if(fetchToolStep(t,dt,"hammer")==="done"){t.phase="repair";t.t=0;npc.path=[];npc.repathTarget=null}
  }else if(t.phase==="repair"){
-  if(taskGo(sp.front.x,sp.front.z,sp.front.y,2.6,dt)){
-   faceTo(sp.tv.x,sp.tv.z,dt);npc.gestureT=0.6;
+  const atFront=taskGo(sp.front.x,sp.front.z,sp.front.y,2.6,dt)||
+   (t.t>10&&dist2(npc.x,npc.z,sp.tv.x,sp.tv.z)<2.3&&Math.abs(npc.y-sp.front.y)<0.85&&
+    losClear(npc.x,npc.y+1.35,npc.z,sp.tv.x,sp.tv.y,sp.tv.z));
+  t.atFront=atFront;
+  if(atFront){
+   faceTo(sp.tv.x,sp.tv.z,dt);npc.gestureT=0.6;npc.speed=0;
    if(Math.random()<dt*1.5)sfxHammer(); /* v14 TAS TAS */
    if(Math.random()<dt*0.25)sfxClick();
    if(t.t>7){
@@ -5452,7 +5468,7 @@ function toggleDoorSeguro(d){
  if(!doorLockable(d))return false;
  if(d.angle>0.35||d.target>0.5){controlToast("Cierra la puerta primero para ponerle seguro");sfxClick();return false}
  d.seguro=!d.seguro;
- if(d.seguro){d.target=0; /* v18.20 seguro en su cara: cancela la apertura que traía */
+ if(d.seguro){d.target=0; /* v18.21 seguro en su cara: cancela la apertura que traía */
   for(const w of[npc,(typeof npc2!=="undefined"?npc2:null)]){
    if(w&&w.doorTarget===d){w.doorTarget=null;w.doorOpened=false;w.doorWait=0;w.doorExit=null;w.path=[];w.repathTarget=null}}}
  /* v14.8 clic de cerradura: pestillo metalico + golpe seco del seguro */
@@ -6343,7 +6359,7 @@ function friendGoTo(x,z,y,speed,dt){
   const d=npc2.doorTarget;
   if(d){
    npc2.yaw+=angDiff(Math.atan2(d.cx-npc2.x,d.cz-npc2.z),npc2.yaw)*clamp(dt*6,0,1);
-   if(d.seguro){npc2.doorWait=0;npc2.doorTarget=null;npc2.doorOpened=false;npc2.path=[];npc2.repathTarget=null} /* v18.20 con seguro no abre */
+   if(d.seguro){npc2.doorWait=0;npc2.doorTarget=null;npc2.doorOpened=false;npc2.path=[];npc2.repathTarget=null} /* v18.21 con seguro no abre */
    else if(npc2.doorWait<=0.24&&!npc2.doorOpened){
     npc2.doorOpened=true;d.target=DOOR_OPEN;d.speed=DOOR_SPEED;d.lastToggle=G.time;sfxDoor(true);
    }
@@ -6476,6 +6492,7 @@ function friendPlayProblem(){
   friendStartTask("findConsole",{points:SEARCH_POINTS.slice(),i:0});return;
  }
  if(G.tvFriendBroken){
+  if(G.time<(npc2.tvRepairRetryAt||0)){friendStartActivity();return} /* v18.21 reintenta luego, sin quedarse parado */
   /* celular HDMI en su cuarto si hay luz/batería; si no, repara su tele */
   if(powerOn()&&XBOX2.state==="room"&&!XBOX2.broken){npc2.phonePlay=true;
    speakFriend("amigo_celular_hdmi",4);npc2.state="JUGANDO";npc2.task=null;return}
@@ -6715,9 +6732,18 @@ function updateFriendTask(dt){
   }
   break}
  case "repairTV":{
+  /* v18.21 espejo: nunca parado sin hacer nada arreglando su tele */
+  if(t._lx===undefined||Math.hypot(npc2.x-t._lx,npc2.z-t._lz)>0.3){t._lx=npc2.x;t._lz=npc2.z;t._stillT=0}
+  else if(!t.atFront){t._stillT=(t._stillT||0)+dt;
+   if(t._stillT>4){t._stillT=0;t._strikes=(t._strikes||0)+1;
+    if(t._strikes>=2){npc2.tvRepairRetryAt=G.time+18;npc2.task=null;friendStartActivity();break}
+    unstickNpc(npc2);npc2.path=[];npc2.repathTarget=null}}
   if(t.phase==="fetchTool"){
    if(friendFetchHammer(t,dt)==="done"){t.phase="repair";t.t=0;npc2.path=[];npc2.repathTarget=null}
-  }else if(friendTaskGo(FRIEND_SPOT.front.x,FRIEND_SPOT.front.z,2.9,2.6,dt)){
+  }else if(friendTaskGo(FRIEND_SPOT.front.x,FRIEND_SPOT.front.z,2.9,2.6,dt)||
+     (t.t>10&&dist2(npc2.x,npc2.z,FRIEND_SPOT.tv.x,FRIEND_SPOT.tv.z)<2.3&&Math.abs(npc2.y-2.9)<0.85&&
+      losClear(npc2.x,npc2.y+1.35,npc2.z,FRIEND_SPOT.tv.x,FRIEND_SPOT.tv.y,FRIEND_SPOT.tv.z))){
+   t.atFront=true;
    npc2.yaw+=angDiff(Math.atan2(FRIEND_SPOT.tv.x-npc2.x,FRIEND_SPOT.tv.z-npc2.z),npc2.yaw)*clamp(dt*6,0,1);
    npc2.gestureT=0.6;npc2.speed=0;
    if(Math.random()<dt*1.5)sfxHammer(); /* v14 TAS TAS */
@@ -7414,7 +7440,7 @@ function updateNPC(dt){
     if(dd<0.72&&dd>0.01){const bx=npc.x+dx/dd*1.9*dt,bz=npc.z+dz/dd*1.9*dt;
      if(!pointBlocked(bx,bz,npc.y,0.2)){npc.x=bx;npc.z=bz}collideCircle(npc,0.2)}
    }
-   if(d.seguro){npc.doorWait=0;npc.doorTarget=null;npc.doorOpened=false;npc.doorExit=null;npc.path=[];npc.repathTarget=null} /* v18.20 con seguro no abre: reruta o fuerza */
+   if(d.seguro){npc.doorWait=0;npc.doorTarget=null;npc.doorOpened=false;npc.doorExit=null;npc.path=[];npc.repathTarget=null} /* v18.21 con seguro no abre: reruta o fuerza */
    else if(npc.doorWait<=0.24&&!npc.doorOpened){
     npc.doorOpened=true;d.target=DOOR_OPEN;d.speed=DOOR_SPEED;d.lastToggle=G.time;sfxDoor(true);
    }
@@ -9524,7 +9550,7 @@ function doorMaxOpen(d){
 }
 function updateDoors(dt){
  for(const d of doors){
-  if(d.seguro&&!d.bars)d.target=0; /* v18.20 con seguro la hoja no abre, solo forzando */
+  if(d.seguro&&!d.bars)d.target=0; /* v18.21 con seguro la hoja no abre, solo forzando */
   if(d.target>0)d.target=Math.min(d.target,doorMaxOpen(d));
   if(d.angle>doorMaxOpen(d))d.angle=doorMaxOpen(d);
   /* v14.1 si te están correteando y azotan/cierran la puerta, la hoja
@@ -10991,12 +11017,12 @@ function updateAmbience(dt){
    if(!G.started||G.paused||G.caught||!powerOn())return false;
    if(owner==="original"){
     if(!G.tvOn||!G.xboxOn||!xboxAtSpot(G.playSpot)||tvBrokenAt(G.playSpot)||XBOX.broken)return false;
-    if(npc.state!=="JUGANDO_XBOX"||npc.sitBlend<0.85)return false; /* v18.20 solo jugando SENTADO */
+    if(npc.state!=="JUGANDO_XBOX"||npc.sitBlend<0.85)return false; /* v18.21 solo jugando SENTADO */
     const st=SPOTS[G.playSpot].seat;
     return Math.abs(npc.y-st.y)<0.7&&dist2(npc.x,npc.z,st.x,st.z)<0.45;
    }
    if(!duoOn()||!G.tvFriendOn||XBOX2.state!=="room"||XBOX2.broken||G.tvFriendBroken)return false;
-   if(npc2.state!=="JUGANDO"||npc2.sitBlend<0.85||npc2.phonePlay)return false; /* v18.20 solo jugando SENTADO */
+   if(npc2.state!=="JUGANDO"||npc2.sitBlend<0.85||npc2.phonePlay)return false; /* v18.21 solo jugando SENTADO */
    return Math.abs(npc2.y-FRIEND_SPOT.seat.y)<0.7&&dist2(npc2.x,npc2.z,FRIEND_SPOT.seat.x,FRIEND_SPOT.seat.z)<0.45;
   };
   if(_consoleOn("original"))_tvSfx("original",SPOTS[G.playSpot].tv);
