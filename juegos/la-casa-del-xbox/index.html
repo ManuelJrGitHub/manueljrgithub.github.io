@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Paciencia Cero · v18.15</title>
+<title>Paciencia Cero · v18.16</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#05070d">
 <meta name="mobile-web-app-capable" content="yes">
@@ -596,7 +596,7 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
 <div class="hud" id="subtitle"></div>
 <div class="hud" id="sysHud">⚡ Luz: sí · 🎮 GameBox: sala</div></div>
 <div class="hud" id="holdWrap"><span id="holdLabel">Desconectando…</span><div id="holdBarWrap"><div id="holdBar"></div></div></div>
-<div class="hud" id="version">Paciencia Cero · v18.15</div>
+<div class="hud" id="version">Paciencia Cero · v18.16</div>
 <div class="hud" id="keyHints"></div>
 <div class="hud" id="controlToast"></div>
 <div id="lockPrompt" class="hidden"><div class="lockCard">
@@ -649,7 +649,7 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
   <div style="font-size:44px">🎮</div>
   <h1>Paciencia Cero</h1>
   <p>De noche, Original juega GameBox y su amigo su GameBox X. Moléstalos sin que te atrapen: paciencia bajo 50% = persecución. Tienes 5 corazones; si llegas a 0 despiertas en la jaula del sótano.</p>
-  <p><b>v18.15:</b> Correr hasta la derecha.</p>
+  <p><b>v18.16:</b> Tele apagada sin musiquita de consola.</p>
   <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick para moverte, arrastra la pantalla para mirar y botones grandes para todo. Mantén <b>Usar</b> 3 s junto al GameBox para desconectarlo sin que sepa si no te ve, y toca <b>⬇ Dejar</b> para soltarlo donde sea. Mantén <b>Lanzar</b> (arriba de Usar, solo con algo en manos) para cargar el tiro. Frente a una puerta cerrada sale el botón <b>Seguro 🔒</b>: manténlo medio segundo (él la fuerza a golpes). <b>Mantén Usar</b> frente al <b>despertador</b> para poner su alarma; el despertador se agarra, se deja donde sea y se esconde. Toca <b>📱</b> arriba para marcarle a él o a los vecinos. Con martillo, Usar golpea (también rompe ventanas); con pinzas, Usar abre cables (orden 1 rojo, 2 amarillo, 3 azul). Puedes salir por la puerta principal a la calle y banqueta, pero no entrar a las casas vecinas.</div>
   <details class="ctrls pcHelp"><summary>⌨️ <b>Controles PC — tecla para cada cosa</b></summary><div class="helpGrid">
     <span><b>WASD / flechas</b> moverse</span><span><b>Ratón</b> mirar (capturado)</span>
@@ -725,8 +725,8 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
  </div>
 </div>
 
-<script src="assets/texturas.js?v=18.15"></script>
-<script src="assets/sonidos.js?v=18.15"></script>
+<script src="assets/texturas.js?v=18.16"></script>
+<script src="assets/sonidos.js?v=18.16"></script>
 <script>
 "use strict";
 /* ============ PACIENCIA CERO v12 — motor WebGL ligero propio ============ */
@@ -4846,7 +4846,7 @@ function startPhonePlay(){
  npc.state="SACANDO_CELULAR";npc.stateT=0;npc.gestureT=1.4;
  speak("sacar_celular",4);updatePatienceHUD();updateSysHud();
 }
-function glitchActive(){return G.time<glitchUntil&&glitchSpot&&xboxAtSpot(glitchSpot)&&(XBOX.broken||XBOX.damage>0)&&
+function glitchActive(){return G.started&&!G.paused&&!G.caught&&G.time<glitchUntil&&glitchSpot&&xboxAtSpot(glitchSpot)&&(XBOX.broken||XBOX.damage>0)&&
  powerOn()&&G.tvOn&&G.xboxOn&&!tvBrokenAt(glitchSpot)} /* v9: sin luz/GameBox/TV = silencio inmediato */
 function audioPowerAudit(){
  const playing=G.started&&!G.paused&&!G.caught;
@@ -10952,12 +10952,30 @@ function updateAmbience(dt){
    if(Math.random()<0.5)playNoise(0.07,Math.min(2600,sp.cutoff),g,"bandpass");
    else playTone(owner==="friend"?rnd(350,800):rnd(300,700),0.08,g*0.7,"square",null,sp.cutoff);
   };
-  if(G.tvOn&&G.xboxOn&&powerOn()&&xboxAtSpot(G.playSpot)&&!tvBrokenAt(G.playSpot)&&!XBOX.broken&&(npc.state==="JUGANDO_XBOX"||npc.state==="MOLESTIA_ADVERTENCIA")) /* v18.14 pew-pew solo jugando con tele prendida: fuera/actividad/apagada = silencio */
-   _tvSfx("original",SPOTS[G.playSpot].tv);
-  if(duoOn()&&G.tvFriendOn&&powerOn()&&XBOX2.state==="room"&&!XBOX2.broken&&!G.tvFriendBroken&&npc2.state==="JUGANDO")
-   _tvSfx("friend",FRIEND_SPOT.tv);
-  if(AC&&G.phonePlay&&!XBOX.broken){const d2=dist2(player.x,player.z,npc.x,npc.z);
-   if(d2<4&&Math.random()<0.6)playTone(rnd(500,900),0.05,0.018/(1+d2*0.4),"square")} /* celular bajito, también con batería */
+  /* v18.16 auditoría total de audio de consola: TODA musiquita/pew pasa
+     por esta puerta única. Silencio si: tele apagada, sin luz, consola
+     rota/ausente, pausa, NPC no está jugando de verdad o no está sentado
+     en su sitio (estado viejo de lejos ya no suena). */
+  const _consoleOn=(owner)=>{
+   if(!G.started||G.paused||G.caught||!powerOn())return false;
+   if(owner==="original"){
+    if(!G.tvOn||!G.xboxOn||!xboxAtSpot(G.playSpot)||tvBrokenAt(G.playSpot)||XBOX.broken)return false;
+    if(npc.state!=="JUGANDO_XBOX"||npc.sitBlend<0.5)return false;
+    const st=SPOTS[G.playSpot].stand;
+    return Math.abs(npc.y-st.y)<1.2&&dist2(npc.x,npc.z,st.x,st.z)<1.6;
+   }
+   if(!duoOn()||!G.tvFriendOn||XBOX2.state!=="room"||XBOX2.broken||G.tvFriendBroken)return false;
+   if(npc2.state!=="JUGANDO"||npc2.sitBlend<0.5||npc2.phonePlay)return false;
+   return Math.abs(npc2.y-FRIEND_SPOT.stand.y)<1.2&&dist2(npc2.x,npc2.z,FRIEND_SPOT.stand.x,FRIEND_SPOT.stand.z)<1.6;
+  };
+  if(_consoleOn("original"))_tvSfx("original",SPOTS[G.playSpot].tv);
+  if(_consoleOn("friend"))_tvSfx("friend",FRIEND_SPOT.tv);
+  /* celular HDMI: solo si de verdad está sentado jugando en él */
+  if(AC&&G.phonePlay&&!XBOX.broken&&G.started&&!G.paused&&!G.caught&&
+     npc.state==="JUGANDO_XBOX"&&npc.sitBlend>0.5&&G.playSpot==="cuarto"){
+   const d2=dist2(player.x,player.z,npc.x,npc.z);
+   if(d2<4&&Math.random()<0.6){tvGameSfxCount.original++;
+    playTone(rnd(500,900),0.05,0.018/(1+d2*0.4),"square")}}
   // zumbido refrigerador
   if(AC&&powerOn()&&dist2(player.x,player.z,3.57,7.42)<3.5)playTone(110,0.5,0.012,"sine");
    if(AC&&PWR.gen==="ok"&&dist2(player.x,player.z,GEN.x,GEN.z)<9){
