@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Paciencia Cero · v18.11</title>
+<title>Paciencia Cero · v18.12</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#05070d">
 <meta name="mobile-web-app-capable" content="yes">
@@ -596,7 +596,7 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
 <div class="hud" id="subtitle"></div>
 <div class="hud" id="sysHud">⚡ Luz: sí · 🎮 GameBox: sala</div></div>
 <div class="hud" id="holdWrap"><span id="holdLabel">Desconectando…</span><div id="holdBarWrap"><div id="holdBar"></div></div></div>
-<div class="hud" id="version">Paciencia Cero · v18.11</div>
+<div class="hud" id="version">Paciencia Cero · v18.12</div>
 <div class="hud" id="keyHints"></div>
 <div class="hud" id="controlToast"></div>
 <div id="lockPrompt" class="hidden"><div class="lockCard">
@@ -649,7 +649,7 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
   <div style="font-size:44px">🎮</div>
   <h1>Paciencia Cero</h1>
   <p>De noche, Original juega GameBox y su amigo su GameBox X. Moléstalos sin que te atrapen: paciencia bajo 50% = persecución. Tienes 5 corazones; si llegas a 0 despiertas en la jaula del sótano.</p>
-  <p><b>v18.11:</b> diálogos de atrás solo mirándolos; tele apagada sin sonido de juego; música vecina nueva.</p>
+  <p><b>v18.12:</b> tele apagada sin sonido de juego, en ambas.</p>
   <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick para moverte, arrastra la pantalla para mirar y botones grandes para todo. Mantén <b>Usar</b> 3 s junto al GameBox para desconectarlo sin que sepa si no te ve, y toca <b>⬇ Dejar</b> para soltarlo donde sea. Mantén <b>Lanzar</b> (arriba de Usar, solo con algo en manos) para cargar el tiro. Frente a una puerta cerrada sale el botón <b>Seguro 🔒</b>: manténlo medio segundo (él la fuerza a golpes). <b>Mantén Usar</b> frente al <b>despertador</b> para poner su alarma; el despertador se agarra, se deja donde sea y se esconde. Toca <b>📱</b> arriba para marcarle a él o a los vecinos. Con martillo, Usar golpea (también rompe ventanas); con pinzas, Usar abre cables (orden 1 rojo, 2 amarillo, 3 azul). Puedes salir por la puerta principal a la calle y banqueta, pero no entrar a las casas vecinas.</div>
   <details class="ctrls pcHelp"><summary>⌨️ <b>Controles PC — tecla para cada cosa</b></summary><div class="helpGrid">
     <span><b>WASD / flechas</b> moverse</span><span><b>Ratón</b> mirar (capturado)</span>
@@ -725,8 +725,8 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
  </div>
 </div>
 
-<script src="assets/texturas.js?v=18.11"></script>
-<script src="assets/sonidos.js?v=18.11"></script>
+<script src="assets/texturas.js?v=18.12"></script>
+<script src="assets/sonidos.js?v=18.12"></script>
 <script>
 "use strict";
 /* ============ PACIENCIA CERO v12 — motor WebGL ligero propio ============ */
@@ -7131,6 +7131,7 @@ function clampNpcStep(dt){
  }
 }
 let sensorT=0,heartbeatT=0,cricketT=3,tvSfxT=0;
+const tvGameSfxCount={original:0,friend:0}; /* v18.12 conteo verificable */
 
 /* ===== v14.1 árbitro de acciones: UNA sola acción activa por personaje.
    Antes podían convivir tarea+actividad, puerta+persecución, sueño+tarea,
@@ -10932,17 +10933,20 @@ function updateAmbience(dt){
   if(AC&&!sfxBufs.grillos)for(let i=0;i<3;i++)setTimeout(()=>playTone(4200,0.05,0.012,"sine"),i*110);}
  tvSfxT-=dt;
  if(tvSfxT<=0){tvSfxT=rnd(0.4,1.1);
-  if(AC&&G.tvOn&&G.xboxOn&&powerOn()&&xboxAtSpot(G.playSpot)&&!tvBrokenAt(G.playSpot)){
-   const _tv=SPOTS[G.playSpot].tv;const d=dist2(player.x,player.z,_tv.x,_tv.z)+Math.abs(player.y-_tv.y)*1.5;
-   const g=clamp(0.10/(1+d*0.35),0.004,0.1);
-   if(Math.random()<0.5)playNoise(0.07,2600,g,"bandpass");else playTone(rnd(300,700),0.08,g*0.7,"square");
-  }
-  /* v18.11 ambas teles: apagada = sin sonido de juego */
-  if(AC&&duoOn()&&G.tvFriendOn&&powerOn()&&XBOX2.state==="room"&&!XBOX2.broken&&!G.tvFriendBroken){
-   const _tv2=FRIEND_SPOT.tv;const d3=dist2(player.x,player.z,_tv2.x,_tv2.z)+Math.abs(player.y-_tv2.y)*1.5;
-   const g2=clamp(0.10/(1+d3*0.35),0.004,0.1);
-   if(Math.random()<0.5)playNoise(0.07,2400,g2,"bandpass");else playTone(rnd(350,800),0.08,g2*0.7,"square");
-  }
+  /* v18.12 sonido de juego SOLO con la tele de su dueño encendida y
+     ocluido por paredes/piso: la otra tele ya no se oye a través de la casa */
+  const _tvSfx=(owner,tv)=>{
+   const sp=spatialAudio(tv.x,tv.y,tv.z);
+   const g=0.10*sp.gain;
+   if(g<0.012)return; /* tras piso/pared lejana ya no se oye */
+   tvGameSfxCount[owner]++;
+   if(Math.random()<0.5)playNoise(0.07,Math.min(2600,sp.cutoff),g,"bandpass");
+   else playTone(owner==="friend"?rnd(350,800):rnd(300,700),0.08,g*0.7,"square",null,sp.cutoff);
+  };
+  if(G.tvOn&&G.xboxOn&&powerOn()&&xboxAtSpot(G.playSpot)&&!tvBrokenAt(G.playSpot)&&!XBOX.broken)
+   _tvSfx("original",SPOTS[G.playSpot].tv);
+  if(duoOn()&&G.tvFriendOn&&powerOn()&&XBOX2.state==="room"&&!XBOX2.broken&&!G.tvFriendBroken)
+   _tvSfx("friend",FRIEND_SPOT.tv);
   if(AC&&G.phonePlay&&!XBOX.broken){const d2=dist2(player.x,player.z,npc.x,npc.z);
    if(d2<4&&Math.random()<0.6)playTone(rnd(500,900),0.05,0.018/(1+d2*0.4),"square")} /* celular bajito, también con batería */
   // zumbido refrigerador
@@ -11141,7 +11145,7 @@ window.__game={
  friendStartTask,clampNpcStep,shoutMain,shoutFriend,
  playerInCage,hitMetal,diagnoseWater,
  startShower,startWaterFix,moveEntityStepped,updateBasement,glitchActive,
- audioState(){return{loops:Object.keys(sfxLoops),glitch:glitchActive(),power:powerOn(),shower:!!W9.showerOn&&waterAvailable(),water:waterAvailable()}},
+ audioState(){return{tvGameSfx:{original:tvGameSfxCount.original,friend:tvGameSfxCount.friend},loops:Object.keys(sfxLoops),glitch:glitchActive(),power:powerOn(),shower:!!W9.showerOn&&waterAvailable(),water:waterAvailable()}},
  step(dt){ /* paso de lógica sin render, para el arnés de verificación */
   if(!isPlaying())return false;
   G.time+=dt;updatePlayer(dt);updateHold(dt);updateNPC(dt);updateFriend(dt);clampNpcStep(dt);updateHealth(dt);
