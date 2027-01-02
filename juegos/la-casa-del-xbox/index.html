@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Paciencia Cero · v18.5</title>
+<title>Paciencia Cero · v18.6</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#05070d">
 <meta name="mobile-web-app-capable" content="yes">
@@ -596,7 +596,7 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
 <div class="hud" id="subtitle"></div>
 <div class="hud" id="sysHud">⚡ Luz: sí · 🎮 GameBox: sala</div></div>
 <div class="hud" id="holdWrap"><span id="holdLabel">Desconectando…</span><div id="holdBarWrap"><div id="holdBar"></div></div></div>
-<div class="hud" id="version">Paciencia Cero · v18.5</div>
+<div class="hud" id="version">Paciencia Cero · v18.6</div>
 <div class="hud" id="keyHints"></div>
 <div class="hud" id="controlToast"></div>
 <div id="lockPrompt" class="hidden"><div class="lockCard">
@@ -611,7 +611,7 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
 <div id="joy" aria-label="Joystick para moverte"><div id="joyKnob"></div></div>
 <div id="btns">
 <button class="tbtn dim" id="btnDrop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13h4l2 3h4l2-3h4v6a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M12 3v8"/><path d="m8.5 7.5 3.5 3.5 3.5-3.5"/></svg><span>Dejar</span></button>
-<button class="tbtn" id="btnInteract"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 13 8-7.5 1.5L8 20z"/><circle cx="18.5" cy="18.5" r="2.6"/><path d="M18.5 17v1.6l1.1.8"/></svg><span>Usar</span></button>
+<button class="tbtn" id="btnInteract" aria-label="Usar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12"/><path d="M11 11V4.5a1.5 1.5 0 0 1 3 0V11"/><path d="M14 11V5.5a1.5 1.5 0 0 1 3 0V13"/><path d="M17 10.5a1.5 1.5 0 0 1 3 0v4.2c0 3.6-2.4 6.3-6 6.3-2.8 0-4.4-1.1-6.2-3.6L5.2 14c-.6-.9-.4-2 .4-2.6.7-.5 1.7-.3 2.4.5L8 13"/></svg><span>Usar</span></button>
 <button class="tbtn" id="btnThrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><path d="M4 20c1-6 5-10 11-12" stroke-dasharray="3 3"/><path d="M3 20h6"/></svg><span>Lanzar</span></button>
 <button class="tbtn" id="btnLock" title="Seguro de la puerta (mantén 0.5 s)" aria-label="Poner o quitar el seguro de la puerta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.2" r="1.6" fill="currentColor" stroke="none"/></svg><span>Seguro</span></button>
 <button class="tbtn" id="btnFlash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 5 13.5h5L9.5 22 19 10h-5.5z"/></svg><span>Linterna</span></button>
@@ -649,7 +649,7 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
   <div style="font-size:44px">🎮</div>
   <h1>Paciencia Cero</h1>
   <p>De noche, Original juega GameBox y su amigo su GameBox X. Moléstalos sin que te atrapen: paciencia bajo 50% = persecución. Tienes 5 corazones; si llegas a 0 despiertas en la jaula del sótano.</p>
-  <p><b>v18.5:</b> al perder vas directo a la jaula; menú solo en pausa.</p>
+  <p><b>v18.6:</b> icono de mano en Usar, se sientan bien y sin mover el sillón.</p>
   <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick para moverte, arrastra la pantalla para mirar y botones grandes para todo. Mantén <b>Usar</b> 3 s junto al GameBox para desconectarlo sin que sepa si no te ve, y toca <b>⬇ Dejar</b> para soltarlo donde sea. Mantén <b>Lanzar</b> (arriba de Usar, solo con algo en manos) para cargar el tiro. Frente a una puerta cerrada sale el botón <b>Seguro 🔒</b>: manténlo medio segundo (él la fuerza a golpes). <b>Mantén Usar</b> frente al <b>despertador</b> para poner su alarma; el despertador se agarra, se deja donde sea y se esconde. Toca <b>📱</b> arriba para marcarle a él o a los vecinos. Con martillo, Usar golpea (también rompe ventanas); con pinzas, Usar abre cables (orden 1 rojo, 2 amarillo, 3 azul). Puedes salir por la puerta principal a la calle y banqueta, pero no entrar a las casas vecinas.</div>
   <details class="ctrls pcHelp"><summary>⌨️ <b>Controles PC — tecla para cada cosa</b></summary><div class="helpGrid">
     <span><b>WASD / flechas</b> moverse</span><span><b>Ratón</b> mirar (capturado)</span>
@@ -3351,7 +3351,7 @@ const G={
  started:false,paused:false,caught:false,time:0,
  patience:100,lastProvoke:-99,tvOn:true,xboxOn:true,tvBroken:false,tv2Broken:false,tvSparkUntil:-9,tv2SparkUntil:-9,playSpot:"sala",moveTimer:55,
  flash:false,quality:"alto",sens:1,
- radioOn:false,radioSince:-99,waterOn:false,sofaShakeUntil:-9,cd:{},phonePlay:false,mode:"solo",tvFriendOn:true,tvFriendBroken:false,tvFriendSparkUntil:-9,glitchFriendUntil:-9
+ radioOn:false,radioSince:-99,waterOn:false,cd:{},phonePlay:false,mode:"solo",tvFriendOn:true,tvFriendBroken:false,tvFriendSparkUntil:-9,glitchFriendUntil:-9
 };
 const player={x:7.4,y:0,z:1.1,yaw:-Math.PI/2+0.35,pitch:0,vy:0,crouch:false,runToggle:false,
  stamina:100,stamWait:0,held:null,heldXbox:false,heldXbox2:false,bob:0,stepAcc:0,eyeH:1.62,
@@ -6837,8 +6837,11 @@ function updateFriend(dt){
    }
   }
  }
- const seated=npc2.state==="JUGANDO"||(npc2.state==="ACTIVIDAD"&&npc2.actPhase==="do"&&
-  npc2.activity&&(npc2.activity.pose==="sit"||npc2.activity.pose==="lie"));
+ const _fSeat=(npc2.state==="ACTIVIDAD"&&npc2.activity&&(npc2.activity.pose==="sit"||npc2.activity.pose==="lie"))
+  ?{x:npc2.activity.bedX||npc2.activity.x,z:npc2.activity.bedZ||npc2.activity.z,y:npc2.activity.y}:FRIEND_SPOT.seat;
+ const _fOnSeat=dist2(npc2.x,npc2.z,_fSeat.x,_fSeat.z)<0.42&&Math.abs(npc2.y-_fSeat.y)<0.7;
+ const seated=_fOnSeat&&(npc2.state==="JUGANDO"||(npc2.state==="ACTIVIDAD"&&npc2.actPhase==="do"&&
+  npc2.activity&&(npc2.activity.pose==="sit"||npc2.activity.pose==="lie")));
  npc2.sitBlend=clamp(npc2.sitBlend+(seated?dt*2.2:-dt*1.6),0,1);
  npc2.speed=0;
  if(flashStunned(npc2)){ /* v14.2 aturdido por linterna, igual que Original */
@@ -7306,8 +7309,12 @@ function updateNPC(dt){
   if(typeof WIRE!=="undefined"&&WIRE.active&&npc.seePlayer&&wireAwareness().seenClose)wireAttack();
   if(!inWardrobe())npc.sawHide=false;
   if(playerHidden()&&G.patience>=52)npc.sawHide=false;}
- const seated=npc.state==="JUGANDO_XBOX"||npc.state==="MOLESTIA_ADVERTENCIA"||
-  (npc.state==="ACTIVIDAD"&&npc.actPhase==="do"&&npc.activity&&npc.activity.pose==="sit");
+ /* v18.6 no sentarse en el aire: la pose sentada solo entra ya sobre el
+    asiento real; mientras llega/lerpa se queda de pie caminando. */
+ const _seatNow=(npc.state==="ACTIVIDAD"&&npc.activity&&npc.activity.id==="sofa")?SEAT:SPOTS[G.playSpot].seat;
+ const _onSeat=dist2(npc.x,npc.z,_seatNow.x,_seatNow.z)<0.42&&Math.abs(npc.y-_seatNow.y)<0.7;
+ const seated=_onSeat&&(npc.state==="JUGANDO_XBOX"||npc.state==="MOLESTIA_ADVERTENCIA"||
+  (npc.state==="ACTIVIDAD"&&npc.actPhase==="do"&&npc.activity&&npc.activity.pose==="sit"));
  npc.sitBlend=clamp(npc.sitBlend+((seated||npc.state==="LEVANTANDOSE_FURIOSO"&&npc.stateT<0.2)?dt*2.2:-dt*1.6),0,1);
  if(npc.state==="LEVANTANDOSE_FURIOSO")npc.sitBlend=clamp(1-npc.stateT/1.1,0,1);
  npc.speed=0;
@@ -7579,7 +7586,7 @@ function updateNPC(dt){
     if(!npc.path.length)npcRepath(spot.stand.x,spot.stand.z,spot.stand.y);
     /* v17.3 stand pegado al sillon: cercania cuenta como llegada, si no
        se queda caminando contra la esquina sin sentarse nunca */
-    const nearStand=dist2(npc.x,npc.z,spot.stand.x,spot.stand.z)<1.35&&Math.abs(npc.y-spot.stand.y)<0.7;
+    const nearStand=dist2(npc.x,npc.z,spot.stand.x,spot.stand.z)<0.72&&Math.abs(npc.y-spot.stand.y)<0.7; /* v18.6 cerca del stand, no a 1.35 m en el aire */
     if(npc.doorWait<=0&&(nearStand||npcGoTo(spot.stand.x,spot.stand.z,spot.stand.y,2.3,dt))){
      npc.yaw+=angDiff(spot.seat.yaw,npc.yaw)*dt*5;
      if(Math.abs(angDiff(spot.seat.yaw,npc.yaw))<0.25){
@@ -8793,7 +8800,6 @@ function nearestInteract(){
  const specials=[
   {kind:"radio",x:11.05,y:1.0,z:3.35,size:[0.30,0.24,0.22],label:G.radioOn?"Apagar la radio":"Prender la radio a todo volumen"},
   {kind:"water",x:1.8,y:1.0,z:7.45,size:[0.24,0.24,0.24],label:G.waterOn?"Cerrar la llave del agua":"Abrir la llave del agua"},
-  {kind:"sofa",x:3.55,y:0.65,z:2.4,size:[0.48,0.52,1.08],label:"Moverle el sillón"},
   {kind:"eat",x:3.575,y:1.1,z:7.1,size:[0.44,0.98,0.40],label:player.hearts<5?"Comer algo del refri (+1 ❤️)":"Refrigerador (corazones llenos)"}];
  for(const sp of specials){
   d=aim(sp.x,sp.y,sp.z,2.3,null,null,sp.size);
@@ -9367,10 +9373,6 @@ function interact(){
   if(G.time<(G.cd.water||0)){sfxClick()}
   else{G.cd.water=G.time+3;G.waterOn=!G.waterOn;sfxClick();
    if(G.waterOn){provoke(5,"water",4);if(duoOn())provoke2(5,"amigo_agua",4)}}
- }else if(it.kind==="sofa"){
-  if(G.time<(G.cd.sofa||0)){sfxClick()}
-  else{G.cd.sofa=G.time+15;G.sofaShakeUntil=G.time+1.2;
-   if(!playSfx("sillon",{vol:0.8}))playNoise(0.25,300,0.18);npc.gestureT=1;provoke(7,"sofa",4);if(duoOn())provoke2(7,"amigo_sillon",4)}
  }else if(it.kind==="eat"){
   if(player.hearts>=5){sfxClick();controlToast("❤️ Corazones llenos")}
   else if(G.time<player.eatCdUntil){sfxClick();controlToast("Ya comiste hace poquito… espera tantito")}
@@ -9499,7 +9501,7 @@ function resetGame(){
  $("phoneUI").classList.add("hidden");
  V10.alarm.active=false;V10.alarm.ringing=false;V10.alarm.t=0;V10.alarm.snoozes=0;
  if(WIRE.active)closeWireGame();
- G.radioOn=false;G.waterOn=false;G.sofaShakeUntil=-9;G.cd={};
+ G.radioOn=false;G.waterOn=false;G.cd={};
  player.x=7.4;player.y=0;player.z=1.1;player.yaw=-Math.PI/2+0.35;player.pitch=0;player.vy=0;
  player.stamina=100;player.held=null;INV.slots=[null,null,null,null,null];INV.sel=0;wakeCineT=0;for(const p of props){p.inv=false;p.bigHands=false}updateHotbar();player.heldXbox=false;player.crouch=false;player.runToggle=false;
  npc.x=SEAT.x;npc.y=0;npc.z=SEAT.z;npc.yaw=-Math.PI/2;npc.state="JUGANDO_XBOX";npc.path=[];
@@ -10189,7 +10191,6 @@ function render(){
  if(G.radioOn&&powerOn()){drawBox(11.05,1.02,3.35,0.34,0.2,0.24,0x8a3a2a,MAT.wood,0.35);
   drawSph(11.05,1.32,3.35,0.09+0.03*Math.sin(G.time*9),0xffd166,MAT.flat,0.9)}
  if(G.waterOn)drawCyl(1.8,0.72,7.45,0.035,0.42,0x9fd4ff,MAT.glass,0.35);
- if(G.time<G.sofaShakeUntil)drawBox(3.55+Math.sin(G.time*22)*0.035,0.56,3.33,0.85,0.18,0.24,0x4d5c80,MAT.fabric);
  drawTransparent();
 }
 /* resolución adaptativa interna: el selector de calidad es el techo; si el FPS
