@@ -1302,8 +1302,8 @@ const WALL_EXT=0x9a8f7d, WALL_INT=0xb8ab94, WALL_ACC=0x7d8aa0;
  furn(2.2,0.21,2.4,0.7,0.42,1.0,0x5d422a,MAT.wood);                     // mesita centro
  sBox(2.2,0.04,2.4,2.6,0.02,2.0,0x5e2f3a,MAT.rug);                    // alfombra
  furn(0.8,0.39,4.32,0.9,0.78,0.4,0x5d422a,MAT.wood);                    // repisa norte sala
- furn(4.62,0.85,0.55,0.3,1.7,0.3,0x2c2c30,MAT.metal);                   // lámpara pie apagada
- S.cyl(4.62,1.62,0.55,0.17,0.26,0xd8cdb4,MAT.fabric,0,"y",12);
+ furn(4.45,0.85,3.78,0.3,1.7,0.3,0x2c2c30,MAT.metal);                   // v15.4 lámpara pie en esquina junto al sillón, fuera del paso
+ S.cyl(4.45,1.62,3.78,0.17,0.26,0xd8cdb4,MAT.fabric,0,"y",12);
  /* cuadro y reloj sala */
  sBox(2.6,1.7,4.58,1.0,0.7,0.04,0x7a4a2a,MAT.wood);sBox(2.6,1.7,4.55,0.88,0.58,0.02,0x2e4a6b,MAT.flat,0.08);
  S.cyl(6.6,2.0,0.22,0.19,0.04,0xe8e2d4,MAT.flat,0,"z",18);
@@ -1344,7 +1344,7 @@ const WALL_EXT=0x9a8f7d, WALL_INT=0xb8ab94, WALL_ACC=0x7d8aa0;
  sBox(1.55,3.48,2.2,1.3,0.1,1.56,0x54648c,MAT.bed);                  // cobija
  sBox(0.75,3.5,2.2,0.8,0.08,1.5,0xd9d4c8,MAT.fabric);
  furn(0.45,3.18,1.13,0.5,0.56,0.42,0x6e4f30,MAT.wood);                   // burós
- furn(3.2,3.18,3.02,0.5,0.56,0.42,0x6e4f30,MAT.wood);                   // buró (v9: paso libre cama-buró)
+ furn(0.45,3.18,3.27,0.5,0.56,0.42,0x6e4f30,MAT.wood);                   // v15.4 buró junto a la cama, contra muro oeste
  furn(2.75,3.325,4.115,1.2,0.85,0.53,0x6e4f30,MAT.wood);                 // cómoda (fuera del barrido)
  for(let i=0;i<3;i++)sBox(2.75,3.08+i*0.26,3.83,1.05,0.2,0.03,0x5a3f26,MAT.wood); // frentes cajón cómoda
  /* tele de su cuarto (la otra tele) contra muro este + mueble + sillón */
@@ -1371,7 +1371,7 @@ const WALL_EXT=0x9a8f7d, WALL_INT=0xb8ab94, WALL_ACC=0x7d8aa0;
  furn(6.325,3.275,0.525,1.25,0.75,0.65,0x5d4a36,MAT.wood);               // escritorio
  furn(6.325,3.13,0.98,0.55,0.46,0.55,0x2e3440,MAT.fabric);               // silla v10 metida al escritorio, paso libre
  sBox(6.325,3.62,1.24,0.55,0.6,0.06,0x2e3440,MAT.fabric);
- sBox(6.0,3.95,0.45,0.55,0.36,0.03,0x141a24,MAT.glass,0.25);             // monitor apagado
+ sBox(6.0,3.86,0.45,0.55,0.36,0.03,0x141a24,MAT.glass,0.25);sBox(6.0,3.67,0.45,0.3,0.04,0.18,0x2e3440,MAT.metal); // v15.4 monitor apoyado en escritorio
  furn(5.44,3.8,2.2,0.4,1.8,1.2,0x4a5058,MAT.metal);                      // estantería
  for(let i=0;i<3;i++)sBox(5.44,3.35+i*0.5,2.2,0.44,0.04,1.24,0x5a626c,MAT.metal);
  sBox(5.44,3.6,1.85,0.36,0.4,0.5,0x9a7d55,MAT.paper);sBox(5.44,4.1,2.55,0.36,0.4,0.45,0x7d8a9a,MAT.paper);
@@ -1423,7 +1423,7 @@ const WALL_EXT=0x9a8f7d, WALL_INT=0xb8ab94, WALL_ACC=0x7d8aa0;
  addSurf(-1.5,5.7,-1.12,6.9,0.57);addSurf(-1.5,5.7,-1.12,6.9,1.12);addSurf(-1.5,5.7,-1.12,6.9,1.67);
  sBox(-1.32,0.78,6.0,0.3,0.42,0.45,0x9a7d55,MAT.paper);sBox(-1.32,0.78,6.6,0.3,0.42,0.45,0x7d8a9a,MAT.paper);
  sBox(-1.32,1.32,6.3,0.3,0.36,0.6,0x8a6a4a,MAT.paper);
- furn(-0.58,0.25,5.72,0.5,0.5,0.5,0x7a6248,MAT.wood);                  // caja despensa v10 pegada al estante, paso libre
+ furn(-0.62,0.25,7.45,0.5,0.5,0.5,0x7a6248,MAT.wood);                  // v15.4 caja despensa en esquina norte, paso libre
  /* descanso superior izquierdo: librero y banca */
  furn(-1.32,3.8,5.59,0.36,1.8,0.08,0x5d422a,MAT.wood);furn(-1.32,3.8,6.61,0.36,1.8,0.08,0x5d422a,MAT.wood);
  sBox(-1.48,3.8,6.1,0.05,1.8,1.1,0x4a3420,MAT.wood);
@@ -1449,7 +1449,7 @@ const WALL_EXT=0x9a8f7d, WALL_INT=0xb8ab94, WALL_ACC=0x7d8aa0;
  /* ===== OFICINA / ESTUDIO PB (ala este, una puerta) ===== */
  furn(11.05,0.4,2.7,0.9,0.8,1.8,0x5d422a,MAT.wood);                      // escritorio
  sBox(11.05,0.83,2.7,0.96,0.05,1.86,0x6e4f30,MAT.wood);addSurf(10.57,1.77,11.53,3.63,0.855);
- sBox(11.32,1.12,2.35,0.04,0.42,0.66,0x141a24,MAT.glass,0.2);            // monitor
+ sBox(11.32,1.08,2.35,0.04,0.42,0.66,0x141a24,MAT.glass,0.2);sBox(11.32,0.88,2.35,0.18,0.04,0.3,0x2e3440,MAT.metal); // v15.4 monitor apoyado
  furn(10.35,0.24,2.7,0.55,0.48,0.55,0x2e3440,MAT.fabric);                // silla oficina
  sBox(10.12,0.72,2.7,0.06,0.62,0.55,0x2e3440,MAT.fabric);
  furn(11.25,0.95,5.2,0.55,1.9,1.7,0x4a3826,MAT.wood);                    // librero
@@ -1469,7 +1469,7 @@ const WALL_EXT=0x9a8f7d, WALL_INT=0xb8ab94, WALL_ACC=0x7d8aa0;
  sBox(9.15,3.18,0.35,0.42,0.56,0.3,0x6e4f30,MAT.wood);                  // buró contra muro sur junto a la cama, sin colisión en el paso
  furn(11.15,3.33,4.35,0.75,0.86,1.25,0x6e4f30,MAT.wood);                 // cómoda
  furn(9.37,3.14,5.15,0.8,0.48,0.85,0x6e4450,MAT.fabric);                  // sillón visitas
- furn(9.9,3.11,5.2,0.6,0.42,0.7,0x5d422a,MAT.wood); // v10 mesita visitas fuera del paso al armario
+ furn(10.45,3.11,5.2,0.6,0.42,0.7,0x5d422a,MAT.wood); // v15.4 mesita visitas junto al sillón, sin encimar
  sBox(10.3,2.94,4.15,1.9,0.02,2.4,0x5e2f3a,MAT.rug);
  /* armario visitas (escondite) contra muro este */
  sBox(11.48,3.98,6.9,0.08,2.15,1.34,0x4a3420,MAT.wood);
@@ -1487,7 +1487,7 @@ const WALL_EXT=0x9a8f7d, WALL_INT=0xb8ab94, WALL_ACC=0x7d8aa0;
  wall("x",4.16,8.91,11.61,2.9,5.6,0.12,WALL_INT,[{a:9.8,b:10.7,y1:2.9,y2:5.05}]);
  doorFrame("x",4.16,10.25,2.9);
  furn(11.4,3.18,3.4,0.4,0.56,1.5,0x2e2a33,MAT.wood);                     // mueble TV amigo pegado a pared este
- furn(11.42,3.82,3.4,0.06,0.68,1.12,0x11131a,MAT.metal);                 // TV amigo (marco)
+ furn(11.4,3.82,3.4,0.06,0.68,1.12,0x11131a,MAT.metal);sBox(11.4,3.5,3.4,0.3,0.05,0.5,0x11131a,MAT.metal); // v15.4 TV amigo centrada en su mueble con base
  furn(9.3,3.14,3.5,0.7,0.48,0.85,0x3a5a6e,MAT.fabric);                  // v14.6 sillón amigo angosto contra pared oeste, puerta libre
  sBox(8.92,3.55,3.5,0.14,0.75,0.85,0x2e4a5e,MAT.fabric);
  sBox(10.65,2.94,2.4,1.5,0.02,1.8,0x2e4a6e,MAT.rug);
@@ -2125,7 +2125,7 @@ addProp("manzana",1.5,0.79,4.77,0.08,0.08,0.08,"sph",0xc0392b,MAT.flat,0.3,4,"te
 addProp("papel higiénico",6.85,2.02,6.35,0.11,0.1,0.11,"cyl",0xf4f1e8,MAT.paper,0.2,3,"tela");
 addProp("papel higiénico",7.05,2.02,6.35,0.11,0.1,0.11,"cyl",0xf4f1e8,MAT.paper,0.2,3,"tela");
 addProp("jabón líquido",6.95,0.985,6.45,0.06,0.18,0.06,"cyl",0x3a9a8c,MAT.flat,0.5,7,"plastico");
-addProp("bote de basura",6.85,0.14,5.95,0.22,0.28,0.22,"cyl",0x9aa0a8,MAT.metal,1.2,14,"metal");
+addProp("bote de basura",6.95,0.14,6.95,0.22,0.28,0.22,"cyl",0x9aa0a8,MAT.metal,1.2,14,"metal");
 /* pasillo superior */
 addProp("marco de foto",5.78,3.815,7.6,0.18,0.23,0.02,"box",0x7a4a2a,MAT.wood,0.6,9,"vidrio");
 addProp("libro",6.35,3.718,9.05,0.16,0.035,0.23,"box",0x2a4a6e,MAT.paper,0.8,8,"madera");
@@ -2135,8 +2135,8 @@ addProp("reloj decorativo",6.45,3.76,7.62,0.12,0.12,0.04,"box",0x3a3f47,MAT.meta
 addProp("almohada",0.72,3.62,1.8,0.6,0.15,0.4,"box",0xe4ded2,MAT.fabric,0.35,3,"tela");
 addProp("almohada",0.72,3.62,2.62,0.6,0.15,0.4,"box",0xd8d2e4,MAT.fabric,0.35,3,"tela");
 addProp("despertador",0.45,3.54,1.13,0.12,0.16,0.06,"box",0xb03a3a,MAT.metal,1.2,12,"metal");
-addProp("lámpara de buró",3.2,3.62,3.02,0.16,0.32,0.16,"cyl",0xd8cdb4,MAT.fabric,1.2,12,"metal");
-addProp("taza",3.52,3.51,3.38,0.085,0.1,0.085,"cyl",0x8c5a2a,MAT.flat,0.6,9,"ceramica");
+addProp("lámpara de buró",0.58,3.62,0.98,0.16,0.32,0.16,"cyl",0xd8cdb4,MAT.fabric,1.2,12,"metal");
+addProp("taza",0.45,3.51,3.27,0.085,0.1,0.085,"cyl",0x8c5a2a,MAT.flat,0.6,9,"ceramica");
 addProp("desodorante",0.3,3.565,1.28,0.07,0.21,0.07,"cyl",0x2a6e8c,MAT.metal,0.55,7.5,"metal");
 addProp("tenis",2.55,2.955,3.55,0.29,0.11,0.11,"box",0xd84a3a,MAT.fabric,0.7,7,"tela");
 addProp("libro",2.4,3.768,4.11,0.16,0.035,0.23,"box",0x3a6e4a,MAT.paper,0.8,8,"madera");
@@ -2148,8 +2148,8 @@ addProp("botella de plástico",6.6,3.78,0.45,0.08,0.25,0.08,"cyl",0x7ab8d8,MAT.g
 addProp("botella de plástico",-1.32,1.245,6.55,0.08,0.25,0.08,"cyl",0x9ad87a,MAT.glass,0.45,8,"plastico");
 addProp("caja de juego",6.78,3.735,0.62,0.135,0.17,0.02,"box",0x107c10,MAT.paper,0.5,6.5,"plastico");
 addProp("caja de juego",6.85,3.785,9.05,0.135,0.17,0.02,"box",0x5a2a8c,MAT.paper,0.5,6.5,"plastico");
-addProp("pelota",6.9,0.08,8.7,0.16,0.16,0.16,"sph",0xe87a2a,MAT.flat,0.3,6,"plastico");
-addProp("bote metálico",6.9,3.04,3.6,0.2,0.28,0.2,"cyl",0x9aa0a8,MAT.metal,1.2,14,"metal");
+addProp("pelota",7.9,0.08,8.95,0.16,0.16,0.16,"sph",0xe87a2a,MAT.flat,0.3,6,"plastico");
+addProp("bote metálico",5.55,3.04,3.15,0.2,0.28,0.2,"cyl",0x9aa0a8,MAT.metal,1.2,14,"metal");
 addProp("lámpara portátil",5.95,3.78,0.35,0.12,0.26,0.12,"cyl",0x3a6e8c,MAT.metal,1.1,12,"metal");
 /* baño superior */
 addProp("shampoo",2.18,3.92,5.3,0.07,0.22,0.07,"cyl",0x3a8c6e,MAT.flat,0.55,7.5,"plastico");
@@ -2158,7 +2158,7 @@ addProp("vaso de cepillos",2.35,3.87,5.85,0.08,0.12,0.08,"cyl",0xbcd6e8,MAT.glas
 addProp("cepillo",2.45,3.83,5.68,0.16,0.03,0.04,"box",0x8c5a3a,MAT.wood,0.4,6,"madera");
 addProp("papel higiénico",2.6,3.25,7.55,0.11,0.1,0.11,"cyl",0xf4f1e8,MAT.paper,0.2,3,"tela");
 addProp("jabón",2.42,3.83,5.32,0.1,0.03,0.06,"box",0xe8d8a8,MAT.flat,0.3,4,"plastico");
-addProp("bote de basura",3.85,3.04,7.55,0.22,0.28,0.22,"cyl",0x9aa0a8,MAT.metal,1.2,14,"metal");
+addProp("bote de basura",4.3,3.04,7.0,0.22,0.28,0.22,"cyl",0x9aa0a8,MAT.metal,1.2,14,"metal");
 
 /* oficina y visitas */
 addProp("libro",11.3,0.885,1.95,0.16,0.035,0.23,"box",0x7a3a2a,MAT.paper,0.8,8,"madera");
