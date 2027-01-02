@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Paciencia Cero · v17.3</title>
+<title>Paciencia Cero · v17.4</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#05070d">
 <meta name="mobile-web-app-capable" content="yes">
@@ -436,58 +436,58 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
 .card{animation:none!important;transition:none!important}
 #menu .scroll{scroll-behavior:auto}
 
-/* ===== v17.3 botonera: Usar mas grande a la altura del pulgar,
-   Dejar pegado a su izquierda (cerca, no tan grande) y los 4
-   (Linterna/Correr/Agachar/Saltar) en fila arriba al centro ===== */
-#btns{left:50%;margin-left:-111px;top:calc(env(safe-area-inset-top) + 10px);
- right:auto;bottom:auto;grid-template-columns:repeat(4,54px);gap:6px;z-index:7}
-#btns .tbtn{width:54px;height:48px}
-#btnInteract{width:100px;height:100px;right:calc(env(safe-area-inset-right) + 12px);
- bottom:calc(env(safe-area-inset-bottom) + 24px);font-size:16px}
-#btnInteract svg{width:36px;height:36px}
-#btnThrow{width:100px;height:52px;right:calc(env(safe-area-inset-right) + 12px);
- bottom:calc(env(safe-area-inset-bottom) + 136px)}
-#btnLock{width:84px;height:50px;right:calc(env(safe-area-inset-right) + 20px);
- bottom:calc(env(safe-area-inset-bottom) + 196px)}
-#btnDrop{position:fixed;z-index:7;grid-column:auto;width:106px;height:50px;font-size:14px;
- right:calc(env(safe-area-inset-right) + 124px);bottom:calc(env(safe-area-inset-bottom) + 49px)}
+/* ===== v17.4 botonera: nada mas pequeno; Usar GRANDE al pulgar,
+   Dejar cerca mediano, los 4 arriba con Correr hasta la derecha ===== */
+#btns{left:54%;margin-left:-133px;top:calc(env(safe-area-inset-top) + 10px);
+ right:auto;bottom:auto;grid-template-columns:repeat(4,62px);gap:6px;z-index:7}
+#btns .tbtn{width:62px;height:54px}
+#btnRun{order:4} /* v17.4 Correr mas a la derecha */
+#btnInteract{width:104px;height:104px;right:calc(env(safe-area-inset-right) + 12px);
+ bottom:calc(env(safe-area-inset-bottom) + 26px);font-size:16px}
+#btnInteract svg{width:38px;height:38px}
+#btnThrow{width:104px;height:54px;right:calc(env(safe-area-inset-right) + 12px);
+ bottom:calc(env(safe-area-inset-bottom) + 142px)}
+#btnLock{width:84px;height:50px;right:calc(env(safe-area-inset-right) + 22px);
+ bottom:calc(env(safe-area-inset-bottom) + 208px)}
+#btnDrop{position:fixed;z-index:7;grid-column:auto;width:110px;height:50px;font-size:14px;
+ right:calc(env(safe-area-inset-right) + 128px);bottom:calc(env(safe-area-inset-bottom) + 53px)}
 @media (orientation:landscape) and (min-height:601px){#subtitle{left:44%;width:min(520px,42vw)}}
 @media (orientation:landscape) and (max-height:600px){
- #btns{margin-left:-99px;top:calc(env(safe-area-inset-top) + 8px);grid-template-columns:repeat(4,45px);gap:6px}
- #btns .tbtn{width:45px;height:42px;font-size:9px}
- #btns .tbtn svg{width:17px;height:17px}
- #btnInteract{width:clamp(88px,26dvh,100px);height:clamp(88px,26dvh,100px);
-  right:calc(env(safe-area-inset-right) + 10px);bottom:calc(env(safe-area-inset-bottom) + 20px)}
- #btnThrow{width:clamp(88px,26dvh,100px);height:50px;right:calc(env(safe-area-inset-right) + 10px);
-  bottom:calc(env(safe-area-inset-bottom) + 32px + clamp(88px,26dvh,100px))}
- #btnLock{width:78px;height:46px;right:calc(env(safe-area-inset-right) + 16px);
-  bottom:calc(env(safe-area-inset-bottom) + 90px + clamp(88px,26dvh,100px))}
- #btnDrop{width:102px;height:48px;font-size:13.5px;
-  right:calc(env(safe-area-inset-right) + 20px + clamp(88px,26dvh,100px));
-  bottom:calc(env(safe-area-inset-bottom) + 42px)}
+ #btns{margin-left:-121px;top:calc(env(safe-area-inset-top) + 8px);grid-template-columns:repeat(4,56px);gap:6px}
+ #btns .tbtn{width:56px;height:50px;font-size:10px}
+ #btns .tbtn svg{width:20px;height:20px}
+ #btnInteract{width:clamp(94px,28dvh,104px);height:clamp(94px,28dvh,104px);
+  right:calc(env(safe-area-inset-right) + 10px);bottom:calc(env(safe-area-inset-bottom) + 24px)}
+ #btnThrow{width:clamp(94px,28dvh,104px);height:52px;right:calc(env(safe-area-inset-right) + 10px);
+  bottom:calc(env(safe-area-inset-bottom) + 36px + clamp(94px,28dvh,104px))}
+ #btnLock{width:80px;height:48px;right:calc(env(safe-area-inset-right) + 17px);
+  bottom:calc(env(safe-area-inset-bottom) + 100px + clamp(94px,28dvh,104px))}
+ #btnDrop{width:108px;height:50px;font-size:14px;
+  right:calc(env(safe-area-inset-right) + 22px + clamp(94px,28dvh,104px));
+  bottom:calc(env(safe-area-inset-bottom) + 58px)}
 }
 @media (orientation:portrait){
- #btns{margin-left:-136px;top:auto;bottom:calc(env(safe-area-inset-bottom) + 156px);
-  grid-template-columns:repeat(4,48px);gap:6px}
- #btns .tbtn{width:48px;height:44px;font-size:9.5px}
- #btnInteract{width:90px;height:90px;right:calc(env(safe-area-inset-right) + 8px);
-  bottom:calc(env(safe-area-inset-bottom) + 16px)}
- #btnThrow{width:90px;height:50px;right:calc(env(safe-area-inset-right) + 8px);
-  bottom:calc(env(safe-area-inset-bottom) + 112px)}
- #btnLock{width:76px;height:44px;right:calc(env(safe-area-inset-right) + 15px);
-  bottom:calc(env(safe-area-inset-bottom) + 170px)}
- #btnDrop{width:100px;height:48px;font-size:13.5px;
-  right:calc(env(safe-area-inset-right) + 108px);bottom:calc(env(safe-area-inset-bottom) + 37px)}
+ #btns{left:50%;margin-left:-121px;top:calc(env(safe-area-inset-top) + 140px);bottom:auto;
+  grid-template-columns:repeat(4,56px);gap:6px}
+ #btns .tbtn{width:56px;height:50px;font-size:10px}
+ #btnInteract{width:96px;height:96px;right:calc(env(safe-area-inset-right) + 8px);
+  bottom:calc(env(safe-area-inset-bottom) + 20px)}
+ #btnThrow{width:96px;height:52px;right:calc(env(safe-area-inset-right) + 8px);
+  bottom:calc(env(safe-area-inset-bottom) + 128px)}
+ #btnLock{width:78px;height:46px;right:calc(env(safe-area-inset-right) + 116px);
+  bottom:calc(env(safe-area-inset-bottom) + 128px)}
+ #btnDrop{width:104px;height:50px;font-size:14px;
+  right:calc(env(safe-area-inset-right) + 116px);bottom:calc(env(safe-area-inset-bottom) + 43px)}
 }
 @media (orientation:portrait) and (max-width:340px){
- #btns{margin-left:-112px;bottom:calc(env(safe-area-inset-bottom) + 158px);
-  grid-template-columns:repeat(4,42px);gap:6px}
- #btns .tbtn{width:42px;height:40px;font-size:8.5px}
- #btnInteract{width:78px;height:78px;bottom:calc(env(safe-area-inset-bottom) + 14px)}
- #btnThrow{width:78px;height:46px;bottom:calc(env(safe-area-inset-bottom) + 104px)}
- #btnLock{width:68px;height:45px;bottom:calc(env(safe-area-inset-bottom) + 158px)}
- #btnDrop{width:92px;height:45px;font-size:12.5px;
-  right:calc(env(safe-area-inset-right) + 96px);bottom:calc(env(safe-area-inset-bottom) + 31px)}
+ #btns{margin-left:-109px;top:calc(env(safe-area-inset-top) + 140px);bottom:auto;
+  grid-template-columns:repeat(4,50px);gap:6px}
+ #btns .tbtn{width:50px;height:46px;font-size:9px}
+ #btnInteract{width:84px;height:84px;bottom:calc(env(safe-area-inset-bottom) + 16px)}
+ #btnThrow{width:84px;height:50px;bottom:calc(env(safe-area-inset-bottom) + 112px)}
+ #btnLock{width:70px;height:46px;right:calc(env(safe-area-inset-right) + 104px);bottom:calc(env(safe-area-inset-bottom) + 112px)}
+ #btnDrop{width:96px;height:48px;font-size:13px;
+  right:calc(env(safe-area-inset-right) + 104px);bottom:calc(env(safe-area-inset-bottom) + 34px)}
 }
 #flashHud{position:fixed;z-index:8;right:12px;top:118px;background:rgba(6,10,20,.72);border:1px solid rgba(255,230,160,.5);border-radius:999px;padding:4px 9px;font-size:11px;color:#ffe9a8;display:none}
 </style></head><body>
@@ -507,7 +507,7 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
 <div class="hud" id="subtitle"></div>
 <div class="hud" id="sysHud">⚡ Luz: sí · 🎮 GameBox: sala</div></div>
 <div class="hud" id="holdWrap"><span id="holdLabel">Desconectando…</span><div id="holdBarWrap"><div id="holdBar"></div></div></div>
-<div class="hud" id="version">Paciencia Cero · v17.3</div>
+<div class="hud" id="version">Paciencia Cero · v17.4</div>
 <div class="hud" id="keyHints"></div>
 <div class="hud" id="controlToast"></div>
 <div id="lockPrompt" class="hidden"><div class="lockCard">
@@ -560,7 +560,7 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
   <div style="font-size:44px">🎮</div>
   <h1>Paciencia Cero</h1>
   <p>De noche, Original juega GameBox y su amigo su GameBox X. Moléstalos sin que te atrapen: paciencia bajo 50% = persecución. Tienes 5 corazones; si llegas a 0 despiertas en la jaula del sótano.</p>
-  <p><b>v17.3:</b> si les apagas la tele en su cara se paran a prenderla; Usar más grande al pulgar, Dejar cerca y los 4 botones arriba al centro.</p>
+  <p><b>v17.4:</b> Usar grande al pulgar, Correr a la derecha, cruz con rango chico, texturas y modelos Poly Haven.</p>
   <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick para moverte, arrastra la pantalla para mirar y botones grandes para todo. Mantén <b>Usar</b> 3 s junto al GameBox para desconectarlo sin que sepa si no te ve, y toca <b>⬇ Dejar</b> para soltarlo donde sea. Mantén <b>Lanzar</b> (arriba de Usar, solo con algo en manos) para cargar el tiro. Frente a una puerta cerrada sale el botón <b>Seguro 🔒</b>: manténlo medio segundo (él la fuerza a golpes). <b>Mantén Usar</b> frente al <b>despertador</b> para poner su alarma; el despertador se agarra, se deja donde sea y se esconde. Toca <b>📱</b> arriba para marcarle a él o a los vecinos. Con martillo, Usar golpea (también rompe ventanas); con pinzas, Usar abre cables (orden 1 rojo, 2 amarillo, 3 azul). Puedes salir por la puerta principal a la calle y banqueta, pero no entrar a las casas vecinas.</div>
   <details class="ctrls pcHelp"><summary>⌨️ <b>Controles PC — tecla para cada cosa</b></summary><div class="helpGrid">
     <span><b>WASD / flechas</b> moverse</span><span><b>Ratón</b> mirar (capturado)</span>
@@ -645,7 +645,8 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
  </div>
 </div>
 
-<script src="assets/texturas.js?v=12.1"></script>
+<script src="assets/texturas.js?v=17.4"></script>
+<script src="assets/modelos.js?v=17.4"></script>
 <script src="assets/sonidos.js?v=14.2"></script>
 <script>
 "use strict";
@@ -875,7 +876,7 @@ gl.uniform1i(U.uTex,0);gl.uniform1f(U.uTexOn,0);
    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
    gl.generateMipmap(gl.TEXTURE_2D);
    const aniso=gl.getExtension("EXT_texture_filter_anisotropic");
-   if(aniso)gl.texParameteri(gl.TEXTURE_2D,aniso.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(IS_COARSE?2:4,gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+   if(aniso)gl.texParameteri(gl.TEXTURE_2D,aniso.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(4,gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
    gl.uniform1f(U.uTexOn,1);
   }catch(e){}};
   img.onerror=()=>{};
@@ -1063,6 +1064,44 @@ function drawCyl(cx,cy,cz,r,h,color,mat,emis,ry,rx,rz,alpha){
 function drawSph(cx,cy,cz,r,color,mat,emis,sy,alpha){
  if(!_vis(cx,cy,cz,r*Math.max(1,sy||1)))return;
  drawMesh(unitSph,composeModel(cx,cy,cz,r*2,r*2*(sy||1),r*2,0,0,0),color,mat,emis,alpha);
+}
+/* v17.4 modelos Poly Haven CC0 decimados offline (assets/modelos.js):
+   mismo motor/shader/stride 11, color por vertice de su difuso; si el
+   asset no carga, simplemente no se dibujan (nunca pantalla negra) */
+const PH_MODELS={};
+try{
+ for(const[key,b64]of Object.entries(window.CASA_MODELS||{})){
+  const bin=atob(b64),buf=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)buf[i]=bin.charCodeAt(i);
+  const dv=new DataView(buf.buffer),vc=dv.getUint32(0,true),ic=dv.getUint32(4,true);
+  const h=dv.getFloat32(8,true);let o=20;const pos=new Int16Array(buf.buffer,o,vc*3);o+=vc*6;
+  const nor=new Int8Array(buf.buffer,o,vc*3);o+=vc*3;
+  const col=new Uint8Array(buf.buffer,o,vc*3);o+=vc*3;
+  const idx=new Uint16Array(buf.buffer,o,ic);
+  const v=new Float32Array(ic*11);
+  for(let i=0;i<ic;i++){const k=idx[i],j=i*11;
+   v[j]=pos[k*3]/1000;v[j+1]=pos[k*3+1]/1000;v[j+2]=pos[k*3+2]/1000;
+   v[j+3]=nor[k*3]/127;v[j+4]=nor[k*3+1]/127;v[j+5]=nor[k*3+2]/127;
+   v[j+6]=col[k*3]/255;v[j+7]=col[k*3+1]/255;v[j+8]=col[k*3+2]/255;v[j+9]=0;v[j+10]=0}
+  const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);
+  gl.bufferData(gl.ARRAY_BUFFER,v,gl.STATIC_DRAW);
+  PH_MODELS[key]={buf:b,count:ic,h,tris:ic/3};
+ }
+}catch(e){}
+function drawPH(key,x,y,z,targetH,ry,emis){
+ const m=PH_MODELS[key];if(!m)return;
+ const sc=targetH/m.h;
+ if(!_vis(x,y+targetH/2,z,Math.max(targetH,0.5)))return;
+ drawMesh(m,composeModel(x,y,z,sc,sc,sc,ry||0,0,0),0xffffff,0,emis||0,1);
+}
+function drawPHModels(){
+ drawPH("mesita",1.55,0,4.32,0.55,0,0);
+ drawPH("linterna",1.55,0.55,4.32,0.30,0.6,0.35);
+ drawPH("banquito",3.02,0,5.02,0.58,0.4,0);
+ drawPH("silla",5.55,0,-0.62,0.88,Math.PI,0);
+ drawPH("planta",3.32,0,9.02,0.55,0,0);
+ drawPH("lampara",2.7,2.08,2.4,0.62,0,0.30);
+ drawPH("lampara",2.6,4.98,2.4,0.62,0,0.30);
 }
 
 /* ---------- colisión / superficies ---------- */
@@ -1371,6 +1410,10 @@ const WALL_EXT=0x9a8f7d, WALL_INT=0xb8ab94, WALL_ACC=0x7d8aa0;
  furn(2.2,0.21,2.4,0.7,0.42,1.0,0x5d422a,MAT.wood);                     // mesita centro
  sBox(2.2,0.04,2.4,2.6,0.02,2.0,0x5e2f3a,MAT.rug);                    // alfombra
  furn(0.8,0.39,4.32,0.9,0.78,0.4,0x5d422a,MAT.wood);                    // repisa norte sala
+ addCol(1.32,4.10,1.78,4.55,0,0.55);addSurf(1.32,4.10,1.78,4.55,0.55); /* v17.4 mesita Poly Haven */
+ addCol(2.83,4.83,3.21,5.21,0,0.58); /* banquito cocina */
+ addCol(5.25,-0.92,5.85,-0.32,0,0.88); /* silla plastica calle */
+ addCol(3.15,8.85,3.49,9.19,0,0.55); /* planta galeria */
  /* v17.1 quitada la cosa oscura de en medio de la sala (foto de Jose) */
  /* cuadro y reloj sala */
  sBox(2.6,1.7,4.58,1.0,0.7,0.04,0x7a4a2a,MAT.wood);sBox(2.6,1.7,4.55,0.88,0.58,0.02,0x87b8d8,MAT.flat,0.08);sBox(2.35,1.82,4.53,0.18,0.18,0.015,0xffd166,MAT.flat,0.3);sBox(2.6,1.52,4.53,0.8,0.22,0.015,0x3a7a4a,MAT.flat);
@@ -1889,9 +1932,9 @@ function rayDoorHit(d,e,fx,fy,fz,maxD){
  const den=fx*vz-fz*vx;if(Math.abs(den)<1e-9)return -1;
  const t=((l.x1-e.x)*vz-(l.z1-e.z)*vx)/den;
  const u=((l.x1-e.x)*fz-(l.z1-e.z)*fx)/den;
- if(t<0.05||t>maxD||u<-0.03||u>1.03)return -1;
+ if(t<0.05||t>maxD||u<-0.12||u>1.12)return -1; /* v17.4 rango chico alrededor de la cruz */
  const y=e.y+fy*t;
- if(y<d.yBase-0.02||y>d.yBase+2.08)return -1;
+ if(y<d.yBase-0.12||y>d.yBase+2.18)return -1;
  return t;
 }
 function segPointDist(px,pz,x1,z1,x2,z2){
@@ -8546,15 +8589,16 @@ function nearestInteract(){
      con oclusion real; cerca pero cruz fuera de la caja no cuenta */
   if(!sameFloor(y))return -1;
   if(Array.isArray(radius)){
-   let t0=0,t1=maxD;
-   const axes=[[e.x,fx,x-radius[0],x+radius[0]],[e.y,fy,y-radius[1],y+radius[1]],[e.z,fz,z-radius[2],z+radius[2]]];
+   let t0=0,t1=maxD;const PAD=0.10; /* v17.4 circulo chico invisible: agarra cosas chicas del suelo */
+   const axes=[[e.x,fx,x-radius[0]-PAD,x+radius[0]+PAD],[e.y,fy,y-radius[1]-PAD,y+radius[1]+PAD],[e.z,fz,z-radius[2]-PAD,z+radius[2]+PAD]];
    for(const[o,dir,lo,hi]of axes){
     if(Math.abs(dir)<1e-9){if(o<lo||o>hi)return -1}
     else{let ta=(lo-o)/dir,tb=(hi-o)/dir;if(ta>tb)[ta,tb]=[tb,ta];
      t0=Math.max(t0,ta);t1=Math.min(t1,tb);if(t0>t1)return -1}
    }
    const t=Math.max(t0,0.05);if(t>maxD)return -1;
-   return losTo(e.x+fx*t,e.y+fy*t,e.z+fz*t,ignore)?t:-1;
+   const hx=clamp(e.x+fx*t,x-radius[0],x+radius[0]),hy=clamp(e.y+fy*t,y-radius[1],y+radius[1]),hz=clamp(e.z+fz*t,z-radius[2],z+radius[2]);
+   return losTo(hx,hy,hz,ignore)?t:-1; /* oclusion a la textura real, no al rango */
   }
   const dx=x-e.x,dy=y-e.y,dz=z-e.z,d=Math.hypot(dx,dy,dz);
   if(d>maxD)return -1;
@@ -10059,7 +10103,7 @@ function render(){
  }
  drawBasement();
  drawNeighbors();
- drawWindows();drawDoors();drawProps();drawNPC(npc);
+ drawPHModels();drawWindows();drawDoors();drawProps();drawNPC(npc);
  if(duoOn()){
   drawNPC(npc2);
   /* tele del amigo */
@@ -10964,7 +11008,7 @@ try{
 }catch(e){}
 /* hooks de depuración para verificación (sin UI visible) */
 window.__game={
- G,player,npc,camPos,render,props,doors,NAV,NAV_EDGES,colliders,pointBlocked,findPath,
+ G,player,npc,camPos,render,props,doors,PH_MODELS,NAV,NAV_EDGES,colliders,pointBlocked,findPath,
  get fps(){return fps},
  start(){if(!G.started)$("btnPlay").click()},
  setPatience(v){const b=G.patience;G.patience=clamp(v,0,100);G.lastProvoke=G.time;
