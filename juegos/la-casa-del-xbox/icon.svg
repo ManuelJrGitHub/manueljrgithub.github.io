@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#05070d"/>
+  <rect x="36" y="36" width="440" height="440" rx="76" fill="#0b1428"/>
+  <!-- casa de noche -->
+  <path d="M96 250 L256 118 L416 250 L384 250 L384 396 L128 396 L128 250 Z" fill="#1d2c4d"/>
+  <path d="M76 258 L256 106 L436 258 L404 258 L256 140 L108 258 Z" fill="#107c10"/>
+  <!-- ventana con luz -->
+  <rect x="158" y="276" width="74" height="74" rx="8" fill="#ffd166"/>
+  <path d="M195 276 V350 M158 313 H232" stroke="#8a5a10" stroke-width="8"/>
+  <!-- puerta -->
+  <rect x="282" y="286" width="66" height="110" rx="8" fill="#3a2a18"/>
+  <circle cx="334" cy="344" r="7" fill="#ffd166"/>
+  <!-- control Xbox -->
+  <g transform="translate(256 424)">
+    <path d="M-92 -26 Q-118 -30 -126 8 Q-130 34 -104 30 Q-82 26 -64 6 L64 6 Q82 26 104 30 Q130 34 126 8 Q118 -30 92 -26 Q40 -38 -92 -26 Z" fill="#f2f2f0"/>
+    <circle cx="-52" cy="-8" r="13" fill="#22242a"/>
+    <path d="M-52 -22 V6 M-66 -8 H-38" stroke="#f2f2f0" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="58" cy="-18" r="9" fill="#2ecc71"/>
+    <circle cx="82" cy="-4" r="9" fill="#e74c3c"/>
+    <circle cx="34" cy="-4" r="9" fill="#4ab8ff"/>
+    <circle cx="58" cy="10" r="9" fill="#ffd166"/>
+  </g>
+  <!-- luna y lluvia -->
+  <circle cx="408" cy="92" r="30" fill="#e8eef7"/>
+  <circle cx="392" cy="82" r="26" fill="#0b1428"/>
+  <g stroke="#9fc4e8" stroke-width="7" stroke-linecap="round" opacity="0.85">
+    <path d="M96 84 l-12 30"/><path d="M148 66 l-12 30"/><path d="M356 150 l-12 30"/>
+  </g>
+</svg>

@@ -1,7 +1,15 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>La Casa del Xbox · v13.3</title>
+<title>La Casa del Xbox · v14</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#05070d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="La Casa del Xbox">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 html,body{margin:0;height:100%;overflow:hidden;background:#05070d;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff}
@@ -182,6 +190,18 @@ body.pc #subtitle{bottom:calc(env(safe-area-inset-bottom) + 68px)}
  #prompt{bottom:calc(env(safe-area-inset-bottom) + 118px)}
  #sysHud{max-height:14dvh}
 }
+/* ===== v14: botón Azotar en botonera de 3 columnas, misma altura que antes ===== */
+#btns{grid-template-columns:52px 52px 52px}
+#btnDrop{grid-column:1/4;width:auto}
+#btnSlam{background:linear-gradient(160deg,rgba(150,60,20,.92),rgba(100,35,10,.9));border-color:#ffb37a}
+#btnInstall{background:linear-gradient(160deg,rgba(20,110,60,.95),rgba(10,70,38,.95))}
+#installHint{font-size:12.5px;color:#c9d8ef;line-height:1.5;margin:2px 0 8px}
+#updateToast{position:fixed;z-index:20;left:50%;top:calc(env(safe-area-inset-top) + 56px);transform:translateX(-50%);background:rgba(8,20,14,.94);border:1px solid #7be2ae;border-radius:14px;padding:9px 14px;font-size:13px;font-weight:800;display:none;max-width:92vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+@media (orientation:landscape) and (max-height:520px){
+ #btns{grid-template-columns:50px 50px 50px}
+ #subtitle{width:min(430px,42vw)}
+ #prompt{left:54%;max-width:36vw}
+}
 </style></head><body>
 <canvas id="gl" tabindex="0" aria-label="La Casa del Xbox"></canvas>
 <div id="hudLeft"><div class="hud" id="patienceBox"><div class="lab"><span>ORIGINAL</span><span id="ppct">100%</span></div>
@@ -199,7 +219,7 @@ body.pc #subtitle{bottom:calc(env(safe-area-inset-bottom) + 68px)}
 <div class="hud" id="subtitle"></div>
 <div class="hud" id="sysHud">⚡ Luz: sí · 🎮 Xbox: sala</div></div>
 <div class="hud" id="holdWrap"><span id="holdLabel">Desconectando…</span><div id="holdBarWrap"><div id="holdBar"></div></div></div>
-<div class="hud" id="version">La Casa del Xbox · v13.3</div>
+<div class="hud" id="version">La Casa del Xbox · v14</div>
 <div class="hud" id="keyHints"></div>
 <div class="hud" id="controlToast"></div>
 <div id="lockPrompt" class="hidden"><div class="lockCard">
@@ -208,12 +228,14 @@ body.pc #subtitle{bottom:calc(env(safe-area-inset-bottom) + 68px)}
  <button class="bigbtn" id="btnCaptureMouse">Capturar ratón</button>
  <button class="bigbtn alt" id="btnNoCapture">Jugar sin capturar (arrastrar + flechas)</button>
 </div></div>
+<div id="updateToast"></div>
 <div id="hotbar" aria-label="Inventario rápido de 5 espacios"></div>
 <div id="joy"><div id="joyKnob"></div></div>
 <div id="btns">
 <button class="tbtn dim" id="btnDrop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13h4l2 3h4l2-3h4v6a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M12 3v8"/><path d="m8.5 7.5 3.5 3.5 3.5-3.5"/></svg><span>Dejar</span></button>
 <button class="tbtn" id="btnInteract"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 13 8-7.5 1.5L8 20z"/><circle cx="18.5" cy="18.5" r="2.6"/><path d="M18.5 17v1.6l1.1.8"/></svg><span>Usar</span></button>
 <button class="tbtn" id="btnThrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><path d="M4 20c1-6 5-10 11-12" stroke-dasharray="3 3"/><path d="M3 20h6"/></svg><span>Aventar</span></button>
+<button class="tbtn" id="btnSlam" title="Azotar la puerta (B)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v17"/><path d="M3 21h18"/><circle cx="13" cy="12" r="1.3" fill="currentColor"/><path d="M19 6l2-2M20 10h2.5M19 14l2 2"/></svg><span>Azotar</span></button>
 <button class="tbtn" id="btnFlash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 5 13.5h5L9.5 22 19 10h-5.5z"/></svg><span>Linterna</span></button>
 <button class="tbtn" id="btnRun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9a2.5 2.5 0 1 0-2.4-3.2"/><path d="M2 12.5h13a2.5 2.5 0 1 1-2.4 3.2"/><path d="M4 17h6"/></svg><span>Correr</span></button>
 <button class="tbtn" id="btnCrouch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><path d="m12 7-3 4 3 2 1 6"/><path d="m9 11-3.5 1.5M12 13l3.5 2 1 4.5"/><path d="M4 21.5h16"/></svg><span>Agachar</span></button>
@@ -248,8 +270,8 @@ body.pc #subtitle{bottom:calc(env(safe-area-inset-bottom) + 68px)}
   <div class="scroll">
   <div style="font-size:44px">🎮</div>
   <h1>La Casa del Xbox</h1>
-  <p>Es de noche y él está clavado en su Xbox Series S con la mecha <b>cortísima</b>. Moléstalo: aviéntale cosas, tápale la tele, róbale el Xbox (mantén <b>Usar 3 s</b>), escóndelo o rómpelo con el martillo del <b>taller</b>, bájale el switch o córtale los cables con las pinzas. Si su <b>paciencia baja de 50%</b> te persigue por toda la casa: escóndete en un armario y distráelo con ruidos. Tienes <b>5 corazones ❤️</b>. <b>v13.3:</b> el generador lo cargan con todas sus fuerzas hasta donde está su consola para conectarlo ahí, ya no mueven su consola a otra tele (la reparan donde está), sin perro, Original se culpa a sí mismo a groserías y cuarto del amigo despejado puerta a puerta. <b>v13.2:</b> inventario rápido tipo Minecraft de <b>5 espacios</b> abajo (toca un espacio o teclas <b>1–5</b>; agarrar guarda si hay lugar, soltar/aventar desde el seleccionado; Xbox y cosas grandes se llevan en manos), HUD minimizado con iconos nuevos, mejores físicas y animaciones, cortar los cables = apagón real y a poner el único generador (sin ir al switch), puerta con seguro busca otra entrada antes de forzar, tele del amigo rompible igual que la del Original y paso libre en cuarto del amigo y cocina. <b>v13.1:</b> ventana rota lejana no se repara de inmediato (solo si le molesta cerca o ya pasó un rato) y cama del amigo contra la pared con paso libre. <b>v13:</b> ventana sin bucle al repararla (Original y amigo), animaciones mucho más humanas, ya no se atoran en la pared persiguiendo, amigo con ropa distinta y gorra, su JBL en su cuarto (le gusta la música y les marca a los vecinos que le suban; a <b>Original</b> le molesta y reclama), memoria alta de lo que hiciste y de lo que se hacen entre ellos, y muchos más diálogos estilo chavo, más groseros. <b>v12.13:</b> escalera principal completa (ya no hay pedazo invisible), al amigo le molesta lo mismo que al original, más diálogos con voz y voz del amigo más realista y humana. <b>v12.12:</b> un solo modo de gráficos HD, sin selector: ya no se ve pixelado. <b>v12.11:</b> más fps en celular, sobre todo en Dúo: resolución interna adaptativa más decidida y menos costo por píxel, mismas texturas y modelos. <b>v12.4:</b> ya no va en cámara lenta en Dúo: el tiempo del juego es el tiempo real aunque bajen los fps. <b>v12.3:</b> optimización profunda, sobre todo en modo Dúo (el amigo ya no traba: rutas, colisiones y dibujo mucho más baratos; mismas texturas, modelos y mecánicas). <b>v12.2:</b> optimización de rendimiento. <b>v12.1:</b> HUD profesional nuevo con iconos claros y sin encimar (corazones, paciencia de ambos y estado en paneles limpios), y sin saltos al moverse entre pisos ni al forzar puertas. <b>v12:</b> ahora <b>repara sus cosas de verdad</b>: si algo suyo se rompe (generador, Xbox, teles, tinaco, tuberías, boiler o <b>ventanas</b>) lo descubre, busca herramienta en el taller, lo repara y prueba que quedó, en orden de prioridad y sin quedarse parado. Puedes <b>romper las ventanas</b> aventando algo duro o con el martillo: entra más ruido de los vecinos y frío, quedan vidrios en el piso y él las tapa con tablas del taller. Ya <b>no se teletransporta de abajo para arriba</b>: sube y baja caminando escalón por escalón. El teléfono ya no trae reloj: el <b>despertador se agarra, se deja y se esconde donde sea</b> con alarma 15/30/60 s desde el objeto. <b>Mantén Usar</b> frente a una puerta cerrada para ponerle <b>seguro 🔒</b>: él la fuerza a golpes (6–10) y luego la repara. Y trae <b>muchísimos más diálogos</b> para casi nunca repetir. <b>Modo Dúo:</b> vive su amigo con cuarto nuevo y <b>Xbox Series X negra</b>, otra voz, paciencia propia y las mismas mañas: si rompes algo sin que te vean puede culpar a su amigo y se pelean (groserías, maldades, aventarse cosas y hasta romperse la consola). Regla espejo: lo que se le agregue a uno se le agrega al otro, con sus pleitos. Conserva v11/v10: reparaciones, ventanas, seguro, despertador, puertas solo cerradas, robo sigiloso, sótano recto, calle y vecinos. Si llegas a <b>0 corazones</b> despiertas encerrado en la jaula con 5 y la llave brillante adentro.</p>
-  <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick para moverte, arrastra la pantalla para mirar y botones grandes para todo. Mantén <b>Usar</b> 3 s junto al Xbox para desconectarlo sin que sepa si no te ve, y toca <b>⬇ Dejar</b> para soltarlo donde sea. Mantén <b>Aventar</b> para cargar el tiro. <b>Mantén Usar</b> frente a una puerta cerrada para ponerle <b>seguro 🔒</b> (él la fuerza a golpes) y frente al <b>despertador</b> para poner su alarma; el despertador se agarra, se deja donde sea y se esconde. Toca <b>📱</b> arriba para marcarle a él o a los vecinos. Con martillo, Usar golpea (también rompe ventanas); con pinzas, Usar abre cables (orden 1 rojo, 2 amarillo, 3 azul). Puedes salir por la puerta principal a la calle y banqueta, pero no entrar a las casas vecinas.</div>
+  <p>Es de noche y él está clavado en su Xbox Series S con la mecha <b>cortísima</b>. Moléstalo: aviéntale cosas, tápale la tele, róbale el Xbox (mantén <b>Usar 3 s</b>), escóndelo o rómpelo con el martillo del <b>taller</b>, bájale el switch o córtale los cables con las pinzas. Si su <b>paciencia baja de 50%</b> te persigue por toda la casa: escóndete en un armario y distráelo con ruidos. Tienes <b>5 corazones ❤️</b>. <b>v14:</b> si te le quedas viendo fijo 5 segundos te dice «¿qué me ves?» y se enoja más si sigues (los dos, con su voz), diálogos nuevos al taparles la tele, <b>lluvia</b> con gotas en ventanas y charcos en la calle y de vez en cuando, sin aviso, <b>tormenta fuerte con granizo y truenos</b> que les molesta, se duermen en sillón o cama máximo minuto y medio con animación de acostarse/despertarse sobresaltados por el ruido, si el ruido les molesta mucho azotan la puerta con seguro o van a pelear con el amigo/vecinos (al amigo no le pelea los vecinos: le gusta su música), martillo TAS TAS y generador con su ruido al trabajar, botón <b>Azotar</b> (tecla <b>B</b>) para cerrar la puerta bien fuerte, animaciones nuevas para todo eso y <b>app instalable</b> que se actualiza sola. <b>v13.3:</b> el generador lo cargan con todas sus fuerzas hasta donde está su consola para conectarlo ahí, ya no mueven su consola a otra tele (la reparan donde está), sin perro, Original se culpa a sí mismo a groserías y cuarto del amigo despejado puerta a puerta. <b>v13.2:</b> inventario rápido tipo Minecraft de <b>5 espacios</b> abajo (toca un espacio o teclas <b>1–5</b>; agarrar guarda si hay lugar, soltar/aventar desde el seleccionado; Xbox y cosas grandes se llevan en manos), HUD minimizado con iconos nuevos, mejores físicas y animaciones, cortar los cables = apagón real y a poner el único generador (sin ir al switch), puerta con seguro busca otra entrada antes de forzar, tele del amigo rompible igual que la del Original y paso libre en cuarto del amigo y cocina. <b>v13.1:</b> ventana rota lejana no se repara de inmediato (solo si le molesta cerca o ya pasó un rato) y cama del amigo contra la pared con paso libre. <b>v13:</b> ventana sin bucle al repararla (Original y amigo), animaciones mucho más humanas, ya no se atoran en la pared persiguiendo, amigo con ropa distinta y gorra, su JBL en su cuarto (le gusta la música y les marca a los vecinos que le suban; a <b>Original</b> le molesta y reclama), memoria alta de lo que hiciste y de lo que se hacen entre ellos, y muchos más diálogos estilo chavo, más groseros. <b>v12.13:</b> escalera principal completa (ya no hay pedazo invisible), al amigo le molesta lo mismo que al original, más diálogos con voz y voz del amigo más realista y humana. <b>v12.12:</b> un solo modo de gráficos HD, sin selector: ya no se ve pixelado. <b>v12.11:</b> más fps en celular, sobre todo en Dúo: resolución interna adaptativa más decidida y menos costo por píxel, mismas texturas y modelos. <b>v12.4:</b> ya no va en cámara lenta en Dúo: el tiempo del juego es el tiempo real aunque bajen los fps. <b>v12.3:</b> optimización profunda, sobre todo en modo Dúo (el amigo ya no traba: rutas, colisiones y dibujo mucho más baratos; mismas texturas, modelos y mecánicas). <b>v12.2:</b> optimización de rendimiento. <b>v12.1:</b> HUD profesional nuevo con iconos claros y sin encimar (corazones, paciencia de ambos y estado en paneles limpios), y sin saltos al moverse entre pisos ni al forzar puertas. <b>v12:</b> ahora <b>repara sus cosas de verdad</b>: si algo suyo se rompe (generador, Xbox, teles, tinaco, tuberías, boiler o <b>ventanas</b>) lo descubre, busca herramienta en el taller, lo repara y prueba que quedó, en orden de prioridad y sin quedarse parado. Puedes <b>romper las ventanas</b> aventando algo duro o con el martillo: entra más ruido de los vecinos y frío, quedan vidrios en el piso y él las tapa con tablas del taller. Ya <b>no se teletransporta de abajo para arriba</b>: sube y baja caminando escalón por escalón. El teléfono ya no trae reloj: el <b>despertador se agarra, se deja y se esconde donde sea</b> con alarma 15/30/60 s desde el objeto. <b>Mantén Usar</b> frente a una puerta cerrada para ponerle <b>seguro 🔒</b>: él la fuerza a golpes (6–10) y luego la repara. Y trae <b>muchísimos más diálogos</b> para casi nunca repetir. <b>Modo Dúo:</b> vive su amigo con cuarto nuevo y <b>Xbox Series X negra</b>, otra voz, paciencia propia y las mismas mañas: si rompes algo sin que te vean puede culpar a su amigo y se pelean (groserías, maldades, aventarse cosas y hasta romperse la consola). Regla espejo: lo que se le agregue a uno se le agrega al otro, con sus pleitos. Conserva v11/v10: reparaciones, ventanas, seguro, despertador, puertas solo cerradas, robo sigiloso, sótano recto, calle y vecinos. Si llegas a <b>0 corazones</b> despiertas encerrado en la jaula con 5 y la llave brillante adentro.</p>
+  <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick para moverte, arrastra la pantalla para mirar y botones grandes para todo. Mantén <b>Usar</b> 3 s junto al Xbox para desconectarlo sin que sepa si no te ve, y toca <b>⬇ Dejar</b> para soltarlo donde sea. Mantén <b>Aventar</b> para cargar el tiro. <b>Mantén Usar</b> frente a una puerta cerrada para ponerle <b>seguro 🔒</b> (él la fuerza a golpes) y frente al <b>despertador</b> para poner su alarma; el despertador se agarra, se deja donde sea y se esconde. Toca <b>📱</b> arriba para marcarle a él o a los vecinos. Botón <b>Azotar</b> junto a una puerta: la cierras bien fuerte (se enoja el que esté cerca). Con martillo, Usar golpea (también rompe ventanas); con pinzas, Usar abre cables (orden 1 rojo, 2 amarillo, 3 azul). Puedes salir por la puerta principal a la calle y banqueta, pero no entrar a las casas vecinas.</div>
   <details class="ctrls pcHelp"><summary>⌨️ <b>Controles PC — tecla para cada cosa</b></summary><div class="helpGrid">
     <span><b>WASD / flechas</b> moverse</span><span><b>Ratón</b> mirar (capturado)</span>
     <span><b>E / clic izquierdo</b> usar/agarrar</span><span><b>Q/G / clic derecho</b> aventar (mantén: cargar)</span>
@@ -259,7 +281,7 @@ body.pc #subtitle{bottom:calc(env(safe-area-inset-bottom) + 68px)}
     <span><b>P</b> pausa · <b>Esc</b> soltar ratón</span><span><b>H</b> ayuda</span>
     <span><b>M</b> silencio · <b>+/-</b> volumen</span><span><b>T</b> subtítulos</span>
     <span><b>Enter</b> confirmar · <b>R</b> reintentar</span>
-    <span><b>E mantenido</b> seguro en puerta / alarma del despertador</span><span><b>Y</b> teléfono: marcarle a él o vecinos</span><span><b>Control</b> sticks mover/mirar</span><span><b>X usar · RB/RT aventar · A saltar</b></span>
+    <span><b>E mantenido</b> seguro en puerta / alarma del despertador</span><span><b>Y</b> teléfono: marcarle a él o vecinos</span><span><b>B</b> azotar la puerta bien fuerte</span><span><b>Control</b> sticks mover/mirar</span><span><b>X usar · RB/RT aventar · A saltar</b></span>
     <span><b>Y linterna · LB correr</b></span><span><b>Start pausa · Back ayuda</b></span>
    </div></details>
   <p style="font-size:12px;opacity:.7">v12 · Modo Dúo con su amigo y Series X + reparaciones reales con cola de prioridad (generador/Xbox/teles/agua/ventanas), ventanas rompibles que él tapa con tablas del taller, sin teletransporte entre pisos, teléfono sin reloj y repertorio de diálogos muy ampliado, seguro en puertas, despertador agarrable. Conserva v10/v9/v8: vecinos y calle, sótano con jaula/tinaco/boiler, ducha en bóxer, 5 corazones, cables en orden, celular HDMI y sigilo.</p>
@@ -271,6 +293,8 @@ body.pc #subtitle{bottom:calc(env(safe-area-inset-bottom) + 68px)}
  </div>
  <button class="bigbtn" id="btnPlay">▶ Jugar (Enter)</button>
   <button class="bigbtn alt" id="btnFullMenu">⛶ Pantalla completa</button>
+ <button class="bigbtn" id="btnInstall">📲 Instalar app en mi pantalla</button>
+ <p id="installHint" class="hidden">Para instalarla: menú ⋮ de Chrome → <b>Instalar aplicación</b> / <b>Agregar a pantalla principal</b>. Se actualiza sola al abrirla.</p>
  </div>
 </div>
 
@@ -289,7 +313,7 @@ body.pc #subtitle{bottom:calc(env(safe-area-inset-bottom) + 68px)}
     <span><b>P</b> pausa · <b>Esc</b> soltar ratón</span><span><b>H</b> ayuda</span>
     <span><b>M</b> silencio · <b>+/-</b> volumen</span><span><b>T</b> subtítulos</span>
     <span><b>Enter</b> confirmar · <b>R</b> reintentar</span>
-    <span><b>E mantenido</b> seguro en puerta / alarma del despertador</span><span><b>Y</b> teléfono: marcarle a él o vecinos</span><span><b>Control</b> sticks mover/mirar</span><span><b>X usar · RB/RT aventar · A saltar</b></span>
+    <span><b>E mantenido</b> seguro en puerta / alarma del despertador</span><span><b>Y</b> teléfono: marcarle a él o vecinos</span><span><b>B</b> azotar la puerta bien fuerte</span><span><b>Control</b> sticks mover/mirar</span><span><b>X usar · RB/RT aventar · A saltar</b></span>
     <span><b>Y linterna · LB correr</b></span><span><b>Start pausa · Back ayuda</b></span>
    </div></details>
   <div class="ctrls touchHelp">📱 Joystick + arrastrar para mirar; <b>Usar</b> (mantén 3 s = desconectar Xbox), <b>⬇ Dejar</b> suelta donde sea, <b>Aventar</b> carga el tiro, <b>mantén Usar</b> seguro/alarma, <b>📱</b> teléfono.</div>
@@ -321,7 +345,7 @@ body.pc #subtitle{bottom:calc(env(safe-area-inset-bottom) + 68px)}
     <span><b>P</b> pausa · <b>Esc</b> soltar ratón</span><span><b>H</b> ayuda</span>
     <span><b>M</b> silencio · <b>+/-</b> volumen</span><span><b>T</b> subtítulos</span>
     <span><b>Enter</b> confirmar · <b>R</b> reintentar</span>
-    <span><b>E mantenido</b> seguro en puerta / alarma del despertador</span><span><b>Y</b> teléfono: marcarle a él o vecinos</span><span><b>Control</b> sticks mover/mirar</span><span><b>X usar · RB/RT aventar · A saltar</b></span>
+    <span><b>E mantenido</b> seguro en puerta / alarma del despertador</span><span><b>Y</b> teléfono: marcarle a él o vecinos</span><span><b>B</b> azotar la puerta bien fuerte</span><span><b>Control</b> sticks mover/mirar</span><span><b>X usar · RB/RT aventar · A saltar</b></span>
     <span><b>Y linterna · LB correr</b></span><span><b>Start pausa · Back ayuda</b></span>
    </div>
    <p>Al jugar, el ratón queda capturado para mirar en primera persona. <b>Esc</b> lo suelta; haz clic para recapturarlo. Si el navegador no deja capturarlo, puedes arrastrar con el ratón y girar con ←/→.</p>
@@ -2528,6 +2552,40 @@ LINES.amigo_tele_martillo=["¡MI TELE, CABRÓN! ¡LA ESTRELLASTE A MARTILLAZOS!"
 LINES.amigo_interferencia=["¿Qué madres es esa interferencia, güey? ¡Mi Series X!","¡La imagen se está cortando, cabrón, no me asustes!","¡Pinche señal culera, algo le hicieron a mi consola!","¡No mames, puro ruido en mi tele, desgraciado!"];
 LINES.amigo_celular_hdmi=["Ni modo, compa: celular y cable HDMI a USB-C, a jugar en chiquito.","Tele rota, pero mi celular me salva, pinche castroso.","Órale, cablecito, conéctate a la Series X, güey.","Nadie me quita el vicio, ni rompiéndome la tele, cabrón."];
 LINES.tele_amigo_rota_original=["¡Le rompieron la tele al compa, no mames!","¡Esa tele también costó, pinche rata!","¡Ya ni al amigo respetan, desgraciados!"];
+
+/* ===== v14 dialogos nuevos: mirada, tele, clima, dormir, ruido, azotar ===== */
+(LINES.mirada=LINES.mirada||[]).push("¿Qué me ves, cabrón? ¿Traigo algo en la cara o qué vergas?","¿Qué me ves, pinche mirón? Ya me incomodaste, güey.","Órale, ¿qué tanto me ves, desgraciado? Ni que fuera tele.","¿Qué me ves, pendejo? Parpadea tantito, no mames.","Ya, cabrón, deja de verme así, pareces pinche búho.","¿Se te perdió algo en mi cara, menso? ¿Qué me ves?","No me veas así, pinche raro, me sacas de onda.","¿Qué vergas me ves? ¿Quieres foto o qué, cabrón?");
+(LINES.mirada_fuerte=LINES.mirada_fuerte||[]).push("¡YA, CABRÓN! ¡Deja de verme o te parto tu madre, pinche mirón de mierda!","¡Te dije que qué me ves, desgraciado! ¡Ahorita te saco los ojos a putazos!","¡Pinche psicópata! ¡Deja de clavarme la mirada o vales verga!","¡Última vez, pendejo! ¡Quítame la mirada de encima o te desmadro!","¡Me estás provocando, cabrón! ¡Sigue viéndome y vas a ver lo que es bueno!","¡Ya me encabronaste con tu pinche miradita, hijo de la chingada!");
+(LINES.amigo_mirada=LINES.amigo_mirada||[]).push("¿Qué me ves, güey? ¿Traigo moco o qué pedo?","¿Qué me ves, compa? Ya me dio cosa, no mames.","Órale, ¿qué tanto me miras, cabrón? Ni que estuviera guapo.","¿Qué me ves, desgraciado? Parpadea, pinche estatua.","Ya, güey, deja de verme así, pareces cámara de seguridad.","¿Se te cayó algo en mi cara, menso? ¿Qué me ves?","No me veas así, pinche raro, me incomodas un chingo.","¿Qué vergas me ves? ¿Quieres que te firme o qué?");
+(LINES.amigo_mirada_fuerte=LINES.amigo_mirada_fuerte||[]).push("¡YA, GÜEY! ¡Deja de verme o te reviento, pinche mirón!","¡Te dije que qué me ves, cabrón! ¡Sigue y te parto tu madre!","¡Pinche loco! ¡Quítame esa mirada o vales verga, desgraciado!","¡Última advertencia, pendejo! ¡Deja de verme o hay putazos!","¡Me encabronaste con tu miradita, hijo de la chingada!","¡Sigue viéndome, cabrón, y ahorita te enseño a respetar!");
+(LINES.tvblock=LINES.tvblock||[]).push("¡Hazte a un lado, cabrón, que no veo ni madres de la partida!","¡Quítate de enfrente, pinche poste con patas!","¡Me tapas toda la tele, desgraciado! ¡Muévete a la verga!","¡Otra vez tapándome, pendejo! ¡Ya me mataron por tu culpa!","¡No eres de cristal, menso! ¡Hazte pa' allá!","¡Estorbas más que un mueble, cabrón, quítate de la pantalla!","¡Si querías salir en la tele, hubieras nacido actor, pinche burro!","¡Quítate, güey, que traigo la partida de mi vida!");
+(LINES.amigo_tele_tapada=LINES.amigo_tele_tapada||[]).push("¡Hazte a un lado, güey, no veo mi Series X!","¡Quítate de enfrente, pinche poste, me tapas todo!","¡Me tapas la tele, cabrón! ¡Muévete a la verga!","¡Otra vez, desgraciado! ¡Ya me mataron por tu culpa!","¡No eres transparente, menso! ¡Hazte pa' allá!","¡Estorbas un chingo, compa, quítate de la pantalla!","¡Si querías salir en la tele, prende tu cámara, pinche burro!","¡Quítate, cabrón, que voy ganando la partida!");
+(LINES.lluvia=LINES.lluvia||[]).push("Pinche lluvia, nomás que no se vaya la luz, cabrón.","Se oye bonito la lluvia, pero que no truene, güey.","A ver si no se mete el agua por la ventana, desgraciado.","Lluvia y Xbox: plan perfecto, nomás no me jodan.","Pinche aguacero, hasta se antoja un café, cabrón.","Que llueva lo que quiera, yo aquí jugando a gusto.");
+(LINES.amigo_lluvia=LINES.amigo_lluvia||[]).push("Pinche lluvia, compa, nomás que no se vaya la luz.","Se oye chido el aguacero, güey, a jugar a gusto.","A ver si no se mete el agua a mi cuarto, cabrón.","Lluvia, Series X y cero pedos: plan perfecto.","Pinche tormentita, hasta da sueño, desgraciado.","Que llueva, yo ni salgo, aquí estoy clavado.");
+(LINES.tormenta=LINES.tormenta||[]).push("¡No mames, qué pinche tormenta! ¡Se va a ir la luz, cabrón!","¡Pinche aguacero de mierda, no se oye ni la tele!","¡Cierren las ventanas, desgraciados, que se mete el agua!","¡Qué ruido tan culero, no puedo concentrarme en la partida!","¡Esta tormenta me está encabronando, güey, puro ruido!","¡A la verga, parece que se cae el cielo, cabrón!");
+(LINES.amigo_tormenta=LINES.amigo_tormenta||[]).push("¡No mames, compa, qué pinche tormenta se soltó!","¡Pinche aguacero, no se oye ni mi Series X, güey!","¡Cierra la ventana, cabrón, que se mete el agua!","¡Qué ruido tan culero, no me concentro, desgraciado!","¡Esta tormenta me trae hasta la madre, puro escándalo!","¡A la verga, parece fin del mundo, compa!");
+(LINES.granizo=LINES.granizo||[]).push("¡GRANIZO, CABRÓN! ¡Está golpeando todo el techo, no mames!","¡Pinche granizada de mierda, parece que tiran piedras!","¡Escucha eso, desgraciado! ¡Nos va a romper las ventanas!","¡Qué escándalo con el granizo, no puedo jugar así, güey!","¡A la verga, granizo a esta hora, pinche clima culero!","¡TAS TAS TAS el granizo en el techo, ya me encabroné!");
+(LINES.amigo_granizo=LINES.amigo_granizo||[]).push("¡GRANIZO, GÜEY! ¡Está apedreando el techo, no mames!","¡Pinche granizada, parece que nos tiran piedras, compa!","¡Escucha eso, cabrón! ¡Va a romper mi ventana!","¡Qué escándalo, desgraciado, no me concentro!","¡Granizo a esta hora, pinche clima de mierda!","¡TAS TAS en el techo, ya me hartó este ruido, güey!");
+(LINES.trueno=LINES.trueno||[]).push("¡A LA VERGA, QUÉ TRUENO! ¡Casi me cago del susto, cabrón!","¡Pinche trueno de mierda, retumbó toda la casa!","¡No mames, ese rayo cayó cerquita, desgraciado!","¡Qué susto, güey! ¡Que no se vaya la luz, por favor!","¡Otro trueno así y me da un infarto, pinche tormenta!","¡Retumbó hasta el Xbox, cabrón, qué pedo!");
+(LINES.amigo_trueno=LINES.amigo_trueno||[]).push("¡A LA VERGA, QUÉ TRUENO, COMPA! ¡Casi me cago!","¡Pinche trueno, retumbó todo mi cuarto, güey!","¡No mames, ese rayo cayó aquí cerquita, cabrón!","¡Qué susto, desgraciado! ¡Que no se vaya la luz!","¡Otro trueno así y valgo verga del susto!","¡Hasta mi Series X tembló, compa, qué pedo!");
+(LINES.dormir=LINES.dormir||[]).push("Ya me voy a dormir un rato, no hagan ruido, cabrones.","Cinco minutos en el sillón y revivo, güey.","Estoy muerto de sueño, desgraciados, no me despierten.","Si ronco, ni modo, pinche desvelo culero.","Me echo una siesta y sigo en el Xbox, compa.","Cierro los ojos tantito, no me estén chingando.");
+(LINES.despertar=LINES.despertar||[]).push("Ya desperté, cabrones, ¿cuánto dormí?","Pinche siesta rica, ahora sí al Xbox, güey.","Me levanto todo madreado, pero ya reviví.","Órale, ya descansé, a seguir la partida, desgraciados.","Qué rico dormí, ni los vecinos me despertaron.");
+(LINES.amigo_despertar=LINES.amigo_despertar||[]).push("Ya desperté, compa, ¿cuánto dormí, güey?","Pinche siesta rica, ahora sí a mi Series X.","Me levanto todo madreado, pero ya reviví, cabrón.","Órale, ya descansé, a seguir jugando, desgraciados.","Qué rico dormí, ni la fiesta me despertó, güey.");
+(LINES.despertar_ruido=LINES.despertar_ruido||[]).push("¡¿QUIÉN CHINGADOS HIZO ESE RUIDO?! ¡Estaba dormido, cabrón!","¡Me despertaste, pinche desgraciado! ¡Te voy a partir tu madre!","¡No mames, qué escándalo! ¡Ni dormir dejan en esta casa!","¡A la verga, qué susto! ¡Quién anda haciendo ruido, pendejo!","¡Estaba en mi siesta, hijo de la chingada! ¡Ahora sí valiste!","¡Pinche ruido de mierda, me sacaste del sueño, cabrón!");
+(LINES.amigo_despertar_ruido=LINES.amigo_despertar_ruido||[]).push("¡¿QUIÉN HIZO ESE RUIDO, GÜEY?! ¡Estaba dormido, cabrón!","¡Me despertaste, desgraciado! ¡Te voy a desmadrar!","¡No mames, qué escándalo! ¡Ni dormir dejan, compa!","¡A la verga, qué susto! ¡Quién anda ahí, pendejo!","¡Estaba en mi siesta, hijo de la chingada! ¡Valiste verga!","¡Pinche ruido culero, me sacaste del sueño, güey!");
+(LINES.dormir_ruido_leve=LINES.dormir_ruido_leve||[]).push("Mmm… cállense tantito, cabrones, estoy dormido…","Shhh, güey, déjenme dormir otro ratito…","Pinche ruido… cinco minutos más, desgraciados…");
+(LINES.amigo_dormir_ruido_leve=LINES.amigo_dormir_ruido_leve||[]).push("Mmm… cállense, compa, estoy dormido…","Shhh, güey, déjame dormir tantito más…","Pinche ruido… cinco minutos más, cabrones…");
+(LINES.ruido_fuerte=LINES.ruido_fuerte||[]).push("¡YA BÁJENLE AL PINCHE RUIDO, CABRONES, QUE NO SE OYE NI MADRES!","¡Estoy hasta la madre del escándalo, desgraciados!","¡Otro ruido así y azoto la puerta con seguro, güey!","¡Pinche ruido de mierda, me están encabronando un chingo!","¡Cállense a la verga o voy a pelear, cabrones!","¡No puedo jugar con este escándalo, hijos de la chingada!");
+(LINES.amigo_ruido_fuerte=LINES.amigo_ruido_fuerte||[]).push("¡YA BÁJENLE AL RUIDO, GÜEY, QUE NO OIGO MI PARTIDA!","¡Estoy hasta la madre del escándalo, cabrones!","¡Otro ruido así y azoto mi puerta con seguro, compa!","¡Pinche ruido culero, me encabrona un chingo!","¡Cállense a la verga o hay pleito, desgraciados!","¡No puedo jugar con este escándalo, hijos de la chingada!");
+(LINES.pelea_ruido=LINES.pelea_ruido||[]).push("¡VEN PARA ACÁ, CABRÓN! ¡Tu pinche ruido me tiene hasta la madre!","¡Ya te dije que le bajaras, desgraciado! ¡Ahora a putazos!","¡Pinche escandaloso de mierda, ahorita te callo a golpes!","¡Tu ruido o tu madre, güey, escoge! ¡Ven acá!","¡Estoy harto de tu escándalo, hijo de la chingada!");
+(LINES.amigo_pelea_ruido=LINES.amigo_pelea_ruido||[]).push("¡VEN PARA ACÁ, GÜEY! ¡Tu pinche ruido me hartó!","¡Ya te dije que le bajaras, cabrón! ¡Ahora a putazos!","¡Pinche escandaloso, ahorita te callo a golpes, compa!","¡Tu ruido o tu madre, desgraciado, escoge!","¡Estoy hasta la madre de tu escándalo, hijo de la chingada!");
+(LINES.herramienta_ruido=LINES.herramienta_ruido||[]).push("TAS TAS TAS, así se arregla esta madre, cabrón.","Pinche martillo ruidoso, pero queda porque queda, güey.","A martillazos se compone todo en esta casa, desgraciado.","Escucha ese TAS TAS: eso es trabajo bien hecho, compa.","Ni modo, ruido de taller, pero mi Xbox lo vale.");
+(LINES.amigo_herramienta_ruido=LINES.amigo_herramienta_ruido||[]).push("TAS TAS TAS, así se arregla mi Series X, güey.","Pinche martillo escandaloso, pero queda, cabrón.","A martillazos se compone todo, compa, ni modo.","Escucha ese TAS TAS: trabajo bien hecho, desgraciado.","Ruido de taller, pero mi consola lo vale, güey.");
+(LINES.azotar=LINES.azotar||[]).push("¡¿QUIÉN AZOTÓ LA PUERTA, CABRÓN?! ¡Casi se cae la casa!","¡Pinche portazo de mierda, me sacaste un susto, desgraciado!","¡No azotes la puerta, pendejo, que no es de fierro!","¡A la verga, qué portazo! ¡Quién fue, hijo de la chingada!","¡Otra vez azotando puertas, cabrón? ¡Te voy a desmadrar!","¡Ese portazo me encabronó un chingo, güey!");
+(LINES.azotar_cara=LINES.azotar_cara||[]).push("¡ME AZOTASTE LA PUERTA EN LA CARA, HIJO DE TU PUTA MADRE!","¡Casi me rompes la nariz con la puerta, pinche animal!","¡EN LA CARA, CABRÓN! ¡Ahorita te parto tu madre!","¡Pinche portazo en la jeta, desgraciado! ¡Ven para acá!","¡Me la cerraste en la cara, pendejo! ¡Valiste pura verga!","¡A la verga, casi me dejas sin dientes, hijo de la chingada!");
+(LINES.amigo_azotar=LINES.amigo_azotar||[]).push("¡¿QUIÉN AZOTÓ LA PUERTA, GÜEY?! ¡Retumbó todo!","¡Pinche portazo, compa, me sacaste un susto!","¡No azotes la puerta, cabrón, que se cae la casa!","¡A la verga, qué portazo! ¡Quién fue, desgraciado!","¡Otra vez azotando, pendejo? ¡Te voy a desmadrar!","¡Ese portazo me encabronó un chingo, güey!");
+(LINES.amigo_azotar_cara=LINES.amigo_azotar_cara||[]).push("¡ME AZOTASTE LA PUERTA EN LA CARA, CABRÓN!","¡Casi me rompes la nariz, pinche animal, güey!","¡EN LA CARA, DESGRACIADO! ¡Ahorita te parto tu madre!","¡Pinche portazo en la jeta, compa! ¡Ven para acá!","¡Me la cerraste en la cara, pendejo! ¡Valiste verga!","¡A la verga, casi me dejas sin dientes, hijo de la chingada!");
+
 const voiceCache=new Map(); let speakingUntil=0,speakingPrio=0,speakStart=0,mouthLevel=0,currentVoiceSrc=null,voicePlayingUntil=0,pendingLine=null;
 function stopVoice(){if(currentVoiceSrc){try{currentVoiceSrc.stop()}catch(e){}currentVoiceSrc=null}
  speakingUntil=0;speakingPrio=0;voicePlayingUntil=0;pendingLine=null;const el=$("subtitle");if(el)el.style.display="none";clearTimeout(speak._t)}
@@ -3288,7 +3346,10 @@ function pickActivity(forceId){
  const a=ACTIVITIES[idx];
  if(a.id==="ducha"){npc.activity=a;startShower("activity");updatePatienceHUD();return}
  if(npc.sitBlend>0.5)beginStand(Math.abs(npc.y)<0.5?{x:STAND.x,z:STAND.z,y:0}:SPOTS.cuarto.stand);
- npc.activity=a;npc.actPhase="go";npc.actT=0;npc.actDur=rnd(16,26);
+ npc.activity=a;npc.actPhase="go";npc.actT=0;
+ npc.sleepPlan=(a.id==="cama")||(a.id==="sofa"&&Math.random()<0.55);
+ npc.sleeping=false;
+ npc.actDur=npc.sleepPlan?rnd(45,90):rnd(16,26); /* v14 dormir max 1.5 min */
  npc.state="ACTIVIDAD";npc.stateT=0;npc.path=findPath(npc.x,npc.z,npc.y,a.x,a.z,a.y);npc.pathI=0;
  updatePatienceHUD();
 }
@@ -3307,6 +3368,7 @@ function calmTransition(){
  updatePatienceHUD();
 }
 function triggerFury(){
+ if(npc.sleeping){npc.sleeping=false;setAnim(npc,"wake",1.2)} /* v14 sobresalto */
  if(phoneOut()||G.phonePlay){packPhoneThen(()=>triggerFury());return}
  const gaming=npc.state==="JUGANDO_XBOX"||npc.state==="MOLESTIA_ADVERTENCIA";
  const pose=npcPose();
@@ -3404,6 +3466,9 @@ function canSeePlayer(){
  return losClear(h.x,h.y,h.z,e.x,e.y-0.35,e.z);
 }
 function noiseEvent(x,y,z,radius,fromThrow,opts){
+ if(typeof noiseWakeCheck==="function")noiseWakeCheck(x,y,z,radius); /* v14 ruido despierta */
+ if(radius>=9&&!(opts&&opts.slam)&&typeof loudNoiseReact==="function")
+  loudNoiseReact("herramienta",radius,x,z); /* v14 ruido muy fuerte cerca */
  /* v12.13 espejo: el ruido también molesta al amigo si lo oye */
  if(duoOn()&&npc2.state!=="PERSIGUIENDO"){
   const d2=Math.hypot(x-npc2.x,z-npc2.z)+Math.abs(y-npc2.y)*1.6;
@@ -3911,7 +3976,17 @@ function updateSysHud(){
 let _sysHudTxt="";
 function sfxSpark(){if(playSfx("chispa",{vol:0.85}))return;playNoise(0.28,7000,0.32,"highpass");playTone(2800,0.2,0.16,"square",500);
  setTimeout(()=>playNoise(0.18,6000,0.2,"highpass"),80)}
-function sfxHammer(){if(playSfx("martillo",{vol:0.8}))return;playTone(180,0.16,0.35,"triangle",70);playNoise(0.1,2600,0.22,"highpass")}
+function sfxHammer(x,y,z){ /* v14 TAS TAS del martillo, espacial */
+ const w=(typeof npc2!=="undefined"&&duoOn()&&npc2.gestureT>0&&npc.gestureT<=0)?npc2:npc;
+ if(typeof setAnim==="function")setAnim(w,"hammer",0.42);
+ const px=x!==undefined?x:w.x,py=y!==undefined?y:w.y+0.9,pz=z!==undefined?z:w.z;
+ if(playSfx("martillo",{vol:0.95,x:px,y:py,z:pz}))return;
+ playTone(180,0.16,0.4,"triangle",70);playNoise(0.1,3000,0.3,"highpass");
+ playTone(1250,0.06,0.14,"square",700)}
+function sfxTool(kind,x,y,z){ /* v14 pinzas/llave: clics y metal real */
+ if(kind==="hammer")return sfxHammer(x,y,z);
+ playNoise(0.06,kind==="pliers"?4200:2600,0.16,"highpass");
+ playTone(kind==="pliers"?1900:950,0.09,0.14,"triangle",kind==="pliers"?1200:600)}
 function sparkAt(x,y,z,big){
  PWR.sparkUntil=G.time+(big?1.1:0.7);PWR.sparkPos={x,y,z};sfxSpark();
 }
@@ -4435,7 +4510,7 @@ function repairTVTask(t,dt){
  }else if(t.phase==="repair"){
   if(taskGo(sp.front.x,sp.front.z,sp.front.y,2.6,dt)){
    faceTo(sp.tv.x,sp.tv.z,dt);npc.gestureT=0.6;
-   if(Math.random()<dt*0.55)sfxHammer();
+   if(Math.random()<dt*1.5)sfxHammer(); /* v14 TAS TAS */
    if(Math.random()<dt*0.25)sfxClick();
    if(t.t>7){
     if(t.spot==="cuarto")G.tv2Broken=false;else G.tvBroken=false;
@@ -4462,7 +4537,7 @@ function repairWindowTask(t,dt){
   else if(t.t>30){t.alt=(t.alt||0)+1;t.t=0;npc.path=[];npc.repathTarget=null} /* v13: otro punto, sin bucle */
  }else if(t.phase==="board"){
   faceTo(c.x,c.z,dt);npc.gestureT=0.65;
-  if(Math.random()<dt*0.8)sfxHammer();
+  if(Math.random()<dt*1.5)sfxHammer(); /* v14 TAS TAS */
   if(t.t>6.5){
    w.state="boarded";w.known=true;
    delete REPAIR.known["window:"+w.id];
@@ -4487,7 +4562,7 @@ function repairDoorTask(t,dt){
   if(taskGo(tx,tz,d.yBase,2.6,dt)){t.phase="repair";t.t=0}
  }else if(t.phase==="repair"){
   faceTo(d.cx,d.cz,dt);npc.gestureT=0.65;
-  if(Math.random()<dt*0.8)sfxHammer();
+  if(Math.random()<dt*1.5)sfxHammer(); /* v14 TAS TAS */
   if(t.t>6){
    d.damaged=false;d.forceHits=0;
    delete REPAIR.known["door:"+d.name];
@@ -4709,7 +4784,7 @@ function updateTask(dt){
   }else if(t.phase==="repair"){
    if(taskGo(GEN.x-Math.sin(Math.atan2(GEN.x-13.1,GEN.z-3.35))*0.0,GEN.z+0.85,GEN.y,speed,dt)||dist2(npc.x,npc.z,GEN.x,GEN.z)<1.3){
     faceTo(GEN.x,GEN.z,dt);npc.gestureT=0.5;
-    if(Math.random()<dt*0.7)sfxHammer();
+    if(Math.random()<dt*1.5)sfxHammer(); /* v14 TAS TAS */
     if(t.t>7){
      /* v13.3 reparado: ahora a cargarlo con todas sus fuerzas hasta su consola */
      hammerProp.npcHeld=false;hammerProp.x=12.55;hammerProp.y=1.0;hammerProp.z=4.05;hammerProp.rest=true;
@@ -4768,7 +4843,7 @@ function updateTask(dt){
    }
   }else if(t.phase==="repair"){
    faceTo(13.1,4.05,dt);npc.gestureT=0.5;
-   if(Math.random()<dt*0.6)sfxHammer();
+   if(Math.random()<dt*1.5)sfxHammer(); /* v14 TAS TAS */
    if(t.t>8){
     XBOX.broken=false;XBOX.damage=0;
     hammerProp.npcHeld=false;hammerProp.x=12.55;hammerProp.y=1.0;hammerProp.z=4.05;hammerProp.rest=true;
@@ -5253,6 +5328,7 @@ function provoke2(amount,cat,prio){
  npc2.patience=clamp(npc2.patience-amount,0,100);npc2.lastProvoke=G.time;
  if(cat)speakFriend(cat,prio||3);
  if(npc2.patience<50&&npc2.state!=="PERSIGUIENDO"&&npc2.state!=="TAREA"){
+  if(npc2.sleeping){npc2.sleeping=false;setAnim(npc2,"wake",1.2)}
   npc2.state="PERSIGUIENDO";npc2.stateT=0;npc2.path=[];speakFriend("amigo_chase",5);
  }
  updateDuoHud();
@@ -5454,11 +5530,15 @@ const FRIEND_ACTS=[
  {id:"cama",label:"Durmiendo en su cuarto",x:10.55,z:1.15,bedX:9.45,bedZ:1.15,y:2.9,yaw:0,pose:"lie",line:"amigo_dormir"} /* v13.1 llega por el paso y se acuesta */,
  {id:"ventana",label:"Mirando por su ventana",x:10.6,z:0.85,y:2.9,yaw:Math.PI,pose:"look",line:"amigo_vecinos"},
  {id:"oficina",label:"En la oficina",x:10.75,z:6.5,y:0,yaw:0,pose:"sit",line:"amigo_idle"},
+ {id:"sillon",label:"Durmiendo en su sillón",x:9.85,z:3.5,bedX:9.35,bedZ:3.5,y:2.9,yaw:Math.PI/2,pose:"sit",line:"amigo_dormir"},
  {id:"sala",label:"En la sala",x:4.8,z:2.4,y:0,yaw:-Math.PI/2,pose:"stand",line:"amigo_idle"}];
 let friendActIdx=0;
 function friendStartActivity(id){
  const a=id?FRIEND_ACTS.find(q=>q.id===id):FRIEND_ACTS[friendActIdx++%FRIEND_ACTS.length];
- npc2.activity=a;npc2.actPhase="go";npc2.actT=0;npc2.actDur=rnd(16,26);
+ npc2.activity=a;npc2.actPhase="go";npc2.actT=0;
+ npc2.sleepPlan=(a.id==="cama")||(a.id==="sillon"&&Math.random()<0.6);
+ npc2.sleeping=false;
+ npc2.actDur=npc2.sleepPlan?rnd(45,90):rnd(16,26); /* v14 dormir max 1.5 min */
  npc2.state="ACTIVIDAD";npc2.stateT=0;npc2.task=null;npc2.path=[];npc2.repathTarget=null;
  updateDuoHud();
 }
@@ -5587,7 +5667,7 @@ function updateFriendTask(dt){
   }else if(t.phase==="repair"){
    npc2.yaw+=angDiff(Math.atan2(13.1-npc2.x,4.05-npc2.z),npc2.yaw)*clamp(dt*6,0,1);
    npc2.gestureT=0.55;npc2.speed=0;
-   if(Math.random()<dt*0.6)sfxHammer();
+   if(Math.random()<dt*1.5)sfxHammer(); /* v14 TAS TAS */
    if(t.t>8){
     XBOX2.broken=false;XBOX2.damage=0;friendDropHammer();
     XBOX2.state="npc2";npc2.carry="xbox2";
@@ -5613,7 +5693,7 @@ function updateFriendTask(dt){
   }else{
    npc2.yaw+=angDiff(Math.atan2(c.x-npc2.x,c.z-npc2.z),npc2.yaw)*clamp(dt*6,0,1);
    npc2.gestureT=0.65;npc2.speed=0;
-   if(Math.random()<dt*0.8)sfxHammer();
+   if(Math.random()<dt*1.5)sfxHammer(); /* v14 TAS TAS */
    if(t.t>6.5){
     w.state="boarded";w.known=true;w.friendKnown=false;
     delete REPAIR.known["window:"+w.id];
@@ -5631,7 +5711,7 @@ function updateFriendTask(dt){
   }else if(friendTaskGo(FRIEND_SPOT.front.x,FRIEND_SPOT.front.z,2.9,2.6,dt)){
    npc2.yaw+=angDiff(Math.atan2(FRIEND_SPOT.tv.x-npc2.x,FRIEND_SPOT.tv.z-npc2.z),npc2.yaw)*clamp(dt*6,0,1);
    npc2.gestureT=0.6;npc2.speed=0;
-   if(Math.random()<dt*0.55)sfxHammer();
+   if(Math.random()<dt*1.5)sfxHammer(); /* v14 TAS TAS */
    if(t.t>7){G.tvFriendBroken=false;npc2.phonePlay=false;friendDropHammer();
     speakFriend("amigo_reparar",4);friendCalm()}
   }
@@ -5691,7 +5771,7 @@ function updateFriendTask(dt){
   }else{
    npc2.yaw+=angDiff(Math.atan2(GEN.x-npc2.x,GEN.z-npc2.z),npc2.yaw)*clamp(dt*6,0,1);
    npc2.gestureT=0.65;npc2.speed=0;
-   if(Math.random()<dt*0.7)sfxHammer();
+   if(Math.random()<dt*1.5)sfxHammer(); /* v14 TAS TAS */
    if(t.t>7){
     friendDropHammer();
     pliersProp.npcHeld=false;pliersProp.rest=true;pliersProp.x=13.55;pliersProp.y=0.99;pliersProp.z=4.1;
@@ -5805,7 +5885,9 @@ function updateFriend(dt){
    if(npc2.stateT>90){friendStartActivity();break} /* v12.1 viaje entre pisos completo */
    if(friendGoTo(a.x,a.z,a.y,2.3,dt)||
       (dist2(npc2.x,npc2.z,a.x,a.z)<0.6&&Math.abs(npc2.y-a.y)<0.6)){
-    npc2.actPhase="do";npc2.actT=0;speakFriend(a.line,2);updateDuoHud();
+    npc2.actPhase="do";npc2.actT=0;
+    if(npc2.sleepPlan)startSleep(npc2);else speakFriend(a.line,2);
+    updateDuoHud();
    }
   }else{
    npc2.actT+=dt;
@@ -5814,6 +5896,7 @@ function updateFriend(dt){
     npc2.x=lerp(npc2.x,a.bedX||a.x,clamp(dt*3,0,1));npc2.z=lerp(npc2.z,a.bedZ||a.z,clamp(dt*3,0,1));
    }
    if(npc2.actT>npc2.actDur){
+    wakeNatural(npc2);
     if(Math.random()<0.55)friendCalm();else friendStartActivity();
    }
   }
@@ -6269,6 +6352,7 @@ function updateNPC(dt){
     if(npc.doorWait<=0&&(npcGoTo(a.x,a.z,a.y,2.3,dt)||(a.pose==="lie"&&dist2(npc.x,npc.z,a.x,a.z)<0.95&&Math.abs(npc.y-a.y)<0.5))){
      if(dist2(npc.x,npc.z,a.x,a.z)>(a.pose==="lie"?0.95:0.55)){npc.actT=0;npcRepath(a.x,a.z,a.y);break}
      npc.actPhase="do";npc.actT=0; /* v8: se acomoda con lerp, sin teleport */
+     if(npc.sleepPlan)startSleep(npc); /* v14 se acuesta a dormir */
      if(a.id==="sofa")playSfx("sillon",{vol:0.7,x:npc.x,y:npc.y+0.5,z:npc.z});
      if(a.id==="cama")playSfx("cama",{vol:0.7,x:npc.x,y:npc.y+0.5,z:npc.z});
      speak(a.line,2);updatePatienceHUD();
@@ -6281,7 +6365,7 @@ function updateNPC(dt){
     else if(dist2(npc.x,npc.z,a.x,a.z)<1.2&&Math.abs(npc.y-a.y)<0.7){
      npc.x=lerp(npc.x,a.x,clamp(dt*3,0,1));npc.z=lerp(npc.z,a.z,clamp(dt*3,0,1))}
     else{npc.actPhase="go";npc.actT=0;npc.path=[];npc.repathTarget=null} /* v11 camina, no aparece */
-    if(npc.actT>npc.actDur)pickActivity();
+    if(npc.actT>npc.actDur){wakeNatural(npc);pickActivity()} /* v14 despertar */
    }
    break;
   }
@@ -6455,6 +6539,324 @@ function updatePatienceHUD(){
 /* provocaciones continuas */
 let tvBlockLineT=0,flashLineT=0,provTickT=0;
 let radioSfxT=0,waterSfxT=0;
+
+/* ===== v14: mirada fija, clima, dormir, ruido fuerte, azotar, animaciones =====
+   Todo barato: sin shader nuevo, sin batching, partículas con el tope de
+   siempre; gráficos HD intactos. */
+function setAnim(w,kind,dur){if(w)w.anim={kind,t:0,dur:dur||1}}
+function animK(w,kind){const a=w&&w.anim;return a&&a.kind===kind?clamp(a.t/a.dur,0,1):-1}
+const CLIMA={rain:0.55,target:0.55,baseT:40,storm:false,stormT:0,nextStorm:300,
+ thunderT:8,hailT:0,flash:0,dropAcc:0,reactCd:0,lineCd:50,scanT:2,rainNodes:null};
+function resetWeather(){CLIMA.rain=0.55;CLIMA.target=0.55;CLIMA.storm=false;CLIMA.stormT=0;
+ CLIMA.nextStorm=G.time+rnd(200,560);CLIMA.flash=0;CLIMA.lineCd=rnd(40,90)}
+function startStorm(dur){CLIMA.storm=true;CLIMA.stormT=dur||rnd(50,90);CLIMA.thunderT=rnd(1.5,4);
+ CLIMA.hailT=0; /* sin aviso: nomás se suelta */ }
+function ensureRainNodes(){
+ if(!AC||CLIMA.rainNodes)return;
+ try{
+  const src=AC.createBufferSource();src.buffer=noiseBuf;src.loop=true;
+  const f=AC.createBiquadFilter();f.type="lowpass";f.frequency.value=1400;
+  const g=AC.createGain();g.gain.value=0;
+  src.connect(f);f.connect(g);g.connect(masterGain);src.start();
+  CLIMA.rainNodes={src,f,g};
+ }catch(e){}
+}
+function thunderNow(){
+ CLIMA.flash=1;
+ if(AC){playNoise(1.6,180,0.5,"lowpass");playTone(52,1.8,0.4,"sine",34);
+  setTimeout(()=>playNoise(2.2,120,0.32,"lowpass"),260)}
+ const strong=CLIMA.rain>1.2;
+ setAnim(npc,"storm",1.4);npc.gestureT=Math.max(npc.gestureT,0.8);
+ if(!npc.sleeping)speak(Math.random()<0.5?"trueno":"tormenta",5);
+ if(strong&&!npc.sleeping)provoke(2.5,null,0,{floor52:true});
+ if(duoOn()){setAnim(npc2,"storm",1.4);npc2.gestureT=Math.max(npc2.gestureT,0.8);
+  if(!npc2.sleeping){setTimeout(()=>{if(duoOn()&&!npc2.sleeping)speakFriend(Math.random()<0.5?"amigo_trueno":"amigo_tormenta",5)},1700);
+   if(strong){npc2.patience=Math.max(52,npc2.patience-2.5);npc2.lastProvoke=G.time;updateDuoHud()}}}
+ if(npc.sleeping)wakeByNoise(npc,strong?9:6,"trueno");
+ if(duoOn()&&npc2.sleeping)wakeByNoise(npc2,strong?9:6,"trueno");
+}
+function updateWeather(dt){
+ if(!G.started||G.paused||G.caught)return;
+ CLIMA.flash=Math.max(0,CLIMA.flash-dt*3.2);
+ if(!CLIMA.storm&&G.time>=CLIMA.nextStorm)startStorm();
+ if(CLIMA.storm){
+  CLIMA.stormT-=dt;CLIMA.target=1.7;
+  CLIMA.thunderT-=dt;
+  if(CLIMA.thunderT<=0){CLIMA.thunderT=rnd(6,16);thunderNow()}
+  CLIMA.hailT-=dt;
+  if(CLIMA.hailT<=0){CLIMA.hailT=0.14;
+   if(AC&&player.z<2.5)playNoise(0.05,5200,0.05,"highpass"); /* granizo en techo/calle */
+   for(let i=0;i<3;i++)spawnP(player.x+rnd(-8,8),rnd(3.5,5.5),rnd(-7.2,0.1),
+    rnd(-0.4,0.4),-6.5,rnd(-0.4,0.4),0.9,0xe8f4ff,0.035,-9.8,0.5);
+   if(Math.random()<dt*0.05&&!npc.sleeping)speak("granizo",4);
+   else if(duoOn()&&Math.random()<dt*0.04&&!npc2.sleeping)speakFriend("amigo_granizo",4);
+  }
+  if(CLIMA.stormT<=0){CLIMA.storm=false;CLIMA.nextStorm=G.time+rnd(240,580);
+   CLIMA.target=rnd(0.35,0.7)}
+ }else{
+  CLIMA.baseT-=dt;
+  if(CLIMA.baseT<=0){CLIMA.baseT=rnd(50,120);CLIMA.target=rnd(0.3,0.75)}
+ }
+ CLIMA.rain=lerp(CLIMA.rain,CLIMA.target,clamp(dt*0.25,0,1));
+ /* gotas: solo afuera (calle/frente), pool con tope de siempre */
+ CLIMA.dropAcc+=dt*CLIMA.rain*46;
+ while(CLIMA.dropAcc>1){CLIMA.dropAcc-=1;
+  spawnP(player.x+rnd(-9,9),rnd(3.2,6),rnd(-7.3,0.15),rnd(-0.7,-0.2),-9.5,0,
+   0.75,0x9fc4e8,0.018,-1.5,0.35)}
+ /* sonido de lluvia espacial: afuera fuerte, adentro apagado;
+    ventana rota/abierta deja entrar más */
+ if(AC){ensureRainNodes();
+  if(CLIMA.rainNodes){
+   const outside=player.z<0.2||player.x<-0.2||player.x>14.7;
+   let lvl=CLIMA.rain*(outside?0.16:0.055)*(1+openWindows()*0.25+
+    brokenWindows().length*0.18);
+   if(performance.now()/1000<voicePlayingUntil)lvl*=0.55;
+   CLIMA.rainNodes.g.gain.setTargetAtTime(clamp(lvl,0,0.3),AC.currentTime,0.25);
+   CLIMA.rainNodes.f.frequency.setTargetAtTime(outside?2600:950,AC.currentTime,0.3);
+  }}
+ CLIMA.lineCd-=dt;
+ if(CLIMA.lineCd<=0){CLIMA.lineCd=rnd(55,120);
+  if(!CLIMA.storm&&Math.random()<0.6&&!npc.sleeping)speak("lluvia",2);
+  else if(duoOn()&&!npc2.sleeping)speakFriend("amigo_lluvia",2)}
+ /* escaneo de ruido fuerte sostenido: vecinos / JBL / radio / alarma */
+ CLIMA.scanT-=dt;
+ if(CLIMA.scanT<=0){CLIMA.scanT=2;
+  const N=V10.neighbors;
+  if(N.musicOn&&(N.volume+N.boost)>1.45)loudNoiseReact("vecinos",8,2.6,-7.45);
+  if(duoOn()&&JBL.on&&JBL.vol>=0.72)loudNoiseReact("amigo",8,JBL.x,JBL.z);
+  if(G.radioOn&&powerOn())loudNoiseReact("radio",6.5,10.3,3.35);
+  if(V10.alarm.ringing)loudNoiseReact("alarma",9,player.x,player.z);
+ }
+}
+const CHARCOS=[[1.2,-2.6,0.85],[4.6,-4.1,1.1],[7.8,-2.9,0.7],[10.5,-4.6,1.25],
+ [2.8,-6.4,0.8],[6.4,-6.2,0.95],[12.6,-3.1,0.75],[-1.8,-3.8,0.9],[8.9,-1.15,0.6],[3.4,-1.1,0.55]];
+function drawWeather(){
+ /* charcos con brillo en calle/banqueta (más con tormenta) */
+ const shine=0.22+CLIMA.rain*0.22+CLIMA.flash*0.7;
+ for(const c of CHARCOS){
+  const dx=c[0]-camPos[0],dz=c[1]-camPos[2];
+  if(dx*dx+dz*dz>260)continue;
+  drawCyl(c[0],0.045,c[1],c[2],0.012,0x4a6f9e,MAT.glass,shine,0,0,0,0.62);
+  drawCyl(c[0]+c[2]*0.3,0.052,c[1]-c[2]*0.2,c[2]*0.4,0.01,0xbcd8f5,MAT.glass,
+   shine*(0.7+0.3*Math.sin(G.time*2.4+c[0])),0,0,0,0.4);
+ }
+ /* gotas corriendo en los cristales intactos cercanos */
+ const n=Math.round(3+CLIMA.rain*5);
+ for(const w of WINDOWS){
+  if(w.state!=="intact")continue;
+  const c=windowCenter(w);
+  const dx=c.x-camPos[0],dy=c.y-camPos[1],dz=c.z-camPos[2];
+  if(dx*dx+dy*dy+dz*dz>150)continue;
+  for(let i=0;i<n;i++){
+   const seed=((w.id*37+i*61)%100)/100;
+   const fall=(seed+G.time*(0.12+CLIMA.rain*0.14)*(0.7+seed*0.6))%1;
+   const along=(seed*2-1)*w.w*0.42;
+   const y=w.y2-fall*(w.y2-w.y1);
+   if(w.axis==="x")drawBox(c.x+along,y,c.z+(c.z<4.7?-0.035:0.035),
+    0.016,0.09+CLIMA.rain*0.05,0.012,0xcfe6ff,MAT.glass,0.55+CLIMA.flash,0,0,0,0.75);
+   else drawBox(c.x+(c.x<5.5?-0.035:0.035),y,c.z+along,
+    0.012,0.09+CLIMA.rain*0.05,0.016,0xcfe6ff,MAT.glass,0.55+CLIMA.flash,0,0,0,0.75);
+  }
+ }
+}
+/* ---------- dormir (sillon o cama, max 90 s) ---------- */
+function startSleep(w){
+ w.sleeping=true;w.sleepWhere=w.activity&&w.activity.id==="cama"?"cama":"sillon";
+ setAnim(w,"lie",1.6);
+ if(w.friend)speakFriend("amigo_dormir",3);else speak("dormir",3);
+}
+function wakeNatural(w){
+ if(!w.sleeping)return;
+ w.sleeping=false;setAnim(w,"wake",1.3);w.gestureT=Math.max(w.gestureT,0.5);
+ if(w.friend)speakFriend("amigo_despertar",3);else speak("despertar",3);
+}
+function wakeByNoise(w,strength,src){
+ if(!w.sleeping)return false;
+ if(strength<4.5){ /* ruido leve: se mueve y murmura, no despierta */
+  setAnim(w,"stir",0.9);
+  if(G.time>(w.stirLineT||0)){w.stirLineT=G.time+9;
+   if(w.friend)speakFriend("amigo_dormir_ruido_leve",2);
+   else speak("dormir_ruido_leve",2)}
+  return false;
+ }
+ w.sleeping=false;w.sleepPlan=false;
+ setAnim(w,"wake",1.2);w.gestureT=1.1;w.hitT=Math.max(w.hitT||0,0.25);
+ const amt=clamp(4+strength*1.1,6,18);
+ if(w.friend){
+  provoke2(amt,"amigo_despertar_ruido",6);
+  if(npc2.patience>=50)friendCalm();
+ }else{
+  provoke(amt,"despertar_ruido",6);
+  if(G.patience>=50){npc.activity=null;calmTransition()}
+ }
+ return true;
+}
+function noiseWakeCheck(x,y,z,radius){
+ let woke=false;
+ const d=Math.hypot(x-npc.x,z-npc.z)+Math.abs(y-npc.y)*1.6;
+ if(npc.sleeping&&d<radius+3)woke=wakeByNoise(npc,radius-d+3,"ruido")||woke;
+ if(duoOn()&&npc2.sleeping){
+  const d2=Math.hypot(x-npc2.x,z-npc2.z)+Math.abs(y-npc2.y)*1.6;
+  if(d2<radius+3)woke=wakeByNoise(npc2,radius-d2+3,"ruido")||woke;
+ }
+ return woke;
+}
+function updateSleepAnim(dt){
+ for(const w of[npc,npc2]){
+  if(!w)continue;
+  const lying=w.sleeping&&w.sleepWhere==="cama";
+  const reclined=w.sleeping&&w.sleepWhere!=="cama";
+  const target=lying?1:reclined?0.55:0;
+  w.lieBlend=clamp((w.lieBlend||0)+clamp(target-(w.lieBlend||0),-dt*0.75,dt*0.75),0,1);
+  if(w.anim){w.anim.t+=dt;if(w.anim.t>=w.anim.dur)w.anim=null}
+ }
+}
+/* ---------- ruido fuerte: azota con seguro o pelea ---------- */
+function npcSlamDoorLock(w){
+ let best=null,bd=6.5;
+ for(const d of doors){
+  if(!doorLockable(d)||d.seguro)continue;
+  if(Math.abs(d.yBase-w.y)>1.6)continue;
+  const dd=dist2(w.x,w.z,d.cx,d.cz);
+  if(dd<bd){bd=dd;best=d}
+ }
+ if(!best)return false;
+ best.target=0;best.speed=15;best.seguro=true;best.shakeT=0.5;best.lastToggle=G.time;
+ setAnim(w,"slam",0.8);w.gestureT=1;
+ sfxDoor(true);playNoise(0.22,500,0.4);playTone(82,0.3,0.4,"triangle",48);
+ if(w.friend)speakFriend("amigo_ruido_fuerte",6);else speak("ruido_fuerte",6);
+ controlToast(w.friend?"💥 ¡El amigo azotó su puerta con seguro por el ruido!"
+                       :"💥 ¡Original azotó la puerta con seguro por el ruido!");
+ return true;
+}
+function fightOverNoise(who){
+ /* pelea entre ellos por ruido: gritos, animacion, memoria, rencor */
+ setAnim(npc,"fight",2.2);setAnim(npc2,"fight",2.2);
+ npc.gestureT=1.2;npc2.gestureT=1.2;
+ BLAME.score=clamp(BLAME.score+2,0,16);BLAME.level=blameLevel(BLAME.score);
+ remember("between","ruido",who==="friend"?"friend":"main");
+ if(who==="friend"){speak("pelea_ruido",6);shoutGrosero("main");
+  setTimeout(()=>{if(duoOn()){speakFriend("amigo_pelea_ruido",6);shoutGrosero("friend")}},1700);
+  npc2.patience=Math.max(52,npc2.patience-8);updateDuoHud();
+ }else{speakFriend("amigo_pelea_ruido",6);shoutGrosero("friend");
+  setTimeout(()=>{speak("pelea_ruido",6);shoutGrosero("main")},1700);
+  G.patience=Math.max(52,G.patience-8);updatePatienceHUD();
+ }
+}
+function loudNoiseReact(source,strength,x,z){
+ if(!G.started||G.caught)return;
+ const now=G.time;
+ /* Original */
+ if(now>=(npc.loudCd||0)&&!npc.sleeping&&npc.state!=="PERSIGUIENDO"){
+  const d=dist2(npc.x,npc.z,x,z);
+  if(source==="vecinos"&&strength>=8){
+   npc.loudCd=now+45;
+   if(neighborsCanInterrupt()){setAnim(npc,"fight",1.6);startNeighborsTask()}
+   else npcSlamDoorLock(npc);
+  }else if(source==="amigo"&&duoOn()&&strength>=7.5){
+   /* solo pelea con el amigo si el amigo hace MUCHO ruido (JBL alta) */
+   npc.loudCd=now+50;
+   if(d<7)fightOverNoise("friend");
+   else if(!npcSlamDoorLock(npc)){speak("ruido_fuerte",5);setAnim(npc,"storm",1)}
+  }else if(strength>=8.5&&d<6){
+   npc.loudCd=now+40;
+   if(!npcSlamDoorLock(npc)){speak("ruido_fuerte",5);setAnim(npc,"storm",1)}
+  }
+ }
+ /* Amigo: NUNCA pelea con los vecinos (le gusta su musica);
+    si el ruido fuerte es de Original/herramienta cerca, azota o pelea */
+ if(duoOn()&&now>=(npc2.loudCd||0)&&!npc2.sleeping&&npc2.state!=="PERSIGUIENDO"){
+  const d2=dist2(npc2.x,npc2.z,x,z);
+  if(source==="vecinos"){
+   if(Math.random()<0.4)speakFriend("amigo_vecinos",3); /* le encanta */
+  }else if((source==="herramienta"||source==="alarma"||source==="radio")&&strength>=8.5&&d2<6){
+   npc2.loudCd=now+45;
+   if(d2<3.2&&source==="herramienta")fightOverNoise("main");
+   else if(!npcSlamDoorLock(npc2)){speakFriend("amigo_ruido_fuerte",5);setAnim(npc2,"storm",1)}
+  }
+ }
+}
+/* ---------- mirada fija 5 s ---------- */
+function stareCheck(w,dt){
+ if(w.sleeping||w.state==="PERSIGUIENDO"||playerHidden()||player.speedNow>0.35){
+  w.stareT=0;w.stareLevel=0;return;
+ }
+ const d=dist2(player.x,player.z,w.x,w.z);
+ if(d<0.7||d>4.5||Math.abs(player.y-w.y)>1.4){w.stareT=Math.max(0,(w.stareT||0)-dt*2);
+  if(!w.stareT)w.stareLevel=0;return}
+ /* jugador enfrente de el */
+ const fx=Math.sin(w.yaw),fz=Math.cos(w.yaw);
+ const toP=[player.x-w.x,player.z-w.z],lp=Math.hypot(toP[0],toP[1])||1;
+ if((fx*toP[0]+fz*toP[1])/lp<0.15){w.stareT=Math.max(0,(w.stareT||0)-dt*2);
+  if(!w.stareT)w.stareLevel=0;return}
+ /* cruz (centro de pantalla) clavada en su cabeza */
+ const e=playerEye();
+ const head={x:w.x,y:w.y+(w.sitBlend>0.5?1.22:1.64),z:w.z};
+ const dir=[Math.sin(player.yaw)*Math.cos(player.pitch),Math.sin(player.pitch),
+            Math.cos(player.yaw)*Math.cos(player.pitch)];
+ const to=[head.x-e.x,head.y-e.y,head.z-e.z],L=Math.hypot(to[0],to[1],to[2])||1;
+ const dot=(dir[0]*to[0]+dir[1]*to[1]+dir[2]*to[2])/L;
+ if(dot<Math.cos(0.15)||!losClear(e.x,e.y,e.z,head.x,head.y,head.z)){
+  w.stareT=Math.max(0,(w.stareT||0)-dt*2);if(!w.stareT)w.stareLevel=0;return}
+ w.stareT=(w.stareT||0)+dt;
+ w.headYaw=clamp(angDiff(Math.atan2(player.x-w.x,player.z-w.z),w.yaw),-1.1,1.1);
+ const lvl=w.stareT>=13?3:w.stareT>=9?2:w.stareT>=5?1:0;
+ if(lvl>(w.stareLevel||0)){
+  w.stareLevel=lvl;setAnim(w,"stare",1.6);w.gestureT=1.1;
+  if(w.friend){
+   if(lvl===1)provoke2(5,"amigo_mirada",5);
+   else if(lvl===2)provoke2(9,"amigo_mirada_fuerte",6);
+   else{provoke2(13,"amigo_mirada_fuerte",6);shoutGrosero("friend")}
+  }else{
+   if(lvl===1)provoke(5,"mirada",5);
+   else if(lvl===2)provoke(9,"mirada_fuerte",6);
+   else{provoke(13,"mirada_fuerte",6);shoutGrosero("main")}
+  }
+ }
+}
+function updateStare(dt){
+ if(!isPlaying())return;
+ stareCheck(npc,dt);
+ if(duoOn())stareCheck(npc2,dt);
+}
+/* ---------- boton/tecla azotar puerta ---------- */
+function slamDoorPlayer(){
+ if(!isPlaying())return false;
+ let door=null;
+ const it=nearestInteract();
+ if(it&&it.kind==="door")door=it.door;
+ if(!door){
+  let bd=2.3;
+  for(const d of doors){
+   if(d.wardrobe||d.bars||d.noEnter||d.locked)continue;
+   if(Math.abs(d.yBase-player.y)>1.6)continue;
+   const dd=dist2(player.x,player.z,d.cx,d.cz);
+   if(dd<bd){bd=dd;door=d}
+  }
+ }
+ if(!door){controlToast("🚪 Acércate a una puerta para azotarla");sfxClick();return false}
+ if(door.seguro){controlToast("🔒 Esa puerta tiene seguro");sfxClick();return false}
+ const wasOpen=door.angle>0.12||door.target>0.5;
+ door.target=0;door.speed=16;door.shakeT=0.55;door.lastToggle=G.time;
+ door.closedByPlayerAt=G.time;
+ sfxDoor(true);playNoise(0.25,480,0.5);playTone(78,0.34,0.45,"triangle",44);
+ controlToast(wasOpen?"💥 ¡PUM! Puerta azotada bien fuerte":"💥 ¡PUM! Portazo a la puerta cerrada");
+ noiseEvent(player.x,player.y,player.z,10,true,{slam:true});
+ const react=(w,friend)=>{
+  if(friend&&!duoOn())return;
+  if(w.sleeping){wakeByNoise(w,10-dist2(w.x,w.z,door.cx,door.cz),"azoton");return}
+  const dd=dist2(w.x,w.z,door.cx,door.cz);
+  if(dd>8||Math.abs(w.y-door.yBase)>1.8)return;
+  const enCara=dd<1.7;
+  setAnim(w,enCara?"fight":"storm",enCara?1.8:1.1);w.gestureT=1.1;
+  const amt=enCara?14:7;
+  if(friend)provoke2(amt,enCara?"amigo_azotar_cara":"amigo_azotar",6);
+  else provoke(amt,enCara?"azotar_cara":"azotar",6);
+ };
+ react(npc,false);react(npc2,true);
+ return true;
+}
+
 function updateProvocations(dt){
  setLoop("radio",!!(G.radioOn&&powerOn()),{vol:0.35,x:10.3,y:1,z:3.35});
  const tapFlow=G.waterOn&&(typeof waterAvailable!=="function"||waterAvailable());
@@ -6485,8 +6887,9 @@ function updateProvocations(dt){
   const tvp=SPOTS[G.playSpot].tv;
   const dd=segPointDist(player.x,player.z,tvp.x,tvp.z,npc.x,npc.z);
   if(!tvBrokenAt(G.playSpot)&&powerOn()&&dd<0.45&&Math.abs(player.y-npc.y)<1&&dist2(player.x,player.z,tvp.x,tvp.z)>0.5){
-   provoke(8.5*0.12,null,0);
-   if(G.time>tvBlockLineT){tvBlockLineT=G.time+4;speak("tvblock",4);npc.gestureT=1}
+   if(!((npc.stareT||0)>0.5))provoke(8.5*0.12,null,0); /* v14 mirada fija escala sola */
+   if(G.time>tvBlockLineT){tvBlockLineT=G.time+4;speak("tvblock",4);npc.gestureT=1;
+    setAnim(npc,"tvblock",1.8)} /* v14 se asoma y manotea */
   }
   if(d<1.1&&Math.abs(player.y-npc.y)<1)provoke(4*0.12,null,0); // espacio personal
  }
@@ -6511,8 +6914,9 @@ function updateProvocations(dt){
    const tv2=FRIEND_SPOT.tv;
    const dd2=segPointDist(player.x,player.z,tv2.x,tv2.z,npc2.x,npc2.z);
    if(!G.tvFriendBroken&&powerOn()&&dd2<0.45&&Math.abs(player.y-npc2.y)<1&&dist2(player.x,player.z,tv2.x,tv2.z)>0.5){
-    provoke2(8.5*0.12,null,0);
-    if(G.time>(npc2.tvBlockLineT||0)){npc2.tvBlockLineT=G.time+4;speakFriend("amigo_tele_tapada",4);npc2.gestureT=1}
+    if(!((npc2.stareT||0)>0.5))provoke2(8.5*0.12,null,0);
+    if(G.time>(npc2.tvBlockLineT||0)){npc2.tvBlockLineT=G.time+4;speakFriend("amigo_tele_tapada",4);npc2.gestureT=1;
+     setAnim(npc2,"tvblock",1.8)}
    }
    if(d2<1.1&&Math.abs(player.y-npc2.y)<1)provoke2(4*0.12,null,0);
   }
@@ -7784,6 +8188,9 @@ function resetGame(){
  stopVoice();
  $("caughtMenu").classList.add("hidden");
  $("btnFlash").classList.remove("on");$("btnRun").classList.remove("on");$("btnCrouch").classList.remove("on");
+ npc.sleeping=false;npc.sleepPlan=false;npc.lieBlend=0;npc.anim=null;npc.stareT=0;npc.stareLevel=0;
+ npc2.sleeping=false;npc2.sleepPlan=false;npc2.lieBlend=0;npc2.anim=null;npc2.stareT=0;npc2.stareLevel=0;
+ resetWeather(); /* v14 lluvia normal, tormenta aleatoria sin aviso */
  updatePatienceHUD();updateSysHud();updateHearts();updateHotbar();
 }
 
@@ -7805,12 +8212,24 @@ function drawNPC(who){
  const hipSway=walk?Math.sin(ph)*0.035:Math.sin(G.time*0.55+(npc.friend?1.3:0))*0.012;
  const hipRoll=walk?Math.sin(ph)*0.07:breathe*0.012;
  const hipYaw=walk?Math.sin(ph)*0.10:0;
- const hipY=npc.y+(pose==="lie"?0.68:lerp(0.92,0.50,sit))+bob;
- const lean=lerp(run?0.24:walk?0.09:0.025+breathe*0.012,0.16,sit)+(npc.hitT>0?-0.18:0)+(npc.lean||0)*0.45+(npc.effort?0.38+Math.sin(ph*2)*0.05:0); /* v13.3 cargando el generador */ /* v13.2 peso al arrancar/frenar */
+ const lieB=npc.lieBlend||0; /* v14 acostarse/levantarse suave */
+ const aWake=animK(npc,"wake"),aStir=animK(npc,"stir"),aSlam=animK(npc,"slam"),
+       aFight=animK(npc,"fight"),aStare=animK(npc,"stare"),aTv=animK(npc,"tvblock"),
+       aStorm=animK(npc,"storm"),aHam=animK(npc,"hammer");
+ const wakeJerk=aWake>=0?Math.sin(Math.min(aWake*1.6,1)*Math.PI):0;
+ const hipY=npc.y+lerp(lerp(0.92,0.50,sit),0.68,lieB)+bob+wakeJerk*0.07
+  +(aFight>=0?Math.abs(Math.sin(G.time*9))*0.035:0)
+  +(aStorm>=0?-0.05*Math.sin(Math.min(aStorm*2,1)*Math.PI):0);
+ const lean=lerp(run?0.24:walk?0.09:0.025+breathe*0.012,0.16,sit)+(npc.hitT>0?-0.18:0)+(npc.lean||0)*0.45+(npc.effort?0.38+Math.sin(ph*2)*0.05:0)
+  -wakeJerk*0.42+(aSlam>=0?Math.sin(Math.min(aSlam*1.8,1)*Math.PI)*0.38:0)
+  +(aStare>=0?0.14:0)+(aFight>=0?0.16+Math.sin(G.time*9)*0.05:0)
+  +(aStorm>=0?0.22:0)+(aStir>=0?Math.sin(aStir*Math.PI*2)*0.06:0); /* v14 */ /* v13.3 cargando el generador */ /* v13.2 peso al arrancar/frenar */
  const swayX=Math.cos(npc.yaw)*hipSway,swayZ=-Math.sin(npc.yaw)*hipSway;
  let base=mMul(mTrans(npc.x+swayX,hipY,npc.z+swayZ),mRotY(npc.yaw+hipYaw));
  base=mMul(base,mRotZ(hipRoll));
- if(pose==="lie")base=mMul(base,mRotX(1.42));
+ if(lieB>0.01)base=mMul(base,mRotX(1.42*lieB)); /* v14 se acuesta poco a poco */
+ if(aTv>=0)base=mMul(base,mRotZ(Math.sin(G.time*3.4)*0.16)); /* se asoma pa' ver la tele */
+ if(aStir>=0)base=mMul(base,mRotZ(Math.sin(aStir*Math.PI*2)*0.08));
  const part=(mesh,ox,oy,oz,sx,sy,sz,color,mat,pitch,roll,yaw2,emis)=>{
   let m=mMul(base,mTrans(ox,oy,oz));
   if(yaw2)m=mMul(m,mRotY(yaw2));
@@ -7841,12 +8260,15 @@ function drawNPC(who){
  // cabeza con gesto según paciencia
  const anger=(npc.friend?npc.patience:G.patience)<50?1:(npc.friend?npc.patience:G.patience)<75?0.55:0.12;
  const shouting=npc.gestureT>0.55&&npc.speed<0.3;
- const headPitch=lerp(0.05,0.12,sit)-(shouting?0.38:0)+(pose==="wash"?0.45:pose==="look"?-0.08:0)+(npc.hitT>0&&npc.hitHead?-0.4:0)+Math.sin(G.time*0.9)*0.02+(walk?Math.sin(ph*2)*0.025:0);
+ const headPitch=lerp(0.05,0.12,sit)-(shouting?0.38:0)+(pose==="wash"?0.45:pose==="look"?-0.08:0)+(npc.hitT>0&&npc.hitHead?-0.4:0)+Math.sin(G.time*0.9)*0.02+(walk?Math.sin(ph*2)*0.025:0)
+  -wakeJerk*0.5+(aStare>=0?0.16:0)+(npc.sleeping?0.22+Math.sin(G.time*0.8)*0.04:0)
+  +(aStorm>=0?0.3:0); /* v14 */
  /* v13 mirada viva: en idle voltea de vez en cuando; caminando mira al frente con micro-movimientos */
  const idleLook=(!walk&&sit<0.5)?Math.sin(G.time*0.37+(npc.friend?2.4:0))*0.28:0;
  let hm=mMul(base,mTrans(0,0.78+(walk?Math.abs(Math.sin(ph))*0.015:breathe*0.006),0.06));
  hm=mMul(hm,mRotY(npc.headYaw+idleLook+(walk?-Math.sin(ph)*0.05:0)));hm=mMul(hm,mRotX(headPitch+lean*0.6));
- hm=mMul(hm,mRotZ(walk?Math.sin(ph)*0.035:0));
+ hm=mMul(hm,mRotZ((walk?Math.sin(ph)*0.035:0)+(aStare>=0?0.14:0)
+  +(aTv>=0?Math.sin(G.time*3.4)*0.12:0)+(npc.sleeping?0.18:0))); /* v14 */
  const hpart=(mesh,ox,oy,oz,sx,sy,sz,color,mat,pitch,roll,emis)=>{
   let m=mMul(hm,mTrans(ox,oy,oz));
   if(pitch)m=mMul(m,mRotX(pitch));if(roll)m=mMul(m,mRotZ(roll));
@@ -7860,7 +8282,7 @@ function drawNPC(who){
  hpart(unitBox,0,-0.145-jaw,0.09,0.15,0.055,0.1,skin,MAT.flat,mouthLevel*0.32);
  hpart(unitBox,0,-0.085-jaw*0.6,0.145,0.09,0.018,0.012,0x5a2e22,MAT.flat);  // boca
  hpart(unitSph,0,-0.02,0.15,0.055,0.07,0.055,skin,MAT.flat);               // nariz
- const blink=(G.time%3.7)<0.11?0.12:1;
+ const blink=npc.sleeping?0.06:((G.time%3.7)<0.11?0.12:1); /* v14 ojos cerrados dormido */
  const squint=npc.coverEyes>0?0.15:1-anger*0.35;
  hpart(unitSph,-0.055,0.035,0.135,0.035,0.035*blink*squint,0.02,0x14100c,MAT.flat,0,0,0.25);
  hpart(unitSph,0.055,0.035,0.135,0.035,0.035*blink*squint,0.02,0x14100c,MAT.flat,0,0,0.25);
@@ -7876,9 +8298,9 @@ function drawNPC(who){
  for(const side of[-1,1]){
   const lp=ph+(side>0?Math.PI:0);
   const swing=walk?Math.sin(lp)*(run?0.9:0.58):(side>0?0.03:-0.03); /* idle: un pie tantito adelante */
-  const thighPitch=lerp(swing,-1.45,sit);
+  const thighPitch=lerp(lerp(swing,-1.45,sit),0.06,lieB); /* v14 */
   /* v13 rodilla: se dobla al levantar la pierna y se estira al apoyar */
-  const kneeBend=lerp(walk?0.08+Math.max(0,Math.sin(lp-1.1))*(run?1.15:0.85):0.05,1.42,sit);
+  const kneeBend=lerp(lerp(walk?0.08+Math.max(0,Math.sin(lp-1.1))*(run?1.15:0.85):0.05,1.42,sit),0.08,lieB);
   // muslo (pivote cadera)
   let m=mMul(base,mTrans(side*0.13,-0.05,0));m=mMul(m,mRotX(thighPitch));
   drawMesh(unitBox,mMul(m,mMul(mTrans(0,-0.21,0),mScale(0.17,0.44,0.19))),outfit==="normal"?pants:skin,MAT.fabric);
@@ -7917,6 +8339,17 @@ function drawNPC(who){
   if(npc.rubT>0&&side>0){shoulderPitch=-2.55+Math.sin(G.time*10)*0.18;elbowBend=-0.95} /* se frota */
   if(npc.throwState&&npc.throwState.phase==="aim"&&side>0){shoulderPitch=-2.45;elbowBend=-0.55} /* apuntando para aventar */
   if(npc.tired&&sit<=0.5){shoulderPitch+=0.25;elbowBend=-0.15}
+  /* v14 animaciones nuevas de brazos */
+  if(npc.sleeping){shoulderPitch=0.12+Math.sin(G.time*0.8+side)*0.04;elbowBend=-0.35}
+  if(aWake>=0){shoulderPitch=-2.3+wakeJerk*0.7+side*Math.sin(G.time*14)*0.25;elbowBend=-0.6}
+  else if(aSlam>=0&&side>0){shoulderPitch=-2.6+Math.sin(Math.min(aSlam*1.8,1)*Math.PI)*2.1;elbowBend=-0.25}
+  else if(aFight>=0){const fp=Math.sin(G.time*10+(side>0?0:Math.PI));
+   shoulderPitch=-1.55+fp*0.55;elbowBend=-0.35-Math.max(0,-fp)*0.7}
+  else if(aStare>=0){shoulderPitch=-0.85;elbowBend=-2.15} /* brazos cruzados */
+  else if(aTv>=0){shoulderPitch=side>0?-1.7+Math.sin(G.time*7)*0.45:-0.5;
+   elbowBend=side>0?-0.3:-1.1} /* manotea: quitate */
+  else if(aStorm>=0){shoulderPitch=-2.75;elbowBend=-1.15} /* se tapa las orejas */
+  else if(aHam>=0&&side>0){shoulderPitch=-1.9+Math.sin(aHam*Math.PI*2)*0.85;elbowBend=-0.45} /* TAS TAS */
   let m=mMul(base,mTrans(side*0.29,0.56+(walk?Math.sin(ph+(side>0?0:Math.PI))*0.018:breathe*0.008),0.02));
   m=mMul(m,mRotY(chestYaw));m=mMul(m,mRotX(shoulderPitch));m=mMul(m,mRotZ(side*(0.13+(walk?0.04:0))));
   drawMesh(unitBox,mMul(m,mMul(mTrans(0,-0.16,0),mScale(0.13,0.34,0.14))),shirt,MAT.fabric); // brazo
@@ -8123,6 +8556,7 @@ function drawTransparent(){
   gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
  }
  for(const pd of puddles)drawCyl(pd.x,pd.y+0.008,pd.z,0.22,0.012,0x5a8ab8,MAT.glass,0.25,0,0,0,0.55); /* agua derramada */
+ if(typeof drawWeather==="function")drawWeather(); /* v14 charcos + gotas en ventanas */
  drawParticles();
  // haces de luz lunar
  if(G.quality!=="bajo"&&!IS_COARSE){ /* v12.5 haces transparentes fuera en móvil */
@@ -8186,7 +8620,8 @@ let tvColor=[0.45,0.6,1.0];
 function render(){
  const w=canvas.width,h=canvas.height;
  gl.viewport(0,0,w,h);
- gl.clearColor(0.016,0.023,0.047,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ const _fl=(typeof CLIMA!=="undefined"?CLIMA.flash:0)*0.32; /* v14 relampago */
+ gl.clearColor(0.016+_fl,0.023+_fl,0.047+_fl*1.15,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
  const bobY=Math.sin(player.bob*2)*0.016*(player.speedNow>0.3?1:0);
  camPos[0]=player.x;camPos[1]=player.y+player.eyeH+bobY;camPos[2]=player.z;
  const shake=G.caught?Math.sin(G.time*40)*0.02:0;
@@ -8377,7 +8812,7 @@ function updateKeyHints(){
   el.innerHTML="🎮 <b>Control:</b> sticks mover/mirar · X usar · RB/RT aventar<br>A saltar · Y linterna · LB correr · ◀ teléfono · Start pausa";
  }else{
   el.innerHTML="⌨️ <b>WASD</b> mover · <b>E/clic</b> usar · <b>Q/clic der.</b> aventar<br>"+
-   "<b>Y</b> teléfono · <b>Shift</b> correr · <b>F</b> linterna · <b>P</b> pausa · <b>H</b> ayuda · Sens. "+
+   "<b>Y</b> teléfono · <b>B</b> azotar puerta · <b>Shift</b> correr · <b>F</b> linterna · <b>P</b> pausa · <b>H</b> ayuda · Sens. "+
    Math.round(G.sens*100)+"%"+(muted?" · 🔇":"");
  }
 }
@@ -8533,7 +8968,7 @@ addEventListener("keydown",e=>{
  const tag=e.target&&e.target.tagName;
  const inSetting=tag==="SELECT"||tag==="INPUT";
  const gameKeys=["Space","ArrowUp","ArrowDown","ArrowLeft","ArrowRight","KeyW","KeyA","KeyS","KeyD",
-  "KeyE","KeyQ","KeyG","KeyF","KeyV","KeyP","KeyH","KeyM","KeyR","KeyT","KeyY","Digit1","Digit2","Digit3",
+  "KeyE","KeyQ","KeyG","KeyF","KeyV","KeyP","KeyH","KeyM","KeyR","KeyT","KeyY","KeyB","Digit1","Digit2","Digit3",
   "BracketLeft","BracketRight","Minus","Equal","Enter","Digit4","Digit5"];
  if(gameKeys.includes(e.code)&&!(inSetting&&["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space","Enter"].includes(e.code)))
   e.preventDefault();
@@ -8579,6 +9014,7 @@ addEventListener("keydown",e=>{
  if(e.code==="KeyQ")startCharge("keyQ");
  if(e.code==="KeyG")startCharge("keyG");
  if(e.code==="KeyV")dropProp(false);
+ if(e.code==="KeyB")slamDoorPlayer(); /* v14 azotar puerta */
  if(e.code==="Space")jump();
 });
 addEventListener("keyup",e=>{
@@ -8837,6 +9273,7 @@ bindBtn("btnFlash",()=>{if(G.started&&!G.paused&&!G.caught)toggleFlash()});
 bindBtn("btnRun",()=>{player.runToggle=!player.runToggle;$("btnRun").classList.toggle("on",player.runToggle)});
 bindBtn("btnCrouch",()=>{player.crouch=!player.crouch;$("btnCrouch").classList.toggle("on",player.crouch)});
 bindBtn("btnJump",()=>{if(isPlaying())jump()});
+bindBtn("btnSlam",()=>{if(isPlaying())slamDoorPlayer()}); /* v14 */
 bindBtn("btnPause",()=>setPaused(!G.paused));
 bindBtn("btnPhone",()=>{if(G.started&&!G.caught)togglePhone()});
 $("btnCallNpc").addEventListener("click",()=>callNpc());
@@ -8931,7 +9368,10 @@ function updateAmbience(dt){
    if(d2<4&&Math.random()<0.6)playTone(rnd(500,900),0.05,0.018/(1+d2*0.4),"square")} /* celular bajito, también con batería */
   // zumbido refrigerador
   if(AC&&powerOn()&&dist2(player.x,player.z,3.57,7.42)<3.5)playTone(110,0.5,0.012,"sine");
-   if(AC&&PWR.gen==="ok"&&dist2(player.x,player.z,GEN.x,GEN.z)<6)playTone(72,0.5,0.03,"sawtooth",68);
+   if(AC&&PWR.gen==="ok"&&dist2(player.x,player.z,GEN.x,GEN.z)<9){
+    const gd=dist2(player.x,player.z,GEN.x,GEN.z);
+    playTone(68,0.42,clamp(0.09/(1+gd*0.3),0.01,0.09),"sawtooth",60);
+    playNoise(0.16,700,clamp(0.05/(1+gd*0.3),0.006,0.05));} /* v14 generador trabajando */
  }
 }
 /* ---------- bucle principal ---------- */
@@ -8947,6 +9387,7 @@ function stepGame(dt){
   G.time+=dt;updateWireGame(dt);updateNPC(dt);updateFriend(dt);clampNpcStep(dt);updatePatience(dt);updateHealth(dt);
   updateProps(dt);updateDoors(dt);updateAmbience(dt);updateGlitch(dt);updateBasement(dt);
   updateNeighbors(dt);updatePhone(dt);updateAlarm(dt);
+  updateWeather(dt);updateSleepAnim(dt);
  }
  if(isPlaying()){
   G.time+=dt;
@@ -8960,6 +9401,7 @@ function stepGame(dt){
   updateGlitch(dt);
   updateBasement(dt);
   updateNeighbors(dt);updatePhone(dt);updateAlarm(dt);
+  updateWeather(dt);updateStare(dt);updateSleepAnim(dt); /* v14 */
  }
 }
 function frame(now){
@@ -9012,6 +9454,52 @@ function frame(now){
 let _menuFrames=0,_menuDirty=true;
 requestAnimationFrame(frame);
 updatePatienceHUD();updateSysHud();updateHearts();
+
+/* ===== v14 PWA instalable: se actualiza sola, nunca version vieja pegada ===== */
+let _installPrompt=null;
+try{
+ addEventListener("beforeinstallprompt",e=>{
+  e.preventDefault();_installPrompt=e;
+  const h=$("installHint");if(h)h.classList.add("hidden");
+ });
+ addEventListener("appinstalled",()=>{
+  const b=$("btnInstall");if(b)b.textContent="✅ App instalada en tu pantalla";
+ });
+ const bi=$("btnInstall");
+ if(bi)bi.addEventListener("click",async()=>{
+  if(_installPrompt){
+   _installPrompt.prompt();
+   try{await _installPrompt.userChoice}catch(e){}
+   _installPrompt=null;
+  }else{
+   const h=$("installHint");if(h)h.classList.remove("hidden");
+   if(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)
+    bi.textContent="✅ Ya la estás usando como app";
+  }
+ });
+ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){
+  const _hadController=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register("sw.js").then(reg=>{
+   reg.update(); /* busca version nueva al abrir, siempre */
+   setInterval(()=>reg.update(),30*60*1000);
+  }).catch(()=>{});
+  let _reloaded=false;
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{
+   if(_reloaded||!_hadController)return;_reloaded=true; /* 1a instalacion no recarga */
+   const t=$("updateToast");
+   if(t){t.textContent="✨ Versión nueva lista, actualizando…";t.style.display="block"}
+   setTimeout(()=>location.reload(),700);
+  });
+  navigator.serviceWorker.addEventListener("message",e=>{
+   if(e.data&&e.data.type==="nueva-version"&&_hadController){
+    const t=$("updateToast");
+    if(t){t.textContent="✨ Hay versión nueva, recargando…";t.style.display="block"}
+    setTimeout(()=>location.reload(),700);
+   }
+  });
+ }
+}catch(e){}
+
 /* entrada oculta de verificación: ?debug=sotano | ?debug=jaula | ?debug=entrada (no afecta el juego normal) */
 try{
  const dbg=new URLSearchParams(location.search).get("debug");
@@ -9066,6 +9554,8 @@ window.__game={
  toggleDoorSeguro,doorLockable,startDoorForce,cycleAlarm,pickLine,dialogueCount,LINES,
  npc2,XBOX2,BLAME,FRIEND_SPOT,friendDoor,duoOn,speakFriend,provoke2,triggerBlame,breakFriendTV,startFriendInterference,segCrossDoor,INV,invPickup,selectSlot,invFits,invCount,updateHotbar,moveEntityStepped,penetrationDepth,collideCircle,floorAt,dropProp,startPowerFixOriginal,startPowerFixFriend,PWR,powerOn,
  JBL,setJbl,updateJbl,provoke,MEM,remember,lastMemory,memoryLine,friendWindowBrain,shoutGrosero,
+ CLIMA,startStorm,thunderNow,updateWeather,slamDoorPlayer,updateStare,setAnim,
+ startSleep,wakeByNoise,loudNoiseReact,npcSlamDoorLock,sfxTool,
  executeMischief,blameLevel,friendStartActivity,friendPlayProblem,friendCalm,callFriend,setMode,
  friendStartTask,clampNpcStep,shoutMain,shoutFriend,
  playerInCage,hitMetal,diagnoseWater,
@@ -9076,7 +9566,8 @@ window.__game={
   G.time+=dt;updatePlayer(dt);updateHold(dt);updateNPC(dt);updateFriend(dt);clampNpcStep(dt);updateHealth(dt);
   updatePatience(dt);updateProvocations(dt);updateProps(dt);updateDoors(dt);
   updateAmbience(dt);updateGlitch(dt);updateBasement(dt);
-  updateNeighbors(dt);updatePhone(dt);updateAlarm(dt);audioPowerAudit();
+  updateNeighbors(dt);updatePhone(dt);updateAlarm(dt);
+  updateWeather(dt);updateStare(dt);updateSleepAnim(dt);audioPowerAudit();
   return true;
  },
  hidden(){return playerHidden()},
