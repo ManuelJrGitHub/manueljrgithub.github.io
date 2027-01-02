@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Paciencia Cero · v18.27</title>
+<title>Paciencia Cero · v18.28</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#05070d">
 <meta name="mobile-web-app-capable" content="yes">
@@ -593,7 +593,7 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
 <div class="hud" id="subtitle"></div>
 <div class="hud" id="sysHud">⚡ Luz: sí · 🎮 GameBox: sala</div></div>
 <div class="hud" id="holdWrap"><span id="holdLabel">Desconectando…</span><div id="holdBarWrap"><div id="holdBar"></div></div></div>
-<div class="hud" id="version">Paciencia Cero · v18.27</div>
+<div class="hud" id="version">Paciencia Cero · v18.28</div>
 <div class="hud" id="keyHints"></div>
 <div class="hud" id="controlToast"></div>
 <div id="updateToast"></div>
@@ -645,7 +645,7 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
   <div style="font-size:44px">🎮</div>
   <h1>Paciencia Cero</h1>
   <p>De noche, Original juega GameBox y su amigo su GameBox X. Moléstalos sin que te atrapen: paciencia bajo 50% = persecución. Tienes 5 corazones; si llegas a 0 despiertas en la jaula del sótano.</p>
-  <p><b>v18.27:</b> Deja el generador en el piso con animación si se enoja y lo retoma; busca mejor por la casa.</p>
+  <p><b>v18.28:</b> Solo y Dúo son mundos diferentes: al volver al menú y elegir de nuevo, la partida inicia de 0 siempre.</p>
   <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick para moverte, arrastra la pantalla para mirar y botones grandes para todo. Mantén <b>Usar</b> 3 s junto al GameBox para desconectarlo sin que sepa si no te ve, y toca <b>⬇ Dejar</b> para soltarlo donde sea. Mantén <b>Lanzar</b> (arriba de Usar, solo con algo en manos) para cargar el tiro. Frente a una puerta cerrada sale el botón <b>Seguro 🔒</b>: manténlo medio segundo (él la fuerza a golpes). <b>Mantén Usar</b> frente al <b>despertador</b> para poner su alarma; el despertador se agarra, se deja donde sea y se esconde. Toca <b>📱</b> arriba para marcarle a él o a los vecinos. Con martillo, Usar golpea (también rompe ventanas); con pinzas, Usar abre cables (orden 1 rojo, 2 amarillo, 3 azul). Puedes salir por la puerta principal a la calle y banqueta, pero no entrar a las casas vecinas.</div>
   <details class="ctrls pcHelp"><summary>⌨️ <b>Controles PC — tecla para cada cosa</b></summary><div class="helpGrid">
     <span><b>WASD / flechas</b> moverse</span><span><b>Ratón</b> mirar (capturado)</span>
@@ -716,8 +716,8 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
  </div>
 </div>
 
-<script src="assets/texturas.js?v=18.27"></script>
-<script src="assets/sonidos.js?v=18.27"></script>
+<script src="assets/texturas.js?v=18.28"></script>
+<script src="assets/sonidos.js?v=18.28"></script>
 <script>
 "use strict";
 /* ============ PACIENCIA CERO v12 — motor WebGL ligero propio ============ */
@@ -9789,7 +9789,7 @@ function updateDoors(dt){
  }
 }
 function resetGame(){
- G.patience=100;G.tvOn=true;G.xboxOn=true;G.tvBroken=false;G.tv2Broken=false;G.tvSparkUntil=-9;G.tv2SparkUntil=-9;
+ G.time=0;G.paused=false;G.patience=100;G.tvOn=true;G.xboxOn=true;G.tvBroken=false;G.tv2Broken=false;G.tvSparkUntil=-9;G.tv2SparkUntil=-9;
  G.flash=false;player.flash=false;G.caught=false;G.lastProvoke=-99;G.playSpot="sala";G.moveTimer=55;
  GEN.x=13.95;GEN.y=0;GEN.z=0.75;GEN.yaw=0;GEN.carriedBy=null;PWR.genPending=null;npc.genDrop=null;if(typeof npc2!=="undefined")npc2.genDrop=null;npc.effort=0;if(typeof npc2!=="undefined")npc2.effort=0;
  XBOX.damage=0;XBOX.broken=false;XBOX.smokeUntil=-9;XBOX.thrown=0;XBOX.vx=XBOX.vy=XBOX.vz=0;XBOX.thrownByPlayer=false;XBOX.seenThrown=false;setXboxSpot("sala");
@@ -9805,17 +9805,19 @@ function resetGame(){
  V10.neighbors.annoyT=rnd(12,22);V10.neighbors.headphones=Math.random()<0.45;
  V10.neighbors.hear=V10.neighbors.headphones?rnd(0.38,0.62):rnd(0.75,1.05);
  V10.neighbors.songT=rnd(16,34);V10.neighbors.songVol=rnd(0.85,1.12);
+ V10.neighbors.quietT=0;V10.neighbors.shoutStep=0;
+ V10.neighbors.party={phase:"idle",t:0,nextAt:70,people:[],car:null,speaker:null,voiceT:6,laughT:4,notes:[]};
  V10.phone.open=false;V10.phone.call=null;V10.phone.state="idle";V10.phone.t=0;
- V10.phone.cdNpc=0;V10.phone.cdNeighbors=0;V10.phone.hangups=0;V10.phone.callBackT=0;V10.phone.npcPaused=false;
+ V10.phone.cdNpc=0;V10.phone.cdNeighbors=0;V10.phone.hangups=0;V10.phone.callBackT=0;V10.phone.npcPaused=false;V10.phone.lastHangup=-99;V10.phone.answeredAt=-99;
  $("phoneUI").classList.add("hidden");
- V10.alarm.active=false;V10.alarm.ringing=false;V10.alarm.t=0;V10.alarm.snoozes=0;
+ V10.alarm.active=false;V10.alarm.ringing=false;V10.alarm.t=0;V10.alarm.snoozes=0;V10.alarm.beepT=0;V10.alarm.dur=15;V10.alarm.source="reloj";
  if(WIRE.active)closeWireGame();
  G.radioOn=false;G.waterOn=false;G.cd={};
  player.x=7.4;player.y=0;player.z=1.1;player.yaw=-Math.PI/2+0.35;player.pitch=0;player.vy=0;
  player.stamina=100;player.held=null;INV.slots=[null,null,null,null,null];INV.sel=0;wakeCineT=0;for(const p of props){p.inv=false;p.bigHands=false}updateHotbar();player.heldXbox=false;player.crouch=false;player.runToggle=false;
  npc.x=SEAT.x;npc.y=0;npc.z=SEAT.z;npc.yaw=-Math.PI/2;npc.state="JUGANDO_XBOX";npc.path=[];
  npc.sitBlend=1;npc.hitT=0;npc.doorWait=0;npc.doorTarget=null;npc.doorOpened=false;npc.radioTask=false;npc.idleLineT=3.5;
- npc.activity=null;npc.actIdx=0;npc.actPhase="go";npc.sawHide=false;npc.furyFrom=null;npc.furyTo=null;npc.task=null;npc.carry=null;npc.afterFury=null;
+ npc.activity=null;npc.knownItem={};npc.sweaterT=0;npc.actIdx=0;npc.actPhase="go";npc.sawHide=false;npc.furyFrom=null;npc.furyTo=null;npc.task=null;npc.carry=null;npc.afterFury=null;
  for(const d of doors){d.angle=0;d.target=0;d.closedByPlayerAt=0;
   d.seguro=false;d.damaged=false;d.forceHits=0;d.shakeT=0}
  for(const w of WINDOWS){w.state="intact";w.hits=0;w.known=false;w.open=false;w.openAmt=0}
@@ -9824,7 +9826,7 @@ function resetGame(){
  npc.doorForce=null;V10.alarm.prop=null;
  npc2.active=G.mode==="duo";npc2.x=9.45;npc2.y=2.9;npc2.z=3.5;npc2.yaw=Math.PI/2;
  npc2.state="JUGANDO";npc2.task=null;npc2.carry=null;npc2.patience=100;npc2.sitBlend=1;
- npc2.path=[];npc2.repathTarget=null;npc2.doorForce=null;npc2.doorTarget=null;
+ npc2.path=[];npc2.repathTarget=null;npc2.doorForce=null;npc2.doorTarget=null;npc2.knownItem={};npc2.known={};npc2.lastProvoke=-99;npc2.seePlayer=false;npc2.lastKnown=null;npc2.loseT=0;npc2.outfit="normal";
  npc2.doorWait=0;npc2.phonePlay=false;npc2.idleT=14;npc2.activity=null;
  XBOX2.state="room";XBOX2.x=FRIEND_SPOT.xbox.x;XBOX2.y=FRIEND_SPOT.xbox.y;
  XBOX2.z=FRIEND_SPOT.xbox.z;XBOX2.damage=0;XBOX2.broken=false;XBOX2.thrown=0;
@@ -11145,8 +11147,13 @@ document.addEventListener("webkitfullscreenchange",onFsChange);
 bindBtn("btnFull",()=>toggleFullscreen());
 $("btnFullMenu").addEventListener("click",()=>toggleFullscreen());
 /* menú y ajustes */
+let worldStartedOnce=false; /* v18.28 Solo y Dúo son mundos diferentes */
 $("btnPlay").addEventListener("click",()=>{
  if(G.started)return;
+ /* v18.28 si ya jugaste y volviste al menú, elegir Solo o Dúo y darle
+    Jugar inicia ese mundo DE 0 siempre (no reanuda el anterior) */
+ if(worldStartedOnce)resetGame();
+ worldStartedOnce=true;
  enterFullscreen();
  initAudio();resumeAudio();
  if(muted&&masterGain)masterGain.gain.value=0;
