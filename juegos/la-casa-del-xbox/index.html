@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>La Casa del Xbox · v14.1</title>
+<title>La Casa del Xbox · v14.2</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#05070d">
 <meta name="mobile-web-app-capable" content="yes">
@@ -198,6 +198,31 @@ body.pc #subtitle{bottom:calc(env(safe-area-inset-bottom) + 68px)}
  #subtitle{width:min(430px,42vw)}
  #prompt{left:54%;max-width:36vw}
 }
+
+/* ===== v14.2 botonera: Usar PRINCIPAL grande en la esquina inferior
+   derecha (pulgar derecho en horizontal); los demas reacomodados a su
+   izquierda en 2 columnas, todos accesibles y sin encimar ===== */
+@media (orientation:landscape) and (max-height:600px){
+ #btns{right:calc(env(safe-area-inset-right) + 104px);bottom:calc(env(safe-area-inset-bottom) + 8px);
+  grid-template-columns:50px 50px;gap:5px}
+ #btnInteract{position:fixed;right:calc(env(safe-area-inset-right) + 10px);
+  bottom:calc(env(safe-area-inset-bottom) + 10px);width:86px;height:86px;
+  border-radius:50%;font-size:15px;z-index:7;
+  background:linear-gradient(160deg,rgba(24,140,84,.94),rgba(10,84,48,.92));
+  border:2px solid #ffd166;box-shadow:0 10px 26px rgba(0,0,0,.55)}
+ #btnInteract svg{width:32px;height:32px}
+ #hotbar{left:50%;transform:translateX(-62%)}
+ #prompt{left:44%;max-width:32vw}
+}
+@media (orientation:portrait){
+ /* vertical: Usar tambien grande y a la derecha, sin tapar hotbar */
+ #btnInteract{width:64px;height:58px;font-size:13px;
+  background:linear-gradient(160deg,rgba(24,140,84,.92),rgba(10,84,48,.9));
+  border:2px solid #ffd166}
+ #btnInteract svg{width:26px;height:26px}
+ #btns{grid-template-columns:64px 52px}
+ #btnDrop{width:122px}
+}
 </style></head><body>
 <canvas id="gl" tabindex="0" aria-label="La Casa del Xbox"></canvas>
 <div id="hudLeft"><div class="hud" id="patienceBox"><div class="lab"><span>ORIGINAL</span><span id="ppct">100%</span></div>
@@ -215,7 +240,7 @@ body.pc #subtitle{bottom:calc(env(safe-area-inset-bottom) + 68px)}
 <div class="hud" id="subtitle"></div>
 <div class="hud" id="sysHud">⚡ Luz: sí · 🎮 Xbox: sala</div></div>
 <div class="hud" id="holdWrap"><span id="holdLabel">Desconectando…</span><div id="holdBarWrap"><div id="holdBar"></div></div></div>
-<div class="hud" id="version">La Casa del Xbox · v14.1</div>
+<div class="hud" id="version">La Casa del Xbox · v14.2</div>
 <div class="hud" id="keyHints"></div>
 <div class="hud" id="controlToast"></div>
 <div id="lockPrompt" class="hidden"><div class="lockCard">
@@ -265,7 +290,7 @@ body.pc #subtitle{bottom:calc(env(safe-area-inset-bottom) + 68px)}
   <div class="scroll">
   <div style="font-size:44px">🎮</div>
   <h1>La Casa del Xbox</h1>
-  <p>Es de noche y él está clavado en su Xbox Series S con la mecha <b>cortísima</b>. Moléstalo: aviéntale cosas, tápale la tele, róbale el Xbox (mantén <b>Usar 3 s</b>), escóndelo o rómpelo con el martillo del <b>taller</b>, bájale el switch o córtale los cables con las pinzas. Si su <b>paciencia baja de 50%</b> te persigue por toda la casa: escóndete en un armario y distráelo con ruidos. Tienes <b>5 corazones ❤️</b>. <b>v14.1:</b> ya no se quedan atorados entre dos acciones (una sola acción manda, con prioridad y tiempos límite), sin botón Azotar para ti (azotar es solo de ellos), si te azotan la puerta correteándote te pega y te aturde unos segundos mientras te gritan, sonido de azotón nuevo y muy fuerte, golpes de forzar puerta con seguro con ruido distinto, y shake leve de cámara tipo adrenalina al correr, lanzar fuerte, aturdirte, azotones cercanos y truenos, y <b>música sin copyright fuerte y escandalosa</b>: varias pistas completas originales (banda, cumbia, dembow, norteña, tribal) aleatorias como radio en la bocina de los vecinos y en la JBL del amigo (canciones comerciales no se pueden subir a GitHub público por derechos). <b>v14:</b> si te le quedas viendo fijo 5 segundos te dice «¿qué me ves?» y se enoja más si sigues (los dos, con su voz), diálogos nuevos al taparles la tele, <b>lluvia</b> con gotas en ventanas y charcos en la calle y de vez en cuando, sin aviso, <b>tormenta fuerte con granizo y truenos</b> que les molesta, se duermen en sillón o cama máximo minuto y medio con animación de acostarse/despertarse sobresaltados por el ruido, si el ruido les molesta mucho azotan la puerta con seguro o van a pelear con el amigo/vecinos (al amigo no le pelea los vecinos: le gusta su música), martillo TAS TAS y generador con su ruido al trabajar, animaciones nuevas para todo eso y <b>app instalable</b> que se actualiza sola. <b>v13.3:</b> el generador lo cargan con todas sus fuerzas hasta donde está su consola para conectarlo ahí, ya no mueven su consola a otra tele (la reparan donde está), sin perro, Original se culpa a sí mismo a groserías y cuarto del amigo despejado puerta a puerta. <b>v13.2:</b> inventario rápido tipo Minecraft de <b>5 espacios</b> abajo (toca un espacio o teclas <b>1–5</b>; agarrar guarda si hay lugar, soltar/aventar desde el seleccionado; Xbox y cosas grandes se llevan en manos), HUD minimizado con iconos nuevos, mejores físicas y animaciones, cortar los cables = apagón real y a poner el único generador (sin ir al switch), puerta con seguro busca otra entrada antes de forzar, tele del amigo rompible igual que la del Original y paso libre en cuarto del amigo y cocina. <b>v13.1:</b> ventana rota lejana no se repara de inmediato (solo si le molesta cerca o ya pasó un rato) y cama del amigo contra la pared con paso libre. <b>v13:</b> ventana sin bucle al repararla (Original y amigo), animaciones mucho más humanas, ya no se atoran en la pared persiguiendo, amigo con ropa distinta y gorra, su JBL en su cuarto (le gusta la música y les marca a los vecinos que le suban; a <b>Original</b> le molesta y reclama), memoria alta de lo que hiciste y de lo que se hacen entre ellos, y muchos más diálogos estilo chavo, más groseros. <b>v12.13:</b> escalera principal completa (ya no hay pedazo invisible), al amigo le molesta lo mismo que al original, más diálogos con voz y voz del amigo más realista y humana. <b>v12.12:</b> un solo modo de gráficos HD, sin selector: ya no se ve pixelado. <b>v12.11:</b> más fps en celular, sobre todo en Dúo: resolución interna adaptativa más decidida y menos costo por píxel, mismas texturas y modelos. <b>v12.4:</b> ya no va en cámara lenta en Dúo: el tiempo del juego es el tiempo real aunque bajen los fps. <b>v12.3:</b> optimización profunda, sobre todo en modo Dúo (el amigo ya no traba: rutas, colisiones y dibujo mucho más baratos; mismas texturas, modelos y mecánicas). <b>v12.2:</b> optimización de rendimiento. <b>v12.1:</b> HUD profesional nuevo con iconos claros y sin encimar (corazones, paciencia de ambos y estado en paneles limpios), y sin saltos al moverse entre pisos ni al forzar puertas. <b>v12:</b> ahora <b>repara sus cosas de verdad</b>: si algo suyo se rompe (generador, Xbox, teles, tinaco, tuberías, boiler o <b>ventanas</b>) lo descubre, busca herramienta en el taller, lo repara y prueba que quedó, en orden de prioridad y sin quedarse parado. Puedes <b>romper las ventanas</b> aventando algo duro o con el martillo: entra más ruido de los vecinos y frío, quedan vidrios en el piso y él las tapa con tablas del taller. Ya <b>no se teletransporta de abajo para arriba</b>: sube y baja caminando escalón por escalón. El teléfono ya no trae reloj: el <b>despertador se agarra, se deja y se esconde donde sea</b> con alarma 15/30/60 s desde el objeto. <b>Mantén Usar</b> frente a una puerta cerrada para ponerle <b>seguro 🔒</b>: él la fuerza a golpes (6–10) y luego la repara. Y trae <b>muchísimos más diálogos</b> para casi nunca repetir. <b>Modo Dúo:</b> vive su amigo con cuarto nuevo y <b>Xbox Series X negra</b>, otra voz, paciencia propia y las mismas mañas: si rompes algo sin que te vean puede culpar a su amigo y se pelean (groserías, maldades, aventarse cosas y hasta romperse la consola). Regla espejo: lo que se le agregue a uno se le agrega al otro, con sus pleitos. Conserva v11/v10: reparaciones, ventanas, seguro, despertador, puertas solo cerradas, robo sigiloso, sótano recto, calle y vecinos. Si llegas a <b>0 corazones</b> despiertas encerrado en la jaula con 5 y la llave brillante adentro.</p>
+  <p>Es de noche y él está clavado en su Xbox Series S con la mecha <b>cortísima</b>. Moléstalo: aviéntale cosas, tápale la tele, róbale el Xbox (mantén <b>Usar 3 s</b>), escóndelo o rómpelo con el martillo del <b>taller</b>, bájale el switch o córtale los cables con las pinzas. Si su <b>paciencia baja de 50%</b> te persigue por toda la casa: escóndete en un armario y distráelo con ruidos. Tienes <b>5 corazones ❤️</b>. <b>v14.2:</b> si apagas y prendes la linterna muy rápido apuntándole a la cara se queda aturdido unos segundos tapándose los ojos (los dos, con cooldown para no abusar; en PC con la F), botón <b>Usar grande</b> en la esquina para el pulgar derecho en horizontal con los demás botones reacomodados sin encimar, y sonido <b>real</b> de puerta azotándose y golpeándose (Freesound CC0) para azotones y forzar puertas con seguro. <b>v14.1:</b> ya no se quedan atorados entre dos acciones (una sola acción manda, con prioridad y tiempos límite), sin botón Azotar para ti (azotar es solo de ellos), si te azotan la puerta correteándote te pega y te aturde unos segundos mientras te gritan, sonido de azotón nuevo y muy fuerte, golpes de forzar puerta con seguro con ruido distinto, y shake leve de cámara tipo adrenalina al correr, lanzar fuerte, aturdirte, azotones cercanos y truenos, y <b>música sin copyright fuerte y escandalosa</b>: varias pistas completas originales (banda, cumbia, dembow, norteña, tribal) aleatorias como radio en la bocina de los vecinos y en la JBL del amigo (canciones comerciales no se pueden subir a GitHub público por derechos). <b>v14:</b> si te le quedas viendo fijo 5 segundos te dice «¿qué me ves?» y se enoja más si sigues (los dos, con su voz), diálogos nuevos al taparles la tele, <b>lluvia</b> con gotas en ventanas y charcos en la calle y de vez en cuando, sin aviso, <b>tormenta fuerte con granizo y truenos</b> que les molesta, se duermen en sillón o cama máximo minuto y medio con animación de acostarse/despertarse sobresaltados por el ruido, si el ruido les molesta mucho azotan la puerta con seguro o van a pelear con el amigo/vecinos (al amigo no le pelea los vecinos: le gusta su música), martillo TAS TAS y generador con su ruido al trabajar, animaciones nuevas para todo eso y <b>app instalable</b> que se actualiza sola. <b>v13.3:</b> el generador lo cargan con todas sus fuerzas hasta donde está su consola para conectarlo ahí, ya no mueven su consola a otra tele (la reparan donde está), sin perro, Original se culpa a sí mismo a groserías y cuarto del amigo despejado puerta a puerta. <b>v13.2:</b> inventario rápido tipo Minecraft de <b>5 espacios</b> abajo (toca un espacio o teclas <b>1–5</b>; agarrar guarda si hay lugar, soltar/aventar desde el seleccionado; Xbox y cosas grandes se llevan en manos), HUD minimizado con iconos nuevos, mejores físicas y animaciones, cortar los cables = apagón real y a poner el único generador (sin ir al switch), puerta con seguro busca otra entrada antes de forzar, tele del amigo rompible igual que la del Original y paso libre en cuarto del amigo y cocina. <b>v13.1:</b> ventana rota lejana no se repara de inmediato (solo si le molesta cerca o ya pasó un rato) y cama del amigo contra la pared con paso libre. <b>v13:</b> ventana sin bucle al repararla (Original y amigo), animaciones mucho más humanas, ya no se atoran en la pared persiguiendo, amigo con ropa distinta y gorra, su JBL en su cuarto (le gusta la música y les marca a los vecinos que le suban; a <b>Original</b> le molesta y reclama), memoria alta de lo que hiciste y de lo que se hacen entre ellos, y muchos más diálogos estilo chavo, más groseros. <b>v12.13:</b> escalera principal completa (ya no hay pedazo invisible), al amigo le molesta lo mismo que al original, más diálogos con voz y voz del amigo más realista y humana. <b>v12.12:</b> un solo modo de gráficos HD, sin selector: ya no se ve pixelado. <b>v12.11:</b> más fps en celular, sobre todo en Dúo: resolución interna adaptativa más decidida y menos costo por píxel, mismas texturas y modelos. <b>v12.4:</b> ya no va en cámara lenta en Dúo: el tiempo del juego es el tiempo real aunque bajen los fps. <b>v12.3:</b> optimización profunda, sobre todo en modo Dúo (el amigo ya no traba: rutas, colisiones y dibujo mucho más baratos; mismas texturas, modelos y mecánicas). <b>v12.2:</b> optimización de rendimiento. <b>v12.1:</b> HUD profesional nuevo con iconos claros y sin encimar (corazones, paciencia de ambos y estado en paneles limpios), y sin saltos al moverse entre pisos ni al forzar puertas. <b>v12:</b> ahora <b>repara sus cosas de verdad</b>: si algo suyo se rompe (generador, Xbox, teles, tinaco, tuberías, boiler o <b>ventanas</b>) lo descubre, busca herramienta en el taller, lo repara y prueba que quedó, en orden de prioridad y sin quedarse parado. Puedes <b>romper las ventanas</b> aventando algo duro o con el martillo: entra más ruido de los vecinos y frío, quedan vidrios en el piso y él las tapa con tablas del taller. Ya <b>no se teletransporta de abajo para arriba</b>: sube y baja caminando escalón por escalón. El teléfono ya no trae reloj: el <b>despertador se agarra, se deja y se esconde donde sea</b> con alarma 15/30/60 s desde el objeto. <b>Mantén Usar</b> frente a una puerta cerrada para ponerle <b>seguro 🔒</b>: él la fuerza a golpes (6–10) y luego la repara. Y trae <b>muchísimos más diálogos</b> para casi nunca repetir. <b>Modo Dúo:</b> vive su amigo con cuarto nuevo y <b>Xbox Series X negra</b>, otra voz, paciencia propia y las mismas mañas: si rompes algo sin que te vean puede culpar a su amigo y se pelean (groserías, maldades, aventarse cosas y hasta romperse la consola). Regla espejo: lo que se le agregue a uno se le agrega al otro, con sus pleitos. Conserva v11/v10: reparaciones, ventanas, seguro, despertador, puertas solo cerradas, robo sigiloso, sótano recto, calle y vecinos. Si llegas a <b>0 corazones</b> despiertas encerrado en la jaula con 5 y la llave brillante adentro.</p>
   <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick para moverte, arrastra la pantalla para mirar y botones grandes para todo. Mantén <b>Usar</b> 3 s junto al Xbox para desconectarlo sin que sepa si no te ve, y toca <b>⬇ Dejar</b> para soltarlo donde sea. Mantén <b>Aventar</b> para cargar el tiro. <b>Mantén Usar</b> frente a una puerta cerrada para ponerle <b>seguro 🔒</b> (él la fuerza a golpes) y frente al <b>despertador</b> para poner su alarma; el despertador se agarra, se deja donde sea y se esconde. Toca <b>📱</b> arriba para marcarle a él o a los vecinos. Con martillo, Usar golpea (también rompe ventanas); con pinzas, Usar abre cables (orden 1 rojo, 2 amarillo, 3 azul). Puedes salir por la puerta principal a la calle y banqueta, pero no entrar a las casas vecinas.</div>
   <details class="ctrls pcHelp"><summary>⌨️ <b>Controles PC — tecla para cada cosa</b></summary><div class="helpGrid">
     <span><b>WASD / flechas</b> moverse</span><span><b>Ratón</b> mirar (capturado)</span>
@@ -351,7 +376,7 @@ body.pc #subtitle{bottom:calc(env(safe-area-inset-bottom) + 68px)}
 </div>
 
 <script src="assets/texturas.js?v=12.1"></script>
-<script src="assets/sonidos.js?v=12.1"></script>
+<script src="assets/sonidos.js?v=14.2"></script>
 <script>
 "use strict";
 /* ============ LA CASA DEL XBOX v12 — motor WebGL ligero propio ============ */
@@ -2073,6 +2098,13 @@ function sfxDoor(slam){
 function sfxSlamDoor(x,y,z){
  const sp=(x===undefined)?{gain:1,cutoff:17000}:spatialAudio(x,y,z);
  const g=Math.max(0.08,sp.gain);
+ /* v14.2 sonido REAL de puerta azotandose: "Bathroom door slam shut_harder"
+    de tlcolbe en Freesound (sounds/406633), CC0 (publicdomain/zero/1.0), recortado al impacto */
+ if(playSfx("puerta_azoton",{vol:1.15*g,x:x,y:y,z:z})){
+  playTone(58,0.4,0.55*g,"sine",32); /* retumbo grave bajo el golpe real */
+  if(sp.gain>0.45)addCamShake(0.35*sp.gain,0.28);
+  return;
+ }
  playNoise(0.34,sp.cutoff>4000?2600:900,0.85*g,"bandpass");       /* golpe seco */
  playTone(64,0.42,0.8*g,"sine",34);                               /* retumbo grave */
  playNoise(0.5,420,0.55*g,"lowpass");                             /* cuerpo de la puerta */
@@ -2087,6 +2119,17 @@ function sfxSlamDoor(x,y,z){
 function sfxForceDoorHit(x,y,z,last){
  const sp=(x===undefined)?{gain:1,cutoff:17000}:spatialAudio(x,y,z);
  const g=Math.max(0.08,sp.gain);
+ /* v14.2 golpe REAL contra la puerta: "Knocking and banging on my apartment
+    door (No Reverb)" de robotortoise en Freesound (sounds/587930), CC0, un golpe recortado */
+ if(playSfx("puerta_golpe",{vol:1.05*g,rate:rnd(0.88,1.05),x:x,y:y,z:z})){
+  playTone(rnd(52,64),0.3,0.6*g,"sine",30); /* peso del hombro */
+  setTimeout(()=>{playTone(rnd(1500,2100),0.09,0.14*g,"square",900);
+   playNoise(0.08,4200,0.12*g,"highpass")},70); /* cerradura que cascabelea */
+  if(last){setTimeout(()=>playSfx("puerta_azoton",{vol:0.9*g,x:x,y:y,z:z}),60);
+   setTimeout(()=>playTone(48,0.5,0.7*g,"sine",28),60)} /* truena el seguro */
+  if(sp.gain>0.5)addCamShake(0.22*sp.gain,0.22);
+  return;
+ }
  playTone(rnd(52,66),0.3,0.75*g,"sine",30);                       /* golpe sordo */
  playNoise(0.2,520,0.5*g,"lowpass");                              /* hoja que vibra */
  setTimeout(()=>playNoise(0.13,1900,0.26*g,"bandpass"),45);       /* madera que cruje */
@@ -5994,6 +6037,13 @@ function updateFriend(dt){
   npc2.activity&&(npc2.activity.pose==="sit"||npc2.activity.pose==="lie"));
  npc2.sitBlend=clamp(npc2.sitBlend+(seated?dt*2.2:-dt*1.6),0,1);
  npc2.speed=0;
+ if(flashStunned(npc2)){ /* v14.2 aturdido por linterna, igual que Original */
+  npc2.coverEyes=Math.max(npc2.coverEyes||0,0.4);npc2.gestureT=Math.max(npc2.gestureT||0,0.3);
+  npc2.yaw+=Math.sin(G.time*7.3+2)*dt*0.9;
+  const ground=floorAt(npc2.x,npc2.z,npc2.y+0.42);
+  npc2.y+=clamp(ground-npc2.y,-dt*2.6,dt*2.6);
+  return;
+ }
  /* paciencia se recupera jugando/tranquilo */
  if(G.time-npc2.lastProvoke>2.5&&npc2.patience<100)
   npc2.patience=clamp(npc2.patience+dt*(npc2.state==="JUGANDO"?3:2.2),0,100);
@@ -6341,6 +6391,15 @@ function arbitrateActions(w,dt){
 function updateNPC(dt){
  arbitrateActions(npc,dt); /* v14.1 una sola acción */
  npc.stateT+=dt;
+ if(flashStunned(npc)){ /* v14.2 aturdido por linterna: ojos tapados, tambaleo */
+  npc.speed=0;npc.coverEyes=Math.max(npc.coverEyes||0,0.4);npc.gestureT=Math.max(npc.gestureT||0,0.3);
+  npc.yaw+=Math.sin(G.time*7.3)*dt*0.9; /* se tambalea sin avanzar */
+  npc.headYaw=Math.sin(G.time*5.1)*0.5;
+  if(npc.hitT>0)npc.hitT-=dt;
+  const ground=floorAt(npc.x,npc.z,npc.y+0.42);
+  npc.y+=clamp(ground-npc.y,-dt*2.6,dt*2.6);
+  npc.lastX=npc.x;npc.lastZ=npc.z;return;
+ }
  if(typeof updateRepairBrain==="function")updateRepairBrain(dt);
  if(npc.doorForce&&updateDoorForce(dt)){npc.speed=0;
   /* v14.1 sigue golpeando: ninguna otra acción corre encima */
@@ -6789,6 +6848,8 @@ let radioSfxT=0,waterSfxT=0;
    siempre; gráficos HD intactos. */
 (LINES.puerta_aturde=LINES.puerta_aturde||[]).push("¡TOMA, CABRÓN! ¡La puerta te pegó en la jeta, pinche pendejo!","¡JAJA, te aturdió la puerta, desgraciado! ¡Ahorita te agarro!","¡Eso te pasa por correr como rata, hijo de la chingada!","¡PUM en la cara, cabrón! ¡Ni pa' dónde correr, menso!","¡Te dejó viendo estrellitas la puerta, pinche animal!","¡Ándale, aturdido y todo, ahorita vales verga, cabrón!");
 (LINES.amigo_puerta_aturde=LINES.amigo_puerta_aturde||[]).push("¡TOMA, GÜEY! ¡La puerta te pegó en la jeta, cabrón!","¡JAJA, te aturdió la puerta, compa! ¡Ahorita te agarro!","¡Eso te pasa por correr como rata, desgraciado!","¡PUM en la cara, güey! ¡Ni pa' dónde correr, menso!","¡Te dejó viendo estrellitas, pinche animal!","¡Ándale, aturdido y todo, ahorita vales verga, compa!");
+(LINES.linterna_aturdido=LINES.linterna_aturdido||[]).push("¡AAAH, CABRÓN! ¡Me dejaste ciego con esa pinche linterna, desgraciado!","¡No veo nada, hijo de la chingada! ¡Apaga esa madre!","¡Estrellitas, güey, puras estrellitas! ¡Pinche menso!","¡Me encandilaste todo, cabrón! ¡Ahorita que vea te mato!","¡Ay, mis ojos, pinche pendejo! ¡Qué chingados traes?!","¡Ya, ya, ya! ¡No prendas y apagues esa verga, me aturdiste!");
+(LINES.amigo_linterna_aturdido=LINES.amigo_linterna_aturdido||[]).push("¡AAAH, GÜEY! ¡Me dejaste ciego con esa pinche linterna, compa!","¡No veo nada, desgraciado! ¡Apaga esa madre, cabrón!","¡Estrellitas, güey, puras estrellitas! ¡Pinche menso!","¡Me encandilaste todo, compa! ¡Ahorita que vea te mato!","¡Ay, mis ojos, pinche pendejo! ¡Qué traes, güey?!","¡Ya, ya, ya! ¡No prendas y apagues esa verga, me aturdiste!");
 function setAnim(w,kind,dur){if(w)w.anim={kind,t:0,dur:dur||1}}
 function animK(w,kind){const a=w&&w.anim;return a&&a.kind===kind?clamp(a.t/a.dur,0,1):-1}
 const CLIMA={rain:0.55,target:0.55,baseT:40,storm:false,stormT:0,nextStorm:300,
@@ -8408,7 +8469,7 @@ function resetGame(){
   p.broken=false;p.npcThrown=false;p.hasWater=p.name==="vaso";p.throwOrigin=null}
  cancelCharge();for(const k in keys)keys[k]=false;joyVec={x:0,y:0};mouseDrag=null;
  player.eyeH=1.62;player.bob=0;player.stepAcc=0;player.speedNow=0;player.crouchNow=false;
- npc.speed=0;npc.walkPhase=0;npc.headYaw=0;npc.headPitch=0;npc.coverEyes=0;npc.gestureT=0;
+ npc.speed=0;npc.walkPhase=0;npc.headYaw=0;npc.headPitch=0;npc.coverEyes=0;npc.gestureT=0;npc.flashStunUntil=0;npc.flashStunCdUntil=0;npc.flashHits=[];if(typeof npc2!=="undefined"){npc2.flashStunUntil=0;npc2.flashStunCdUntil=0;npc2.flashHits=[]}
  npc.lastKnown=null;npc.loseT=0;npc.lookT=0;npc.chaseLineT=6;npc.searchLineT=5;npc.doorExit=null;
  npc.stuckT=0;npc.seePlayer=false;npc.repathT=0;npc.repathTarget=null;npc.reactT=rnd(6,12);
  npc.throwState=null;npc.throwCd=3;npc.softCd=20;npc.attackCd=0;npc.chaseT=0;npc.tired=false;
@@ -9114,7 +9175,39 @@ function playWithoutCapture(){
  updateLockPrompt();controlToast("Arrastra el ratón para mirar · ←/→ giran");
  if(canvas.focus)canvas.focus();
 }
-function toggleFlash(){G.flash=!G.flash;sfxClick();$("btnFlash").classList.toggle("on",G.flash)}
+/* v14.2 LINTERNA FLASH tipo Foxy: apagar/prender muy rapido a la cara
+   (4 destellos en 1.6 s, cerca y con vista libre) lo aturde unos segundos:
+   se tapa los ojos, se tambalea y no avanza ni pega. Cooldown 20 s por
+   personaje para no abusar infinito. Aplica a Original y amigo; el boton
+   tactil, la F de PC, clic medio y gamepad pasan por toggleFlash. */
+function flashAimAt(w){
+ if(!w||playerHidden())return false;
+ const d=dist2(player.x,player.z,w.x,w.z);
+ if(d>9||Math.abs(player.y-w.y)>1.7)return false;
+ const e=playerEye(),h={x:w.x,y:w.y+(w.sitBlend>0.5?1.22:1.64),z:w.z};
+ const dir=[Math.sin(player.yaw)*Math.cos(player.pitch),Math.sin(player.pitch),
+  Math.cos(player.yaw)*Math.cos(player.pitch)];
+ const to=[h.x-e.x,h.y-e.y,h.z-e.z],L=Math.hypot(to[0],to[1],to[2])||1;
+ const dot=(dir[0]*to[0]+dir[1]*to[1]+dir[2]*to[2])/L;
+ return dot>Math.cos(0.38)&&losClear(e.x,e.y,e.z,h.x,h.y,h.z);
+}
+function flashStunCheck(w,friend){
+ if(!w||G.time<(w.flashStunCdUntil||0)||G.time<(w.flashStunUntil||0))return;
+ if(!flashAimAt(w))return;
+ w.flashHits=(w.flashHits||[]).filter(t=>G.time-t<1.6);
+ w.flashHits.push(G.time);
+ w.coverEyes=Math.max(w.coverEyes||0,0.7);
+ if(w.flashHits.length>=4){
+  w.flashHits=[];w.flashStunUntil=G.time+3.6;w.flashStunCdUntil=G.time+20;
+  w.coverEyes=3.6;w.gestureT=1.2;w.speed=0;setAnim(w,"flashstun",3.6);
+  if(friend){provoke2(7,null,0);speakFriend("amigo_linterna_aturdido",6)}
+  else{provoke(7,null,0);speak("linterna_aturdido",6)}
+  controlToast(friend?"🔦 ¡Aturdiste al amigo con la linterna!":"🔦 ¡Aturdiste a Original con la linterna!");
+ }
+}
+function flashStunned(w){return !!(w&&G.time<(w.flashStunUntil||0))}
+function toggleFlash(){G.flash=!G.flash;sfxClick();$("btnFlash").classList.toggle("on",G.flash);
+ if(G.flash&&isPlaying()){flashStunCheck(npc,false);if(duoOn())flashStunCheck(npc2,true)}}
 function setPaused(p){
  if(!G.started||G.caught)return;
  G.paused=p;$("pauseMenu").classList.toggle("hidden",!p);
@@ -9801,7 +9894,7 @@ window.__game={
  toggleDoorSeguro,doorLockable,startDoorForce,cycleAlarm,pickLine,dialogueCount,LINES,
  npc2,XBOX2,BLAME,FRIEND_SPOT,friendDoor,duoOn,speakFriend,provoke2,triggerBlame,breakFriendTV,startFriendInterference,segCrossDoor,INV,invPickup,selectSlot,invFits,invCount,updateHotbar,moveEntityStepped,penetrationDepth,collideCircle,floorAt,dropProp,startPowerFixOriginal,startPowerFixFriend,PWR,powerOn,
  JBL,setJbl,updateJbl,provoke,MEM,remember,lastMemory,memoryLine,friendWindowBrain,shoutGrosero,
- CLIMA,startStorm,thunderNow,updateWeather,updateStare,setAnim,addCamShake,stunPlayer,TRACKS,pickTrack,playTrackStep,sfxSlamDoor,sfxForceDoorHit,arbitrateActions,
+ CLIMA,startStorm,thunderNow,updateWeather,updateStare,setAnim,addCamShake,stunPlayer,toggleFlash,flashStunned,flashAimAt,TRACKS,pickTrack,playTrackStep,sfxSlamDoor,sfxForceDoorHit,arbitrateActions,
  startSleep,wakeByNoise,loudNoiseReact,npcSlamDoorLock,sfxTool,
  executeMischief,blameLevel,friendStartActivity,friendPlayProblem,friendCalm,callFriend,setMode,
  friendStartTask,clampNpcStep,shoutMain,shoutFriend,
