@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Paciencia Cero · v15.5</title>
+<title>Paciencia Cero · v15.6</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#05070d">
 <meta name="mobile-web-app-capable" content="yes">
@@ -438,7 +438,7 @@ body.lock-door #btnLock{display:flex}
 <div class="hud" id="subtitle"></div>
 <div class="hud" id="sysHud">⚡ Luz: sí · 🎮 GameBox: sala</div></div>
 <div class="hud" id="holdWrap"><span id="holdLabel">Desconectando…</span><div id="holdBarWrap"><div id="holdBar"></div></div></div>
-<div class="hud" id="version">Paciencia Cero · v15.5</div>
+<div class="hud" id="version">Paciencia Cero · v15.6</div>
 <div class="hud" id="keyHints"></div>
 <div class="hud" id="controlToast"></div>
 <div id="lockPrompt" class="hidden"><div class="lockCard">
@@ -491,7 +491,7 @@ body.lock-door #btnLock{display:flex}
   <div style="font-size:44px">🎮</div>
   <h1>Paciencia Cero</h1>
   <p>De noche, Original juega GameBox y su amigo su GameBox X. Moléstalos sin que te atrapen: paciencia bajo 50% = persecución. Tienes 5 corazones; si llegas a 0 despiertas en la jaula del sótano.</p>
-  <p><b>v15.5:</b> nuevo nombre Paciencia Cero, GameBox S/X y bocina Ruidix. Seguro: mantén botón Seguro 0.5 s en móvil, E 0.5 s en compu.</p>
+  <p><b>v15.6:</b> la cámara ya no se reacomoda al soltarla corriendo.</p>
   <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick para moverte, arrastra la pantalla para mirar y botones grandes para todo. Mantén <b>Usar</b> 3 s junto al GameBox para desconectarlo sin que sepa si no te ve, y toca <b>⬇ Dejar</b> para soltarlo donde sea. Mantén <b>Lanzar</b> (arriba de Usar, solo con algo en manos) para cargar el tiro. Frente a una puerta cerrada sale el botón <b>Seguro 🔒</b>: manténlo medio segundo (él la fuerza a golpes). <b>Mantén Usar</b> frente al <b>despertador</b> para poner su alarma; el despertador se agarra, se deja donde sea y se esconde. Toca <b>📱</b> arriba para marcarle a él o a los vecinos. Con martillo, Usar golpea (también rompe ventanas); con pinzas, Usar abre cables (orden 1 rojo, 2 amarillo, 3 azul). Puedes salir por la puerta principal a la calle y banqueta, pero no entrar a las casas vecinas.</div>
   <details class="ctrls pcHelp"><summary>⌨️ <b>Controles PC — tecla para cada cosa</b></summary><div class="helpGrid">
     <span><b>WASD / flechas</b> moverse</span><span><b>Ratón</b> mirar (capturado)</span>
@@ -9605,12 +9605,17 @@ function render(){
  /* v14.1 adrenalina: balanceo de cabeza al correr (mas fuerte y con
     vaiven lateral), shake por impulsos y mareo si estas aturdido.
     En pausa/menu isPlaying() es falso: camara quieta. */
- const running=isPlaying()&&player.speedNow>4;
- const bobAmp=running?0.034:0.016;
- const bobY=Math.sin(player.bob*2)*bobAmp*(player.speedNow>0.3?1:0);
- const swayX=isPlaying()?Math.sin(player.bob)*(running?0.028:0.01)*(player.speedNow>0.3?1:0):0;
- const shk=camShakeOffset(Math.min(0.05,Math.max(0.001,(performance.now()-(render._lt||performance.now()))/1000)));
+ /* v15.6 camara sin reacomodo: el balanceo entra/sale con envolvente
+    suave segun velocidad; al soltar joystick/mirada corriendo no hay
+    brinco ni recentrado, la vista queda donde la dejo el jugador */
+ const _rdt=Math.min(0.05,Math.max(0.001,(performance.now()-(render._lt||performance.now()))/1000));
  render._lt=performance.now();
+ const _bobTarget=isPlaying()?clamp(player.speedNow/5.4,0,1):0;
+ render._bobEnv=(render._bobEnv||0)+(_bobTarget-(render._bobEnv||0))*clamp(_rdt*7,0,1);
+ if(Math.abs(_bobTarget-render._bobEnv)<0.002)render._bobEnv=_bobTarget;
+ const bobY=Math.sin(player.bob*2)*0.034*render._bobEnv;
+ const swayX=Math.sin(player.bob)*0.028*render._bobEnv;
+ const shk=camShakeOffset(_rdt);
  const stunned=isPlaying()&&G.time<(player.stunUntil||0);
  const dizzy=stunned?Math.sin(G.time*2.6)*0.035:0;
  const sq=isPlaying()?(player.squeeze||0):0; /* v15.4 cuerpo de lado */
