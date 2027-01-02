@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Paciencia Cero · v18.7</title>
+<title>Paciencia Cero · v18.8</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#05070d">
 <meta name="mobile-web-app-capable" content="yes">
@@ -596,7 +596,7 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
 <div class="hud" id="subtitle"></div>
 <div class="hud" id="sysHud">⚡ Luz: sí · 🎮 GameBox: sala</div></div>
 <div class="hud" id="holdWrap"><span id="holdLabel">Desconectando…</span><div id="holdBarWrap"><div id="holdBar"></div></div></div>
-<div class="hud" id="version">Paciencia Cero · v18.7</div>
+<div class="hud" id="version">Paciencia Cero · v18.8</div>
 <div class="hud" id="keyHints"></div>
 <div class="hud" id="controlToast"></div>
 <div id="lockPrompt" class="hidden"><div class="lockCard">
@@ -649,7 +649,7 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
   <div style="font-size:44px">🎮</div>
   <h1>Paciencia Cero</h1>
   <p>De noche, Original juega GameBox y su amigo su GameBox X. Moléstalos sin que te atrapen: paciencia bajo 50% = persecución. Tienes 5 corazones; si llegas a 0 despiertas en la jaula del sótano.</p>
-  <p><b>v18.7:</b> ya no se quedan atorados en pose ni caminando en el lugar, los dos.</p>
+  <p><b>v18.8:</b> ya no caminan en el lugar al salir ni al regresar de la tele; sin pasar de lado, te piden que te quites.</p>
   <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick para moverte, arrastra la pantalla para mirar y botones grandes para todo. Mantén <b>Usar</b> 3 s junto al GameBox para desconectarlo sin que sepa si no te ve, y toca <b>⬇ Dejar</b> para soltarlo donde sea. Mantén <b>Lanzar</b> (arriba de Usar, solo con algo en manos) para cargar el tiro. Frente a una puerta cerrada sale el botón <b>Seguro 🔒</b>: manténlo medio segundo (él la fuerza a golpes). <b>Mantén Usar</b> frente al <b>despertador</b> para poner su alarma; el despertador se agarra, se deja donde sea y se esconde. Toca <b>📱</b> arriba para marcarle a él o a los vecinos. Con martillo, Usar golpea (también rompe ventanas); con pinzas, Usar abre cables (orden 1 rojo, 2 amarillo, 3 azul). Puedes salir por la puerta principal a la calle y banqueta, pero no entrar a las casas vecinas.</div>
   <details class="ctrls pcHelp"><summary>⌨️ <b>Controles PC — tecla para cada cosa</b></summary><div class="helpGrid">
     <span><b>WASD / flechas</b> moverse</span><span><b>Ratón</b> mirar (capturado)</span>
@@ -2193,6 +2193,10 @@ NAV.push([8.18,3.7,0.8],[8.18,5.9,2.23],[-0.82,2.4,0.99],[-0.82,4.1,2.09]); /* 1
 for(let i=NAV_EDGES.length-1;i>=0;i--){const[a,b]=NAV_EDGES[i];
  if((a===15&&b===16)||(a===16&&b===17)||(a===42&&b===43)||(a===43&&b===44))NAV_EDGES.splice(i,1);}
 NAV_EDGES.push([15,112],[112,16],[16,113],[113,17],[42,114],[114,43],[43,115],[115,44]); /* v15.4 cadena densa izq. 41-42-114-43-115-44-45 */
+/* v18.8 hueco real mesita<->sillón sala: sin estos nodos la ruta de regreso
+   tele->sillón cortaba por la esquina de la mesita y caminaba en el lugar */
+NAV.push([2.86,1.5,0],[2.86,3.3,0]); /* 116-117 */
+NAV_EDGES.push([0,116],[116,39],[116,117],[117,1],[117,3]);
 const navAdj=NAV.map(()=>[]);
 for(const[a,b]of NAV_EDGES){navAdj[a].push(b);navAdj[b].push(a)}
 /* v12.3 pesos de arista precalculados una vez */
@@ -2506,12 +2510,12 @@ function sfxStep(run,crouch){
 }
 let npcStepAcc=0;
 function sfxNpcSteps(dt){
- if(npc.speed<0.4)return;
- npcStepAcc+=npc.speed*dt;
+ if((npc.animSpeed||0)<0.4)return;
+ npcStepAcc+=npc.animSpeed*dt;
  if(npcStepAcc>2.1){npcStepAcc=0;
   const surf=stepSurface(npc.x,npc.z,npc.y);
   playSfx(surf==="madera"?"pasos_madera":"pasos_loseta",
-   {vol:npc.speed>3.4?0.8:0.5,x:npc.x,y:npc.y+0.2,z:npc.z});
+   {vol:npc.animSpeed>3.4?0.8:0.5,x:npc.x,y:npc.y+0.2,z:npc.z});
  }
 }
 let _doorSfxAt=-9;
@@ -3093,8 +3097,8 @@ LINES.cuadro=["¡Ey, cabrón, deja el cuadro!","¡Ese retrato no se toca, pinche
 LINES.cuadro_roto=["¡Rompiste el cuadro, hijo de la chingada!","¡El retrato, cabrón! ¡Valiste!","¡No mames, el cuadro! ¡Ahora sí te parto tu madre!"];
 LINES.amigo_cuadro=["¡Ey, güey, deja el cuadro!","¡Ese retrato no, cabrón, suéltalo!","¡Si lo rompes te va a ir mal, compa!"];
 LINES.amigo_cuadro_roto=["¡Rompiste el cuadro, cabrón! ¡Valiste verga!","¡El retrato, güey! ¡Ahora sí te chingo!","¡No mames, mi cuadro! ¡Ven acá, desgraciado!"];
-LINES.pasar_de_lado=["¡Permiso, cabrón! ¡Déjame pasar de lado, menso!","¡Hazte tantito, güey, que no quepo!","¡De ladito, de ladito... ya, a huevo!","¡No te pongas en medio, pinche estorbo!","¡Permiso, permiso, que voy de lado!"];
-LINES.amigo_pasar_de_lado=["¡Permiso, güey! ¡Déjame pasar de lado!","¡Hazte tantito, compa, que no quepo!","¡De ladito, de ladito... ya quedó!","¡No te pongas en medio, cabrón!","¡Permiso, permiso, voy de lado!"];
+LINES.quitame=["¡Quítate, cabrón, que me tapas el paso!","¡Hazte a un lado, menso, que voy pasando!","¡Muévete de ahí, pinche estorbo!","¡Quítate de en medio, güey, no ves que voy!","¡A un lado, cabrón, déjame pasar!","¡No te quedes ahí parado, quítate!"];
+LINES.amigo_quitame=["¡Quítate, güey, que me tapas el paso!","¡Hazte a un lado, compa, que voy pasando!","¡Muévete de ahí, cabrón, estorbas!","¡Quítate de en medio, menso, no ves que voy!","¡A un lado, güey, déjame pasar!","¡No te quedes ahí parado, quítate, compa!"];
 LINES.almohada_tirada=["¡Eh, no tires la almohada, cabrón!","¡El cojín no va en el piso, menso!","¡Ya vas a dejar todo tirado, güey?","¡No avientes las almohadas, desgraciado!"];
 LINES.amigo_almohada_tirada=["¡Eh, güey, no tires la almohada!","¡El cojín no va en el piso, compa!","¡Ya vas a dejar todo tirado, cabrón?","¡No avientes las almohadas, menso!"];
 LINES.amigo_puerta_alterna_cerrada=["¡También cerrada, cabrón! Ahora sí la tumbo a golpes.","¡Las dos con seguro, no mames! ¡A forzar, güey!","¡Sin otro camino, desgraciado, esta puerta valió!","¡Me encerraron por todos lados, pinche rata!"];
@@ -5892,20 +5896,15 @@ function steerMove(who,dx,dz,sp,dt){
     hagan dar vueltas contra el barandal o el muro */
  if(inStairZone(who.x,who.z,who.y))
   return moveEntityStepped(who,ux*sp*dt,uz*sp*dt,0.2);
- /* v15.4 pasar de lado: si el jugador (o el otro) tapa el paso, se hace
-    delgado, gira el cuerpo de lado y se cuela por el hueco con diálogo */
- const other=who.friend?npc:npc2;
- for(const blocker of[player,other]){
-  if(blocker===who||(blocker===npc2&&!duoOn()))continue;
-  const bx=blocker.x-who.x,bz=blocker.z-who.z,bd=Math.hypot(bx,bz);
-  if(bd>0.08&&bd<0.85&&Math.abs(blocker.y-who.y)<1.2&&(bx*ux+bz*uz)/bd>0.45){
-   who.squeezeT=1.4;
-   if(G.time>(who.squeezeSayAt||0)){who.squeezeSayAt=G.time+14;
-    if(who.friend)speakFriend("amigo_pasar_de_lado",3);else speak("pasar_de_lado",3);}
-   const side=(bx*uz-bz*ux)>=0?-1:1; /* se cuela por el lado contrario */
-   const cx=ux+(-uz)*side*0.85,cz=uz+(ux)*side*0.85,cl=Math.hypot(cx,cz)||1;
-   return moveEntityStepped(who,cx/cl*sp*0.62*dt,cz/cl*sp*0.62*dt,0.14);
-  }
+ /* v18.8 sin pasar de lado: si el jugador tapa el paso se detiene y le
+    dice que se quite (ambos, diálogos propios); no se cuela ni camina
+    en el lugar. Si tapa el otro NPC, rodea normal con radio completo. */
+ const bx=player.x-who.x,bz=player.z-who.z,bd=Math.hypot(bx,bz);
+ if(bd>0.08&&bd<0.85&&Math.abs(player.y-who.y)<1.2&&(bx*ux+bz*uz)/bd>0.45){
+  who.blockedByPlayerAt=G.time;who.gestureT=Math.max(who.gestureT||0,0.45);
+  if(G.time>(who.quitameSayAt||0)){who.quitameSayAt=G.time+6;
+   if(who.friend)speakFriend("amigo_quitame",4);else speak("quitame",4);}
+  return 0;
  }
  const probe=(cx,cz,dist)=>penetrationDepth(who.x+cx*dist,who.z+cz*dist,who.y,0.24)>0.01;
  const aheadBlocked=probe(ux,uz,0.55)||probe(ux,uz,0.9);
@@ -5997,7 +5996,7 @@ function npcGoTo(x,z,y,speed,dt){
  while(npc.pathI<npc.path.length-1){
   const cur=npc.path[npc.pathI],nxt=npc.path[npc.pathI+1];
   if(dist2(npc.x,npc.z,cur.x,cur.z)<0.3&&Math.abs(cur.y-npc.y)<0.6)npc.pathI++;
-  else if(Math.abs(nxt.y-npc.y)<0.35&&Math.abs(cur.y-npc.y)<0.35&&
+  else if(G.time>(npc._unstickUntil||0)&&Math.abs(nxt.y-npc.y)<0.35&&Math.abs(cur.y-npc.y)<0.35&&
           !inStairZone(npc.x,npc.z,npc.y)&&!inStairZone(nxt.x,nxt.z,nxt.y)&&
           dist2(npc.x,npc.z,cur.x,cur.z)<1.35&&
           clearWalk(npc.x,npc.z,nxt.x,nxt.z,npc.y))npc.pathI++; /* v15.4 no cortar la escalera */
@@ -6352,7 +6351,7 @@ function friendGoTo(x,z,y,speed,dt){
  while(npc2.pathI<npc2.path.length-1){
   const cur=npc2.path[npc2.pathI],nxt=npc2.path[npc2.pathI+1];
   if(dist2(npc2.x,npc2.z,cur.x,cur.z)<0.3&&Math.abs(cur.y-npc2.y)<0.6)npc2.pathI++;
-  else if(Math.abs(nxt.y-npc2.y)<0.35&&Math.abs(cur.y-npc2.y)<0.35&&
+  else if(G.time>(npc2._unstickUntil||0)&&Math.abs(nxt.y-npc2.y)<0.35&&Math.abs(cur.y-npc2.y)<0.35&&
           !inStairZone(npc2.x,npc2.z,npc2.y)&&!inStairZone(nxt.x,nxt.z,nxt.y)&&
           dist2(npc2.x,npc2.z,cur.x,cur.z)<1.35&&
           clearWalk(npc2.x,npc2.z,nxt.x,nxt.z,npc2.y))npc2.pathI++; /* v15.4 no cortar la escalera */
@@ -6952,7 +6951,7 @@ function updateFriend(dt){
  /* suelo continuo, sin teleport entre pisos */
  const ground=floorAt(npc2.x,npc2.z,npc2.y+0.42);
  npc2.y+=clamp(ground-npc2.y,-dt*2.6,dt*2.6);
- if(npc2.speed>0.1)npc2.walkPhase+=dt*(1.1+npc2.speed*1.55);npc2.lean=lerp(npc2.lean||0,clamp(npc2.speed*0.035,0,0.16),clamp(dt*5,0,1));
+ /* v18.8 walkPhase/lean en clampNpcStep con desplazamiento real */
  /* vidrios en su cuarto */
  if(npc2.glassCd>0)npc2.glassCd-=dt;
  else for(const gsh of GLASS_SHARDS){
@@ -7110,6 +7109,13 @@ function clampNpcStep(dt){
   if(d>max){e.x=e._px+dx/d*max;e.z=e._pz+dz/d*max}
   const dy=e.y-e._py,maxY=2.7*dt+0.01;
   if(Math.abs(dy)>maxY)e.y=e._py+Math.sign(dy)*maxY;
+  /* v18.8 animación SOLO con desplazamiento real: si intenta caminar
+     pero la colisión lo deja en el lugar, la pierna no se levanta */
+  const _ad=Math.hypot(e.x-e._px,e.z-e._pz),_actual=_ad/Math.max(dt,0.001);
+  const _target=(e.speed||0)>0.1?Math.min(e.speed,_actual):0;
+  e.animSpeed=_actual<0.08?0:(_target<(e.animSpeed||0)?Math.max(_target,(e.animSpeed||0)-dt*16):lerp(e.animSpeed||0,_target,clamp(dt*10,0,1)));
+  if(e.animSpeed>0.1)e.walkPhase+=dt*(1.1+e.animSpeed*1.55);
+  e.lean=lerp(e.lean||0,clamp(e.animSpeed*0.035,0,0.16),clamp(dt*5,0,1));
   e._px=e.x;e._pz=e.z;e._py=e.y;
  }
 }
@@ -7147,7 +7153,7 @@ function cancelAction(w,why){
  }
  w._actKey="";w._actT=0;w._actStrikes=0;w._loopHist=[];w._loopDist=0;w._loopStrikes=0;w._loopKey="";
 }
-function unstickNpc(w){ /* v18.7 espejo: apartarse a punto libre y replanificar */
+function unstickNpc(w){ /* v18.8 espejo: apartarse a punto libre y replanificar */
  const tgt=w.repathTarget;
  let best=null,bs=-1e9;
  for(let i=0;i<12;i++){const a=i/12*Math.PI*2;
@@ -7155,7 +7161,7 @@ function unstickNpc(w){ /* v18.7 espejo: apartarse a punto libre y replanificar 
   if(pointBlocked(cx,cz,w.y,0.24)||!walkLOS(w.x,w.z,cx,cz,w.y))continue;
   const score=(tgt?-dist2(cx,cz,tgt.x,tgt.z):0)+Math.random()*0.2;
   if(score>bs){bs=score;best={x:cx,z:cz,y:w.y}}}
- clearDoorState(w);w.speed=0;
+ clearDoorState(w);w.speed=0;w._unstickUntil=G.time+2.5;
  if(best){w.path=tgt?[best].concat(findPath(best.x,best.z,best.y,tgt.x,tgt.z,tgt.y)):[best];
   w.pathI=0;if(tgt)w.repathTarget={x:tgt.x,z:tgt.z,y:tgt.y}}
  else{w.path=[];w.pathI=0;w.repathTarget=null}
@@ -7163,8 +7169,7 @@ function unstickNpc(w){ /* v18.7 espejo: apartarse a punto libre y replanificar 
 function arbitrateActions(w,dt){
  if(!w||(w.friend&&!duoOn()))return;
  /* v15.4 pasar de lado: el cuerpo se gira y se hace delgado un momento */
- if(w.squeezeT>0)w.squeezeT-=dt;
- w.sideBlend=clamp((w.sideBlend||0)+((w.squeezeT>0?1:0)-(w.sideBlend||0))*dt*7,0,1);
+ w.squeezeT=0;w.sideBlend=0; /* v18.8 sin pasar de lado */
  w._memT=(w._memT||0)+dt;
  if(w._memT>0.5){w._memT=0;rememberSeenItems(w)} /* v15.4 recuerda lo útil que ve */
  const chase=w.state==="PERSIGUIENDO"||w.state==="LEVANTANDOSE_FURIOSO";
@@ -7198,7 +7203,7 @@ function arbitrateActions(w,dt){
  if(w.sleeping&&w.state!=="ACTIVIDAD"){w.sleeping=false;w.sleepPlan=false}
  if(w.doorWait>0&&!w.doorTarget)w.doorWait=0;
  if(w.standT>0&&(!w.standFrom||!w.standTo))w.standT=0;
- /* v18.7 pose atorada: sentado/acostado fuera de su asiento/actividad
+ /* v18.8 pose atorada: sentado/acostado fuera de su asiento/actividad
     se endereza solo, en ambos */
  const poseOk=w.sleeping||(w.activity&&w.actPhase==="do"&&
    (w.activity.pose==="sit"||w.activity.pose==="lie"))||
@@ -7217,36 +7222,40 @@ function arbitrateActions(w,dt){
    (w.state==="TAREA"&&w.path&&w.path.length&&w.pathI<w.path.length);
  if(key!==w._actKey){w._actKey=key;w._actT=0;w._actX=w.x;w._actZ=w.z;w._actStrikes=0}
  else w._actT=(w._actT||0)+dt;
- if(moving&&!w.doorForce&&!(w.doorWait>0)){
+ if(moving&&!w.doorForce&&!(w.doorWait>0)&&G.time-(w.blockedByPlayerAt||-9)>=0.3){
   const moved=Math.hypot(w.x-(w._actX??w.x),w.z-(w._actZ??w.z));
   if(moved>0.35){w._actX=w.x;w._actZ=w.z;w._actT=0;w._actStrikes=0}
   else if(w._actT>=3.2){
-   /* v18.7 3.2 s sin avanzar: se aparta y replanifica; a la segunda, cancela */
+   /* v18.8 3.2 s sin avanzar: se aparta y replanifica; a la segunda, cancela */
    w._actT=0;w._actX=w.x;w._actZ=w.z;w._actStrikes=(w._actStrikes||0)+1;
    if(w._actStrikes>=2&&!chase){cancelAction(w,"sin-progreso");return}
    if(chase)w.lookT=0;
    unstickNpc(w);
   }
  }
- /* 5b) v18.7 caminando en el lugar (pose rara del video) en CUALQUIER
+ /* 5b) v18.8 caminando en el lugar (pose rara del video) en CUALQUIER
     estado/acción, espejo en ambos: velocidad de caminar pero sin
     desplazarse = se aparta; si repite, cancela y sigue su rutina. */
- const legitStill=w.doorForce||w.doorWait>0||w.sleeping||flashStunned(w)||
+ const legitStill=G.time-(w.blockedByPlayerAt||-9)<0.3||w.doorForce||w.doorWait>0||w.sleeping||flashStunned(w)||
   (w.standT>0)||(w.activity&&w.actPhase==="do")||
   ["JUGANDO_XBOX","MOLESTIA_ADVERTENCIA","JUGANDO","LEVANTANDOSE_FURIOSO",
    "SACANDO_CELULAR","GUARDANDO_CELULAR"].includes(w.state);
  if(!legitStill&&(w.speed||0)>0.35&&!inStairZone(w.x,w.z,w.y)){
-  if(w._walkKey!==key){w._walkKey=key;w._walkT=0;w._walkX=w.x;w._walkZ=w.z;w._walkStrikes=0}
+  const _wt=w.repathTarget||(w.path&&w.path[w.pathI]);
+  const _wdT=_wt?Math.hypot(w.x-_wt.x,w.z-_wt.z)+Math.abs(w.y-_wt.y)*1.5:0;
+  if(w._walkKey!==key){w._walkKey=key;w._walkT=0;w._walkX=w.x;w._walkZ=w.z;w._walkStrikes=0;w._walkBest=_wdT}
   w._walkT=(w._walkT||0)+dt;
   const wd=Math.hypot(w.x-(w._walkX??w.x),w.z-(w._walkZ??w.z));
-  if(wd>0.3){w._walkX=w.x;w._walkZ=w.z;w._walkT=0;w._walkStrikes=0}
+  /* v18.8 oscilar 0.3 m ida y vuelta en una esquina NO es progreso:
+     solo se resetea si de verdad se acercó al objetivo */
+  if(wd>0.3&&(!_wt||_wdT<(w._walkBest??1e9)-0.25)){w._walkX=w.x;w._walkZ=w.z;w._walkT=0;w._walkStrikes=0;w._walkBest=_wdT}
   else if(w._walkT>=1.8){
-   w._walkT=0;w._walkX=w.x;w._walkZ=w.z;w._walkStrikes=(w._walkStrikes||0)+1;
+   w._walkT=0;w._walkX=w.x;w._walkZ=w.z;w._walkBest=_wdT;w._walkStrikes=(w._walkStrikes||0)+1;
    if(w._walkStrikes>=2&&!chase){cancelAction(w,"caminando-en-el-lugar");return}
    unstickNpc(w);
   }
  }else{w._walkT=0;w._walkX=w.x;w._walkZ=w.z;w._walkKey=key}
- /* 5c) v18.7 acción quieta eterna: actividad que ya pasó su duración o
+ /* 5c) v18.8 acción quieta eterna: actividad que ya pasó su duración o
     tarea cuya fase lleva demasiado sin cambiar se cancela a su rutina */
  if(w.activity&&w.actPhase==="do"&&w.actT>(w.actDur||60)+6&&!chase){
   cancelAction(w,"actividad-eterna");return}
@@ -7258,7 +7267,7 @@ function arbitrateActions(w,dt){
     Ahora: muestras cada 0.5 s; si en 10 s recorrió mucho pero volvió
     4+ veces a la misma celda y no se acercó al objetivo, es bucle:
     1a vez replanifica sin ese waypoint, 2a cancela a su actividad. */
- if(moving&&!w.doorForce&&!(w.doorWait>0)&&!inStairZone(w.x,w.z,w.y)){
+ if(moving&&!w.doorForce&&!(w.doorWait>0)&&G.time-(w.blockedByPlayerAt||-9)>=0.3&&!inStairZone(w.x,w.z,w.y)){
   /* v15.4 en la escalera el avance es en altura: no es bucle */
   w._loopT=(w._loopT||0)+dt;
   if(w._loopT>=0.5){
@@ -7670,7 +7679,7 @@ function updateNPC(dt){
   /* v11: altura continua de escalera (máx ~2.6 m/s vertical): nunca salto de piso */
   npc.y+=clamp(ground-npc.y,-dt*2.6,dt*2.6);
  }
- if(npc.speed>0.1)npc.walkPhase+=dt*(1.1+npc.speed*1.55) /* v13 zancada */;npc.lean=lerp(npc.lean||0,clamp(npc.speed*0.035,0,0.16),clamp(dt*5,0,1)); /* v13.2 peso/anticipación */
+ /* v18.8 walkPhase/lean en clampNpcStep con desplazamiento real */
  sfxNpcSteps(dt);
  /* v9 anti-bucle por progreso real (desplazamiento + acercamiento al objetivo) */
  const tryingNav=npc.path.length&&npc.pathI<npc.path.length&&npc.doorWait<=0&&!npc.doorTarget&&
@@ -8321,24 +8330,12 @@ function updatePlayer(dt){
  const fx=Math.sin(player.yaw),fz=Math.cos(player.yaw);
  const rx=Math.cos(player.yaw),rz=-Math.sin(player.yaw);
  const mx=(fx*iz+rx*ix)*speed,mz=(fz*iz+rz*ix)*speed;
- /* v15.4 pasar de lado: si no cabe completo, se hace delgado (radio
-    menor, más lento, cámara inclinada) y se cuela por el hueco */
+ /* v18.8 sin pasar de lado en el jugador: radio completo siempre */
  const _ox=player.x,_oz=player.z;
  moveEntityStepped(player,mx*dt,mz*dt,0.26);
- const _want=Math.hypot(mx,mz)*dt,_got=Math.hypot(player.x-_ox,player.z-_oz);
- if(_want>0.004&&_got<_want*0.4&&!player.crouchNow){
-  const bx=player.x,bz=player.z;
-  moveEntityStepped(player,mx*dt*0.55,mz*dt*0.55,0.155);
-  if(Math.hypot(player.x-bx,player.z-bz)>0.001)player.squeezeT=0.9;
- }
- /* v15.7 frenar en seco = camara en seco: de lado solo entra/sale
-    mientras el jugador se mueve de verdad; detenido queda clavado */
+ player.squeeze=0;player.squeezeT=0;
  const _actDisp=Math.hypot(player.x-_ox,player.z-_oz);
  player.speedActual=_actDisp/Math.max(dt,0.001);
- if(_actDisp>0.0005){
-  if(player.squeezeT>0)player.squeezeT-=dt;
-  player.squeeze=clamp((player.squeeze||0)+((player.squeezeT>0?1:0)-(player.squeeze||0))*dt*7,0,1);
- }
  const ground=floorAt(player.x,player.z,player.y);
  if(player.y>ground+0.02||player.vy>0){
   player.vy-=13.5*dt;player.y+=player.vy*dt;
@@ -9600,7 +9597,7 @@ function drawNPC(who){
  const pose=who&&who.friend?(npc.activity&&npc.actPhase==="do"?npc.activity.pose:
    npc.sitBlend>0.5?"sit":"stand"):npcPose();
  const gaming=npc.state==="JUGANDO_XBOX"||npc.state==="MOLESTIA_ADVERTENCIA"||npc.state==="JUGANDO";
- const run=npc.speed>3.6,walk=npc.speed>0.2;
+ const run=(npc.animSpeed||0)>3.6,walk=(npc.animSpeed||0)>0.2; /* v18.8 solo si se desplaza */
  const ph=npc.walkPhase;
  /* v13 animación humana: rebote con doble apoyo, balanceo de cadera y
     hombros en contrarrotación, respiración en idle, peso que se pasa
