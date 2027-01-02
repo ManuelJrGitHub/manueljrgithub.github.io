@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Paciencia Cero · v18.16</title>
+<title>Paciencia Cero · v18.17</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#05070d">
 <meta name="mobile-web-app-capable" content="yes">
@@ -596,7 +596,7 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
 <div class="hud" id="subtitle"></div>
 <div class="hud" id="sysHud">⚡ Luz: sí · 🎮 GameBox: sala</div></div>
 <div class="hud" id="holdWrap"><span id="holdLabel">Desconectando…</span><div id="holdBarWrap"><div id="holdBar"></div></div></div>
-<div class="hud" id="version">Paciencia Cero · v18.16</div>
+<div class="hud" id="version">Paciencia Cero · v18.17</div>
 <div class="hud" id="keyHints"></div>
 <div class="hud" id="controlToast"></div>
 <div id="lockPrompt" class="hidden"><div class="lockCard">
@@ -649,7 +649,7 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
   <div style="font-size:44px">🎮</div>
   <h1>Paciencia Cero</h1>
   <p>De noche, Original juega GameBox y su amigo su GameBox X. Moléstalos sin que te atrapen: paciencia bajo 50% = persecución. Tienes 5 corazones; si llegas a 0 despiertas en la jaula del sótano.</p>
-  <p><b>v18.16:</b> Tele apagada sin musiquita de consola.</p>
+  <p><b>v18.17:</b> Sin azotón fantasma; tele apagada sin musiquita.</p>
   <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick para moverte, arrastra la pantalla para mirar y botones grandes para todo. Mantén <b>Usar</b> 3 s junto al GameBox para desconectarlo sin que sepa si no te ve, y toca <b>⬇ Dejar</b> para soltarlo donde sea. Mantén <b>Lanzar</b> (arriba de Usar, solo con algo en manos) para cargar el tiro. Frente a una puerta cerrada sale el botón <b>Seguro 🔒</b>: manténlo medio segundo (él la fuerza a golpes). <b>Mantén Usar</b> frente al <b>despertador</b> para poner su alarma; el despertador se agarra, se deja donde sea y se esconde. Toca <b>📱</b> arriba para marcarle a él o a los vecinos. Con martillo, Usar golpea (también rompe ventanas); con pinzas, Usar abre cables (orden 1 rojo, 2 amarillo, 3 azul). Puedes salir por la puerta principal a la calle y banqueta, pero no entrar a las casas vecinas.</div>
   <details class="ctrls pcHelp"><summary>⌨️ <b>Controles PC — tecla para cada cosa</b></summary><div class="helpGrid">
     <span><b>WASD / flechas</b> moverse</span><span><b>Ratón</b> mirar (capturado)</span>
@@ -725,8 +725,8 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
  </div>
 </div>
 
-<script src="assets/texturas.js?v=18.16"></script>
-<script src="assets/sonidos.js?v=18.16"></script>
+<script src="assets/texturas.js?v=18.17"></script>
+<script src="assets/sonidos.js?v=18.17"></script>
 <script>
 "use strict";
 /* ============ PACIENCIA CERO v12 — motor WebGL ligero propio ============ */
@@ -8031,7 +8031,11 @@ function updateSleepAnim(dt){
 }
 /* ---------- ruido fuerte: azota con seguro o pelea ---------- */
 function npcSlamDoorLock(w){
- let best=null,bd=6.5;
+ /* v18.17 sin azotón fantasma: solo si está DE PIE pegado a esa puerta.
+    Sentado jugando (cuadro aventado/ruido) ya no azota una puerta lejana
+    donde no está nadie; solo reclama con diálogo. */
+ if(w.sitBlend>0.5||w.sleeping)return false;
+ let best=null,bd=1.6;
  for(const d of doors){
   if(!doorLockable(d)||d.seguro)continue;
   if(Math.abs(d.yBase-w.y)>1.6)continue;
@@ -10952,7 +10956,7 @@ function updateAmbience(dt){
    if(Math.random()<0.5)playNoise(0.07,Math.min(2600,sp.cutoff),g,"bandpass");
    else playTone(owner==="friend"?rnd(350,800):rnd(300,700),0.08,g*0.7,"square",null,sp.cutoff);
   };
-  /* v18.16 auditoría total de audio de consola: TODA musiquita/pew pasa
+  /* v18.17 auditoría total de audio de consola: TODA musiquita/pew pasa
      por esta puerta única. Silencio si: tele apagada, sin luz, consola
      rota/ausente, pausa, NPC no está jugando de verdad o no está sentado
      en su sitio (estado viejo de lejos ya no suena). */
