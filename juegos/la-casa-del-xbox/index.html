@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>La Casa del Xbox · v14.9</title>
+<title>La Casa del Xbox · v14.10</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#05070d">
 <meta name="mobile-web-app-capable" content="yes">
@@ -16,6 +16,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#05070d;font-family:sy
 #gl{position:fixed;inset:0;width:100dvw;height:100dvh;display:block;touch-action:none;outline:none}
 body.touch #keyHints,body.touch .pcHelp{display:none!important}
 body.pc .touchHelp,body.gamepad .touchHelp{display:none!important}
+body.pc #joy,body.pc #joyZone,body.pc #btns,body.gamepad #joy,body.gamepad #joyZone,body.gamepad #btns{display:none!important} /* v14.10 en PC/control no estorban; vuelven al tocar */
 body.pc #subtitle{left:58%;width:min(560px,48vw)}
 #keyHints{left:10px;bottom:30px;z-index:6;max-width:min(238px,34vw);background:rgba(5,8,16,.58);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:6px 8px;font-size:11px;line-height:1.45;color:#dbeafe}
 #controlToast{left:50%;bottom:calc(env(safe-area-inset-bottom) + 200px);top:auto;z-index:9;transform:translateX(-50%);background:rgba(5,8,16,.78);border:1px solid rgba(255,209,102,.55);border-radius:16px;padding:7px 13px;font-size:13px;font-weight:800;display:none;max-width:min(92vw,520px);text-align:center;line-height:1.35}
@@ -437,7 +438,7 @@ body.lock-door #btnLock{display:flex}
 <div class="hud" id="subtitle"></div>
 <div class="hud" id="sysHud">⚡ Luz: sí · 🎮 Xbox: sala</div></div>
 <div class="hud" id="holdWrap"><span id="holdLabel">Desconectando…</span><div id="holdBarWrap"><div id="holdBar"></div></div></div>
-<div class="hud" id="version">La Casa del Xbox · v14.9</div>
+<div class="hud" id="version">La Casa del Xbox · v14.10</div>
 <div class="hud" id="keyHints"></div>
 <div class="hud" id="controlToast"></div>
 <div id="lockPrompt" class="hidden"><div class="lockCard">
@@ -490,18 +491,18 @@ body.lock-door #btnLock{display:flex}
   <div style="font-size:44px">🎮</div>
   <h1>La Casa del Xbox</h1>
   <p>De noche, Original juega Xbox y su amigo su Series X. Moléstalos sin que te atrapen: paciencia bajo 50% = persecución. Tienes 5 corazones; si llegas a 0 despiertas en la jaula del sótano.</p>
-  <p><b>v14.9:</b> más cuadros en la casa, fijos al pasar. <b>Quitado:</b> el azotón de la puerta antes del taller cuando pasas tú.</p>
+  <p><b>v14.10:</b> PC revisada: ratón/teclas/control sin errores. <b>Quitado:</b> botones táctiles estorbando en PC.</p>
   <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick para moverte, arrastra la pantalla para mirar y botones grandes para todo. Mantén <b>Usar</b> 3 s junto al Xbox para desconectarlo sin que sepa si no te ve, y toca <b>⬇ Dejar</b> para soltarlo donde sea. Mantén <b>Lanzar</b> (arriba de Usar, solo con algo en manos) para cargar el tiro. Frente a una puerta cerrada sale el botón <b>Seguro 🔒</b>: un toque y listo (él la fuerza a golpes). <b>Mantén Usar</b> frente al <b>despertador</b> para poner su alarma; el despertador se agarra, se deja donde sea y se esconde. Toca <b>📱</b> arriba para marcarle a él o a los vecinos. Con martillo, Usar golpea (también rompe ventanas); con pinzas, Usar abre cables (orden 1 rojo, 2 amarillo, 3 azul). Puedes salir por la puerta principal a la calle y banqueta, pero no entrar a las casas vecinas.</div>
   <details class="ctrls pcHelp"><summary>⌨️ <b>Controles PC — tecla para cada cosa</b></summary><div class="helpGrid">
     <span><b>WASD / flechas</b> moverse</span><span><b>Ratón</b> mirar (capturado)</span>
     <span><b>E / clic izquierdo</b> usar/agarrar</span><span><b>Q/G / clic derecho</b> aventar (mantén: cargar)</span>
-    <span><b>Shift</b> correr</span><span><b>C o Ctrl</b> agacharse</span>
+    <span><b>Shift</b> correr</span><span><b>C</b> agacharse</span>
     <span><b>Espacio</b> saltar</span><span><b>F</b> linterna</span>
     <span><b>V</b> soltar/dejar objeto o Xbox</span><span><b>E mantenido 3 s</b> desconectar Xbox</span><span><b>Martillo+ E</b> golpear Xbox/generador</span><span><b>Pinzas+ E</b> cortar cables</span><span><b>Rueda / [ ]</b> sensibilidad</span>
     <span><b>P</b> pausa · <b>Esc</b> soltar ratón</span><span><b>H</b> ayuda</span>
     <span><b>M</b> silencio · <b>+/-</b> volumen</span><span><b>T</b> subtítulos</span>
     <span><b>Enter</b> confirmar · <b>R</b> reintentar</span>
-    <span><b>L</b> seguro rápido en puerta</span><span><b>E mantenido</b> alarma del despertador</span><span><b>Y</b> teléfono: marcarle a él o vecinos</span><span><b>Control</b> sticks mover/mirar</span><span><b>X usar · RB/RT aventar · A saltar</b></span>
+    <span><b>L</b> seguro rápido en puerta</span><span><b>1–5</b> inventario rápido</span><span><b>E mantenido</b> alarma del despertador</span><span><b>Y</b> teléfono: marcarle a él o vecinos</span><span><b>Control</b> sticks mover/mirar</span><span><b>X usar · RB/RT aventar · A saltar</b></span><span><b>B/LT agachar · R3 dejar</b></span><span><b>Cruceta ◀ teléfono · ▶ seguro · ▲▼ inventario</b></span>
     <span><b>Y linterna · LB correr</b></span><span><b>Start pausa · Back ayuda</b></span>
    </div></details>
   </div>
@@ -526,13 +527,13 @@ body.lock-door #btnLock{display:flex}
   <details class="ctrls pcHelp"><summary>⌨️ Controles PC (H)</summary><div class="helpGrid">
     <span><b>WASD / flechas</b> moverse</span><span><b>Ratón</b> mirar (capturado)</span>
     <span><b>E / clic izquierdo</b> usar/agarrar</span><span><b>Q/G / clic derecho</b> aventar (mantén: cargar)</span>
-    <span><b>Shift</b> correr</span><span><b>C o Ctrl</b> agacharse</span>
+    <span><b>Shift</b> correr</span><span><b>C</b> agacharse</span>
     <span><b>Espacio</b> saltar</span><span><b>F</b> linterna</span>
     <span><b>V</b> soltar/dejar objeto o Xbox</span><span><b>E mantenido 3 s</b> desconectar Xbox</span><span><b>Martillo+ E</b> golpear Xbox/generador</span><span><b>Pinzas+ E</b> cortar cables</span><span><b>Rueda / [ ]</b> sensibilidad</span>
     <span><b>P</b> pausa · <b>Esc</b> soltar ratón</span><span><b>H</b> ayuda</span>
     <span><b>M</b> silencio · <b>+/-</b> volumen</span><span><b>T</b> subtítulos</span>
     <span><b>Enter</b> confirmar · <b>R</b> reintentar</span>
-    <span><b>L</b> seguro rápido en puerta</span><span><b>E mantenido</b> alarma del despertador</span><span><b>Y</b> teléfono: marcarle a él o vecinos</span><span><b>Control</b> sticks mover/mirar</span><span><b>X usar · RB/RT aventar · A saltar</b></span>
+    <span><b>L</b> seguro rápido en puerta</span><span><b>1–5</b> inventario rápido</span><span><b>E mantenido</b> alarma del despertador</span><span><b>Y</b> teléfono: marcarle a él o vecinos</span><span><b>Control</b> sticks mover/mirar</span><span><b>X usar · RB/RT aventar · A saltar</b></span><span><b>B/LT agachar · R3 dejar</b></span><span><b>Cruceta ◀ teléfono · ▶ seguro · ▲▼ inventario</b></span>
     <span><b>Y linterna · LB correr</b></span><span><b>Start pausa · Back ayuda</b></span>
    </div></details>
   <div class="ctrls touchHelp">📱 Joystick + arrastrar para mirar; <b>Usar</b> (mantén 3 s = desconectar Xbox), <b>⬇ Dejar</b> suelta donde sea, <b>Lanzar</b> arriba de Usar carga el tiro (solo con algo en manos), botón <b>Seguro</b> frente a puerta, <b>mantén Usar</b> alarma, <b>📱</b> teléfono.</div>
@@ -558,13 +559,13 @@ body.lock-door #btnLock{display:flex}
   <div class="ctrls pcHelp"><div class="helpGrid">
     <span><b>WASD / flechas</b> moverse</span><span><b>Ratón</b> mirar (capturado)</span>
     <span><b>E / clic izquierdo</b> usar/agarrar</span><span><b>Q/G / clic derecho</b> aventar (mantén: cargar)</span>
-    <span><b>Shift</b> correr</span><span><b>C o Ctrl</b> agacharse</span>
+    <span><b>Shift</b> correr</span><span><b>C</b> agacharse</span>
     <span><b>Espacio</b> saltar</span><span><b>F</b> linterna</span>
     <span><b>V</b> soltar/dejar objeto o Xbox</span><span><b>E mantenido 3 s</b> desconectar Xbox</span><span><b>Martillo+ E</b> golpear Xbox/generador</span><span><b>Pinzas+ E</b> cortar cables</span><span><b>Rueda / [ ]</b> sensibilidad</span>
     <span><b>P</b> pausa · <b>Esc</b> soltar ratón</span><span><b>H</b> ayuda</span>
     <span><b>M</b> silencio · <b>+/-</b> volumen</span><span><b>T</b> subtítulos</span>
     <span><b>Enter</b> confirmar · <b>R</b> reintentar</span>
-    <span><b>L</b> seguro rápido en puerta</span><span><b>E mantenido</b> alarma del despertador</span><span><b>Y</b> teléfono: marcarle a él o vecinos</span><span><b>Control</b> sticks mover/mirar</span><span><b>X usar · RB/RT aventar · A saltar</b></span>
+    <span><b>L</b> seguro rápido en puerta</span><span><b>1–5</b> inventario rápido</span><span><b>E mantenido</b> alarma del despertador</span><span><b>Y</b> teléfono: marcarle a él o vecinos</span><span><b>Control</b> sticks mover/mirar</span><span><b>X usar · RB/RT aventar · A saltar</b></span><span><b>B/LT agachar · R3 dejar</b></span><span><b>Cruceta ◀ teléfono · ▶ seguro · ▲▼ inventario</b></span>
     <span><b>Y linterna · LB correr</b></span><span><b>Start pausa · Back ayuda</b></span>
    </div>
    <p>Al jugar, el ratón queda capturado para mirar en primera persona. <b>Esc</b> lo suelta; haz clic para recapturarlo. Si el navegador no deja capturarlo, puedes arrastrar con el ratón y girar con ←/→.</p>
@@ -2150,7 +2151,7 @@ addProp("peluche",9.55,3.53,5.15,0.28,0.3,0.24,"sph",0xb87a9a,MAT.fabric,0.4,4,"
 /* taller: herramientas clave */
 const hammerProp=addProp("martillo",12.55,1.0,4.05,0.09,0.07,0.34,"box",0x8a5a34,MAT.wood,1.4,13,"madera");hammerProp.kind="hammer";
 const pliersProp=addProp("pinzas de electricidad",13.55,0.99,4.1,0.07,0.05,0.24,"box",0xb03a3a,MAT.metal,0.7,9,"metal");pliersProp.kind="pliers";
-/* v14.7/v14.9 cuadros con retratos/paisajes acomodados como humano en la
+/* v14.7/v14.10 cuadros con retratos/paisajes acomodados como humano en la
    casa (escalera, sala, cocina, galería, oficina, pasillo y cuartos):
    fijos en la pared, NO se caen ni se empujan al pasar junto a ellos;
    solo se quitan con Usar o se rompen aventándoles algo / al caer fuerte.
@@ -2166,7 +2167,7 @@ for(const[cz,bg,shirt]of[[3.35,0x2e4a6b,0xb03a4a],[4.35,0x3a5a3a,0xe8c84a],[5.35
  const cy=clamp((cz-2.6)/4.48,0,1)*2.9+1.5;
  addCuadro(8.84,cy,cz,-1,0,bg,shirt,0.5,0.64); /* escalera principal, muro este */
 }
-/* v14.9 más cuadros: sin tapar puertas, ventanas ni pasos */
+/* v14.10 más cuadros: sin tapar puertas, ventanas ni pasos */
 addCuadro(8.84,1.68,2.25,-1,0,0x2e5a4a,0xe8c84a,0.58,0.66);  /* sala/recibidor, muro este */
 addCuadro(3.35,1.68,4.75,0,1,0x6e4a2a,0x3a8c8c,0.66,0.54);   /* cocina, muro sur */
 addCuadro(5.31,1.68,6.65,-1,0,0x3a5a3a,0xd84a3a,0.58,0.66);  /* cocina, muro este */
@@ -7639,7 +7640,7 @@ function updatePlayer(dt){
  const mag=Math.hypot(ix,iz);
  if(mag>1){ix/=mag;iz/=mag}
  const wantRun=(keys["ShiftLeft"]||keys["ShiftRight"]||player.runToggle||gamepadRun)&&iz>0.1&&G.time>=(player.stunUntil||0);
- const crouch=player.crouch||keys["ControlLeft"]||keys["ControlRight"]||keys["KeyC"]||gamepadCrouch;
+ const crouch=player.crouch||keys["KeyC"]||gamepadCrouch; /* v14.10 sin Ctrl: Ctrl+W cierra la pestana */
  let speed=crouch?1.9:3.4;
  const stunned=G.time<(player.stunUntil||0); /* v14.1 aturdido por puerta */
  if(stunned)speed*=0.34;
@@ -7703,7 +7704,7 @@ function updateProps(dt){
   if(p.rest){
    /* v13.2 empuje con peso: al caminar contra algo tirado se desliza
       según su masa (ligero sale fácil, pesado casi ni se mueve) */
-   if(G.started&&!p.inv&&!p.wall&&Math.abs(p.y-(player.y+p.sy/2))<1.1){ /* v14.9 cuadro en pared: no se empuja ni se cae al pasar */
+   if(G.started&&!p.inv&&!p.wall&&Math.abs(p.y-(player.y+p.sy/2))<1.1){ /* v14.10 cuadro en pared: no se empuja ni se cae al pasar */
     const dx=p.x-player.x,dz=p.z-player.z,d=Math.hypot(dx,dz);
     if(d>0.01&&d<0.42+p.r&&(keys.KeyW||keys.KeyA||keys.KeyS||keys.KeyD||joyVec.x||joyVec.y)){
      const push=clamp(1.6/Math.max(p.mass,0.25),0.25,2.2);
@@ -8140,7 +8141,7 @@ function nearestInteract(){
  /* v11: el despertador es un prop normal: se agarra, se deja, se esconde;
     mantén Usar sobre él (o llevándolo) para poner su alarma 15/30/60 s */
  if(player.heldXbox&&!best)best={kind:"heldXbox",label:inputMode==="touch"?"Llevas el Xbox · ⬇ Dejar suave o mantén Lanzar":"Llevas el Xbox · V dejar suave · Q/clic der. aventar"};
- if(player.heldXbox2&&!best)best={kind:"heldXbox2",label:"Llevas la Series X del amigo · ⬇ Dejar suave o mantén Lanzar"};
+ if(player.heldXbox2&&!best)best={kind:"heldXbox2",label:inputMode==="touch"?"Llevas la Series X del amigo · ⬇ Dejar suave o mantén Lanzar":"Llevas la Series X del amigo · V dejar suave · Q/clic der. aventar"};
  if(player.held&&!best)best={kind:"held",label:player.held.name==="despertador"
    ?"⏰ Despertador en mano: mantén Usar = alarma 15/30/60 s · ⬇ Dejar donde sea"
    :inputMode==="touch"?"Toca Lanzar arriba de Usar (mantén para cargar) o ⬇ Dejar el "+player.held.name:"Lanzar "+player.held.name+" (mantén para cargar)"};
@@ -8662,7 +8663,7 @@ function interact(){
   const closing=door.target>0.5;
   door.target=closing?0:DOOR_OPEN;door.speed=DOOR_SPEED;
   if(closing)door.closedByPlayerAt=G.time;
-  /* v14.9 la puerta anterior a la del taller (oficina) ya no se azota
+  /* v14.10 la puerta anterior a la del taller (oficina) ya no se azota
      cuando pasas/cierras tú ni baja paciencia por eso; lo demás igual
      (los NPCs sí azotan, otras puertas igual que antes) */
   const noSlamForPlayer=door.name==="oficina";
@@ -8839,7 +8840,7 @@ function resetGame(){
  for(const p of props){p.x=p.home.x;p.y=p.home.y;p.z=p.home.z;p.vx=p.vy=p.vz=0;
   p.held=false;p.npcHeld=false;p.thrown=0;p.rest=true;p.spinV=0;p.lastHit=-9;
   p.broken=false;p.npcThrown=false;p.hasWater=p.name==="vaso";p.throwOrigin=null;
-  if(p.kind==="cuadro"){p.wall=true;p.spin=p.homeSpin||0}} /* v14.9 cuadro de vuelta fijo a su pared */
+  if(p.kind==="cuadro"){p.wall=true;p.spin=p.homeSpin||0}} /* v14.10 cuadro de vuelta fijo a su pared */
  cancelCharge();for(const k in keys)keys[k]=false;joyVec={x:0,y:0};mouseDrag=null;
  player.eyeH=1.62;player.bob=0;player.stepAcc=0;player.speedNow=0;player.crouchNow=false;
  npc.speed=0;npc.walkPhase=0;npc.headYaw=0;npc.headPitch=0;npc.coverEyes=0;npc.gestureT=0;npc.flashStunUntil=0;npc.flashStunCdUntil=0;npc.flashHits=[];if(typeof npc2!=="undefined"){npc2.flashStunUntil=0;npc2.flashStunCdUntil=0;npc2.flashHits=[]}
@@ -9175,7 +9176,7 @@ function drawProps(){
     0.07,0.012,0.05,p.color,p.mat,0.15,i*1.3);
    continue;
   }
-  if(p.kind==="cuadro"){ /* marco + retrato: fondo, cabeza y hombros (v14.9 orientado por face) */
+  if(p.kind==="cuadro"){ /* marco + retrato: fondo, cabeza y hombros (v14.10 orientado por face) */
    const ry=p.wall?0:p.spin,fx=p.faceX!==undefined?p.faceX:-1,fz=p.faceZ||0;
    const alongX=Math.abs(fz)>0.5,ox=fx*0.04,oz=fz*0.04;
    drawBox(p.x,p.y,p.z,p.sx,p.sy,p.sz,p.color,p.mat,0,ry,p.held?0.3:0);
@@ -9489,7 +9490,7 @@ addEventListener("resize",()=>{resize();_menuDirty=true});resize();
 
 /* ---------- entrada: PC (captura de ratón + teclas) / táctil / control ---------- */
 const hasTouch=(navigator.maxTouchPoints>0)||(window.matchMedia&&matchMedia("(pointer:coarse)").matches);
-let inputMode=hasTouch?"touch":((window.matchMedia&&matchMedia("(pointer:fine)").matches)?"pc":"touch");
+let inputMode=(window.matchMedia&&matchMedia("(pointer:fine)").matches&&matchMedia("(hover:hover)").matches)?"pc":"touch"; /* v14.10 PC con pantalla tactil ya no queda en modo celular */
 let pointerLocked=false,lockWanted=false,lockLost=false,lockFallback=false,lockRejected=false;
 let suppressLockLost=false,helpOpen=false,muted=false,volumeBeforeMute=volume;
 let gamepadVec={x:0,y:0},gamepadRun=false,gamepadCrouch=false,gamepadConnected=false;
@@ -9503,17 +9504,18 @@ function controlToast(text){
 function updateKeyHints(){
  const el=$("keyHints");
  if(inputMode==="gamepad"){
-  el.innerHTML="🎮 <b>Control:</b> sticks mover/mirar · X usar · RB/RT aventar<br>A saltar · Y linterna · LB correr · ◀ teléfono · Start pausa";
+  el.innerHTML="🎮 <b>Control:</b> sticks mover/mirar · X usar · RB/RT aventar<br>A saltar · Y linterna · LB correr · B agachar · R3 dejar<br>◀ teléfono · ▶ seguro · ▲▼ inventario · Start pausa";
  }else{
   el.innerHTML="⌨️ <b>WASD</b> mover · <b>E/clic</b> usar · <b>Q/clic der.</b> aventar<br>"+
-   "<b>Y</b> teléfono · <b>Shift</b> correr · <b>F</b> linterna · <b>P</b> pausa · <b>H</b> ayuda · Sens. "+
+   "<b>Y</b> teléfono · <b>L</b> seguro · <b>1–5</b> inventario · <b>V</b> dejar<br><b>Shift</b> correr · <b>C</b> agachar · <b>F</b> linterna · <b>P</b> pausa · <b>H</b> ayuda · Sens. "+
    Math.round(G.sens*100)+"%"+(muted?" · 🔇":"");
  }
 }
 function setInputMode(mode){
- if(hasTouch&&mode!=="touch")return; /* prioridad movil: con touch, los botones tactiles mandan */
  if(mode===inputMode)return;
- inputMode=mode;document.body.className=mode;updateKeyHints();
+ inputMode=mode;
+ if(document.body&&document.body.classList){document.body.classList.remove("pc","touch","gamepad");document.body.classList.add(mode)} /* v14.10 no borrar has-held/lock-door */
+ updateKeyHints();
  if(mode==="touch"&&pointerLocked)releaseMouseLock();
  updateLockPrompt();
 }
@@ -9694,7 +9696,7 @@ addEventListener("keydown",e=>{
  const inSetting=tag==="SELECT"||tag==="INPUT";
  const gameKeys=["Space","ArrowUp","ArrowDown","ArrowLeft","ArrowRight","KeyW","KeyA","KeyS","KeyD",
   "KeyE","KeyQ","KeyG","KeyF","KeyV","KeyP","KeyH","KeyM","KeyR","KeyT","KeyY","KeyL","Digit1","Digit2","Digit3",
-  "BracketLeft","BracketRight","Minus","Equal","Enter","Digit4","Digit5"];
+  "BracketLeft","BracketRight","Minus","Equal","Enter","Digit4","Digit5","Numpad1","Numpad2","Numpad3","Numpad4","Numpad5"];
  if(gameKeys.includes(e.code)&&!(inSetting&&["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space","Enter"].includes(e.code)))
   e.preventDefault();
  if(e.repeat)return;
@@ -9706,7 +9708,7 @@ addEventListener("keydown",e=>{
   if(e.code==="Escape"){closeWireGame();return}
  }
  if(e.code==="Enter"){confirmPrimary();return}
- if(e.code==="KeyY"&&G.started&&!G.caught){togglePhone();return}
+ if(e.code==="KeyY"&&G.started&&!G.caught&&!G.paused&&!helpOpen&&!WIRE.active){togglePhone();return}
  if(e.code==="KeyH"){toggleHelp();return}
  if(e.code==="KeyM"){toggleMute();return}
  if(e.code==="BracketLeft")setSensitivity(G.sens-0.05,true);
@@ -9733,7 +9735,7 @@ addEventListener("keydown",e=>{
   return;
  }
  if(!isPlaying())return;
- if(/^Digit[1-5]$/.test(e.code))selectSlot(+e.code.slice(5)-1); /* v13.2 inventario 1-5 */
+ if(/^(Digit|Numpad)[1-5]$/.test(e.code))selectSlot(+e.code.slice(-1)-1); /* v13.2 inventario 1-5 */
  if(e.code==="KeyF")toggleFlash();
  if(e.code==="KeyL")quickToggleSeguro(); /* v14.8 seguro rapido */
  if(e.code==="KeyE")interactDown();
@@ -9748,17 +9750,16 @@ addEventListener("keyup",e=>{
  if(e.code==="KeyQ")releaseCharge("keyQ");
  if(e.code==="KeyG")releaseCharge("keyG");
 });
-addEventListener("blur",()=>{
- for(const k in keys)keys[k]=false;
- cancelCharge();mouseDrag=null;
-});
+function clearStuckInput(){for(const k in keys)keys[k]=false;cancelCharge();mouseDrag=null;holdAction=null}
+addEventListener("blur",clearStuckInput);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)clearStuckInput()}); /* v14.10 sin teclas pegadas al cambiar de ventana */
 document.addEventListener("pointerlockchange",()=>{
  pointerLocked=document.pointerLockElement===canvas;
  if(pointerLocked){
   lockLost=false;lockRejected=false;suppressLockLost=false;updateLockPrompt();
  }else if(G.started&&!G.paused&&!G.caught&&!helpOpen&&inputMode==="pc"&&lockWanted&&!lockFallback){
   if(suppressLockLost){suppressLockLost=false}
-  else{lockLost=true;cancelCharge();updateLockPrompt()}
+  else{lockLost=true;cancelCharge();holdAction=null;updateLockPrompt()}
  }else suppressLockLost=false;
 });
 document.addEventListener("pointerlockerror",()=>{
@@ -9838,8 +9839,7 @@ function pollGamepad(dt){
  const active=Math.abs(ax(0))>0||Math.abs(ax(1))>0||Math.abs(ax(2))>0||Math.abs(ax(3))>0||
   gp.buttons.some(b=>b&&b.pressed);
  if(active)setInputMode("gamepad");
- gamepadVec={x:ax(0)+(btn(15)?1:0)-(btn(14)?1:0),
-             y:ax(1)+(btn(13)?1:0)-(btn(12)?1:0)};
+ gamepadVec={x:ax(0),y:ax(1)}; /* v14.10 cruceta = acciones, ya no mueve ni abre telefono a la vez */
  gamepadRun=btn(4)||btn(10);
  gamepadCrouch=btn(1)||btn(6);
  const pressed=i=>btn(i)&&!gamepadPrev[i];
@@ -9851,10 +9851,15 @@ function pollGamepad(dt){
   if(!btn(2)&&gamepadPrev[2])interactUp();
   if(pressed(3))toggleFlash();
   if(pressed(11))dropProp(false); /* R3: dejar donde sea */
-  if(pressed(14))togglePhone(); /* cruceta izquierda: teléfono */
+  if(pressed(14)&&!G.paused&&!helpOpen&&!WIRE.active)togglePhone(); /* cruceta izquierda: teléfono */
+  if(pressed(15))quickToggleSeguro(); /* cruceta derecha: seguro */
+  if(pressed(12))selectSlot((INV.sel+4)%5); /* cruceta arriba: inventario */
+  if(pressed(13))selectSlot((INV.sel+1)%5); /* cruceta abajo: inventario */
   if(btn(5)||btn(7))startCharge("gamepad");
   else if(chargeSource==="gamepad")releaseCharge("gamepad");
  }
+ if(pressed(0)&&(!G.started||G.caught||G.paused))confirmPrimary(); /* A confirma en menus */
+ if(pressed(1)&&(helpOpen||G.paused||V10.phone.open)){if(helpOpen)toggleHelp(false);else if(V10.phone.open)togglePhone(false);else setPaused(false)}
  if(pressed(8))toggleHelp();
  if(pressed(9)){
   if(helpOpen)toggleHelp(false);
@@ -10026,7 +10031,7 @@ bindBtn("btnRun",()=>{player.runToggle=!player.runToggle;$("btnRun").classList.t
 bindBtn("btnCrouch",()=>{player.crouch=!player.crouch;$("btnCrouch").classList.toggle("on",player.crouch)});
 bindBtn("btnJump",()=>{if(isPlaying())jump()});
 bindBtn("btnPause",()=>setPaused(!G.paused));
-bindBtn("btnPhone",()=>{if(G.started&&!G.caught)togglePhone()});
+bindBtn("btnPhone",()=>{if(G.started&&!G.caught&&!G.paused&&!helpOpen&&!WIRE.active)togglePhone()});
 $("btnCallNpc").addEventListener("click",()=>callNpc());
 $("btnCallFriend").addEventListener("click",()=>callFriend());
 function setMode(mode){
@@ -10100,7 +10105,7 @@ try{
  if(savedSens>=0.4&&savedSens<=2)G.sens=savedSens;
 }catch(e){}
 $("setSens").value=Math.round(G.sens*100);
-document.body.className=inputMode;
+if(document.body&&document.body.classList)document.body.classList.add(inputMode);
 updateKeyHints();
 /* ---------- ambiente nocturno ---------- */
 function updateAmbience(dt){
@@ -10170,8 +10175,8 @@ function frame(now){
   if(promptT<=0){promptT=0.12;
    const it=nearestInteract();const el=$("prompt");
    if(it){
-    const prefix=inputMode==="pc"?(it.kind==="held"?"[Q / clic derecho] ":"[E / clic] ")
-     :inputMode==="gamepad"?(it.kind==="held"?"[RB/RT] ":"[X] ")
+    const prefix=inputMode==="pc"?((it.kind==="held"||it.kind==="heldXbox"||it.kind==="heldXbox2")?"":"[E / clic] ")
+     :inputMode==="gamepad"?((it.kind==="held"||it.kind==="heldXbox"||it.kind==="heldXbox2")?"":"[X] ")
      :(it.kind==="held"||it.kind==="heldXbox")?""
      :(it.kind==="xboxHold"||it.kind==="xboxConnect")?"[Mantén Usar] ":"[Toca Usar] ";
     el.textContent=prefix+it.label;el.style.display="block";
