@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Paciencia Cero · v19.1</title>
+<title>Paciencia Cero · v19.2</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#05070d">
 <meta name="mobile-web-app-capable" content="yes">
@@ -593,7 +593,7 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
 <div class="hud" id="subtitle"></div>
 <div class="hud" id="sysHud">⚡ Luz: sí · 🎮 GameBox S: sala</div></div>
 <div class="hud" id="holdWrap"><span id="holdLabel">Desconectando…</span><div id="holdBarWrap"><div id="holdBar"></div></div></div>
-<div class="hud" id="version">Paciencia Cero · v19.1</div>
+<div class="hud" id="version">Paciencia Cero · v19.2</div>
 <div class="hud" id="keyHints"></div>
 <div class="hud" id="controlToast"></div>
 <div id="updateToast"></div>
@@ -645,7 +645,7 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
   <div style="font-size:44px">🎮</div>
   <h1>Paciencia Cero</h1>
   <p>De noche, Original juega GameBox y su amigo su GameBox X. Moléstalos sin que te atrapen: paciencia bajo 50% = persecución. Tienes 5 corazones; si llegas a 0 despiertas en la jaula del sótano.</p>
-  <p><b>v19.1:</b> amigo sin bucle en el taller y discusión por el generador · paciencia bajo 50: <span style="color:#ff6b5e">rojo = contra ti</span>, <span style="color:#5ea8ff">azul = contra el otro</span> (solo te culpa si te vio) · geometría apenas redondeada.</p>
+  <p><b>v19.2:</b> linterna al cuerpo pregunta pa' qué le apuntas; a la cara sí se enoja.</p>
   <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick para moverte, arrastra la pantalla para mirar y botones grandes para todo. Mantén <b>Usar</b> 3 s junto al GameBox para desconectarlo sin que sepa si no te ve, y toca <b>⬇ Dejar</b> para soltarlo donde sea. Mantén <b>Lanzar</b> (arriba de Usar, solo con algo en manos) para cargar el tiro. Frente a una puerta cerrada sale el botón <b>Seguro 🔒</b>: manténlo medio segundo (él la fuerza a golpes). <b>Mantén Usar</b> frente al <b>despertador</b> para poner su alarma; el despertador se agarra, se deja donde sea y se esconde. Toca <b>📱</b> arriba para marcarle a él o a los vecinos. Con martillo, Usar golpea (también rompe ventanas); con pinzas, Usar abre cables (orden 1 rojo, 2 amarillo, 3 azul). Puedes salir por la puerta principal a la calle y banqueta, pero no entrar a las casas vecinas.</div>
   <details class="ctrls pcHelp"><summary>⌨️ <b>Controles PC — tecla para cada cosa</b></summary><div class="helpGrid">
     <span><b>WASD / flechas</b> moverse</span><span><b>Ratón</b> mirar (capturado)</span>
@@ -716,8 +716,8 @@ body:has(.overlay:not(.hidden)) #hudLeft,body:has(.overlay:not(.hidden)) #hotbar
  </div>
 </div>
 
-<script src="assets/texturas.js?v=19.1"></script>
-<script src="assets/sonidos.js?v=19.1"></script>
+<script src="assets/texturas.js?v=19.2"></script>
+<script src="assets/sonidos.js?v=19.2"></script>
 <script>
 "use strict";
 /* ============ PACIENCIA CERO v12 — motor WebGL ligero propio ============ */
@@ -8582,6 +8582,8 @@ let radioSfxT=0,waterSfxT=0;
 (LINES.linterna_ciego_oir=LINES.linterna_ciego_oir||[]).push("¡¿Quién anda ahí?! ¡No veo ni madres, cabrón!","¡Te oí, desgraciado! ¡Ahorita que vea vas a ver!","¡No veo nada pero te escucho, menso!");
 (LINES.amigo_linterna_ciego_oir=LINES.amigo_linterna_ciego_oir||[]).push("¡¿Quién anda ahí, güey?! ¡No veo ni madres!","¡Te oí, compa! ¡Ahorita que vea vas a ver!","¡No veo nada, compa, pero tus pasos sí se oyen!");
 (LINES.amigo_linterna_aturdido=LINES.amigo_linterna_aturdido||[]).push("¡AAAH, GÜEY! ¡Me dejaste ciego con esa pinche linterna, compa!","¡No veo nada, desgraciado! ¡Apaga esa madre, cabrón!","¡Puras lucecitas veo, compa, me dejaste ciego!","¡Me encandilaste todo, compa! ¡Ahorita que vea te mato!","¡Ay, mis ojos, pinche pendejo! ¡Qué traes, güey?!","¡Párale con la linterna, compa, ya me aturdiste!");
+(LINES.linterna_cuerpo=LINES.linterna_cuerpo||[]).push("¿Pa' qué me apuntas con esa linterna, cabrón?","Ey, ¿qué traes? ¿Pa' qué me alumbras a mí?","¿Qué quieres, menso? Deja de apuntarme la luz.","Órale, ¿y esa linterna pa' qué o qué?","No me estés alumbrando, güey, ¿qué buscas?","¿Me estás revisando o qué chingados, cabrón?");
+(LINES.amigo_linterna_cuerpo=LINES.amigo_linterna_cuerpo||[]).push("¿Pa' qué me apuntas la linterna, compa?","Ey, güey, ¿qué traes alumbrándome?","¿Qué buscas, compa? No me apuntes esa luz.","Órale, ¿y esa lucecita pa' qué es?","Deja de alumbrarme, menso, ¿qué quieres?","¿Me andas revisando o qué, cabrón?");
 function setAnim(w,kind,dur){if(w)w.anim={kind,t:0,dur:dur||1}}
 function animK(w,kind){const a=w&&w.anim;return a&&a.kind===kind?clamp(a.t/a.dur,0,1):-1}
 const CLIMA={rain:0.55,target:0.55,baseT:40,storm:false,stormT:0,nextStorm:300,
@@ -8935,6 +8937,42 @@ function updateStare(dt){
  if(duoOn())stareCheck(npc2,dt);
 }
 /* v14.1: azotar puertas es solo de ellos (npcSlamDoorLock); sin botón ni tecla del jugador */
+/* v19.2 linterna: a la cara si se enoja; al cuerpo se da cuenta y
+   pregunta pa' que le apuntas, sin bajar paciencia. Ambos NPCs. */
+function flashAimKind(w){
+ if(!w||!G.flash||flashStunned(w)||playerHidden())return null;
+ const d=dist2(player.x,player.z,w.x,w.z);
+ if(d>8||Math.abs(player.y-w.y)>1.6)return null;
+ const e=playerEye(),headY=w.y+(w.sitBlend>0.5?1.22:1.64);
+ const dir=[Math.sin(player.yaw)*Math.cos(player.pitch),Math.sin(player.pitch),Math.cos(player.yaw)*Math.cos(player.pitch)];
+ const perp=(x,y,z)=>{const vx=x-e.x,vy=y-e.y,vz=z-e.z,t=vx*dir[0]+vy*dir[1]+vz*dir[2];
+  if(t<0.4)return 99;const px=vx-dir[0]*t,py=vy-dir[1]*t,pz=vz-dir[2]*t;
+  return Math.hypot(px,py,pz)};
+ if(perp(w.x,headY,w.z)<0.30&&losClear(e.x,e.y,e.z,w.x,headY,w.z))return "cara";
+ const y0=w.y+(w.sitBlend>0.5?0.45:0.30),y1=headY-0.22;
+ let best=99,bestY=y0;
+ for(let k=0;k<=8;k++){const y=y0+(y1-y0)*k/8,p=perp(w.x,y,w.z);
+  if(p<best){best=p;bestY=y}}
+ if(best<0.40&&losClear(e.x,e.y,e.z,w.x,bestY,w.z))return "cuerpo";
+ return null;
+}
+function flashAimReact(w,friend){
+ const kind=flashAimKind(w);
+ if(kind==="cara"){
+  w.bodyFlashT=0;w.coverEyes=0.6;
+  if(friend){provoke2(7.5*0.12,null,0);
+   if(G.time>(w.flashLineT||0)){w.flashLineT=G.time+4.5;speakFriend("amigo_linterna",4)}}
+  else{provoke(7.5*0.12,null,0);
+   if(G.time>flashLineT){flashLineT=G.time+4.5;speak("flash",4)}}
+ }else if(kind==="cuerpo"){
+  w.bodyFlashT=(w.bodyFlashT||0)+0.12;
+  if(w.bodyFlashT>=0.48&&G.time>(w.bodyFlashLineT||0)){
+   w.bodyFlashT=0;w.bodyFlashLineT=G.time+7;w.gestureT=0.8;
+   if(friend)speakFriend("amigo_linterna_cuerpo",3);
+   else speak("linterna_cuerpo",3);
+  }
+ }else w.bodyFlashT=0;
+}
 function updateProvocations(dt){
  setLoop("radio",!!(G.radioOn&&powerOn()),{vol:0.35,x:10.3,y:1,z:3.35});
  const tapFlow=G.waterOn&&(typeof waterAvailable!=="function"||waterAvailable());
@@ -8974,18 +9012,7 @@ function updateProvocations(dt){
  /* v18.11 atrás por un ratillo Y mirándolo; de espaldas no dice nada */
  const _lookNpc=d>0.01?(Math.sin(player.yaw)*(npc.x-player.x)+Math.cos(player.yaw)*(npc.z-player.z))/d:0;
  if(!blind&&_lookNpc>0.55&&d<1.35&&Math.abs(player.y-npc.y)<1&&Math.abs(angDiff(Math.atan2(player.x-npc.x,player.z-npc.z),npc.yaw))>2.0&&losClear(player.x,player.y+1.2,player.z,npc.x,npc.y+1.2,npc.z)){npc.behindT=(npc.behindT||0)+0.12;if(npc.behindT>=2.5&&G.time>(npc.proxLineT||0)){npc.proxLineT=G.time+8;speak("atras",4);npc.gestureT=0.8}}else npc.behindT=0;
- // linterna a la cara
- if(!blind&&G.flash&&d<8&&Math.abs(player.y-npc.y)<1.6){
-  const h=npcHeadPos(),e=playerEye();
-  const dir=[Math.sin(player.yaw)*Math.cos(player.pitch),Math.sin(player.pitch),Math.cos(player.yaw)*Math.cos(player.pitch)];
-  const to=[h.x-e.x,h.y-e.y,h.z-e.z];const L=Math.hypot(...to);
-  const dot=(dir[0]*to[0]+dir[1]*to[1]+dir[2]*to[2])/L;
-  if(dot>Math.cos(0.32)&&losClear(e.x,e.y,e.z,h.x,h.y,h.z)){
-   npc.coverEyes=0.6;
-   provoke(7.5*0.12,null,0);
-   if(G.time>flashLineT){flashLineT=G.time+4.5;speak("flash",4)}
-  }
- }
+ flashAimReact(npc,false); /* v19.2 cara enoja, cuerpo pregunta */
  /* v12.13 espejo: taparle la tele, pegarse y linterna a la cara
     también molestan al amigo igual que al original */
  if(duoOn()){
@@ -9002,16 +9029,7 @@ function updateProvocations(dt){
   }
   const _lookNpc2=d2>0.01?(Math.sin(player.yaw)*(npc2.x-player.x)+Math.cos(player.yaw)*(npc2.z-player.z))/d2:0;
   if(!blind2&&_lookNpc2>0.55&&d2<1.35&&Math.abs(player.y-npc2.y)<1&&Math.abs(angDiff(Math.atan2(player.x-npc2.x,player.z-npc2.z),npc2.yaw))>2.0&&losClear(player.x,player.y+1.2,player.z,npc2.x,npc2.y+1.2,npc2.z)){npc2.behindT=(npc2.behindT||0)+0.12;if(npc2.behindT>=2.5&&G.time>(npc2.proxLineT||0)){npc2.proxLineT=G.time+8;speakFriend("amigo_atras",4);npc2.gestureT=0.8}}else npc2.behindT=0;
-  if(!blind2&&G.flash&&d2<8&&Math.abs(player.y-npc2.y)<1.6){
-   const e2=playerEye(),h2={x:npc2.x,y:npc2.y+(npc2.sitBlend>0.5?1.22:1.64),z:npc2.z};
-   const dir2=[Math.sin(player.yaw)*Math.cos(player.pitch),Math.sin(player.pitch),Math.cos(player.yaw)*Math.cos(player.pitch)];
-   const to2=[h2.x-e2.x,h2.y-e2.y,h2.z-e2.z];const L2=Math.hypot(...to2);
-   const dot2=(dir2[0]*to2[0]+dir2[1]*to2[1]+dir2[2]*to2[2])/L2;
-   if(dot2>Math.cos(0.32)&&losClear(e2.x,e2.y,e2.z,h2.x,h2.y,h2.z)){
-    npc2.coverEyes=0.6;provoke2(7.5*0.12,null,0);
-    if(G.time>(npc2.flashLineT||0)){npc2.flashLineT=G.time+4.5;speakFriend("amigo_linterna",4)}
-   }
-  }
+  flashAimReact(npc2,true); /* v19.2 espejo: cara enoja, cuerpo pregunta */
  }
 }
 /* ---------- v8: vida de 5 corazones ---------- */
@@ -12105,7 +12123,7 @@ window.__game={
  toggleDoorSeguro,doorLockable,startDoorForce,cycleAlarm,pickLine,dialogueCount,LINES,
  colliders,doorMaxOpen,npcGoTo,npcRepath,friendGoTo,taskGo,friendTaskGo,handSpot,inStairZone,fetchToolStep,friendFetchHammer,startTask,rememberSeenItems,SEARCH_POINTS,toolProp,doors,npc2,XBOX2,BLAME,FRIEND_SPOT,friendDoor,duoOn,speakFriend,provoke2,triggerBlame,breakFriendTV,startFriendInterference,segCrossDoor,INV,invPickup,selectSlot,invFits,invCount,updateHotbar,invAudit,wheelInventory,ringDoorbell,steerMove,npcMove,friendMove,CLIMA,startStorm,stormWindowBrain,wakeInCage,goMenuFromPause,speakPlayer,moveEntityStepped,penetrationDepth,collideCircle,floorAt,dropProp,startPowerFixOriginal,startPowerFixFriend,PWR,powerOn,
  JBL,setJbl,updateJbl,STOVE,SMOKE,updateStove,updateSmoke,smokeVentRate,smokePickWindows,drawSmoke,stovePutIn,stoveTakeOut,toggleStove,consolePower,mainsPower,provoke,setAnger,angerColor,genDiscuss,MEM,remember,lastMemory,memoryLine,friendWindowBrain,shoutGrosero,
- CLIMA,startStorm,thunderNow,updateWeather,updateStare,setAnim,addCamShake,stunPlayer,toggleFlash,flashStunned,flashAimAt,canSeePlayer,friendCanSeePlayer,noiseEvent,updateProvocations,TRACKS,pickTrack,playTrackStep,sfxSlamDoor,sfxForceDoorHit,arbitrateActions,beginGenDrop,updateGenDrop,resumePendingGen,orderedSearchPoints,pointBlocked,calmAfterDefeat,breakCuadro,wakeInCage,defeat,
+ CLIMA,startStorm,thunderNow,updateWeather,updateStare,setAnim,addCamShake,stunPlayer,toggleFlash,flashStunned,flashAimAt,flashAimKind,canSeePlayer,friendCanSeePlayer,noiseEvent,updateProvocations,TRACKS,pickTrack,playTrackStep,sfxSlamDoor,sfxForceDoorHit,arbitrateActions,beginGenDrop,updateGenDrop,resumePendingGen,orderedSearchPoints,pointBlocked,calmAfterDefeat,breakCuadro,wakeInCage,defeat,
  startSleep,wakeByNoise,loudNoiseReact,npcSlamDoorLock,sfxTool,
  executeMischief,blameLevel,friendStartActivity,friendPlayProblem,friendCalm,callFriend,setMode,
  friendStartTask,clampNpcStep,shoutMain,shoutFriend,
