@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>La Casa del Xbox · v14.10</title>
+<title>La Casa del Xbox · v15</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#05070d">
 <meta name="mobile-web-app-capable" content="yes">
@@ -438,7 +438,7 @@ body.lock-door #btnLock{display:flex}
 <div class="hud" id="subtitle"></div>
 <div class="hud" id="sysHud">⚡ Luz: sí · 🎮 Xbox: sala</div></div>
 <div class="hud" id="holdWrap"><span id="holdLabel">Desconectando…</span><div id="holdBarWrap"><div id="holdBar"></div></div></div>
-<div class="hud" id="version">La Casa del Xbox · v14.10</div>
+<div class="hud" id="version">La Casa del Xbox · v15</div>
 <div class="hud" id="keyHints"></div>
 <div class="hud" id="controlToast"></div>
 <div id="lockPrompt" class="hidden"><div class="lockCard">
@@ -455,7 +455,7 @@ body.lock-door #btnLock{display:flex}
 <button class="tbtn dim" id="btnDrop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13h4l2 3h4l2-3h4v6a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M12 3v8"/><path d="m8.5 7.5 3.5 3.5 3.5-3.5"/></svg><span>Dejar</span></button>
 <button class="tbtn" id="btnInteract"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 13 8-7.5 1.5L8 20z"/><circle cx="18.5" cy="18.5" r="2.6"/><path d="M18.5 17v1.6l1.1.8"/></svg><span>Usar</span></button>
 <button class="tbtn" id="btnThrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><path d="M4 20c1-6 5-10 11-12" stroke-dasharray="3 3"/><path d="M3 20h6"/></svg><span>Lanzar</span></button>
-<button class="tbtn" id="btnLock" title="Seguro de la puerta (L)" aria-label="Poner o quitar el seguro de la puerta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.2" r="1.6" fill="currentColor" stroke="none"/></svg><span>Seguro</span></button>
+<button class="tbtn" id="btnLock" title="Seguro de la puerta (mantén E en PC)" aria-label="Poner o quitar el seguro de la puerta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.2" r="1.6" fill="currentColor" stroke="none"/></svg><span>Seguro</span></button>
 <button class="tbtn" id="btnFlash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 5 13.5h5L9.5 22 19 10h-5.5z"/></svg><span>Linterna</span></button>
 <button class="tbtn" id="btnRun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9a2.5 2.5 0 1 0-2.4-3.2"/><path d="M2 12.5h13a2.5 2.5 0 1 1-2.4 3.2"/><path d="M4 17h6"/></svg><span>Correr</span></button>
 <button class="tbtn" id="btnCrouch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><path d="m12 7-3 4 3 2 1 6"/><path d="m9 11-3.5 1.5M12 13l3.5 2 1 4.5"/><path d="M4 21.5h16"/></svg><span>Agachar</span></button>
@@ -491,18 +491,18 @@ body.lock-door #btnLock{display:flex}
   <div style="font-size:44px">🎮</div>
   <h1>La Casa del Xbox</h1>
   <p>De noche, Original juega Xbox y su amigo su Series X. Moléstalos sin que te atrapen: paciencia bajo 50% = persecución. Tienes 5 corazones; si llegas a 0 despiertas en la jaula del sótano.</p>
-  <p><b>v14.10:</b> PC revisada: ratón/teclas/control sin errores. <b>Quitado:</b> botones táctiles estorbando en PC.</p>
+  <p><b>v15:</b> despiertas en la jaula con cinemática, ruedita = inventario, E/R/F en orden, tormenta con aire y mejor navegación. <b>Quitado:</b> botón continuar.</p>
   <div class="ctrls touchHelp">📱 <b>Celular primero:</b> joystick para moverte, arrastra la pantalla para mirar y botones grandes para todo. Mantén <b>Usar</b> 3 s junto al Xbox para desconectarlo sin que sepa si no te ve, y toca <b>⬇ Dejar</b> para soltarlo donde sea. Mantén <b>Lanzar</b> (arriba de Usar, solo con algo en manos) para cargar el tiro. Frente a una puerta cerrada sale el botón <b>Seguro 🔒</b>: un toque y listo (él la fuerza a golpes). <b>Mantén Usar</b> frente al <b>despertador</b> para poner su alarma; el despertador se agarra, se deja donde sea y se esconde. Toca <b>📱</b> arriba para marcarle a él o a los vecinos. Con martillo, Usar golpea (también rompe ventanas); con pinzas, Usar abre cables (orden 1 rojo, 2 amarillo, 3 azul). Puedes salir por la puerta principal a la calle y banqueta, pero no entrar a las casas vecinas.</div>
   <details class="ctrls pcHelp"><summary>⌨️ <b>Controles PC — tecla para cada cosa</b></summary><div class="helpGrid">
     <span><b>WASD / flechas</b> moverse</span><span><b>Ratón</b> mirar (capturado)</span>
     <span><b>E / clic izquierdo</b> usar/agarrar</span><span><b>Q/G / clic derecho</b> aventar (mantén: cargar)</span>
     <span><b>Shift</b> correr</span><span><b>C</b> agacharse</span>
     <span><b>Espacio</b> saltar</span><span><b>F</b> linterna</span>
-    <span><b>V</b> soltar/dejar objeto o Xbox</span><span><b>E mantenido 3 s</b> desconectar Xbox</span><span><b>Martillo+ E</b> golpear Xbox/generador</span><span><b>Pinzas+ E</b> cortar cables</span><span><b>Rueda / [ ]</b> sensibilidad</span>
+    <span><b>V</b> soltar/dejar objeto o Xbox</span><span><b>E mantenido 3 s</b> desconectar Xbox</span><span><b>Martillo+ E</b> golpear Xbox/generador</span><span><b>Pinzas+ E</b> cortar cables</span><span><b>Rueda / 1–5</b> inventario</span><span><b>[ ]</b> sensibilidad</span>
     <span><b>P</b> pausa · <b>Esc</b> soltar ratón</span><span><b>H</b> ayuda</span>
     <span><b>M</b> silencio · <b>+/-</b> volumen</span><span><b>T</b> subtítulos</span>
-    <span><b>Enter</b> confirmar · <b>R</b> reintentar</span>
-    <span><b>L</b> seguro rápido en puerta</span><span><b>1–5</b> inventario rápido</span><span><b>E mantenido</b> alarma del despertador</span><span><b>Y</b> teléfono: marcarle a él o vecinos</span><span><b>Control</b> sticks mover/mirar</span><span><b>X usar · RB/RT aventar · A saltar</b></span><span><b>B/LT agachar · R3 dejar</b></span><span><b>Cruceta ◀ teléfono · ▶ seguro · ▲▼ inventario</b></span>
+    <span><b>Enter</b> confirmar · <b>R</b> timbre (en pausa: reintentar)</span>
+    <span><b>E</b> usar (1 clic) · <b>mantén E</b> seguro</span><span><b>R</b> timbre · <b>F</b> linterna</span><span><b>E mantenido</b> alarma del despertador</span><span><b>Y</b> teléfono: marcarle a él o vecinos</span><span><b>Control</b> sticks mover/mirar</span><span><b>X usar · RB/RT aventar · A saltar</b></span><span><b>B/LT agachar · R3 dejar</b></span><span><b>Cruceta ◀ teléfono · ▶ seguro · ▲▼ inventario</b></span>
     <span><b>Y linterna · LB correr</b></span><span><b>Start pausa · Back ayuda</b></span>
    </div></details>
   </div>
@@ -521,7 +521,7 @@ body.lock-door #btnLock{display:flex}
 <div class="overlay hidden" id="pauseMenu">
  <div class="card">
   <h2>Pausa</h2>
-  <div class="setrow"><span>Sensibilidad (rueda/[ ])</span><input type="range" id="setSens" min="40" max="200" value="100"></div>
+  <div class="setrow"><span>Sensibilidad ([ ])</span><input type="range" id="setSens" min="40" max="200" value="100"></div>
   <div class="setrow"><span>Volumen (+/-)</span><input type="range" id="setVol" min="0" max="100" value="85"></div>
   <div class="setrow"><span>Subtítulos (T)</span><input type="checkbox" id="setSubs" checked style="width:22px;height:22px"></div>
   <details class="ctrls pcHelp"><summary>⌨️ Controles PC (H)</summary><div class="helpGrid">
@@ -529,11 +529,11 @@ body.lock-door #btnLock{display:flex}
     <span><b>E / clic izquierdo</b> usar/agarrar</span><span><b>Q/G / clic derecho</b> aventar (mantén: cargar)</span>
     <span><b>Shift</b> correr</span><span><b>C</b> agacharse</span>
     <span><b>Espacio</b> saltar</span><span><b>F</b> linterna</span>
-    <span><b>V</b> soltar/dejar objeto o Xbox</span><span><b>E mantenido 3 s</b> desconectar Xbox</span><span><b>Martillo+ E</b> golpear Xbox/generador</span><span><b>Pinzas+ E</b> cortar cables</span><span><b>Rueda / [ ]</b> sensibilidad</span>
+    <span><b>V</b> soltar/dejar objeto o Xbox</span><span><b>E mantenido 3 s</b> desconectar Xbox</span><span><b>Martillo+ E</b> golpear Xbox/generador</span><span><b>Pinzas+ E</b> cortar cables</span><span><b>Rueda / 1–5</b> inventario</span><span><b>[ ]</b> sensibilidad</span>
     <span><b>P</b> pausa · <b>Esc</b> soltar ratón</span><span><b>H</b> ayuda</span>
     <span><b>M</b> silencio · <b>+/-</b> volumen</span><span><b>T</b> subtítulos</span>
-    <span><b>Enter</b> confirmar · <b>R</b> reintentar</span>
-    <span><b>L</b> seguro rápido en puerta</span><span><b>1–5</b> inventario rápido</span><span><b>E mantenido</b> alarma del despertador</span><span><b>Y</b> teléfono: marcarle a él o vecinos</span><span><b>Control</b> sticks mover/mirar</span><span><b>X usar · RB/RT aventar · A saltar</b></span><span><b>B/LT agachar · R3 dejar</b></span><span><b>Cruceta ◀ teléfono · ▶ seguro · ▲▼ inventario</b></span>
+    <span><b>Enter</b> confirmar · <b>R</b> timbre (en pausa: reintentar)</span>
+    <span><b>E</b> usar (1 clic) · <b>mantén E</b> seguro</span><span><b>R</b> timbre · <b>F</b> linterna</span><span><b>E mantenido</b> alarma del despertador</span><span><b>Y</b> teléfono: marcarle a él o vecinos</span><span><b>Control</b> sticks mover/mirar</span><span><b>X usar · RB/RT aventar · A saltar</b></span><span><b>B/LT agachar · R3 dejar</b></span><span><b>Cruceta ◀ teléfono · ▶ seguro · ▲▼ inventario</b></span>
     <span><b>Y linterna · LB correr</b></span><span><b>Start pausa · Back ayuda</b></span>
    </div></details>
   <div class="ctrls touchHelp">📱 Joystick + arrastrar para mirar; <b>Usar</b> (mantén 3 s = desconectar Xbox), <b>⬇ Dejar</b> suelta donde sea, <b>Lanzar</b> arriba de Usar carga el tiro (solo con algo en manos), botón <b>Seguro</b> frente a puerta, <b>mantén Usar</b> alarma, <b>📱</b> teléfono.</div>
@@ -548,7 +548,8 @@ body.lock-door #btnLock{display:flex}
   <div style="font-size:44px">😡</div>
   <h2 id="caughtTitle">¡Te dejó sin corazones!</h2>
   <p id="caughtLine">«¡Ya te chingué, cabrón!»</p>
-  <button class="bigbtn" id="btnContinue">Continuar (Enter) — corazones llenos, a la entrada</button>
+  <button class="bigbtn" id="btnMenuCaught">🏠 Ir al menú</button>
+  <p style="opacity:.85">…o despiertas solo en la jaula del sótano.</p>
   <button class="bigbtn alt" id="btnRetry">Reintentar desde cero (R)</button>
  </div>
 </div>
@@ -561,11 +562,11 @@ body.lock-door #btnLock{display:flex}
     <span><b>E / clic izquierdo</b> usar/agarrar</span><span><b>Q/G / clic derecho</b> aventar (mantén: cargar)</span>
     <span><b>Shift</b> correr</span><span><b>C</b> agacharse</span>
     <span><b>Espacio</b> saltar</span><span><b>F</b> linterna</span>
-    <span><b>V</b> soltar/dejar objeto o Xbox</span><span><b>E mantenido 3 s</b> desconectar Xbox</span><span><b>Martillo+ E</b> golpear Xbox/generador</span><span><b>Pinzas+ E</b> cortar cables</span><span><b>Rueda / [ ]</b> sensibilidad</span>
+    <span><b>V</b> soltar/dejar objeto o Xbox</span><span><b>E mantenido 3 s</b> desconectar Xbox</span><span><b>Martillo+ E</b> golpear Xbox/generador</span><span><b>Pinzas+ E</b> cortar cables</span><span><b>Rueda / 1–5</b> inventario</span><span><b>[ ]</b> sensibilidad</span>
     <span><b>P</b> pausa · <b>Esc</b> soltar ratón</span><span><b>H</b> ayuda</span>
     <span><b>M</b> silencio · <b>+/-</b> volumen</span><span><b>T</b> subtítulos</span>
-    <span><b>Enter</b> confirmar · <b>R</b> reintentar</span>
-    <span><b>L</b> seguro rápido en puerta</span><span><b>1–5</b> inventario rápido</span><span><b>E mantenido</b> alarma del despertador</span><span><b>Y</b> teléfono: marcarle a él o vecinos</span><span><b>Control</b> sticks mover/mirar</span><span><b>X usar · RB/RT aventar · A saltar</b></span><span><b>B/LT agachar · R3 dejar</b></span><span><b>Cruceta ◀ teléfono · ▶ seguro · ▲▼ inventario</b></span>
+    <span><b>Enter</b> confirmar · <b>R</b> timbre (en pausa: reintentar)</span>
+    <span><b>E</b> usar (1 clic) · <b>mantén E</b> seguro</span><span><b>R</b> timbre · <b>F</b> linterna</span><span><b>E mantenido</b> alarma del despertador</span><span><b>Y</b> teléfono: marcarle a él o vecinos</span><span><b>Control</b> sticks mover/mirar</span><span><b>X usar · RB/RT aventar · A saltar</b></span><span><b>B/LT agachar · R3 dejar</b></span><span><b>Cruceta ◀ teléfono · ▶ seguro · ▲▼ inventario</b></span>
     <span><b>Y linterna · LB correr</b></span><span><b>Start pausa · Back ayuda</b></span>
    </div>
    <p>Al jugar, el ratón queda capturado para mirar en primera persona. <b>Esc</b> lo suelta; haz clic para recapturarlo. Si el navegador no deja capturarlo, puedes arrastrar con el ratón y girar con ←/→.</p>
@@ -2918,6 +2919,10 @@ LINES.tele_amigo_rota_original=["¡Le rompieron la tele al compa, no mames!","¡
 (LINES.azotar_cara=LINES.azotar_cara||[]).push("¡ME AZOTASTE LA PUERTA EN LA CARA, HIJO DE TU PUTA MADRE!","¡Casi me rompes la nariz con la puerta, pinche animal!","¡EN LA CARA, CABRÓN! ¡Ahorita te parto tu madre!","¡Pinche portazo en la jeta, desgraciado! ¡Ven para acá!","¡Me la cerraste en la cara, pendejo! ¡Valiste pura verga!","¡A la verga, casi me dejas sin dientes, hijo de la chingada!");
 (LINES.amigo_azotar=LINES.amigo_azotar||[]).push("¡¿QUIÉN AZOTÓ LA PUERTA, GÜEY?! ¡Retumbó todo!","¡Pinche portazo, compa, me sacaste un susto!","¡No azotes la puerta, cabrón, que se cae la casa!","¡A la verga, qué portazo! ¡Quién fue, desgraciado!","¡Otra vez azotando, pendejo? ¡Te voy a desmadrar!","¡Ese portazo me encabronó un chingo, güey!");
 (LINES.amigo_azotar_cara=LINES.amigo_azotar_cara||[]).push("¡ME AZOTASTE LA PUERTA EN LA CARA, CABRÓN!","¡Casi me rompes la nariz, pinche animal, güey!","¡EN LA CARA, DESGRACIADO! ¡Ahorita te parto tu madre!","¡Pinche portazo en la jeta, compa! ¡Ven para acá!","¡Me la cerraste en la cara, pendejo! ¡Valiste verga!","¡A la verga, casi me dejas sin dientes, hijo de la chingada!");
+/* v15 diálogos SOLO del jugador al despertar en la jaula */
+LINES.jugador_jaula=["Ah, ¿qué me pasó?","Ay, mi cabeza… ¿dónde estoy?","¿La jaula? No, otra vez no…","Me duele todo, ¿cuánto dormí?","Ah… ese golpe sí me dejó viendo estrellitas.","¿Y la llave? Tiene que estar por aquí.","Tranquilo, respira… salgo de esta.","No me acuerdo ni cómo llegué al sótano.","Ay, güey, qué madriza me pusieron.","Bueno, a buscar la llave antes de que bajen.","Mi cabeza suena como campana, carajo.","Otra vez encerrado… ya ni la burla perdonan.","Ok, ok, ya desperté. Ahora a salir de aquí.","¿Por qué huele a sótano y a derrota?","Me levanto despacito, que todo me duele."];
+LINES.ventana_cerrar_tormenta=["¡Cierro esta ventana, cabrón, que se mete todo el aire!","¡Pinche tormenta, está entrando el agua por la ventana!","¡A cerrar, desgraciado, que el aire me apaga todo!","¡Qué frío de mierda se está metiendo, güey!"];
+LINES.amigo_ventana_cerrar_tormenta=["¡Cierro mi ventana, compa, que se mete todo el aire!","¡Pinche tormenta, está entrando el agua a mi cuarto!","¡A cerrar, cabrón, que el aire me vuela todo!","¡Qué frío culero se está metiendo, güey!"];
 
 const voiceCache=new Map(); let speakingUntil=0,speakingPrio=0,speakStart=0,mouthLevel=0,currentVoiceSrc=null,voicePlayingUntil=0,pendingLine=null;
 function stopVoice(){if(currentVoiceSrc){try{currentVoiceSrc.stop()}catch(e){}currentVoiceSrc=null}
@@ -3031,6 +3036,28 @@ function speak(cat,prio,opts){
  return text;
 }
 function speakNeighbor(cat,prio){return speak(cat,prio||4,{speaker:"Vecino",rate:0.82,pos:{x:4.6,y:1.7,z:-7.45}})}
+/* v15 tu voz: subtítulo «Tú» y tono propio, una sola voz a la vez */
+function speakPlayer(text,prio){
+ const now=performance.now()/1000;
+ if(now<speakingUntil&&(prio||6)<=speakingPrio)return null;
+ if(currentVoiceSrc){try{currentVoiceSrc.stop()}catch(e){}currentVoiceSrc=null}
+ const estDur=clamp(text.length/12,1.3,5);
+ speakingUntil=now+estDur;speakingPrio=prio||6;speakStart=now;
+ if(subtitlesOn){const el=$("subtitle");el.textContent="Tú: «"+text+"»";el.style.display="block";
+  el.style.color="#bfe3ff";clearTimeout(speak._t);
+  speak._t=setTimeout(()=>{el.style.display="none"},estDur*1000+350)}
+ if(AC){const myStart=speakStart;
+  fetchVoice(text).then(buf=>{
+   const t=performance.now()/1000;
+   if(!buf||t>myStart+9||speakStart!==myStart)return;
+   resumeAudio();const src=AC.createBufferSource();src.buffer=buf;src.playbackRate.value=0.94;
+   src.connect(voiceFilter);src.start();currentVoiceSrc=src;
+   voicePlayingUntil=t+buf.duration/0.94;
+   src.onended=()=>{if(currentVoiceSrc===src)currentVoiceSrc=null};
+   speakingUntil=Math.max(speakingUntil,t+buf.duration/0.94);
+  });}
+ return text;
+}
 function prefetchVoices(){
  if(!AC)return;
  const lines=[LINES.idle[0],LINES.burst[0],LINES.sabotage[0],LINES.caught[0],
@@ -5019,7 +5046,7 @@ function updateLockBtn(){
  b.classList.toggle("on",!!(d&&d.seguro));
  const sp=b.querySelector?b.querySelector("span"):null;
  if(sp)sp.textContent=d&&d.seguro?"Quitar":"Seguro";
- b.title=d&&d.seguro?"Quitar el seguro (L)":"Poner el seguro (L)";
+ b.title=d&&d.seguro?"Quitar el seguro (mantén E)":"Poner el seguro (mantén E)";
 }
 function quickToggleSeguro(){
  const d=nearestLockDoor();if(!d)return false;
@@ -5407,6 +5434,18 @@ function updateTask(dt){
   }
   break}
  case "repairWindow": repairWindowTask(t,dt); break;
+ case "closeWindow":{ /* v15 cierra la ventana abierta por la tormenta */
+  const w=WINDOWS[t.win];
+  if(!w||w.state!=="intact"||!w.open){npc.task=null;calmTransition();break}
+  const pt=windowInsidePoint(w,t.alt||0),c=windowCenter(w);
+  if(taskGo(pt.x,pt.z,pt.y,2.7,dt)||t.t>26){
+   faceTo(c.x,c.z,dt);npc.gestureT=0.7;
+   w.open=false;w.closePlanAt=0;sfxDoor(true);
+   playNoise(0.2,900,0.2,"bandpass");
+   controlToast("🪟 Original cerró la ventana por la tormenta");
+   npc.task=null;calmTransition();
+  }
+  break}
  case "repairDoor": repairDoorTask(t,dt); break;
  case "alarm": alarmTask(t,dt); break;
  case "shower": showerTask(t,dt); break;
@@ -5422,35 +5461,47 @@ function updateTask(dt){
 function clearWalk(x1,z1,x2,z2,y){
  const d=Math.hypot(x2-x1,z2-z1),n=Math.max(2,Math.ceil(d/0.14));
  for(let i=1;i<n;i++){const t=i/n;
-  if(penetrationDepth(x1+(x2-x1)*t,z1+(z2-z1)*t,y,0.2)>0.02)return false}
+  if(penetrationDepth(x1+(x2-x1)*t,z1+(z2-z1)*t,y,0.26)>0.01)return false}
  return true;
 }
-function npcMove(dx,dz,sp,dt){
- const d=Math.hypot(dx,dz)||1;
- const ux=dx/d,uz=dz/d;
- const moved=moveEntityStepped(npc,ux*sp*dt,uz*sp*dt,0.2);
- if(moved>=sp*dt*0.55||sp*dt<0.005)return moved; /* v13 rodea antes de pegarse a la pared */
- const side=npc.avoidSide||1;
+/* v15 navegación por esquinas (ambos NPCs, Solo y Dúo): sonda adelante
+   con radio de cuerpo, rodea esquinas de muebles/modelos 3D y paredes
+   ANTES de pegarse, desliza por la pared y recuerda el lado sin oscilar */
+function steerMove(who,dx,dz,sp,dt){
+ const d=Math.hypot(dx,dz)||1,ux=dx/d,uz=dz/d;
+ const probe=(cx,cz,dist)=>penetrationDepth(who.x+cx*dist,who.z+cz*dist,who.y,0.24)>0.01;
+ const aheadBlocked=probe(ux,uz,0.55)||probe(ux,uz,0.9);
+ if(!aheadBlocked){
+  const moved=moveEntityStepped(who,ux*sp*dt,uz*sp*dt,0.2);
+  if(moved>=sp*dt*0.55||sp*dt<0.005)return moved;
+ }
+ const side=who.avoidSide||1;
  let best=null,bs=-1e9;
- for(const deg of[30,-30,55,-55,85,-85,115,-115,150,-150]){
+ for(const deg of[18,-18,38,-38,62,-62,90,-90,120,-120,155,-155]){
   const a=deg*side*Math.PI/180,c=Math.cos(a),sn=Math.sin(a);
   const cx=ux*c-uz*sn,cz=ux*sn+uz*c;
-  let clear=true;
-  for(let i=1;i<=4;i++){
-   const lx=npc.x+cx*0.16*i,lz=npc.z+cz*0.16*i;
-   if(penetrationDepth(lx,lz,npc.y,0.2)>0.015){clear=false;break}
+  let clear=true,pen=0;
+  for(let i=1;i<=5;i++){
+   const pd=penetrationDepth(who.x+cx*0.18*i,who.z+cz*0.18*i,who.y,0.24);
+   pen+=pd;if(pd>0.02){clear=false;break}
   }
   if(!clear)continue;
-  const progress=cx*ux+cz*uz;
-  const score=progress-Math.abs(deg)*0.0012;
+  /* avance hacia el objetivo + pegarse al lado recordado (sin zigzag) */
+  const score=(cx*ux+cz*uz)*1.6-Math.abs(deg)*0.0011-pen*2+
+   (Math.sign(deg)===side?0.06:0);
   if(score>bs){bs=score;best={cx,cz,deg}}
  }
  if(best){
-  npc.avoidSide=best.deg>0?1:-1;
-  return moveEntityStepped(npc,best.cx*sp*dt,best.cz*sp*dt,0.2);
+  who.avoidSide=best.deg>0?1:-1;
+  const m=moveEntityStepped(who,best.cx*sp*dt,best.cz*sp*dt,0.2);
+  if(m>0.001)return m;
  }
- return moved;
+ /* prensado en esquina: desliza por el eje libre */
+ const mx=moveEntityStepped(who,ux*sp*dt,0,0.2);
+ if(mx>0.001)return mx;
+ return moveEntityStepped(who,0,uz*sp*dt,0.2);
 }
+function npcMove(dx,dz,sp,dt){return steerMove(npc,dx,dz,sp,dt)}
 function npcGoTo(x,z,y,speed,dt){
  if(npc.doorForce)return false; /* v11 forzando puerta con seguro: quieto golpeando */
  if(npc.standT>0)return false; /* levantándose: no caminar todavía */
@@ -5926,32 +5977,7 @@ function friendGoTo(x,z,y,speed,dt){
  }
  return false;
 }
-function friendMove(dx,dz,sp,dt){
- /* v13 espejo de npcMove: si el paso directo está bloqueado (pared,
-    mueble, esquina) rodea por el lado que sí avanza, recordando el lado;
-    antes el amigo se quedaba chocando contra la pared al perseguir */
- const d=Math.hypot(dx,dz)||1,ux=dx/d,uz=dz/d;
- const moved=moveEntityStepped(npc2,ux*sp*dt,uz*sp*dt,0.2);
- if(moved>=sp*dt*0.55||sp*dt<0.005)return moved;
- const side=npc2.avoidSide||1;
- let best=null,bs=-1e9;
- for(const deg of[30,-30,55,-55,85,-85,115,-115,150,-150]){
-  const a=deg*side*Math.PI/180,c=Math.cos(a),sn=Math.sin(a);
-  const cx=ux*c-uz*sn,cz=ux*sn+uz*c;
-  let clear=true;
-  for(let i=1;i<=4;i++){
-   if(penetrationDepth(npc2.x+cx*0.16*i,npc2.z+cz*0.16*i,npc2.y,0.2)>0.015){clear=false;break}
-  }
-  if(!clear)continue;
-  const score=(cx*ux+cz*uz)-Math.abs(deg)*0.0012;
-  if(score>bs){bs=score;best={cx,cz,deg}}
- }
- if(best){
-  npc2.avoidSide=best.deg>0?1:-1;
-  return moveEntityStepped(npc2,best.cx*sp*dt,best.cz*sp*dt,0.2);
- }
- return moved;
-}
+function friendMove(dx,dz,sp,dt){return steerMove(npc2,dx,dz,sp,dt)} /* v15 espejo */
 function friendTaskGo(x,z,y,speed,dt){
  const d=dist2(npc2.x,npc2.z,x,z);
  if(Math.abs(npc2.y-y)<0.85&&(d<0.55||(d<0.75&&losClear(npc2.x,npc2.y+1.35,npc2.z,x,y+0.85,z)))){
@@ -6185,6 +6211,18 @@ function updateFriendTask(dt){
     controlToast("🪟 El amigo tapó la ventana con tablas del taller");
     friendDropHammer();updateSysHud();npc2.task=null;friendCalm();
    }
+  }
+  break}
+ case "closeWindow":{ /* v15 espejo: el amigo también cierra por tormenta */
+  const w=WINDOWS[t.win];
+  if(!w||w.state!=="intact"||!w.open){npc2.task=null;friendCalm();break}
+  const pt=windowInsidePoint(w,t.alt||0),c=windowCenter(w);
+  if(friendTaskGo(pt.x,pt.z,pt.y,2.7,dt)||t.t>26){
+   npc2.yaw+=angDiff(Math.atan2(c.x-npc2.x,c.z-npc2.z),npc2.yaw)*clamp(dt*6,0,1);
+   npc2.gestureT=0.7;w.open=false;w.closePlanAt=0;sfxDoor(true);
+   playNoise(0.2,900,0.2,"bandpass");
+   controlToast("🪟 El amigo cerró la ventana por la tormenta");
+   npc2.task=null;friendCalm();
   }
   break}
  case "repairTV":{
@@ -7182,11 +7220,46 @@ let radioSfxT=0,waterSfxT=0;
 function setAnim(w,kind,dur){if(w)w.anim={kind,t:0,dur:dur||1}}
 function animK(w,kind){const a=w&&w.anim;return a&&a.kind===kind?clamp(a.t/a.dur,0,1):-1}
 const CLIMA={rain:0.55,target:0.55,baseT:40,storm:false,stormT:0,nextStorm:300,
- thunderT:8,hailT:0,flash:0,dropAcc:0,reactCd:0,lineCd:50,scanT:2,rainNodes:null};
+ thunderT:8,hailT:0,flash:0,dropAcc:0,reactCd:0,lineCd:50,scanT:2,rainNodes:null,wind:0,winPlanT:1};
 function resetWeather(){CLIMA.rain=0.55;CLIMA.target=0.55;CLIMA.storm=false;CLIMA.stormT=0;
  CLIMA.nextStorm=G.time+rnd(200,560);CLIMA.flash=0;CLIMA.lineCd=rnd(40,90)}
 function startStorm(dur){CLIMA.storm=true;CLIMA.stormT=dur||rnd(50,90);CLIMA.thunderT=rnd(1.5,4);
- CLIMA.hailT=0; /* sin aviso: nomás se suelta */ }
+ CLIMA.hailT=0; /* sin aviso: nomás se suelta */
+ for(const w of WINDOWS)w.closePlanAt=0; /* v15 planean cerrar según cercanía */ }
+/* v15 tormenta: ventana abierta mete aire/agua/frío; el que esté cerca
+   la cierra rápido, el que juega o está lejos tarda más (ambos, espejo) */
+function stormWindowBrain(dt){
+ if(!CLIMA.storm)return;
+ CLIMA.winPlanT-=dt;if(CLIMA.winPlanT>0)return;CLIMA.winPlanT=1;
+ for(const w of WINDOWS){
+  if(w.state!=="intact"||!w.open)continue;
+  const c=windowCenter(w);
+  const dMain=dist2(npc.x,npc.z,c.x,c.z)+Math.abs(npc.y-c.y)*1.4;
+  const dFriend=duoOn()?dist2(npc2.x,npc2.z,c.x,c.z)+Math.abs(npc2.y-c.y)*1.4:1e9;
+  const friendCloser=dFriend<dMain-1.5;
+  if(!w.closePlanAt){
+   const d=Math.min(dMain,dFriend);
+   const playing=friendCloser?npc2.state==="JUGANDO":
+    (npc.state==="JUGANDO_XBOX"||npc.state==="MOLESTIA_ADVERTENCIA");
+   /* cerca = rápido (2-6 s); lejos/jugando = tarde (14-32 s) */
+   w.closePlanAt=G.time+(d<5?rnd(2,6):d<9?rnd(7,15):rnd(16,32))+(playing?rnd(6,14):0);
+   continue;
+  }
+  if(G.time<w.closePlanAt)continue;
+  const mainBusy=npc.sleeping||npc.state==="PERSIGUIENDO"||!!npc.task;
+  const friendBusy=!duoOn()||npc2.sleeping||npc2.state==="PERSIGUIENDO"||!!npc2.task;
+  if(friendCloser&&!friendBusy){
+   speakFriend("amigo_ventana_cerrar_tormenta",5);
+   friendStartTask("closeWindow",{win:w.id,phase:"goWindow"});w.closePlanAt=0;
+  }else if(!mainBusy){
+   speak("ventana_cerrar_tormenta",5);
+   startTask("closeWindow",{win:w.id,phase:"goWindow"});w.closePlanAt=0;
+  }else if(!friendBusy){
+   speakFriend("amigo_ventana_cerrar_tormenta",5);
+   friendStartTask("closeWindow",{win:w.id,phase:"goWindow"});w.closePlanAt=0;
+  }else w.closePlanAt=G.time+rnd(4,9); /* ocupados: lo reprograman */
+ }
+}
 function ensureRainNodes(){
  if(!AC||CLIMA.rainNodes)return;
  try{
@@ -7217,7 +7290,8 @@ function updateWeather(dt){
  CLIMA.flash=Math.max(0,CLIMA.flash-dt*3.2);
  if(!CLIMA.storm&&G.time>=CLIMA.nextStorm)startStorm();
  if(CLIMA.storm){
-  CLIMA.stormT-=dt;CLIMA.target=1.7;
+  CLIMA.stormT-=dt;CLIMA.target=2.15;CLIMA.wind=lerp(CLIMA.wind,1,clamp(dt*0.5,0,1));
+  stormWindowBrain(dt);
   CLIMA.thunderT-=dt;
   if(CLIMA.thunderT<=0){CLIMA.thunderT=rnd(6,16);thunderNow()}
   CLIMA.hailT-=dt;
@@ -7231,10 +7305,26 @@ function updateWeather(dt){
   if(CLIMA.stormT<=0){CLIMA.storm=false;CLIMA.nextStorm=G.time+rnd(240,580);
    CLIMA.target=rnd(0.35,0.7)}
  }else{
+  CLIMA.wind=lerp(CLIMA.wind,0,clamp(dt*0.4,0,1));
   CLIMA.baseT-=dt;
   if(CLIMA.baseT<=0){CLIMA.baseT=rnd(50,120);CLIMA.target=rnd(0.3,0.75)}
  }
  CLIMA.rain=lerp(CLIMA.rain,CLIMA.target,clamp(dt*0.25,0,1));
+ /* v15 aire de tormenta: ráfagas y lluvia que se mete por ventana abierta */
+ if(CLIMA.storm){
+  const gust=0.6+0.4*Math.sin(G.time*1.9)+0.25*Math.sin(G.time*4.7);
+  for(const w of WINDOWS){
+   if(w.state!=="intact"||!w.open)continue;
+   const c=windowCenter(w);
+   if(Math.random()<dt*22*gust){
+    const inw=w.axis==="x"?(c.z<4.7?1:-1):0,inx=w.axis==="z"?(c.x<5.5?1:-1):0;
+    spawnP(c.x+rnd(-0.3,0.3),c.y+rnd(-0.4,0.4),c.z+rnd(-0.3,0.3),
+     inx*rnd(2.2,4.2),rnd(-0.6,0.2),inw*rnd(2.2,4.2),
+     0.55,0xcfe6ff,0.02,-2.5,0.5);
+   }
+  }
+  if(AC&&Math.random()<dt*0.7*gust)playNoise(0.5,420,0.05,"bandpass"); /* silbido del aire */
+ }
  /* gotas: solo afuera (calle/frente), pool con tope de siempre */
  CLIMA.dropAcc+=dt*CLIMA.rain*46;
  while(CLIMA.dropAcc>1){CLIMA.dropAcc-=1;
@@ -7245,10 +7335,10 @@ function updateWeather(dt){
  if(AC){ensureRainNodes();
   if(CLIMA.rainNodes){
    const outside=player.z<0.2||player.x<-0.2||player.x>14.7;
-   let lvl=CLIMA.rain*(outside?0.16:0.055)*(1+openWindows()*0.25+
+   let lvl=CLIMA.rain*(outside?0.16:0.055)*(1+openWindows()*(CLIMA.storm?0.55:0.25)+
     brokenWindows().length*0.18);
    if(performance.now()/1000<voicePlayingUntil)lvl*=0.55;
-   CLIMA.rainNodes.g.gain.setTargetAtTime(clamp(lvl,0,0.3),AC.currentTime,0.25);
+   CLIMA.rainNodes.g.gain.setTargetAtTime(clamp(lvl,0,0.42),AC.currentTime,0.25);
    CLIMA.rainNodes.f.frequency.setTargetAtTime(outside?2600:950,AC.currentTime,0.3);
   }}
  CLIMA.lineCd-=dt;
@@ -7276,6 +7366,21 @@ function drawWeather(){
   drawCyl(c[0],0.045,c[1],c[2],0.012,0x4a6f9e,MAT.glass,shine,0,0,0,0.62);
   drawCyl(c[0]+c[2]*0.3,0.052,c[1]-c[2]*0.2,c[2]*0.4,0.01,0xbcd8f5,MAT.glass,
    shine*(0.7+0.3*Math.sin(G.time*2.4+c[0])),0,0,0,0.4);
+ }
+ /* v15 chorro de aire visible entrando por ventana abierta en tormenta */
+ if(CLIMA.storm)for(const w of WINDOWS){
+  if(w.state!=="intact"||!w.open)continue;
+  const c=windowCenter(w);
+  const dx=c.x-camPos[0],dy=c.y-camPos[1],dz=c.z-camPos[2];
+  if(dx*dx+dy*dy+dz*dz>120)continue;
+  const inw=w.axis==="x"?(c.z<4.7?1:-1):0,inx=w.axis==="z"?(c.x<5.5?1:-1):0;
+  for(let i=0;i<5;i++){
+   const t=((G.time*1.6+i*0.23)%1),off=(i-2)*0.16;
+   drawBox(c.x+inx*t*1.5+(w.axis==="x"?off:0),c.y+Math.sin(G.time*6+i)*0.08,
+    c.z+inw*t*1.5+(w.axis==="z"?off:0),
+    w.axis==="z"?0.55:0.03,0.025,w.axis==="x"?0.55:0.03,
+    0xd8ecff,MAT.glass,0.35+CLIMA.flash*0.4,0,0,0,0.4);
+  }
  }
  /* gotas corriendo en los cristales intactos cercanos */
  const n=Math.round(3+CLIMA.rain*5);
@@ -7566,16 +7671,24 @@ function calmAfterDefeat(){
  }
  updatePatienceHUD();updateDuoHud();
 }
+let wakeCineT=0,wakeSpoke=false;
 function defeat(){
  if(G.caught)return;G.caught=true;
  calmAfterDefeat();
  stopVoice();const line=speak("caught",6);
  if(line)$("caughtLine").textContent="«"+line+"»";
  $("caughtTitle").textContent="¡Te dejó sin corazones! 💔";
- $("btnContinue").textContent="Despertar en la jaula del sótano (5 ❤️, llave adentro)";
  playTone(90,0.4,0.4,"triangle",45);playNoise(0.3,600,0.25);
- setTimeout(()=>{if(G.caught)$("caughtMenu").classList.remove("hidden")},900);
+ setTimeout(()=>{if(G.caught)$("caughtMenu").classList.remove("hidden")},700);
+ /* v15 sin botón continuar: solo apareces en la jaula (o te vas al menú) */
+ setTimeout(()=>{if(G.caught)wakeInCage()},2600);
  releaseMouseLock();
+}
+function goMenuAfterCaught(){
+ if(!G.caught)return;
+ G.caught=false;G.started=false;wakeCineT=0;
+ $("caughtMenu").classList.add("hidden");$("menu").classList.remove("hidden");
+ stopVoice();releaseMouseLock();
 }
 function damagePlayer(n,srcX,srcZ,cat){
  if(!G.started||G.caught||G.time<player.invulnUntil)return false;
@@ -7623,6 +7736,15 @@ function catchPlayer(){
 /* ---------- jugador ---------- */
 const keys={};let joyVec={x:0,y:0};
 function updatePlayer(dt){
+ if(wakeCineT>0){ /* v15 tirado -> sentado -> de pie, aturdido */
+  wakeCineT-=dt;player.speedNow=0;player.vx=0;player.vz=0;
+  const k=clamp(1-wakeCineT/3.4,0,1),ease=k*k*(3-2*k);
+  player.eyeH=lerp(0.42,1.62,ease);
+  player.pitch=lerp(0.35,0,ease)+Math.sin(G.time*2.2)*(1-ease)*0.05;
+  player.yaw+=Math.sin(G.time*1.7)*(1-ease)*0.12*dt;
+  if(wakeCineT<=0){player.eyeH=1.62;player.pitch=0}
+  return;
+ }
  if(V10.phone.open){player.speedNow=0;player.vx=0;player.vz=0;return}
  let ix=0,iz=0;
  if(keys["KeyW"]||keys["ArrowUp"])iz+=1;
@@ -7690,6 +7812,7 @@ function updateProps(dt){
    p.x=npc.x+Math.sin(npc.yaw)*0.42;p.z=npc.z+Math.cos(npc.yaw)*0.42;
    p.y=npc.y+0.95;continue;
   }
+  if(p.held&&p!==player.held&&!p.npcHeld){p.held=false;p.bigHands=false;p.rest=true;continue}
   if(p.held){
    const e=playerEye();
    const fx=Math.sin(player.yaw)*Math.cos(player.pitch),fy=Math.sin(player.pitch),fz=Math.cos(player.yaw)*Math.cos(player.pitch);
@@ -8113,15 +8236,15 @@ function nearestInteract(){
   if(d>0&&d<bd){bd=d;best={kind:"door",door,
    label:door.locked?(player.hasCageKey?"Abrir la jaula con la llave 🗝️":"Jaula cerrada con llave (busca la llave brillante adentro)")
     :door.noEnter?"Casa de los vecinos 🎺 (no entrar)"
-    :door.seguro?"Puerta con seguro 🔒 · botón Seguro / L: quitarlo"
+    :door.seguro?"Puerta con seguro 🔒 · mantén E / botón Seguro: quitarlo"
     :door.target>0.5?"Cerrar puerta ("+door.name+")"
     :(door===mainDoor?"Abrir puerta principal (calle y vecinos)"
      :door===basementDoor?"Abrir puerta del SÓTANO (escalera recta)"
-     :"Abrir puerta ("+door.name+")")+" · botón Seguro / L: poner seguro 🔒"}}
+     :"Abrir puerta ("+door.name+")")+" · mantén E / botón Seguro: poner seguro 🔒"}}
  }
  /* provocaciones nuevas */
  const specials=[
-  {kind:"doorbell",x:7.85,y:1.35,z:0.28,label:"Tocar el timbre"},
+  {kind:"doorbell",x:7.85,y:1.35,z:0.28,label:inputMode==="touch"?"Tocar el timbre":"[R] Tocar el timbre"},
   {kind:"radio",x:11.05,y:1.0,z:3.35,label:G.radioOn?"Apagar la radio":"Prender la radio a todo volumen"},
   {kind:"water",x:1.8,y:1.0,z:7.45,label:G.waterOn?"Cerrar la llave del agua":"Abrir la llave del agua"},
   {kind:"sofa",x:3.55,y:0.75,z:3.33,label:"Moverle el sillón"},
@@ -8522,9 +8645,13 @@ function updateHold(dt){
 function interactDown(){
  if(WIRE.active){wireCut();return}
  const it=nearestInteract();if(!it)return;
- /* v11 mantén Usar: seguro en puerta cerrada / alarma del despertador.
-    Toque corto = abrir puerta / agarrar despertador (al soltar). */
- /* v14.8 el seguro ya no es mantener Usar: boton Seguro / tecla L, un toque */
+ /* v15 E 1 clic = interactuar; mantén E frente a puerta cerrada = seguro.
+    Toque corto al soltar = abrir puerta / agarrar despertador. */
+ if(it.kind==="door"&&doorLockable(it.door)&&it.door.angle<0.35&&it.door.target<=0.5){
+  holdAction={kind:"doorSeguro",door:it.door,t:0,dur:0.45,
+   label:(it.door.seguro?"Quitando":"Poniendo")+" el seguro 🔒…"};
+  return;
+ }
  if(it.kind==="prop"&&it.prop.name==="despertador"){
   holdAction={kind:"alarmCycle",prop:it.prop,t:0,dur:0.7,label:"Poniendo alarma del despertador ⏰…"};
   return;
@@ -8555,6 +8682,7 @@ function interactUp(){
  if(!holdAction)return;
  const h=holdAction;holdAction=null;
  if(h.t>=h.dur)return;
+ if(h.kind==="doorSeguro"){interact();return} /* v15 toque corto: abrir */
  if(h.kind==="alarmCycle"&&h.prop&&!h.prop.held&&!player.heldXbox){
   const p=h.prop;if(!invPickup(p))return;
   controlToast("⏰ Despertador agarrado: mantén Usar = alarma · ⬇ Dejar donde sea");
@@ -8562,6 +8690,15 @@ function interactUp(){
 }
 
 let doorSlamCount=0,doorSlamT=0;
+function ringDoorbell(){ /* v15 tecla R junto a la puerta principal */
+ const d=Math.hypot(player.x-7.85,player.z-0.28);
+ if(Math.abs(player.y)>1.6||d>3.2){controlToast("🔔 El timbre está en la puerta principal (R)");sfxClick();return false}
+ if(G.time<(G.cd.doorbell||0)){sfxClick();return false}
+ G.cd.doorbell=G.time+20;
+ if(!playSfx("timbre",{vol:0.85})){playTone(880,0.35,0.22,"sine");setTimeout(()=>playTone(660,0.45,0.22,"sine"),220)}
+ npc.gestureT=1;provoke(6,"doorbell",4);if(duoOn())provoke2(6,"amigo_timbre",4);
+ return true;
+}
 function interact(){
  const it=nearestInteract();if(!it)return;
  if(it.kind==="wardrobe"){
@@ -8657,7 +8794,7 @@ function interact(){
    }else{sfxClick();controlToast("🔒 Jaula con llave: la llave brillante está tirada adentro")}
    return;
   }
-  if(door.seguro){sfxClick();controlToast("🔒 Puerta con seguro: botón Seguro / L para quitarlo");return}
+  if(door.seguro){sfxClick();controlToast("🔒 Puerta con seguro: mantén E / botón Seguro para quitarlo");return}
   if(door.noEnter){sfxClick();controlToast("🎺 Casa de los vecinos: no puedes entrar, pero sí marcarles 📱");
    if(V10.neighbors.musicOn&&Math.random()<0.6)speakNeighbor("vecino_burla",4);return}
   const closing=door.target>0.5;
@@ -8682,12 +8819,7 @@ function interact(){
   toggleWindow(it.win,false);
  }else if(it.kind==="windowHammer"){
   breakWindow(WINDOWS[it.win],{seen:npc.seePlayer});
- }else if(it.kind==="doorbell"){
-  if(G.time<(G.cd.doorbell||0)){sfxClick()}
-  else{G.cd.doorbell=G.time+20;
-   if(!playSfx("timbre",{vol:0.85})){playTone(880,0.35,0.22,"sine");setTimeout(()=>playTone(660,0.45,0.22,"sine"),220)}
-   npc.gestureT=1;provoke(6,"doorbell",4);if(duoOn())provoke2(6,"amigo_timbre",4)}
- }else if(it.kind==="radio"){
+ }else if(it.kind==="doorbell"){ringDoorbell()}else if(it.kind==="radio"){
   if(G.time<(G.cd.radio||0)){sfxClick()}
   else{G.cd.radio=G.time+3;G.radioOn=!G.radioOn;sfxClick();
    if(G.radioOn){G.radioSince=G.time;provoke(5,"radio",4);if(duoOn())provoke2(5,"amigo_radio",4)}}
@@ -8818,7 +8950,7 @@ function resetGame(){
  if(WIRE.active)closeWireGame();
  G.radioOn=false;G.waterOn=false;G.sofaShakeUntil=-9;G.cd={};
  player.x=7.4;player.y=0;player.z=1.1;player.yaw=-Math.PI/2+0.35;player.pitch=0;player.vy=0;
- player.stamina=100;player.held=null;INV.slots=[null,null,null,null,null];INV.sel=0;for(const p of props){p.inv=false;p.bigHands=false}updateHotbar();player.heldXbox=false;player.crouch=false;player.runToggle=false;
+ player.stamina=100;player.held=null;INV.slots=[null,null,null,null,null];INV.sel=0;wakeCineT=0;for(const p of props){p.inv=false;p.bigHands=false}updateHotbar();player.heldXbox=false;player.crouch=false;player.runToggle=false;
  npc.x=SEAT.x;npc.y=0;npc.z=SEAT.z;npc.yaw=-Math.PI/2;npc.state="JUGANDO_XBOX";npc.path=[];
  npc.sitBlend=1;npc.hitT=0;npc.doorWait=0;npc.doorTarget=null;npc.doorOpened=false;npc.radioTask=false;npc.idleLineT=3.5;
  npc.activity=null;npc.actIdx=0;npc.actPhase="go";npc.sawHide=false;npc.furyFrom=null;npc.furyTo=null;npc.task=null;npc.carry=null;npc.afterFury=null;
@@ -9169,6 +9301,7 @@ function drawDoors(){
 }
 function drawProps(){
  for(const p of props){
+  if(p.inv)continue; /* v15 guardado en inventario: no fantasma en el mundo */
   if(!p.held&&p.sx<0.55){const _dx=p.x-camPos[0],_dz=p.z-camPos[2];
    if(_dx*_dx+_dz*_dz>225)continue} /* v12.5 objeto chico a +15 m no se nota */
   if(p.broken){ /* vidrios/cerámica rota en el piso */
@@ -9506,8 +9639,8 @@ function updateKeyHints(){
  if(inputMode==="gamepad"){
   el.innerHTML="🎮 <b>Control:</b> sticks mover/mirar · X usar · RB/RT aventar<br>A saltar · Y linterna · LB correr · B agachar · R3 dejar<br>◀ teléfono · ▶ seguro · ▲▼ inventario · Start pausa";
  }else{
-  el.innerHTML="⌨️ <b>WASD</b> mover · <b>E/clic</b> usar · <b>Q/clic der.</b> aventar<br>"+
-   "<b>Y</b> teléfono · <b>L</b> seguro · <b>1–5</b> inventario · <b>V</b> dejar<br><b>Shift</b> correr · <b>C</b> agachar · <b>F</b> linterna · <b>P</b> pausa · <b>H</b> ayuda · Sens. "+
+  el.innerHTML="⌨️ <b>WASD</b> mover · <b>E</b> usar · <b>mantén E</b> seguro · <b>R</b> timbre · <b>F</b> linterna<br>"+
+   "<b>Rueda/1–5</b> inventario · <b>Q</b> aventar · <b>V</b> dejar · <b>Y</b> teléfono<br><b>Shift</b> correr · <b>C</b> agachar · <b>P</b> pausa · <b>H</b> ayuda · Sens. "+
    Math.round(G.sens*100)+"%"+(muted?" · 🔇":"");
  }
 }
@@ -9657,16 +9790,20 @@ function releaseCharge(source){
  charging=false;chargeSource=null;dropProp(true,charge);
 }
 function cancelCharge(){charging=false;chargeSource=null}
-function continueAfterCaught(){
+function wakeInCage(){
  if(!G.caught)return;
  G.caught=false;$("caughtMenu").classList.add("hidden");
- player.hearts=5;player.invulnUntil=G.time+2;player.calmT=0;updateHearts();
- /* v9: 0 corazones = respawn SIEMPRE encerrado en la jaula, vida restaurada a 5 */
- player.x=13.65;player.y=-2.9;player.z=7.05;player.yaw=-Math.PI/2;player.pitch=0;player.vy=0;
+ player.hearts=5;player.invulnUntil=G.time+3;player.calmT=0;updateHearts();
+ /* v15 cinemática: tirado y aturdido en la jaula, te levantas solo */
+ player.x=13.65;player.y=-2.9;player.z=7.05;player.yaw=-Math.PI/2;player.pitch=0.35;player.vy=0;
+ player.eyeH=0.42;player.stunUntil=G.time+3.2;wakeCineT=3.4;wakeSpoke=false;
  cageDoor.angle=0;cageDoor.target=0;cageDoor.locked=true;
- if(!player.hasCageKey)W9.cageKey.taken=false; /* la llave brillante sigue tirada adentro */
- calmAfterDefeat(); /* v14.7 tranquilos: nadie baja a pegarte a la jaula */
- controlToast("🔒 Despertaste en la jaula del sótano con 5 ❤️. Agarra la llave brillante y abre desde adentro");
+ if(!player.hasCageKey)W9.cageKey.taken=false;
+ calmAfterDefeat();
+ setTimeout(()=>{if(G.started&&!G.caught)speakPlayer("Ah, ¿qué me pasó?",7)},650);
+ setTimeout(()=>{if(G.started&&!G.caught&&wakeCineT<=0.6)
+  speakPlayer(pickLine("jugador_jaula"),6)},3600);
+ controlToast("🔒 Jaula del sótano · 5 ❤️ · la llave brillante está adentro");
  lockLost=false;updateLockPrompt();
  if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
  if(canvas.focus)canvas.focus();
@@ -9681,7 +9818,7 @@ function retryGame(){
 function confirmPrimary(){
  if(helpOpen){toggleHelp(false);return}
  if(!G.started){$("btnPlay").click();return}
- if(G.caught){continueAfterCaught();return}
+ if(G.caught){goMenuAfterCaught();return}
  if(G.paused)setPaused(false);
 }
 /* último input manda en equipos híbridos */
@@ -9695,7 +9832,7 @@ addEventListener("keydown",e=>{
  const tag=e.target&&e.target.tagName;
  const inSetting=tag==="SELECT"||tag==="INPUT";
  const gameKeys=["Space","ArrowUp","ArrowDown","ArrowLeft","ArrowRight","KeyW","KeyA","KeyS","KeyD",
-  "KeyE","KeyQ","KeyG","KeyF","KeyV","KeyP","KeyH","KeyM","KeyR","KeyT","KeyY","KeyL","Digit1","Digit2","Digit3",
+  "KeyE","KeyQ","KeyG","KeyF","KeyV","KeyP","KeyH","KeyM","KeyR","KeyT","KeyY","Digit1","Digit2","Digit3",
   "BracketLeft","BracketRight","Minus","Equal","Enter","Digit4","Digit5","Numpad1","Numpad2","Numpad3","Numpad4","Numpad5"];
  if(gameKeys.includes(e.code)&&!(inSetting&&["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space","Enter"].includes(e.code)))
   e.preventDefault();
@@ -9729,15 +9866,15 @@ addEventListener("keydown",e=>{
   if(!pointerLocked&&!G.caught)setPaused(true);
   return;
  }
- if(e.code==="KeyR"){
+ if(e.code==="KeyR"&&(G.caught||G.paused)){
   if(G.caught)retryGame();
-  else if(G.paused){resetGame();setPaused(false)}
+  else{resetGame();setPaused(false)}
   return;
  }
  if(!isPlaying())return;
  if(/^(Digit|Numpad)[1-5]$/.test(e.code))selectSlot(+e.code.slice(-1)-1); /* v13.2 inventario 1-5 */
+ if(e.code==="KeyR")ringDoorbell(); /* v15 orden E usar · R timbre · F linterna */
  if(e.code==="KeyF")toggleFlash();
- if(e.code==="KeyL")quickToggleSeguro(); /* v14.8 seguro rapido */
  if(e.code==="KeyE")interactDown();
  if(e.code==="KeyQ")startCharge("keyQ");
  if(e.code==="KeyG")startCharge("keyG");
@@ -9812,12 +9949,21 @@ addEventListener("mouseup",e=>{
  if(e.button===2)releaseCharge("mouseRight");
 });
 let wheelAcc=0;
+function wheelInventory(dir){ /* v15 ruedita cambia ítems, no sensibilidad */
+ if(player.heldXbox||player.heldXbox2||(player.held&&player.held.bigHands)){
+  controlToast("🙌 Traes algo grande en manos: déjalo primero");return}
+ const occ=[];for(let i=0;i<5;i++)if(INV.slots[i])occ.push(i);
+ if(!occ.length){selectSlot((INV.sel+dir+5)%5);return}
+ let idx=occ.indexOf(INV.sel);
+ if(idx<0)idx=dir>0?-1:0;
+ selectSlot(occ[(idx+dir+occ.length)%occ.length]);
+}
 canvas.addEventListener("wheel",e=>{
  setInputMode("pc");
  if(!isPlaying())return;
  e.preventDefault();
  wheelAcc+=e.deltaMode===1?e.deltaY*33:e.deltaY;
- if(Math.abs(wheelAcc)>=50){setSensitivity(G.sens+(wheelAcc<0?0.05:-0.05),true);wheelAcc=0}
+ if(Math.abs(wheelAcc)>=40){wheelInventory(wheelAcc>0?1:-1);wheelAcc=0}
 },{passive:false});
 document.addEventListener("contextmenu",e=>{if(G.started)e.preventDefault()});
 addEventListener("gamepaddisconnected",()=>{
@@ -9970,6 +10116,25 @@ function updateHotbar(){
   b.title=p?(i+1)+": "+p.name:"Espacio "+(i+1)+" vacío";
  }
 }
+/* v15 auditoría de inventario: sin duplicados ni fantasmas en la mano.
+   Solo player.held puede tener held=true; lo guardado va inv=true y no
+   se dibuja en el mundo; un espacio = un objeto, una sola vez. */
+function invAudit(){
+ const seen=new Set();
+ for(let i=0;i<5;i++){const q=INV.slots[i];
+  if(q&&(seen.has(q)||q.broken)){INV.slots[i]=null;continue}
+  if(q)seen.add(q);}
+ for(const q of props){
+  const inSlot=INV.slots.includes(q);
+  if(q===player.held){q.held=true;q.inv=false}
+  else if(inSlot){q.held=false;q.inv=true;q.bigHands=false}
+  else if(q.held&&!q.npcHeld){q.held=false;q.bigHands=false;q.rest=true}
+  else if(q.inv&&!inSlot)q.inv=false;
+ }
+ if(player.held&&!player.held.bigHands&&!INV.slots.includes(player.held))
+  player.held=null;
+ updateHotbar();updateDropBtn();
+}
 function equipSelected(){
  const p=INV.slots[INV.sel];
  if(player.held&&player.held!==p&&!player.held.bigHands){
@@ -9979,7 +10144,7 @@ function equipSelected(){
  if(p){p.held=true;p.inv=false;p.rest=false;p.vx=p.vy=p.vz=0;
   const e=playerEye();p.x=e.x+Math.sin(player.yaw)*0.55;
   p.z=e.z+Math.cos(player.yaw)*0.55;p.y=e.y-0.18}
- updateHotbar();updateDropBtn();
+ invAudit();
 }
 function selectSlot(i){
  if(i<0||i>4)return;
@@ -9995,16 +10160,22 @@ function selectSlot(i){
 }
 function invPickup(p){
  if(player.heldXbox||player.heldXbox2)return false;
+ if(!p||p.held||p.inv||p.npcHeld||p.broken||INV.slots.includes(p))return false;
  if(!invFits(p)){
-  /* grande: en manos como siempre, lo guardado se queda guardado */
+  /* v15 grande (cuadro): si ya traes algo grande en manos, primero se
+     deja ese; antes se quedaba marcado en mano y se apilaban cuadros
+     fantasma que no se podían lanzar */
+  if(player.held&&player.held.bigHands)dropProp(false);
   if(player.held&&!player.held.bigHands){player.held.held=false;player.held.inv=true}
-  p.bigHands=true;p.held=true;p.rest=false;p.vx=p.vy=p.vz=0;
-  player.held=p;updateHotbar();updateDropBtn();return true;
+  p.bigHands=true;p.held=true;p.inv=false;p.rest=false;p.vx=p.vy=p.vz=0;
+  player.held=p;const e=playerEye();
+  p.x=e.x+Math.sin(player.yaw)*0.55;p.z=e.z+Math.cos(player.yaw)*0.55;p.y=e.y-0.18;
+  invAudit();return true;
  }
  const i=INV.slots.indexOf(null);
  if(i<0){controlToast("🎒 Inventario lleno (5/5): suelta algo primero");sfxClick();return false}
  INV.slots[i]=p;INV.sel=i;p.inv=false;
- equipSelected();
+ equipSelected();invAudit();
  controlToast(propIcon(p)+" Guardado: "+p.name+" ("+invCount()+"/5)");
  return true;
 }
@@ -10094,7 +10265,7 @@ $("btnMutePause").addEventListener("click",()=>toggleMute());
 $("btnCloseHelp").addEventListener("click",()=>toggleHelp(false));
 $("btnWireCut").addEventListener("click",()=>wireCut());
 $("btnWireCancel").addEventListener("click",()=>closeWireGame());
-$("btnContinue").addEventListener("click",continueAfterCaught);
+$("btnMenuCaught").addEventListener("click",goMenuAfterCaught);
 $("btnRetry").addEventListener("click",retryGame);
 $("setSens").addEventListener("input",e=>setSensitivity(e.target.value/100,false));
 $("setVol").addEventListener("input",e=>{muted=false;$("btnMutePause").textContent="Silencio (M)";setVolume(e.target.value/100,false);updateKeyHints()});
@@ -10309,9 +10480,9 @@ window.__game={
  WINDOWS,REPAIR,GLASS_SHARDS,breakWindow,toggleWindow,openWindows,windowCenter,windowInsidePoint,windowNoiseMul,
  brokenWindows,damageList,repairQueue,markKnown,startRepair,updateRepairBrain,
  toggleDoorSeguro,doorLockable,startDoorForce,cycleAlarm,pickLine,dialogueCount,LINES,
- npc2,XBOX2,BLAME,FRIEND_SPOT,friendDoor,duoOn,speakFriend,provoke2,triggerBlame,breakFriendTV,startFriendInterference,segCrossDoor,INV,invPickup,selectSlot,invFits,invCount,updateHotbar,moveEntityStepped,penetrationDepth,collideCircle,floorAt,dropProp,startPowerFixOriginal,startPowerFixFriend,PWR,powerOn,
+ npc2,XBOX2,BLAME,FRIEND_SPOT,friendDoor,duoOn,speakFriend,provoke2,triggerBlame,breakFriendTV,startFriendInterference,segCrossDoor,INV,invPickup,selectSlot,invFits,invCount,updateHotbar,invAudit,wheelInventory,ringDoorbell,steerMove,npcMove,friendMove,CLIMA,startStorm,stormWindowBrain,wakeInCage,goMenuAfterCaught,speakPlayer,moveEntityStepped,penetrationDepth,collideCircle,floorAt,dropProp,startPowerFixOriginal,startPowerFixFriend,PWR,powerOn,
  JBL,setJbl,updateJbl,provoke,MEM,remember,lastMemory,memoryLine,friendWindowBrain,shoutGrosero,
- CLIMA,startStorm,thunderNow,updateWeather,updateStare,setAnim,addCamShake,stunPlayer,toggleFlash,flashStunned,flashAimAt,canSeePlayer,friendCanSeePlayer,noiseEvent,updateProvocations,TRACKS,pickTrack,playTrackStep,sfxSlamDoor,sfxForceDoorHit,arbitrateActions,calmAfterDefeat,breakCuadro,continueAfterCaught,defeat,
+ CLIMA,startStorm,thunderNow,updateWeather,updateStare,setAnim,addCamShake,stunPlayer,toggleFlash,flashStunned,flashAimAt,canSeePlayer,friendCanSeePlayer,noiseEvent,updateProvocations,TRACKS,pickTrack,playTrackStep,sfxSlamDoor,sfxForceDoorHit,arbitrateActions,calmAfterDefeat,breakCuadro,wakeInCage,defeat,
  startSleep,wakeByNoise,loudNoiseReact,npcSlamDoorLock,sfxTool,
  executeMischief,blameLevel,friendStartActivity,friendPlayProblem,friendCalm,callFriend,setMode,
  friendStartTask,clampNpcStep,shoutMain,shoutFriend,
